@@ -1,0 +1,4014 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buyer Dashboard | Listed Shoes</title>
+  <meta name="description" content="ListedShoes Buyer Suite - Unified portal for orders, saved grails, shopping cart, and concierge support." />
+
+  <!-- Google Fonts: Instrument Serif & IBM Plex Sans (Luxury Footwear Typography) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Core & Dashboard Stylesheets -->
+  <link rel="stylesheet" href="{% static 'css/variables.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/base.css' %}?v=13.1" />
+  <link rel="stylesheet" href="{% static 'css/components.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/dashboard.css' %}?v=13.0" />
+
+  <style>
+    /* Tab Navigation & Panel Transitions */
+    .dash-tab-panel {
+      display: none;
+      animation: fadeIn 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .dash-tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Sidebar Tab Buttons */
+    .sidebar-tab-btn {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 9px 12px;
+      border-radius: 8px;
+      color: var(--dash-sidebar-text, #4b5563);
+      font-size: 13px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+      gap: 11px;
+      transition: all 0.16s ease;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .sidebar-tab-btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      stroke-width: 2;
+    }
+
+    .sidebar-tab-btn:hover {
+      background: #f1ede6;
+      color: #121316;
+    }
+
+    .sidebar-tab-btn.active {
+      background: #2b3a33;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .sidebar-tab-btn.active svg {
+      stroke: #ffffff;
+    }
+
+    /* Wishlist Grid inside Dashboard */
+    .dash-wishlist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .dash-wish-card {
+      background: #ffffff;
+      border: 1px solid var(--dash-border, #e4dfd4);
+      border-radius: var(--dash-radius-lg, 12px);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .dash-wish-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .dash-wish-img-wrap {
+      position: relative;
+      background: #f7f5f0;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+    }
+
+    .dash-wish-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.25s ease;
+    }
+
+    .dash-wish-card:hover .dash-wish-img {
+      transform: scale(1.04);
+    }
+
+    .dash-wish-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-grow: 1;
+    }
+
+    .dash-wish-brand {
+      font-size: 11px;
+      font-weight: 700;
+      color: #888d95;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .dash-wish-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #121316;
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    .dash-wish-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .dash-wish-price {
+      font-size: 16px;
+      font-weight: 800;
+      color: #121316;
+    }
+
+    .dash-wish-retail {
+      font-size: 12px;
+      color: #94a3b8;
+      text-decoration: line-through;
+    }
+
+    .dash-wish-actions {
+      padding: 12px 16px 14px;
+      border-top: 1px solid #f0ebe4;
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Cart Layout inside Dashboard */
+    .dash-cart-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+      align-items: start;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 960px) {
+      .dash-cart-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .dash-cart-item {
+      display: grid;
+      grid-template-columns: 90px minmax(0, 1fr) auto auto;
+      gap: 16px;
+      align-items: center;
+      padding: 16px;
+      background: #ffffff;
+      border: 1px solid var(--dash-border, #e4dfd4);
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .dash-cart-thumb {
+      width: 90px;
+      height: 75px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #f7f5f0;
+    }
+
+    .dash-qty-control {
+      display: inline-flex;
+      align-items: center;
+      background: #fbf9f6;
+      border: 1px solid #d8d3c8;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .dash-qty-btn {
+      background: none;
+      border: none;
+      padding: 4px 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #121316;
+    }
+
+    .dash-qty-val {
+      padding: 0 8px;
+      font-size: 13px;
+      font-weight: 700;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    /* Inquiries & Concierge Hub */
+    .dash-inquiry-item {
+      background: #fbf9f6;
+      border: 1px solid #e4dfd4;
+      border-radius: 9px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      transition: all 0.15s ease;
+    }
+
+    .dash-inquiry-item:hover {
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .dash-inquiry-thread {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #e4dfd4;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .dash-thread-msg {
+      background: #ffffff;
+      border: 1px solid #eedecb;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 12px;
+    }
+
+    .dash-thread-msg.admin-reply {
+      background: #f4f9f5;
+      border-color: #b7dfca;
+    }
+
+    /* Filter Toolbar for Orders */
+    .dash-toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      margin-bottom: 16px;
+    }
+
+    .dash-search-input {
+      background: #ffffff;
+      border: 1px solid var(--dash-border, #e4dfd4);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-family: inherit;
+      color: #121316;
+      width: 260px;
+      max-width: 100%;
+      outline: none;
+      transition: border-color 0.18s ease;
+    }
+
+    .dash-search-input:focus {
+      border-color: #2b3a33;
+      box-shadow: 0 0 0 3px rgba(43, 58, 51, 0.1);
+    }
+  
+    /* ==========================================================================
+       CONCIERGE & SUPPORT HUB STYLES (MATCHING CONTACT.HTML LUXURY DESIGN)
+       ========================================================================== */
+    .dash-concierge-banner {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: #ffffff;
+      border: 1px solid #d4e5d8;
+      border-left: 4px solid #1b7a48;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-top: 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+
+    .dash-concierge-banner-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: #eaf6ef;
+      color: #1b7a48;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dash-concierge-banner-badge {
+      background: #1b7a48;
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 5px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .dash-desks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .dash-desk-card {
+      background: #ffffff;
+      border: 1px solid var(--dash-border, #e4dfd4);
+      border-radius: 10px;
+      padding: 14px 16px;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .dash-desk-card:hover {
+      border-color: #2b3a33;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    }
+
+    .dash-desk-tag {
+      font-size: 10px;
+      font-weight: 800;
+      color: #888d95;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 4px;
+    }
+
+    .dash-desk-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #121316;
+      margin-bottom: 3px;
+    }
+
+    .dash-desk-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: #1b7a48;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .dash-desk-link:hover {
+      text-decoration: underline;
+    }
+
+    .dash-desk-sub {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 3px;
+    }
+
+    /* 2-Column Concierge Layout */
+    .dash-concierge-main-grid {
+      display: grid;
+      grid-template-columns: 1.28fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 1080px) {
+      .dash-concierge-main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Ticket Card Styling */
+    .dash-ticket-card {
+      background: #ffffff;
+      border: 1px solid var(--dash-border, #e4dfd4);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .dash-ticket-card:hover {
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      border-color: #cfc7bf;
+    }
+
+    .dash-ticket-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .dash-ticket-id {
+      font-size: 12px;
+      font-weight: 800;
+      color: #2b3a33;
+      background: #f1ede6;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-family: monospace;
+      letter-spacing: 0.04em;
+    }
+
+    .dash-ticket-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #121316;
+      margin: 0 0 8px;
+      line-height: 1.35;
+    }
+
+    .dash-ticket-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 12px;
+    }
+
+    .dash-ticket-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dash-ticket-msg-box {
+      background: #faf8f5;
+      border: 1px solid #eeeae3;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #1e2823;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Conversation Thread */
+    .dash-ticket-thread {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed #e4dfd4;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dash-thread-bubble {
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .dash-thread-bubble.user-bubble {
+      background: #ffffff;
+      border: 1px solid #e4dfd4;
+      margin-left: 16px;
+    }
+
+    .dash-thread-bubble.concierge-bubble {
+      background: #f4f9f5;
+      border: 1px solid #b7dfca;
+      margin-right: 16px;
+    }
+
+    .dash-thread-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      margin-bottom: 4px;
+    }
+
+    .dash-thread-sender {
+      font-weight: 700;
+      color: #121316;
+    }
+
+    .dash-thread-sender.concierge {
+      color: #1b7a48;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dash-thread-time {
+      color: #888d95;
+    }
+
+    /* Ticket Actions Bar */
+    .dash-ticket-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #f0ebe4;
+    }
+
+    .dash-ticket-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid #d8d3c8;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #121316;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .dash-ticket-btn:hover {
+      background: #f1ede6;
+      border-color: #121316;
+    }
+
+    .dash-ticket-btn.reply:hover {
+      background: #1b7a48;
+      color: #ffffff;
+      border-color: #1b7a48;
+    }
+
+    .dash-ticket-btn.edit:hover {
+      background: #2b3a33;
+      color: #ffffff;
+      border-color: #2b3a33;
+    }
+
+    .dash-ticket-btn.delete {
+      color: #c53030;
+      border-color: #fed7d7;
+    }
+
+    .dash-ticket-btn.delete:hover {
+      background: #c53030;
+      color: #ffffff;
+      border-color: #c53030;
+    }
+
+    /* Inline Drawers for Reply & Edit */
+    .dash-inline-drawer {
+      background: #faf8f5;
+      border: 1px solid #e4dfd4;
+      border-radius: 8px;
+      padding: 14px;
+      margin-top: 12px;
+      display: none;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .dash-inline-drawer.open {
+      display: block;
+    }
+
+    .dash-drawer-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #121316;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dash-drawer-input {
+      width: 100%;
+      padding: 8px 12px;
+      background: #ffffff;
+      border: 1px solid #d8d3c8;
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: inherit;
+      color: #121316;
+      outline: none;
+      box-sizing: border-box;
+      margin-bottom: 8px;
+    }
+
+    .dash-drawer-input:focus {
+      border-color: #2b3a33;
+      box-shadow: 0 0 0 2px rgba(43,58,51,0.1);
+    }
+
+    .dash-drawer-textarea {
+      width: 100%;
+      min-height: 80px;
+      padding: 10px 12px;
+      background: #ffffff;
+      border: 1px solid #d8d3c8;
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: inherit;
+      color: #121316;
+      outline: none;
+      box-sizing: border-box;
+      resize: vertical;
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+
+    .dash-drawer-textarea:focus {
+      border-color: #2b3a33;
+      box-shadow: 0 0 0 2px rgba(43,58,51,0.1);
+    }
+
+    .dash-drawer-btn-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* FAQ Accordion */
+    .dash-faq-item {
+      border: 1px solid #e4dfd4;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .dash-faq-question {
+      width: 100%;
+      padding: 12px 16px;
+      text-align: left;
+      background: none;
+      border: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: #121316;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: background 0.15s ease;
+      font-family: inherit;
+    }
+
+    .dash-faq-question:hover {
+      background: #faf8f5;
+    }
+
+    .dash-faq-answer {
+      padding: 0 16px 12px;
+      font-size: 12.5px;
+      color: #475569;
+      line-height: 1.6;
+      display: none;
+    }
+
+    .dash-faq-item.open .dash-faq-answer {
+      display: block;
+    }
+
+    .dash-faq-item.open .dash-faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    .dash-faq-chevron {
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+  
+    
+/* ==========================================================================
+   CONCIERGE INQUIRY & DASHBOARD FORM STYLES
+   ========================================================================== */
+.dash-form-input,
+.dash-form-select,
+.dash-form-textarea {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  font-family: inherit !important;
+  font-size: 13.5px !important;
+  color: var(--dash-text-dark, #121316) !important;
+  background-color: #faf8f5 !important;
+  border: 1px solid var(--dash-border, #e4dfd4) !important;
+  border-radius: 8px !important;
+  padding: 10px 14px !important;
+  outline: none !important;
+  transition: all 0.16s ease !important;
+  display: block !important;
+}
+
+.dash-form-input:focus,
+.dash-form-select:focus,
+.dash-form-textarea:focus {
+  background-color: #ffffff !important;
+  border-color: #1b241d !important;
+  box-shadow: 0 0 0 3px rgba(27, 36, 29, 0.08) !important;
+}
+
+.dash-form-input::placeholder,
+.dash-form-textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+.dash-form-select {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  cursor: pointer !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 14px center !important;
+  padding-right: 38px !important;
+}
+
+.dash-form-textarea {
+  resize: vertical !important;
+  min-height: 95px !important;
+  line-height: 1.5 !important;
+}
+
+/* Universal Background Scroll Lock for Buyer Dashboard Modals */
+html:has(.dash-modal-backdrop.open, .dash-modal-backdrop[style*="flex"], .dash-modal-backdrop.show),
+body.modal-open,
+body:has(.dash-modal-backdrop.open, .dash-modal-backdrop[style*="flex"], .dash-modal-backdrop.show) {
+  overflow: hidden !important;
+}
+
+body.modal-open main.app-canvas,
+body.modal-open .app-canvas,
+body.modal-open #appCanvas,
+body.modal-open .sidebar-nav,
+body:has(.dash-modal-backdrop.open, .dash-modal-backdrop[style*="flex"], .dash-modal-backdrop.show) main.app-canvas,
+body:has(.dash-modal-backdrop.open, .dash-modal-backdrop[style*="flex"], .dash-modal-backdrop.show) .app-canvas,
+body:has(.dash-modal-backdrop.open, .dash-modal-backdrop[style*="flex"], .dash-modal-backdrop.show) #appCanvas,
+body:has(.dash-modal-backdrop.open, .dash-modal-backdrop[style*="flex"], .dash-modal-backdrop.show) .sidebar-nav {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+
+.dash-modal-backdrop {
+  overscroll-behavior: contain;
+}
+
+    /* ==========================================================================
+       MODAL BACKDROP & DIALOG STYLES
+       ========================================================================== */
+    .dash-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 19, 22, 0.65);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .dash-modal-backdrop.open {
+      display: flex !important;
+    }
+
+    .dash-modal-box {
+      background: #ffffff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 680px;
+      padding: 26px 28px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+      border: 1px solid #e4dfd4;
+    }
+
+    .dash-modal-close {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      background: none;
+      border: none;
+      font-size: 24px;
+      line-height: 1;
+      color: #888d95;
+      cursor: pointer;
+      transition: color 0.15s ease;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+
+    .dash-modal-close:hover {
+      color: #121316;
+      background: #f1ede6;
+    }
+
+    /* ==========================================================================
+       TAX INVOICE & AUTHENTICITY RECEIPT STYLES
+       ========================================================================== */
+    .receipt-container {
+      background: #ffffff;
+      border: 1px solid #e4dfd4;
+      border-radius: 12px;
+      padding: 28px;
+      font-family: inherit;
+      color: #121316;
+    }
+
+    .receipt-brand-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid #121316;
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .receipt-logo-title {
+      font-family: 'Cinzel', serif, Georgia;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #121316;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .receipt-tagline {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #64748b;
+      margin-top: 3px;
+    }
+
+    .receipt-doc-badge {
+      background: #2b3a33;
+      color: #f5f0eb;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 4px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    .receipt-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      background: #faf8f5;
+      border: 1px solid #eeeae3;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+    }
+
+    .receipt-meta-block strong {
+      display: block;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #888d95;
+      margin-bottom: 6px;
+    }
+
+    .receipt-meta-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #121316;
+      margin-bottom: 2px;
+    }
+
+    .receipt-meta-sub {
+      font-size: 12px;
+      color: #64748b;
+      line-height: 1.5;
+    }
+
+    .receipt-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+
+    .receipt-table th {
+      background: #f1ede6;
+      color: #2b3a33;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid #e4dfd4;
+    }
+
+    .receipt-table td {
+      padding: 12px;
+      font-size: 13px;
+      color: #121316;
+      border-bottom: 1px solid #f0ebe4;
+      vertical-align: middle;
+    }
+
+    .receipt-total-card {
+      background: #ffffff;
+      border: 1px solid #e4dfd4;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-left: auto;
+      max-width: 320px;
+      margin-bottom: 22px;
+    }
+
+    .receipt-total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+
+    .receipt-total-row.grand {
+      border-top: 1.5px solid #121316;
+      padding-top: 8px;
+      margin-top: 8px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #121316;
+    }
+
+    .receipt-auth-seal {
+      background: #f4f9f5;
+      border: 1px solid #b7dfca;
+      border-radius: 10px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .receipt-seal-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #1b7a48;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .receipt-actions-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid #f0ebe4;
+    }
+
+    /* Print Styles */
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #dashInvoiceReceiptModal,
+      #dashInvoiceReceiptModal * {
+        visibility: visible !important;
+      }
+      #dashInvoiceReceiptModal {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      .dash-modal-box {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      .receipt-actions-row,
+      .dash-modal-close {
+        display: none !important;
+      }
+    }
+
+
+    /* ====================================================================
+       REFINED LUXURY BUYER OVERVIEW STYLES (CLEAN & MINIMAL)
+       ==================================================================== */
+    .dash-welcome-hero {
+      background: linear-gradient(135deg, #2b3a33 0%, #1e2822 100%);
+      border-radius: 16px;
+      padding: 24px 28px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: 0 10px 30px rgba(43, 58, 51, 0.12);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dash-welcome-hero::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      bottom: -40px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .dash-welcome-hero-main {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .dash-welcome-hero-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #1b2620;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .dash-welcome-hero-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .dash-welcome-hero-text h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .dash-hero-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.15);
+      color: #bbf7d0;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .dash-welcome-hero-desc {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.78);
+      line-height: 1.45;
+      max-width: 540px;
+    }
+
+    .dash-welcome-hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .dash-hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+
+    .dash-hero-btn.primary {
+      background: #ffffff;
+      color: #1e2822;
+      border: 1px solid #ffffff;
+    }
+
+    .dash-hero-btn.primary:hover {
+      background: #f4f5f4;
+      transform: translateY(-1px);
+    }
+
+    .dash-hero-btn.secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .dash-hero-btn.secondary:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    @media (max-width: 900px) {
+      .dash-welcome-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+      }
+      .dash-welcome-hero-actions {
+        width: 100%;
+        margin-top: 10px;
+      }
+      .dash-hero-btn {
+        flex: 1;
+        justify-content: center;
+      }
+    }
+
+    /* Core 4 KPI Grid */
+    .dash-overview-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 1100px) {
+      .dash-overview-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 580px) {
+      .dash-overview-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .dash-ov-card {
+        padding: 14px 12px;
+      }
+      .dash-ov-card-value {
+        font-size: 20px;
+        margin-bottom: 8px;
+      }
+      .dash-wishlist-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+      }
+      .dash-wish-body {
+        padding: 10px !important;
+      }
+      .dash-wish-name {
+        font-size: 12.5px !important;
+      }
+      .dash-cart-item {
+        grid-template-columns: 72px minmax(0, 1fr) !important;
+        gap: 10px !important;
+        padding: 12px !important;
+      }
+      .dash-cart-thumb {
+        width: 72px !important;
+        height: 64px !important;
+      }
+    }
+
+    .dash-ov-card {
+      background: #ffffff;
+      border: 1px solid var(--dash-border, #e4dfd4);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    }
+
+    .dash-ov-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+      border-color: #cbd5e1;
+    }
+
+    .dash-ov-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .dash-ov-card-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .dash-ov-card-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dash-ov-card-icon.type-orders {
+      background: #eef2ff;
+      color: #4f46e5;
+    }
+
+    .dash-ov-card-icon.type-spent {
+      background: #ecfdf5;
+      color: #059669;
+    }
+
+    .dash-ov-card-icon.type-wishlist {
+      background: #fff1f2;
+      color: #e11d48;
+    }
+
+    .dash-ov-card-icon.type-cart {
+      background: #f0f9ff;
+      color: #0284c7;
+    }
+
+    .dash-ov-card-value {
+      font-size: 26px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .dash-ov-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+    }
+
+    .dash-ov-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 12px;
+    }
+
+    .dash-ov-pill.green {
+      background: #ecfdf5;
+      color: #059669;
+    }
+
+    .dash-ov-pill.blue {
+      background: #f0f9ff;
+      color: #0284c7;
+    }
+
+    .dash-ov-pill.neutral {
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .dash-ov-subtext {
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    /* Stepper Container */
+    .dash-stepper-container {
+      background: #ffffff;
+      border: 1px solid var(--dash-border, #e4dfd4);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    }
+
+    .dash-stepper-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .dash-stepper-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0;
+    }
+
+    .dash-stepper-sub {
+      font-size: 12px;
+      color: #64748b;
+      margin: 3px 0 0;
+    }
+
+    .dash-stepper-link-btn {
+      background: none;
+      border: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #059669;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .dash-stepper-link-btn:hover {
+      color: #047857;
+      background: #ecfdf5;
+    }
+
+    .dash-stepper-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      position: relative;
+    }
+
+    @media (max-width: 800px) {
+      .dash-stepper-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+    }
+
+    .dash-stepper-step {
+      background: #fbfbfb;
+      border: 1px solid #f1f5f9;
+      border-radius: 12px;
+      padding: 14px 16px;
+      transition: all 0.2s ease;
+    }
+
+    .dash-stepper-step.active {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+
+    .dash-step-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .dash-step-number {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #475569;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dash-stepper-step.active .dash-step-number {
+      background: #059669;
+      color: #ffffff;
+    }
+
+    .dash-step-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 2px;
+    }
+
+    .dash-step-count {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .dash-step-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: #f1f5f9;
+      color: #64748b;
+      display: inline-block;
+    }
+
+    .dash-stepper-step.active .dash-step-badge {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+</style>
+  <!-- Responsive Sidebar Brand Logo Styles (Expanded vs Collapsed) -->
+  <style>
+    .listed-shoes-logo, .sidebar-logo-icon {
+      width: 104px !important; height: 48px !important; min-width: 104px !important; max-width: 104px !important;
+      border-radius: 16px !important; background: #909e8f !important; border: none !important;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12) !important; color: #ffffff !important; display: flex !important;
+      flex-direction: column !important; align-items: center !important; justify-content: center !important;
+      flex-shrink: 0 !important; text-decoration: none !important; line-height: 1.15 !important;
+      transition: width 0.25s ease, height 0.25s ease !important; cursor: pointer;
+    }
+    .listed-shoes-logo .ls-logo-line-top, .sidebar-logo-icon .ls-logo-line-top {
+      font-family: Georgia, 'Times New Roman', serif !important; font-size: 14px !important; font-weight: 700 !important;
+      letter-spacing: 2.2px !important; line-height: 1.1 !important; color: #ffffff !important; text-transform: uppercase !important; display: block !important; text-align: center !important;
+    }
+    .listed-shoes-logo .ls-logo-line-bot, .sidebar-logo-icon .ls-logo-line-bot {
+      font-family: Georgia, 'Times New Roman', serif !important; font-size: 15px !important; font-weight: 700 !important;
+      letter-spacing: 2.2px !important; line-height: 1.1 !important; color: #ffffff !important; text-transform: uppercase !important; display: block !important; text-align: center !important;
+    }
+    .app-sidebar.collapsed .sidebar-header {
+      padding: 14px 6px !important; display: flex !important; flex-direction: column !important;
+      align-items: center !important; justify-content: center !important; gap: 10px !important; min-height: 68px !important;
+    }
+    .app-sidebar.collapsed .sidebar-brand-box {
+      display: flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; margin: 0 auto !important;
+    }
+    .app-sidebar.collapsed .listed-shoes-logo, .app-sidebar.collapsed .sidebar-logo-icon {
+      width: 54px !important; height: 38px !important; min-width: 54px !important; max-width: 54px !important;
+      border-radius: 9px !important; padding: 2px 1px !important; margin: 0 auto !important;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.22) !important;
+    }
+    .app-sidebar.collapsed .listed-shoes-logo .ls-logo-line-top, .app-sidebar.collapsed .sidebar-logo-icon .ls-logo-line-top {
+      font-size: 7.5px !important; letter-spacing: 1px !important; line-height: 1.05 !important;
+    }
+    .app-sidebar.collapsed .listed-shoes-logo .ls-logo-line-bot, .app-sidebar.collapsed .sidebar-logo-icon .ls-logo-line-bot {
+      font-size: 8.5px !important; letter-spacing: 1px !important; line-height: 1.05 !important;
+    }
+    .app-sidebar.collapsed .sidebar-collapse-btn {
+      margin: 0 auto !important;
+    }
+  </style>
+
+</head>
+<body>
+
+  <!-- ======================================================================
+       OUTER APP ROOT CONTAINER
+       ====================================================================== -->
+  <div class="app-root">
+
+    <!-- ====================================================================
+         EDITORIAL WHITE & WARM LINEN SIDEBAR (LEFT)
+         ==================================================================== -->
+    <aside class="app-sidebar" id="appSidebar">
+      
+      <!-- Brand Header -->
+      <div class="sidebar-header">
+        <a href="{% url 'dashboard' %}" class="sidebar-brand-box" title="Listed Shoes">
+          <div class="sidebar-logo-icon">
+            <span class="ls-logo-line-top">LISTED</span>
+            <span class="ls-logo-line-bot">SHOES</span>
+          </div>
+        </a>
+
+        <!-- Desktop Collapse Button -->
+        <button type="button" class="sidebar-collapse-btn" id="sidebarCollapseBtn" aria-label="Toggle Sidebar" title="Collapse / Expand Sidebar">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button type="button" class="mobile-sidebar-close-btn" id="mobileSidebarCloseBtn" aria-label="Close Menu" style="display:none;">&times;</button>
+      </div>
+
+      <!-- Navigation Menu -->
+      <nav class="sidebar-nav">
+        
+        <!-- Section: Workspace -->
+        <div class="sidebar-section-label">Buyer Workspace</div>
+
+        <!-- 1. Dashboard (Overview) -->
+        <button type="button" class="sidebar-tab-btn active" data-tab="overview" onclick="switchTab('overview')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+          <span class="sidebar-text">Dashboard</span>
+        </button>
+
+        <!-- 2. My Orders -->
+        <button type="button" class="sidebar-tab-btn" data-tab="orders" onclick="switchTab('orders')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+            <line x1="7" y1="8" x2="7" y2="8.01"></line>
+            <line x1="17" y1="8" x2="17" y2="8.01"></line>
+            <line x1="7" y1="16" x2="7" y2="16.01"></line>
+            <line x1="17" y1="16" x2="17" y2="16.01"></line>
+          </svg>
+          <span class="sidebar-text">My Orders</span>
+          {% if total_orders %}
+            <span class="sidebar-badge green" id="sidebar-orders-badge">{{ total_orders }}</span>
+          {% endif %}
+        </button>
+
+        <!-- 3. Saved Wishlist -->
+        <button type="button" class="sidebar-tab-btn" data-tab="wishlist" onclick="switchTab('wishlist')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="sidebar-text">Saved Wishlist</span>
+          <span class="sidebar-badge" id="sidebar-wishlist-badge">{{ wishlist_count|default:'0' }}</span>
+        </button>
+
+        <!-- 4. Shopping Cart -->
+        <button type="button" class="sidebar-tab-btn" data-tab="cart" onclick="switchTab('cart')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="sidebar-text">Shopping Cart</span>
+          <span class="sidebar-badge blue" id="sidebar-cart-badge">0</span>
+        </button>
+
+        <!-- 5. Payments & Invoices -->
+        <button type="button" class="sidebar-tab-btn" data-tab="payments" onclick="switchTab('payments')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+            <line x1="1" y1="10" x2="23" y2="10"></line>
+          </svg>
+          <span class="sidebar-text">Payments &amp; Receipts</span>
+          <span class="sidebar-badge green">₹</span>
+        </button>
+
+        <!-- Section: Concierge & Support -->
+        <div class="sidebar-section-label">Support &amp; Concierge</div>
+
+        <!-- 5. Messages & Concierge Inquiries -->
+        <button type="button" class="sidebar-tab-btn" data-tab="messages" onclick="switchTab('messages')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span class="sidebar-text">Messages &amp; Concierge</span>
+          {% if inquiries_count %}
+            <span class="sidebar-badge blue">{{ inquiries_count }}</span>
+          {% endif %}
+        </button>
+
+        <!-- Section: Account & Mode -->
+        <div class="sidebar-section-label">Account &amp; Settings</div>
+
+        <!-- 6. My Profile -->
+        <a href="{% url 'profile' %}" class="sidebar-link" title="My Profile & Security">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span class="sidebar-text">My Profile</span>
+        </a>
+        <!-- 7. Back to Marketplace Home -->
+        <a href="{% url 'home' %}" class="sidebar-link" title="Marketplace Home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          <span class="sidebar-text">Marketplace Home</span>
+        </a>
+
+      </nav>
+
+      <!-- Sidebar Footer / Auth Action -->
+      <div class="sidebar-footer">
+        {% if request.session.user_id or request.user.is_authenticated %}
+          <a href="{% url 'logout' %}" class="sidebar-signout-btn" title="Sign out of your account">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            <span class="sidebar-text">Sign Out</span>
+          </a>
+        {% else %}
+          <a href="{% url 'login' %}" class="sidebar-signout-btn signin" title="Sign in to your account">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+              <polyline points="10 17 15 12 10 7"></polyline>
+              <line x1="15" y1="12" x2="3" y2="12"></line>
+            </svg>
+            <span class="sidebar-text">Sign In</span>
+          </a>
+        {% endif %}
+      </div>
+
+    </aside>
+
+    <!-- Mobile Drawer Backdrop Overlay -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- ====================================================================
+         MAIN CONTENT WORKSPACE CANVAS (RIGHT)
+         ==================================================================== -->
+    <main class="app-canvas" id="appCanvas">
+
+      <!-- Top Bar Header -->
+      <div class="dash-topbar">
+        
+        <!-- Left: Mobile Menu Toggle + Title & Badges -->
+        <div class="dash-topbar-left">
+          <button type="button" class="dash-mobile-menu-toggle" id="dashMobileMenuBtn" aria-label="Open Navigation" title="Open Navigation Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          
+          <div class="dash-title-group">
+            <div class="dash-title-row">
+              <h1 class="dash-main-heading" id="dashTopbarTitle">Buyer Dashboard</h1>
+              <span class="dash-suite-badge" id="dashTopbarBadge">VERIFIED BUYER</span>
+            </div>
+            <div class="dash-main-subtitle" id="dashTopbarSubtitle">
+              <span>Authentic Footwear</span>
+              <span>•</span>
+              <span>Escrow Protection</span>
+              <span>•</span>
+              <span style="color:#059669; font-weight:700;">Live Tracking</span>
+              <span>•</span>
+              <span style="color:#0284c7; font-weight:700;">0% Markups</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Action Controls -->
+        <div class="dash-topbar-actions">
+
+          <!-- Primary Actions -->
+          <a href="{% url 'marketplace' %}" class="btn-action-primary">+ Find Shoes</a>
+          <button type="button" class="btn-action-secondary" onclick="switchTab('messages')">Contact Concierge</button>
+
+          <!-- Refresh Button -->
+          <button type="button" class="dash-icon-btn" id="dashRefreshBtn" aria-label="Refresh Dashboard" title="Refresh Live Data" onclick="window.location.reload()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+          </button>
+
+          <!-- User Profile / Account Pill -->
+          <div class="dash-profile-pill-wrapper" id="dashProfileWrapper">
+            <div class="dash-profile-pill" id="dashProfileBtn" role="button" aria-haspopup="true" aria-expanded="false">
+              <div class="dash-profile-avatar">
+                <img src="{{ user_avatar_url|default:'' }}" alt="{{ user_name|default:'Collector' }}" id="dashProfileAvatarImg" {% if not user_avatar_url %}style="display:none;"{% endif %} onerror="this.style.display='none'; var l=document.getElementById('dashProfileAvatarLetter'); if(l) l.style.display='';" />
+                <span id="dashProfileAvatarLetter" {% if user_avatar_url %}style="display:none;"{% endif %}>{{ user_initial|default:"B" }}</span>
+              </div>
+              <div class="dash-profile-info">
+                <span class="dash-profile-name">{{ user_name|default:"Collector" }}</span>
+                <span class="dash-profile-role">{{ user_role|default:"BUYER" }}</span>
+              </div>
+              <svg class="dash-profile-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+
+            <!-- Profile Dropdown Menu -->
+            <div class="dash-profile-dropdown" id="dashProfileDropdown">
+              <div class="dash-dropdown-user-header">
+                <div class="dash-dropdown-user-name">{{ user_name|default:"Collector" }}</div>
+                <div class="dash-dropdown-user-email">{{ user_email|default:"collector@listedshoes.com" }}</div>
+              </div>
+              <a href="{% url 'profile' %}" class="dash-dropdown-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                My Profile
+              </a>
+              <div class="dash-dropdown-divider"></div>
+              <a href="{% url 'logout' %}" class="dash-dropdown-link danger">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                Sign Out
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Mobile Quick Tab Strip (visible on <= 768px) -->
+      <nav class="dash-mobile-tabs" aria-label="Dashboard Quick Tabs">
+        <button type="button" class="dash-mobile-tab-btn active" data-tab="overview" onclick="switchTab('overview')">Overview</button>
+        <button type="button" class="dash-mobile-tab-btn" data-tab="orders" onclick="switchTab('orders')">Orders ({{ total_orders|default:'0' }})</button>
+        <button type="button" class="dash-mobile-tab-btn" data-tab="wishlist" onclick="switchTab('wishlist')">Wishlist ({{ wishlist_count|default:'0' }})</button>
+        <button type="button" class="dash-mobile-tab-btn" data-tab="cart" onclick="switchTab('cart')">Cart</button>
+        <button type="button" class="dash-mobile-tab-btn" data-tab="payments" onclick="switchTab('payments')">Payments</button>
+        <button type="button" class="dash-mobile-tab-btn" data-tab="messages" onclick="switchTab('messages')">Messages</button>
+        <a href="{% url 'profile' %}" class="dash-mobile-tab-btn">Profile</a>
+      </nav>
+
+      <!-- ====================================================================
+           PANEL 1: DASHBOARD OVERVIEW (DEFAULT TAB)
+           ==================================================================== -->
+      <div class="dash-tab-panel active" id="panel-overview">
+
+        <!-- Luxury Executive Welcome Hero Banner -->
+        <div class="dash-welcome-hero">
+          <div class="dash-welcome-hero-main">
+            <div class="dash-welcome-hero-avatar">
+              <img src="{{ user_avatar_url|default:'' }}" alt="{{ user_name|default:'Collector' }}" id="dashHeroAvatarImg" {% if not user_avatar_url %}style="display:none;"{% endif %} onerror="this.style.display='none'; var l=document.getElementById('dashHeroAvatarLetter'); if(l) l.style.display='';" />
+              <span id="dashHeroAvatarLetter" {% if user_avatar_url %}style="display:none;"{% endif %}>{{ user_initial|default:"U" }}</span>
+            </div>
+            <div class="dash-welcome-hero-text">
+              <h2>
+                Welcome back, {{ user_name|default:"Collector" }}
+                <span class="dash-hero-badge">VIP COLLECTOR</span>
+              </h2>
+              <p class="dash-welcome-hero-desc">
+                Your authenticated sneaker sanctuary. All pairs pass physical 10-point legitimacy checks and are 100% escrow secured.
+              </p>
+            </div>
+          </div>
+          <div class="dash-welcome-hero-actions">
+            <button type="button" class="dash-hero-btn secondary" onclick="switchTab('orders')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="7" y1="8" x2="7" y2="8.01"></line><line x1="17" y1="8" x2="17" y2="8.01"></line></svg>
+              Track Orders ({{ total_orders }})
+            </button>
+            <a href="{% url 'marketplace' %}" class="dash-hero-btn primary">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              Browse Catalog
+            </a>
+          </div>
+        </div>
+
+        <!-- Core 4 High-Impact KPI Metric Cards -->
+        <div class="dash-overview-kpi-grid">
+          
+          <!-- Card 1: TOTAL PURCHASES -->
+          <div class="dash-ov-card" onclick="switchTab('orders')" role="button" tabindex="0">
+            <div class="dash-ov-card-header">
+              <span class="dash-ov-card-label">TOTAL ORDERS</span>
+              <div class="dash-ov-card-icon type-orders">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>
+              </div>
+            </div>
+            <div class="dash-ov-card-value">{{ total_orders|default:"0" }}</div>
+            <div class="dash-ov-card-footer">
+              <span class="dash-ov-pill green">{{ pipeline_delivered|default:"0" }} Delivered</span>
+              <span class="dash-ov-subtext">{{ pipeline_transit|default:"0" }} in transit &rsaquo;</span>
+            </div>
+          </div>
+
+          <!-- Card 2: VAULT EXPENDITURE -->
+          <div class="dash-ov-card" onclick="switchTab('payments')" role="button" tabindex="0">
+            <div class="dash-ov-card-header">
+              <span class="dash-ov-card-label">TOTAL SPENT</span>
+              <div class="dash-ov-card-icon type-spent">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+              </div>
+            </div>
+            <div class="dash-ov-card-value">₹{{ total_spending|floatformat:2|default:"0.00" }}</div>
+            <div class="dash-ov-card-footer">
+              <span class="dash-ov-pill green">100% Escrow</span>
+              <span class="dash-ov-subtext">View receipts &rsaquo;</span>
+            </div>
+          </div>
+
+          <!-- Card 3: SAVED GRAILS -->
+          <div class="dash-ov-card" onclick="switchTab('wishlist')" role="button" tabindex="0">
+            <div class="dash-ov-card-header">
+              <span class="dash-ov-card-label">SAVED GRAILS</span>
+              <div class="dash-ov-card-icon type-wishlist">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+              </div>
+            </div>
+            <div class="dash-ov-card-value">{{ wishlist_items|length|default:"0" }}</div>
+            <div class="dash-ov-card-footer">
+              <span class="dash-ov-pill neutral">Price Watch</span>
+              <span class="dash-ov-subtext">Monitored pairs &rsaquo;</span>
+            </div>
+          </div>
+
+          <!-- Card 4: SHOPPING CART -->
+          <div class="dash-ov-card" onclick="switchTab('cart')" role="button" tabindex="0">
+            <div class="dash-ov-card-header">
+              <span class="dash-ov-card-label">ACTIVE CART</span>
+              <div class="dash-ov-card-icon type-cart">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+              </div>
+            </div>
+            <div class="dash-ov-card-value">{{ cart_items_count|default:"0" }}</div>
+            <div class="dash-ov-card-footer">
+              <span class="dash-ov-pill blue">Ready</span>
+              <span class="dash-ov-subtext">Go to checkout &rsaquo;</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Live Footwear Order Stepper Pipeline -->
+        <div class="dash-stepper-container">
+          <div class="dash-stepper-header">
+            <div>
+              <h3 class="dash-stepper-title">Order Lifecycle &amp; Authentication Pipeline</h3>
+              <p class="dash-stepper-sub">Track real-time movement from merchant dispatch through physical legitimacy inspection to doorstep delivery.</p>
+            </div>
+            <button type="button" class="dash-stepper-link-btn" onclick="switchTab('orders')">
+              Detailed Tracking &rarr;
+            </button>
+          </div>
+
+          <div class="dash-stepper-steps">
+            <!-- Step 1 -->
+            <div class="dash-stepper-step {% if pipeline_placed > 0 %}active{% endif %}">
+              <div class="dash-step-indicator">
+                <span class="dash-step-number">1</span>
+              </div>
+              <div class="dash-step-content">
+                <div class="dash-step-title">Order Placed</div>
+                <div class="dash-step-count">{{ pipeline_placed|default:"0" }} Orders</div>
+                <span class="dash-step-badge">Escrow Held</span>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="dash-stepper-step {% if pipeline_inspect > 0 %}active{% endif %}">
+              <div class="dash-step-indicator">
+                <span class="dash-step-number">2</span>
+              </div>
+              <div class="dash-step-content">
+                <div class="dash-step-title">10-Point Legit Check</div>
+                <div class="dash-step-count">{{ pipeline_inspect|default:"0" }} In Review</div>
+                <span class="dash-step-badge">Authenticating</span>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="dash-stepper-step {% if pipeline_transit > 0 %}active{% endif %}">
+              <div class="dash-step-indicator">
+                <span class="dash-step-number">3</span>
+              </div>
+              <div class="dash-step-content">
+                <div class="dash-step-title">Dispatched &amp; In-Transit</div>
+                <div class="dash-step-count">{{ pipeline_transit|default:"0" }} En Route</div>
+                <span class="dash-step-badge">Insured Courier</span>
+              </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="dash-stepper-step {% if pipeline_delivered > 0 %}active{% endif %}">
+              <div class="dash-step-indicator">
+                <span class="dash-step-number">4</span>
+              </div>
+              <div class="dash-step-content">
+                <div class="dash-step-title">Delivered to Doorstep</div>
+                <div class="dash-step-count">{{ pipeline_delivered|default:"0" }} Completed</div>
+                <span class="dash-step-badge green">Vault Secured</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Orders Summary Preview -->
+        <section class="dash-bottom-section" style="margin-top:20px;">
+          <div class="dash-section-header">
+            <div class="dash-section-title-wrap">
+              <h3 class="dash-section-title">Recent Footwear Orders</h3>
+              <span class="dash-section-sub">Latest footwear shipments and physical inspection passes.</span>
+            </div>
+            <button type="button" class="btn-action-secondary" style="font-size:12.5px;" onclick="switchTab('orders')">
+              View All {{ total_orders }} Orders &rarr;
+            </button>
+          </div>
+
+          {% if recent_orders %}
+            <div class="dash-orders-table-wrap">
+              <table class="dash-orders-table">
+                <thead>
+                  <tr>
+                    <th>Shoe Model</th>
+                    <th>Order Ref</th>
+                    <th>Courier</th>
+                    <th>Date</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th style="text-align:right;">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for order in recent_orders %}
+                    <tr>
+                      <td>
+                        <div class="dash-order-item-wrap">
+                          <img src="{{ order.image }}" alt="{{ order.name }}" class="dash-order-thumb" />
+                          <div class="dash-order-info">
+                            <div class="dash-order-name">{{ order.name }}</div>
+                            <div class="dash-order-meta">{{ order.brand }} · {{ order.size }}</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td><span class="dash-order-id-pill">{{ order.formatted_id }}</span></td>
+                      <td>
+                        <div style="font-size:12px; font-weight:600;">{{ order.delivery_method }}</div>
+                        <div style="font-size:11px; color:#6d746e;">{{ order.city }}</div>
+                      </td>
+                      <td style="color:#64748b; font-size:12px;">{{ order.date }}</td>
+                      <td style="font-weight:800; font-size:13px;">₹{{ order.total }}</td>
+                      <td>
+                        <span class="status-badge {{ order.status_class }}">{{ order.status }}</span>
+                      </td>
+                      <td style="text-align:right;">
+                        <button type="button" class="dash-table-action-btn" onclick="openInvoiceReceiptModal('{{ order.id }}')">Details</button>
+                      </td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% else %}
+            <div class="dash-empty-state-card">
+              <h4 class="dash-empty-title">No Orders Yet</h4>
+              <p class="dash-empty-desc">Discover verified deadstock sneakers from boutique partners.</p>
+              <a href="{% url 'marketplace' %}" class="dash-empty-btn">Shop Footwear &rarr;</a>
+            </div>
+          {% endif %}
+        </section>
+
+        <!-- Curated Drops -->
+        {% if curated_shoes %}
+          <section class="curated-drops-section">
+            <div class="dash-section-header" style="margin-bottom:0;">
+              <div class="dash-section-title-wrap">
+                <h3 class="dash-section-title">Curated Footwear Drops For You</h3>
+                <span class="dash-section-sub">Verified deadstock pairs handpicked for your collection taste.</span>
+              </div>
+              <a href="{% url 'marketplace' %}" style="font-size: 13px; font-weight: 700; color: #1b7a48; text-decoration: none;">
+                Explore Marketplace &rarr;
+              </a>
+            </div>
+
+            <div class="curated-drops-grid">
+              {% for shoe in curated_shoes %}
+                <div class="curated-card">
+                  <div>
+                    <div class="curated-card-img-wrap">
+                      <img src="{{ shoe.image }}" alt="{{ shoe.name }}" class="curated-card-img" />
+                      <span class="curated-card-tag">Deadstock</span>
+                    </div>
+                    <div style="margin-top:10px;">
+                      <div class="curated-card-brand">{{ shoe.brand }}</div>
+                      <div class="curated-card-title">{{ shoe.name }}</div>
+                      <div class="curated-card-price-row">
+                        <span class="curated-card-price">₹{{ shoe.price }}</span>
+                        {% if shoe.retail_price %}
+                          <span class="curated-card-retail">₹{{ shoe.retail_price }}</span>
+                        {% endif %}
+                      </div>
+                    </div>
+                  </div>
+                  <div>
+                    <div style="font-size:11px; color:#6d746e; margin-bottom:8px;">Sizes: {{ shoe.sizes|slice:":3"|join:", " }}</div>
+                    <a href="{% url 'marketplace' %}" class="curated-card-btn">View Drop &rarr;</a>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          </section>
+        {% endif %}
+
+      </div>
+
+      <!-- ====================================================================
+           PANEL 2: MY ORDERS & SHIPMENTS (OPENS DIRECTLY IN DASHBOARD)
+           ==================================================================== -->
+      <div class="dash-tab-panel" id="panel-orders">
+
+        <!-- Filter Toolbar (Clean, No Duplicate Title) -->
+        <div class="dash-toolbar-row" style="margin-top: 4px;">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="dash-filter-btn active" onclick="filterOrderRows('all', this)">All Orders ({{ total_orders }})</button>
+            <button type="button" class="dash-filter-btn" onclick="filterOrderRows('inspection', this)">Inspection / Review ({{ pipeline_inspect }})</button>
+            <button type="button" class="dash-filter-btn" onclick="filterOrderRows('transit', this)">In Transit ({{ pipeline_transit }})</button>
+            <button type="button" class="dash-filter-btn" onclick="filterOrderRows('delivered', this)">Delivered ({{ pipeline_delivered }})</button>
+          </div>
+
+          <input type="text" id="orderSearchInput" class="dash-search-input" placeholder="Search orders, shoe, brand..." oninput="searchOrderRows(this.value)" />
+        </div>
+
+        {% if all_orders %}
+          <div class="dash-orders-table-wrap">
+            <table class="dash-orders-table" id="allOrdersTable">
+              <thead>
+                <tr>
+                  <th>Footwear Item</th>
+                  <th>Order Reference</th>
+                  <th>Courier &amp; Destination</th>
+                  <th>Order Date</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th style="text-align:right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for order in all_orders %}
+                  <tr class="order-row-item"
+                      data-order-id="{{ order.id }}"
+                      data-status="{{ order.status|lower }}"
+                      data-name="{{ order.name|lower }}"
+                      data-brand="{{ order.brand|lower }}"
+                      data-total="{{ order.raw_total }}"
+                      data-date="{{ order.date }}"
+                      data-courier="{{ order.delivery_method }}"
+                      data-city="{{ order.city }}"
+                      data-state="{{ order.state }}"
+                      data-pincode="{{ order.pincode }}"
+                      data-item-name="{{ order.name }}"
+                      data-item-brand="{{ order.brand }}"
+                      data-item-size="{{ order.size }}"
+                      data-item-img="{{ order.image }}">
+                    <td>
+                      <div class="dash-order-item-wrap">
+                        <img src="{{ order.image }}" alt="{{ order.name }}" class="dash-order-thumb" />
+                        <div class="dash-order-info">
+                          <div class="dash-order-name">{{ order.name }}</div>
+                          <div class="dash-order-meta">{{ order.brand }} · {{ order.size }} · Authenticity Guaranteed</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <span class="dash-order-id-pill">{{ order.formatted_id }}</span>
+                    </td>
+                    <td>
+                      <div style="font-size:12.5px; font-weight:600; color:#121316;">{{ order.delivery_method }}</div>
+                      <div style="font-size:11px; color:#6d746e;">{{ order.city }}, {{ order.state }}</div>
+                    </td>
+                    <td style="color:#64748b; font-size:12.5px;">{{ order.date }}</td>
+                    <td style="font-weight:800; color:#121316; font-size:13.5px;">₹{{ order.total }}</td>
+                    <td>
+                      <span class="status-badge {{ order.status_class }}">{{ order.status }}</span>
+                    </td>
+                    <td style="text-align:right;">
+                      <button type="button" class="dash-table-action-btn" onclick="openOrderModal('{{ order.id }}')">
+                        View Receipt &rarr;
+                      </button>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="dash-empty-state-card">
+            <h4 class="dash-empty-title">No Orders Found</h4>
+            <p class="dash-empty-desc">You haven't placed any footwear orders yet.</p>
+            <a href="{% url 'marketplace' %}" class="dash-empty-btn">Explore Shoes &rarr;</a>
+          </div>
+        {% endif %}
+
+      </div>
+
+      <!-- ====================================================================
+           PANEL 3: SAVED WISHLIST (OPENS DIRECTLY IN DASHBOARD)
+           ==================================================================== -->
+      <div class="dash-tab-panel" id="panel-wishlist">
+
+        <div class="dash-toolbar-row" style="margin-top: 4px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span style="font-size:13.5px; font-weight:700; color:#121316;">Saved Pairs in Vault</span>
+            <span class="dash-suite-badge">{{ wishlist_count|default:'0' }} GRAILS</span>
+          </div>
+          <button type="button" class="btn-action-secondary" onclick="clearWishlistUI()" style="font-size: 12.5px; padding: 6px 14px;">Clear Wishlist</button>
+        </div>
+
+        {% if wishlist_items %}
+          <div class="dash-wishlist-grid" id="dashWishlistGrid">
+            {% for item in wishlist_items %}
+              <div class="dash-wish-card" id="wish-card-{{ item.shoe_id }}">
+                <div class="dash-wish-img-wrap">
+                  <img src="{{ item.image }}" alt="{{ item.name }}" class="dash-wish-img" />
+                  <span class="curated-card-tag" style="position:absolute; top:8px; left:8px; background:rgba(43,58,51,0.85); color:#ffffff; font-size:10px; padding:3px 8px; border-radius:4px; font-weight:700;">{{ item.condition }}</span>
+                </div>
+
+                <div class="dash-wish-body">
+                  <span class="dash-wish-brand">{{ item.brand }}</span>
+                  <h3 class="dash-wish-name">{{ item.name }}</h3>
+
+                  <div style="font-size:11.5px; color:#6d746e;">
+                    Available Sizes: <strong style="color:#121316;">{{ item.sizes|join:", " }}</strong>
+                  </div>
+
+                  <div class="dash-wish-price-row">
+                    <span class="dash-wish-price">₹{{ item.price }}</span>
+                    {% if item.retail_price %}
+                      <span class="dash-wish-retail">₹{{ item.retail_price }}</span>
+                    {% endif %}
+                  </div>
+                </div>
+
+                <div class="dash-wish-actions">
+                  <button type="button" class="btn-action-primary" style="flex:1; justify-content:center; font-size:12.5px; padding:8px 12px;" onclick="moveWishlistToCart('{{ item.shoe_id }}', '{{ item.sizes.0|default:'UK 9' }}')">
+                    Move to Cart
+                  </button>
+                  <button type="button" class="dash-icon-btn" style="color:#c53030; width:34px; height:34px;" title="Remove from Wishlist" onclick="removeWishlistItem('{{ item.shoe_id }}', this)">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="3 6 5 6 21 6"></polyline>
+                      <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="dash-empty-state-card" id="dashWishlistEmpty">
+            <h4 class="dash-empty-title">Your Wishlist is Empty</h4>
+            <p class="dash-empty-desc">Save your favorite deadstock sneakers here to monitor availability and price drops.</p>
+            <a href="{% url 'marketplace' %}" class="dash-empty-btn">Discover Grails &rarr;</a>
+          </div>
+        {% endif %}
+
+      </div>
+
+      <!-- ====================================================================
+           PANEL 4: SHOPPING CART (OPENS DIRECTLY IN DASHBOARD)
+           ==================================================================== -->
+      <div class="dash-tab-panel" id="panel-cart">
+
+        <div class="dash-toolbar-row" style="margin-top: 4px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span style="font-size:13.5px; font-weight:700; color:#121316;">Reserved Pairs Ready for Checkout</span>
+            <span class="dash-suite-badge" style="background:#eaf6ef; color:#1b7a48; border-color:#b7dfca;">0% MARKUP</span>
+          </div>
+          <button type="button" class="btn-action-secondary" onclick="clearCartUI()" style="font-size: 12.5px; padding: 6px 14px;">Clear Cart</button>
+        </div>
+
+        <div class="dash-cart-grid">
+          
+          <!-- Left: Cart Items List -->
+          <div>
+            <div id="dashCartItemsContainer">
+              <!-- Rendered reactively via JS -->
+            </div>
+
+            <div id="dashCartEmptyNotice" style="display:none;" class="dash-empty-state-card">
+              <h4 class="dash-empty-title">Your Shopping Cart is Empty</h4>
+              <p class="dash-empty-desc">Add authentic footwear to your cart to reserve your pairs with zero markups.</p>
+              <a href="{% url 'marketplace' %}" class="dash-empty-btn">Shop Footwear &rarr;</a>
+            </div>
+          </div>
+
+          <!-- Right: Summary Card -->
+          <div style="background:#ffffff; border:1px solid var(--dash-border, #e4dfd4); border-radius:12px; padding:20px; box-shadow:var(--dash-shadow-sm);">
+            <h3 style="font-size:16px; font-weight:700; color:#121316; margin:0 0 14px; border-bottom:1px solid #f0ebe4; padding-bottom:10px;">
+              Order Summary
+            </h3>
+
+            <div style="display:flex; flex-direction:column; gap:10px; font-size:13px; color:#64748b;">
+              <div style="display:flex; justify-content:space-between;">
+                <span>Footwear Subtotal</span>
+                <strong style="color:#121316;" id="dashCartSubtotal">₹0.00</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between;">
+                <span>Physical Authentication Fee</span>
+                <span style="color:#1b7a48; font-weight:700;">FREE (₹0)</span>
+              </div>
+              <div style="display:flex; justify-content:space-between;">
+                <span>Insured Express Courier</span>
+                <span style="color:#1b7a48; font-weight:700;">FREE (₹0)</span>
+              </div>
+              <div style="display:flex; justify-content:space-between;">
+                <span>Platform Markup</span>
+                <span style="color:#1b7a48; font-weight:700;">0%</span>
+              </div>
+            </div>
+
+            <div style="border-top:1px solid #e4dfd4; margin-top:14px; padding-top:12px; display:flex; justify-content:space-between; align-items:baseline;">
+              <span style="font-size:14px; font-weight:700; color:#121316;">Estimated Total</span>
+              <strong style="font-size:20px; font-weight:800; color:#121316;" id="dashCartTotal">₹0.00</strong>
+            </div>
+
+            <a href="{% url 'checkout' %}" class="btn-action-primary" style="width:100%; justify-content:center; padding:12px; font-size:14px; margin-top:16px; border-radius:8px;">
+              Proceed to Secure Checkout &rarr;
+            </a>
+
+            <!-- Escrow notice -->
+            <div style="background:#f4f9f5; border:1px solid #b7dfca; border-radius:8px; padding:10px 12px; margin-top:14px; font-size:11.5px; color:#1b7a48; line-height:1.4;">
+              <strong>100% Escrow Protection:</strong> Payment released to boutique only after certified physical authenticity verification.
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- ====================================================================
+           PANEL 5: MESSAGES & CONCIERGE (OPENS DIRECTLY IN DASHBOARD)
+           ==================================================================== -->
+      <div class="dash-tab-panel" id="panel-messages">
+
+        <!-- Clean Action & Filter Toolbar -->
+        <div class="dash-toolbar-row" style="margin-top: 4px; margin-bottom: 16px;">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="dash-filter-btn active" onclick="filterInquiryCards('all', this)">
+              All Messages (<span id="filterCountAll">{{ user_inquiries|length }}</span>)
+            </button>
+            <button type="button" class="dash-filter-btn" onclick="filterInquiryCards('pending', this)">
+              In Review
+            </button>
+            <button type="button" class="dash-filter-btn" onclick="filterInquiryCards('responded', this)">
+              Responded
+            </button>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <input type="text" id="inquirySearchInput" class="dash-search-input" placeholder="Search inquiries by topic, subject..." oninput="searchInquiryCards(this.value)" />
+            <button type="button" class="btn-action-primary" style="font-size:12.5px; padding:7px 16px;" onclick="openNewInquiryModal()">
+              + New Inquiry
+            </button>
+          </div>
+        </div>
+
+        <!-- Global Action Toast -->
+        <div id="dashInquiryActionToast" style="display:none; padding:12px 18px; border-radius:8px; margin-bottom:16px; font-size:13px; font-weight:600;"></div>
+
+        <!-- Inquiries Cards Container (Purely User Submitted Forms) -->
+        <div id="dashInquiriesListContainer" style="display:flex; flex-direction:column; gap:14px;">
+          {% if user_inquiries %}
+            {% for inq in user_inquiries %}
+              <div class="dash-ticket-card" id="inquiry-card-{{ inq.id }}" data-inquiry-id="{{ inq.id }}" data-status="{{ inq.status|lower }}" data-subject="{{ inq.subject|lower }}" data-msg="{{ inq.message|lower }}">
+                
+                <!-- Top Info Row -->
+                <div class="dash-ticket-top">
+                  <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <span class="dash-ticket-id">#{{ inq.id }}</span>
+                    {% if inq.status == 'Responded' %}
+                      <span class="status-badge green" id="inq-status-badge-{{ inq.id }}">Responded</span>
+                    {% elif inq.status == 'Pending' %}
+                      <span class="status-badge amber" id="inq-status-badge-{{ inq.id }}">In Review</span>
+                    {% else %}
+                      <span class="status-badge neutral" id="inq-status-badge-{{ inq.id }}">{{ inq.status }}</span>
+                    {% endif %}
+                  </div>
+                  <div style="font-size:12px; color:#888d95;">
+                    {{ inq.date }}
+                  </div>
+                </div>
+
+                <!-- Subject Title -->
+                <h4 class="dash-ticket-title" id="inq-subject-display-{{ inq.id }}">{{ inq.subject }}</h4>
+
+                <!-- Meta info row -->
+                <div class="dash-ticket-meta">
+                  <span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    {{ inq.buyer_name|default:user_name }}
+                  </span>
+                  <span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    {{ inq.buyer_email|default:user_email }}
+                  </span>
+                  {% if inq.buyer_phone %}
+                    <span>
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                      <span id="inq-phone-display-{{ inq.id }}">{{ inq.buyer_phone }}</span>
+                    </span>
+                  {% endif %}
+                  {% if inq.shoe_name %}
+                    <span style="color:#1b7a48; font-weight:700;">
+                      Pair: {{ inq.shoe_name }}
+                    </span>
+                  {% endif %}
+                </div>
+
+                <!-- Original Message Box -->
+                <div class="dash-ticket-msg-box" id="inq-msg-display-{{ inq.id }}">{{ inq.message }}</div>
+
+                <!-- Thread History of Follow-up Messages -->
+                <div id="inq-thread-box-{{ inq.id }}">
+                  {% if inq.messages %}
+                    <div class="dash-ticket-thread" id="inq-thread-list-{{ inq.id }}">
+                      {% for msg in inq.messages %}
+                        {% if 'Concierge' in msg.sender or 'Specialist' in msg.sender or 'Vault' in msg.sender or 'Admin' in msg.sender %}
+                          <div class="dash-thread-bubble concierge-bubble">
+                            <div class="dash-thread-header">
+                              <span class="dash-thread-sender concierge">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                                {{ msg.sender }} (Specialist)
+                              </span>
+                              <span class="dash-thread-time">{{ msg.date }}</span>
+                            </div>
+                            <div>{{ msg.text }}</div>
+                          </div>
+                        {% else %}
+                          <div class="dash-thread-bubble user-bubble">
+                            <div class="dash-thread-header">
+                              <span class="dash-thread-sender">{{ msg.sender }}</span>
+                              <span class="dash-thread-time">{{ msg.date }}</span>
+                            </div>
+                            <div>{{ msg.text }}</div>
+                          </div>
+                        {% endif %}
+                      {% endfor %}
+                    </div>
+                  {% else %}
+                    <div class="dash-ticket-thread" id="inq-thread-list-{{ inq.id }}" style="display:none;"></div>
+                  {% endif %}
+                </div>
+
+                <!-- 3 Simple Actions: Reply, Edit / Update, Delete -->
+                <div class="dash-ticket-actions">
+                  <button type="button" class="dash-ticket-btn reply" onclick="toggleReplyDrawer('{{ inq.id }}')" title="Reply to thread">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 17 4 12 9 7"></polyline><path d="M20 18v-2a4 4 0 0 0-4-4H4"></path></svg>
+                    <span>Reply</span>
+                  </button>
+
+                  <button type="button" class="dash-ticket-btn edit" onclick="toggleEditDrawer('{{ inq.id }}')" title="Edit / Update subject or message">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                    <span>Edit / Update</span>
+                  </button>
+
+                  <button type="button" class="dash-ticket-btn delete" onclick="deleteInquiryAction('{{ inq.id }}')" title="Delete inquiry permanently">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                    <span>Delete</span>
+                  </button>
+                </div>
+
+                <!-- Inline Reply Drawer -->
+                <div class="dash-inline-drawer" id="reply-drawer-{{ inq.id }}">
+                  <div class="dash-drawer-title">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 17 4 12 9 7"></polyline><path d="M20 18v-2a4 4 0 0 0-4-4H4"></path></svg>
+                    Reply to Inquiry (#{{ inq.id }})
+                  </div>
+                  <textarea class="dash-drawer-textarea" id="reply-text-{{ inq.id }}" placeholder="Type your reply message here..."></textarea>
+                  <div class="dash-drawer-btn-row">
+                    <button type="button" class="dash-ticket-btn" onclick="toggleReplyDrawer('{{ inq.id }}')">Cancel</button>
+                    <button type="button" class="btn-action-primary" style="font-size:12px; padding:6px 14px;" id="reply-submit-btn-{{ inq.id }}" onclick="submitReplyAction('{{ inq.id }}')">
+                      Send Reply &rarr;
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Inline Edit Drawer -->
+                <div class="dash-inline-drawer" id="edit-drawer-{{ inq.id }}">
+                  <div class="dash-drawer-title">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                    Edit / Update Inquiry (#{{ inq.id }})
+                  </div>
+                  <div style="margin-bottom:6px;">
+                    <label style="font-size:10.5px; font-weight:700; color:#475569; text-transform:uppercase;">Subject Title</label>
+                    <input type="text" class="dash-drawer-input" id="edit-subject-{{ inq.id }}" value="{{ inq.subject }}" />
+                  </div>
+                  <div style="margin-bottom:6px;">
+                    <label style="font-size:10.5px; font-weight:700; color:#475569; text-transform:uppercase;">Phone Number</label>
+                    <input type="text" class="dash-drawer-input" id="edit-phone-{{ inq.id }}" value="{{ inq.buyer_phone }}" />
+                  </div>
+                  <div style="margin-bottom:8px;">
+                    <label style="font-size:10.5px; font-weight:700; color:#475569; text-transform:uppercase;">Inquiry Message</label>
+                    <textarea class="dash-drawer-textarea" id="edit-msg-{{ inq.id }}">{{ inq.message }}</textarea>
+                  </div>
+                  <div class="dash-drawer-btn-row">
+                    <button type="button" class="dash-ticket-btn" onclick="toggleEditDrawer('{{ inq.id }}')">Cancel</button>
+                    <button type="button" class="btn-action-primary" style="font-size:12px; padding:6px 14px;" id="edit-submit-btn-{{ inq.id }}" onclick="submitEditAction('{{ inq.id }}')">
+                      Save Changes &check;
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+            {% endfor %}
+          {% else %}
+            <div class="dash-empty-state-card" id="noInquiriesCard">
+              <h4 class="dash-empty-title">No Inquiries Found</h4>
+              <p class="dash-empty-desc">You haven't submitted any inquiries yet. Messages submitted through the Contact Us form will appear here.</p>
+              <button type="button" class="dash-empty-btn" onclick="openNewInquiryModal()">+ Submit New Inquiry &rarr;</button>
+            </div>
+          {% endif %}
+        </div>
+
+      </div>
+
+      <!-- ====================================================================
+           PANEL 5: PAYMENTS & INVOICES (DEDICATED FULL TAB)
+           ==================================================================== -->
+      <div class="dash-tab-panel" id="panel-payments">
+
+        <!-- 4 Top KPI Metric Cards for Payments -->
+        <div class="dash-kpi-grid" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin-bottom:20px;">
+          
+          <div class="dash-kpi-card">
+            <div class="dash-kpi-top">
+              <span class="dash-kpi-label">TOTAL PAYMENTS</span>
+              <span class="dash-kpi-tag green">100% SECURED</span>
+            </div>
+            <div class="dash-kpi-value">₹{{ total_spending|floatformat:2|default:"0.00" }}</div>
+            <div class="dash-kpi-bottom">{{ all_payments|length }} Total Transactions Across All Channels</div>
+          </div>
+
+          <div class="dash-kpi-card">
+            <div class="dash-kpi-top">
+              <span class="dash-kpi-label">ONLINE PAYMENTS</span>
+              <span class="dash-kpi-tag blue">UPI / CARDS</span>
+            </div>
+            <div class="dash-kpi-value" style="color:#2b6cb0;">₹{{ online_spending|floatformat:2|default:"0.00" }}</div>
+            <div class="dash-kpi-bottom">{{ online_count }} Instant digital transfers (UPI, Cards, NetBanking)</div>
+          </div>
+
+          <div class="dash-kpi-card">
+            <div class="dash-kpi-top">
+              <span class="dash-kpi-label">OFFLINE PAYMENTS (COD)</span>
+              <span class="dash-kpi-tag amber">CASH ON DELIVERY</span>
+            </div>
+            <div class="dash-kpi-value" style="color:#b45309;">₹{{ offline_spending|floatformat:2|default:"0.00" }}</div>
+            <div class="dash-kpi-bottom">{{ offline_count }} Cash on Delivery &amp; Showroom counter settlements</div>
+          </div>
+
+          <div class="dash-kpi-card">
+            <div class="dash-kpi-top">
+              <span class="dash-kpi-label">ESCROW VAULT</span>
+              <span class="dash-kpi-tag green">PROTECTED</span>
+            </div>
+            <div class="dash-kpi-value" style="color:#1b7a48; font-size:22px;">100% Protected</div>
+            <div class="dash-kpi-bottom">Payout released to boutique only after 12-point inspection pass</div>
+          </div>
+
+        </div>
+
+        <!-- Filter Toolbar & Live Search (No Duplicate Title) -->
+        <div class="dash-toolbar-row" style="margin-top: 4px;">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="dash-filter-btn active" id="payFilterAll" onclick="filterPaymentRows('all', this)">All Transactions ({{ all_payments|length }})</button>
+            <button type="button" class="dash-filter-btn" id="payFilterOnline" onclick="filterPaymentRows('online', this)">Online Digital ({{ online_count }})</button>
+            <button type="button" class="dash-filter-btn" id="payFilterOffline" onclick="filterPaymentRows('offline', this)">Offline COD ({{ offline_count }})</button>
+            <button type="button" class="dash-filter-btn" id="payFilterSettled" onclick="filterPaymentRows('settled', this)">Settled &amp; Verified</button>
+          </div>
+
+          <input type="text" id="paymentSearchInput" class="dash-search-input" placeholder="Search by payment ID, customer, shoe, city..." oninput="searchPaymentRows(this.value)" />
+        </div>
+
+        <!-- Complete Payments Ledger Table -->
+        {% if all_payments %}
+          <div class="dash-orders-table-wrap">
+            <table class="dash-orders-table" id="allPaymentsTable">
+              <thead>
+                <tr>
+                  <th>Payment Ref</th>
+                  <th>Footwear Item</th>
+                  <th>Payer Customer (Who Paid)</th>
+                  <th>Payment Channel</th>
+                  <th>Amount</th>
+                  <th>Escrow Status</th>
+                  <th style="text-align:right;">Official Receipt</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for pay in all_payments %}
+                  <tr class="payment-row-item"
+                      data-payment-id="{{ pay.payment_id|lower }}"
+                      data-order-id="{{ pay.order_id }}"
+                      data-method-type="{% if pay.is_online %}online{% else %}offline{% endif %}"
+                      data-status="{{ pay.payment_status|lower }}"
+                      data-payer="{{ pay.payer_name|lower }}"
+                      data-phone="{{ pay.payer_phone }}"
+                      data-city="{{ pay.payer_city|lower }}"
+                      data-shoe="{{ pay.shoe_name|lower }}"
+                      data-amount="{{ pay.raw_amount }}">
+                    <td>
+                      <span class="dash-order-id-pill" style="font-family:monospace; font-weight:700;">{{ pay.payment_id }}</span>
+                      <div style="font-size:11px; color:#64748b; margin-top:2px;">{{ pay.date_short }}</div>
+                    </td>
+                    <td>
+                      <div class="dash-order-item-wrap">
+                        <img src="{{ pay.shoe_image }}" alt="{{ pay.shoe_name }}" class="dash-order-thumb" style="width:50px; height:42px; border-radius:6px;" />
+                        <div class="dash-order-info">
+                          <div class="dash-order-name" style="font-size:13px;">{{ pay.shoe_name }}</div>
+                          <div class="dash-order-meta">{{ pay.shoe_brand }} · {{ pay.shoe_size }}</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div style="font-weight:700; color:#121316; font-size:13px;">{{ pay.payer_name }}</div>
+                      <div style="font-size:11.5px; color:#4b5563;">{{ pay.payer_phone }}</div>
+                      <div style="font-size:11px; color:#64748b;">{{ pay.payer_city }}</div>
+                    </td>
+                    <td>
+                      <span class="status-badge {{ pay.method_badge }}" style="font-weight:700;">{{ pay.payment_method }}</span>
+                      <div style="font-size:11px; color:#64748b; margin-top:3px;">
+                        {% if pay.is_online %}Instant Bank Transfer{% else %}Cash at Doorstep / Counter{% endif %}
+                      </div>
+                    </td>
+                    <td>
+                      <div style="font-weight:800; font-size:14px; color:#121316;">₹{{ pay.amount }}</div>
+                      <span class="status-badge green" style="font-size:10px; padding:1px 6px;">{{ pay.payment_status }}</span>
+                    </td>
+                    <td>
+                      <div style="font-size:12px; font-weight:700; color:#1b7a48;">{{ pay.escrow_status }}</div>
+                      <div style="font-size:10.5px; color:#64748b;">12-point authentication</div>
+                    </td>
+                    <td style="text-align:right;">
+                      {% if pay.is_online %}
+                        <button type="button" class="btn-action-primary" style="font-size:11.5px; padding:6px 14px;" onclick="openInvoiceReceiptModal('{{ pay.order_id }}')">
+                          Download Receipt
+                        </button>
+                      {% else %}
+                        <span style="font-size:11.5px; color:#64748b; font-weight:600;">COD · Pay on Arrival</span>
+                      {% endif %}
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="dash-empty-state-card">
+            <h4 class="dash-empty-title">No Payment Records Found</h4>
+            <p class="dash-empty-desc">Your settled payments and tax invoices will appear here automatically.</p>
+            <a href="{% url 'marketplace' %}" class="dash-empty-btn">Explore Deadstock Footwear &rarr;</a>
+          </div>
+        {% endif %}
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Clean Modal for New Inquiry / Message -->
+  <div class="dash-modal-backdrop" id="newInquiryModal" role="dialog" aria-modal="true" style="display:none;">
+    <div class="dash-modal-box" style="max-width: 560px;">
+      <button type="button" class="dash-modal-close" onclick="closeNewInquiryModal()" aria-label="Close modal">&times;</button>
+      
+      <div style="margin-bottom: 16px;">
+        <span class="dash-suite-badge" style="margin-bottom: 6px;">NEW INQUIRY</span>
+        <h3 style="font-size: 20px; font-weight: 800; color: #121316;">Submit Inquiry to Concierge</h3>
+        <p style="font-size: 12.5px; color: #64748b; margin-top: 4px;">Our footwear specialists and authenticators respond within 24 hours.</p>
+      </div>
+
+      <div id="modalInquiryAlert" style="display:none; padding:10px 14px; border-radius:8px; margin-bottom:12px; font-size:12.5px;"></div>
+
+      <form action="{% url 'contact' %}" method="POST" id="modalConciergeForm">
+        {% csrf_token %}
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+          <div>
+            <label style="font-size:11px; font-weight:700; color:#121316; display:block; margin-bottom:4px; text-transform:uppercase;">Full Name *</label>
+            <input type="text" name="name" class="dash-form-input" value="{{ user_name|default:'' }}" required placeholder="Your Name" />
+          </div>
+          <div>
+            <label style="font-size:11px; font-weight:700; color:#121316; display:block; margin-bottom:4px; text-transform:uppercase;">Email Address *</label>
+            <input type="email" name="email" class="dash-form-input" value="{{ user_email|default:'' }}" required placeholder="name@domain.com" />
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+          <div>
+            <label style="font-size:11px; font-weight:700; color:#121316; display:block; margin-bottom:4px; text-transform:uppercase;">Topic *</label>
+            <select name="category" class="dash-form-select" required>
+              <option value="Sneaker Authentication">Sneaker Authentication & Legit Check</option>
+              <option value="Order Status & Shipping">Order Status & Shipping</option>
+              <option value="VIP Sourcing">VIP Rare Footwear Sourcing</option>
+              <option value="Private Showroom Appointment">Private Showroom Appointment</option>
+              <option value="Returns & Refunds">Returns & Refunds</option>
+              <option value="General Inquiries">General Inquiry</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:11px; font-weight:700; color:#121316; display:block; margin-bottom:4px; text-transform:uppercase;">Phone Number</label>
+            <input type="tel" name="phone" class="dash-form-input" value="{{ user_phone|default:'' }}" placeholder="+91 98765 43210" />
+          </div>
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <label style="font-size:11px; font-weight:700; color:#121316; display:block; margin-bottom:4px; text-transform:uppercase;">Subject Title *</label>
+          <input type="text" name="subject" class="dash-form-input" required placeholder="What is your inquiry about?" />
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <label style="font-size:11px; font-weight:700; color:#121316; display:block; margin-bottom:4px; text-transform:uppercase;">Message *</label>
+          <textarea name="message" class="dash-form-textarea" required style="min-height:90px;" placeholder="Describe your question or verification request in detail..."></textarea>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" class="dash-ticket-btn" onclick="closeNewInquiryModal()" style="padding:9px 18px; font-size:13px; font-weight:600;">Cancel</button>
+          <button type="submit" class="btn-action-primary" id="modalSubmitBtn" style="padding:9px 20px; font-size:13px;">Send Message &rarr;</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       INTERACTIVE ORDER DETAILS & AUTHENTICITY MODAL
+       ====================================================================== -->
+  <div class="dash-modal-backdrop" id="dashOrderDetailsModal" role="dialog" aria-modal="true">
+    <div class="dash-modal-box" style="max-width: 680px;">
+      <button type="button" class="dash-modal-close" onclick="closeOrderModal()" aria-label="Close dialog">&times;</button>
+      
+      <div style="margin-bottom: 16px;">
+        <span class="dash-suite-badge" style="margin-bottom: 6px;">ORDER &amp; SHIPMENT RECEIPT</span>
+        <div style="display:flex; align-items:baseline; gap:10px;">
+          <h3 style="font-size: 21px; font-weight: 800; color: #121316;" id="modalOrderNum">#LS-2026-8942</h3>
+          <span class="status-badge green" id="modalOrderStatus">Delivered</span>
+        </div>
+        <p style="font-size: 12.5px; color: #64748b;" id="modalOrderDate">Placed recently</p>
+      </div>
+
+      <!-- Authenticity Verification Certificate Banner -->
+      <div style="background:#f4f9f5; border:1px solid #b7dfca; border-radius:10px; padding:12px 16px; display:flex; align-items:center; gap:12px; margin-bottom:18px;">
+        <div style="width:36px; height:36px; border-radius:50%; background:#1b7a48; color:#ffffff; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        </div>
+        <div>
+          <div style="font-size:13px; font-weight:800; color:#121316;">Listed Check™ 100% Authenticity Verified</div>
+          <div style="font-size:11.5px; color:#1b7a48;">Physical inspection completed: stitching, material density, box tags, and SKU match.</div>
+        </div>
+      </div>
+
+      <!-- 4-Stage Delivery Timeline Tracker -->
+      <div class="order-tracker-timeline">
+        <div class="order-tracker-step completed" id="step-placed">
+          <div class="order-tracker-node">1</div>
+          <div class="order-tracker-lbl">Order Confirmed</div>
+          <div class="order-tracker-sub">Escrow Secured</div>
+        </div>
+        <div class="order-tracker-step completed" id="step-inspect">
+          <div class="order-tracker-node">2</div>
+          <div class="order-tracker-lbl">Inspected</div>
+          <div class="order-tracker-sub">Authenticity Pass</div>
+        </div>
+        <div class="order-tracker-step active" id="step-transit">
+          <div class="order-tracker-node">3</div>
+          <div class="order-tracker-lbl">In Transit</div>
+          <div class="order-tracker-sub" id="modalOrderCourier">Air Express</div>
+        </div>
+        <div class="order-tracker-step" id="step-delivered">
+          <div class="order-tracker-node">4</div>
+          <div class="order-tracker-lbl">Delivered</div>
+          <div class="order-tracker-sub">Customer Signed</div>
+        </div>
+      </div>
+
+      <!-- Order Items List -->
+      <h4 style="font-size: 13px; font-weight: 700; color: #121316; margin-top: 18px; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em;">Footwear Items</h4>
+      <div id="modalOrderItemsList" style="margin-bottom: 16px;"></div>
+
+      <!-- Shipping & Customer Metadata -->
+      <div class="order-details-meta-grid">
+        <div class="order-details-meta-box">
+          <strong>Shipping Destination</strong>
+          <div id="modalOrderCustomer" style="font-weight:700; color:#121316;">Customer</div>
+          <div id="modalOrderAddress" style="color:#6d746e; margin-top:2px;">Address Line</div>
+        </div>
+        <div class="order-details-meta-box">
+          <strong>Payment &amp; Escrow Protection</strong>
+          <div style="font-weight:700; color:#121316;">UPI / Verified Payment (Paid)</div>
+          <div style="color:#1b7a48; margin-top:2px;">100% Escrow Protection Guaranteed</div>
+        </div>
+      </div>
+
+      <!-- Price Breakdown -->
+      <div style="background:#fbf9f6; border:1px solid #e4dfd4; border-radius:10px; padding:14px; margin-top:14px;">
+        <div style="display:flex; justify-content:space-between; font-size:12.5px; color:#6d746e; margin-bottom:6px;">
+          <span>Footwear Subtotal</span>
+          <span id="modalOrderTotal">₹0.00</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:12.5px; color:#6d746e; margin-bottom:6px;">
+          <span>Authenticity Inspection Fee</span>
+          <span style="color:#1b7a48; font-weight:700;">₹0 (Free)</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:12.5px; color:#6d746e; margin-bottom:8px;">
+          <span>Insured Express Shipping</span>
+          <span style="color:#1b7a48; font-weight:700;">₹0 (Free)</span>
+        </div>
+        <div style="border-top:1px solid #e4dfd4; padding-top:8px; display:flex; justify-content:space-between; font-size:15px; font-weight:800; color:#121316;">
+          <span>Total Paid</span>
+          <span id="modalOrderGrandTotal" style="color:#121316;">₹0.00</span>
+        </div>
+      </div>
+
+      <div style="margin-top: 20px; display: flex; justify-content: flex-end;">
+        <button type="button" class="btn-action-primary" style="padding: 8px 22px; font-size: 13px;" onclick="closeOrderModal()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       OFFICIAL TAX INVOICE & AUTHENTICITY CERTIFICATE RECEIPT MODAL
+       ====================================================================== -->
+  <div class="dash-modal-backdrop" id="dashInvoiceReceiptModal" role="dialog" aria-modal="true" style="display:none;">
+    <div class="dash-modal-box" style="max-width: 780px; padding:24px;">
+      <button type="button" class="dash-modal-close" onclick="closeInvoiceReceiptModal()" aria-label="Close dialog">&times;</button>
+
+      <!-- Printable Tax Invoice Body -->
+      <div class="receipt-container" id="printableReceiptArea">
+        
+        <!-- Header: Luxury Brand & Tax Invoice Meta -->
+        <div class="receipt-brand-header">
+          <div>
+            <div class="receipt-logo-title">
+              <span style="background:#2b3a33; color:#f5f0eb; width:28px; height:28px; display:inline-flex; align-items:center; justify-content:center; border-radius:4px; font-size:14px; font-weight:800;">LS</span>
+              LISTED SHOES
+            </div>
+            <div class="receipt-tagline">Curated Deadstock Footwear &bull; Escrow Vaults India</div>
+            <div style="font-size:11px; color:#64748b; margin-top:2px;">GSTIN: 24AAACL8920C1Z9 &bull; HSN Code: 6404 &bull; Reg: GJ-AHM-2026</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="receipt-doc-badge">OFFICIAL TAX INVOICE &amp; RECEIPT</div>
+            <div style="font-size:13px; font-weight:800; color:#121316;" id="rcptInvoiceNum">INV-LS-2026-8942</div>
+            <div style="font-size:11.5px; color:#64748b;" id="rcptInvoiceDate">23 Oct 2026, 14:30</div>
+          </div>
+        </div>
+
+        <!-- 2-Column Metadata: Payer & Payment Method Details -->
+        <div class="receipt-meta-grid">
+          <div class="receipt-meta-block">
+            <strong>BILLED TO / PAYER DETAILS (CUSTOMER)</strong>
+            <div class="receipt-meta-name" id="rcptPayerName">Rajesh Lagdhir</div>
+            <div class="receipt-meta-sub" id="rcptPayerContact">rajeshlagdhir2212@gmail.com &bull; +91 98765 43210</div>
+            <div class="receipt-meta-sub" id="rcptPayerAddress" style="margin-top:4px;">402, Heritage Heights, Satellite Road, Ahmedabad, Gujarat - 380015</div>
+          </div>
+
+          <div class="receipt-meta-block">
+            <strong>PAYMENT &amp; ESCROW TRANSACTION</strong>
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+              <span class="status-badge blue" id="rcptMethodBadge" style="font-weight:700;">UPI (Google Pay)</span>
+              <span class="status-badge green" id="rcptStatusBadge">PAID &bull; SETTLED</span>
+            </div>
+            <div class="receipt-meta-sub"><strong>Transaction Ref:</strong> <span id="rcptTxnId">PAY-LS-2026-8942</span></div>
+            <div class="receipt-meta-sub"><strong>Order ID:</strong> <span id="rcptOrderId">#LS-2026-8942</span></div>
+            <div class="receipt-meta-sub" style="color:#1b7a48; font-weight:600; margin-top:2px;">100% Escrow Protected Vault Settlement</div>
+          </div>
+        </div>
+
+        <!-- 100% Authenticity Verification Banner -->
+        <div class="receipt-auth-seal">
+          <div class="receipt-seal-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </div>
+          <div>
+            <div style="font-size:13px; font-weight:800; color:#121316;">Listed Check&trade; Physical Authenticity Certificate Included</div>
+            <div style="font-size:11.5px; color:#1b7a48;">Physical inspection completed: stitching density, outsole UV scan, factory SKU codes, and original box verification passed.</div>
+          </div>
+        </div>
+
+        <!-- Itemized Line Items Table -->
+        <table class="receipt-table">
+          <thead>
+            <tr>
+              <th>Footwear Item &amp; Specification</th>
+              <th>Size</th>
+              <th style="text-align:center;">Qty</th>
+              <th style="text-align:right;">Unit Price</th>
+              <th style="text-align:right;">Taxable Amt (18% GST)</th>
+              <th style="text-align:right;">Total (INR)</th>
+            </tr>
+          </thead>
+          <tbody id="rcptItemsTableBody">
+            <tr>
+              <td>
+                <div style="font-weight:700; color:#121316;">Air Jordan 1 High OG Chicago Lost &amp; Found</div>
+                <div style="font-size:11px; color:#64748b;">Jordan &bull; Deadstock &bull; SKU: DZ5485-612</div>
+              </td>
+              <td>UK 9</td>
+              <td style="text-align:center;">1</td>
+              <td style="text-align:right;">₹24,575.42</td>
+              <td style="text-align:right;">₹4,423.58</td>
+              <td style="text-align:right; font-weight:700;">₹28,999.00</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Total Calculation Breakdown -->
+        <div class="receipt-total-card">
+          <div class="receipt-total-row">
+            <span>Item Subtotal:</span>
+            <span id="rcptSubtotal">₹24,575.42</span>
+          </div>
+          <div class="receipt-total-row">
+            <span>Integrated GST (18% Included):</span>
+            <span id="rcptGst">₹4,423.58</span>
+          </div>
+          <div class="receipt-total-row">
+            <span>Physical Inspection &amp; Vault Escrow:</span>
+            <span style="color:#1b7a48; font-weight:700;">₹0.00 (Complimentary)</span>
+          </div>
+          <div class="receipt-total-row">
+            <span>Insured Express Shipping:</span>
+            <span style="color:#1b7a48; font-weight:700;">₹0.00 (Complimentary)</span>
+          </div>
+          <div class="receipt-total-row grand">
+            <span>Total Paid (INR):</span>
+            <span id="rcptGrandTotal">₹28,999.00</span>
+          </div>
+        </div>
+
+        <!-- Official Signatory & Footer -->
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; border-top:1px solid #eeeae3; padding-top:16px; font-size:11px; color:#64748b;">
+          <div>
+            <div><strong>Listed Shoes India Vaults &bull; Private Limited</strong></div>
+            <div>Support Desk: concierge@listedshoes.com &bull; +91 79 4000 8820</div>
+            <div>This is a computer-generated official tax invoice and physical authenticity pass.</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-family:'Brush Script MT', cursive, serif; font-size:19px; color:#2b3a33;">Listed Authenticator</div>
+            <div style="font-size:10px; text-transform:uppercase; letter-spacing:0.08em; color:#888d95;">Authorized Signatory</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Receipt Modal Action Buttons -->
+      <div class="receipt-actions-row">
+        <button type="button" class="btn-action-secondary" onclick="closeInvoiceReceiptModal()" style="padding:9px 18px; font-size:13px;">
+          Close
+        </button>
+        <div style="display:flex; gap:10px;">
+          <button type="button" class="btn-action-primary" onclick="printInvoiceReceipt()" style="padding:9px 22px; font-size:13px; display:inline-flex; align-items:center; gap:8px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+            Print / Save PDF Receipt
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Dedicated Data, Unified Store & Dashboard Scripts -->
+  <script id="server-orders-data" type="application/json">{{ server_orders_json|default:'[]'|safe }}</script>
+  <script id="backend-chart-data" type="application/json">{{ backend_chart_json|default:'null'|safe }}</script>
+  <script>
+    window.csrfToken = "{{ csrf_token }}";
+    try {
+      window.serverOrders = JSON.parse(document.getElementById('server-orders-data').textContent || '[]');
+    } catch (e) {
+      window.serverOrders = {{ server_orders_json|default:'[]'|safe }};
+    }
+    try {
+      window.backendChartData = JSON.parse(document.getElementById('backend-chart-data').textContent || 'null');
+    } catch (e) {
+      window.backendChartData = null;
+    }
+    window.allPayments = {{ all_payments_json|default:'[]'|safe }};
+    window.initialActiveTab = "{{ active_tab|default:'overview' }}";
+
+    // ------------------------------------------------------------------------
+    // TAB SWITCHER CONTROLLER (OPENS ORDERS, WISHLIST, CART, MESSAGES IN-PLACE)
+    // ------------------------------------------------------------------------
+    const TAB_TITLES = {
+      overview: { title: 'Buyer Dashboard', badge: 'VERIFIED BUYER', sub: 'Authentic Footwear • Escrow Protection • Live Tracking' },
+      orders: { title: 'My Orders & Shipments', badge: 'ORDERS HUB', sub: 'Verified courier deliveries and physical authenticity certificates' },
+      wishlist: { title: 'Saved Wishlist & Grails', badge: 'VAULT GRAILS', sub: 'Monitored rare deadstock sneakers and price drop alerts' },
+      cart: { title: 'Shopping Cart', badge: 'SECURE CHECKOUT', sub: 'Review reserved authentic pairs with 0% platform markups' },
+      payments: { title: 'Payments, Invoices & Escrow Receipts', badge: 'PAYMENT HUB', sub: 'Real-time online UPI/card settlements, offline COD orders and official tax invoices' },
+      messages: { title: 'Concierge Messages & Support', badge: 'CLIENT DESK', sub: 'Direct physical authentication desk and private showroom assistance' }
+    };
+
+    function switchTab(tabName) {
+      if (!tabName) tabName = 'overview';
+      
+      // Update Tab Panels
+      const panels = document.querySelectorAll('.dash-tab-panel');
+      panels.forEach(p => p.classList.remove('active'));
+      const activePanel = document.getElementById('panel-' + tabName) || document.getElementById('panel-overview');
+      if (activePanel) activePanel.classList.add('active');
+
+      // Update Sidebar & Mobile Quick Tab Buttons
+      const tabBtns = document.querySelectorAll('.sidebar-tab-btn, .dash-mobile-tab-btn[data-tab]');
+      tabBtns.forEach(btn => {
+        if (btn.getAttribute('data-tab') === tabName) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+
+      // Update Topbar Titles
+      const info = TAB_TITLES[tabName] || TAB_TITLES.overview;
+      const titleEl = document.getElementById('dashTopbarTitle');
+      const badgeEl = document.getElementById('dashTopbarBadge');
+      const subEl = document.getElementById('dashTopbarSubtitle');
+      if (titleEl) titleEl.textContent = info.title;
+      if (badgeEl) badgeEl.textContent = info.badge;
+      if (subEl) subEl.innerHTML = info.sub;
+
+      // Update URL silently
+      try {
+        const url = new URL(window.location);
+        url.searchParams.set('tab', tabName);
+        window.history.pushState({ tab: tabName }, '', url);
+      } catch (e) {}
+
+      // Render tab-specific dynamic content
+      if (tabName === 'cart') {
+        renderDashboardCart();
+      }
+
+      if (typeof window.closeBuyerMobileDrawer === 'function') {
+        window.closeBuyerMobileDrawer();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ------------------------------------------------------------------------
+    // CART ENGINE FOR DASHBOARD
+    // ------------------------------------------------------------------------
+    function renderDashboardCart() {
+      const container = document.getElementById('dashCartItemsContainer');
+      const emptyNotice = document.getElementById('dashCartEmptyNotice');
+      const subtotalEl = document.getElementById('dashCartSubtotal');
+      const totalEl = document.getElementById('dashCartTotal');
+      const badgeEl = document.getElementById('sidebar-cart-badge');
+      const kpiCart = document.getElementById('kpi-cart');
+
+      if (!window.Store) return;
+
+      const items = Store.getCartDetailed ? Store.getCartDetailed() : [];
+      const count = items.reduce((sum, it) => sum + (it.quantity || 1), 0);
+
+      if (badgeEl) badgeEl.textContent = count;
+      if (kpiCart) kpiCart.textContent = count;
+
+      if (!items || !items.length) {
+        if (container) container.innerHTML = '';
+        if (emptyNotice) emptyNotice.style.display = 'block';
+        if (subtotalEl) subtotalEl.textContent = '₹0.00';
+        if (totalEl) totalEl.textContent = '₹0.00';
+        return;
+      }
+
+      if (emptyNotice) emptyNotice.style.display = 'none';
+
+      let html = '';
+      let subtotal = 0;
+
+      items.forEach(it => {
+        const price = Number(it.unitPrice || it.sellingPrice || 14999);
+        const qty = Number(it.quantity || 1);
+        const lineTotal = price * qty;
+        subtotal += lineTotal;
+        const img = it.image || (it.images && it.images[0]) || 'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=400&q=80';
+
+        html += `
+          <div class="dash-cart-item">
+            <img src="${img}" alt="${it.name}" class="dash-cart-thumb" />
+            <div>
+              <div style="font-size:11px; font-weight:700; color:#888d95; text-transform:uppercase;">${it.brand || 'Footwear'}</div>
+              <div style="font-size:14px; font-weight:700; color:#121316; margin:2px 0 4px;">${it.name}</div>
+              <div style="font-size:12px; color:#64748b;">Size: <strong style="color:#121316;">${it.size || 'UK 9'}</strong> · Authenticity Pass</div>
+            </div>
+            <div>
+              <div class="dash-qty-control">
+                <button type="button" class="dash-qty-btn" onclick="updateCartItemQty('${it.productId}', '${it.size}', ${qty - 1})">-</button>
+                <span class="dash-qty-val">${qty}</span>
+                <button type="button" class="dash-qty-btn" onclick="updateCartItemQty('${it.productId}', '${it.size}', ${qty + 1})">+</button>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:15px; font-weight:800; color:#121316;">₹${lineTotal.toLocaleString('en-IN', {minimumFractionDigits: 2})}</div>
+              <button type="button" style="background:none; border:none; color:#c53030; font-size:11px; cursor:pointer; margin-top:4px; text-decoration:underline;" onclick="removeCartItem('${it.productId}', '${it.size}')">Remove</button>
+            </div>
+          </div>
+        `;
+      });
+
+      if (container) container.innerHTML = html;
+      if (subtotalEl) subtotalEl.textContent = '₹' + subtotal.toLocaleString('en-IN', {minimumFractionDigits: 2});
+      if (totalEl) totalEl.textContent = '₹' + subtotal.toLocaleString('en-IN', {minimumFractionDigits: 2});
+    }
+
+    function updateCartItemQty(id, size, qty) {
+      if (window.Store) {
+        Store.updateCartQuantity(id, size, qty);
+        renderDashboardCart();
+      }
+    }
+
+    function removeCartItem(id, size) {
+      if (window.Store) {
+        Store.removeFromCart(id, size);
+        renderDashboardCart();
+      }
+    }
+
+    function clearCartUI() {
+      if (window.Store) {
+        Store.clearCart();
+        renderDashboardCart();
+      }
+    }
+
+    // ------------------------------------------------------------------------
+    // WISHLIST OPERATIONS
+    // ------------------------------------------------------------------------
+    function moveWishlistToCart(shoeId, size) {
+      if (window.Store) {
+        Store.addToCart(shoeId, size || 'UK 9', 1);
+        switchTab('cart');
+      }
+    }
+
+    function removeWishlistItem(shoeId, btn) {
+      const card = document.getElementById('wish-card-' + shoeId);
+      if (card) {
+        card.style.opacity = '0.4';
+        setTimeout(() => card.remove(), 200);
+      }
+      // Backend sync
+      fetch(`/en/wishlist/remove/${encodeURIComponent(shoeId)}/`, {
+        method: 'POST',
+        headers: { 'X-CSRFToken': window.csrfToken }
+      }).catch(() => {});
+    }
+
+    function clearWishlistUI() {
+      const grid = document.getElementById('dashWishlistGrid');
+      if (grid) grid.innerHTML = '<div style="grid-column: 1/-1; padding:30px; text-align:center; color:#64748b;">Wishlist cleared.</div>';
+      fetch('/en/wishlist/clear/', {
+        method: 'POST',
+        headers: { 'X-CSRFToken': window.csrfToken }
+      }).catch(() => {});
+    }
+
+    // ------------------------------------------------------------------------
+    // ORDERS SEARCH & FILTER
+    // ------------------------------------------------------------------------
+    function filterOrderRows(filter, btn) {
+      const btns = btn.parentElement.querySelectorAll('.dash-filter-btn');
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const rows = document.querySelectorAll('.order-row-item');
+      rows.forEach(r => {
+        const st = (r.getAttribute('data-status') || '').toLowerCase();
+        if (filter === 'all') {
+          r.style.display = '';
+        } else if (filter === 'delivered' && st === 'delivered') {
+          r.style.display = '';
+        } else if (filter === 'transit' && (st === 'dispatched' || st === 'shipped' || st === 'in transit')) {
+          r.style.display = '';
+        } else if (filter === 'inspection' && (st === 'processing' || st === 'pending' || st === 'confirmed')) {
+          r.style.display = '';
+        } else {
+          r.style.display = 'none';
+        }
+      });
+    }
+
+    function searchOrderRows(query) {
+      const q = (query || '').toLowerCase().trim();
+      const rows = document.querySelectorAll('.order-row-item');
+      rows.forEach(r => {
+        const id = (r.getAttribute('data-order-id') || '').toLowerCase();
+        const name = (r.getAttribute('data-name') || '').toLowerCase();
+        const brand = (r.getAttribute('data-brand') || '').toLowerCase();
+        const courier = (r.getAttribute('data-courier') || '').toLowerCase();
+        if (!q || id.includes(q) || name.includes(q) || brand.includes(q) || courier.includes(q)) {
+          r.style.display = '';
+        } else {
+          r.style.display = 'none';
+        }
+      });
+    }
+
+    // ------------------------------------------------------------------------
+    // CONCIERGE & SUPPORT HUB CONTROLLER (REPLY, EDIT, DELETE, FAQS)
+    // ------------------------------------------------------------------------
+    function focusNewInquiryForm() {
+      const box = document.getElementById('newInquiryFormBox');
+      if (box) {
+        box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const firstInput = box.querySelector('input[name="subject"]') || box.querySelector('textarea');
+        if (firstInput) setTimeout(() => firstInput.focus(), 400);
+      }
+    }
+
+    function toggleFaq(btn) {
+      const item = btn.closest('.dash-faq-item');
+      if (item) {
+        item.classList.toggle('open');
+      }
+    }
+
+    function showInquiryToast(msg, isError) {
+      const toast = document.getElementById('dashInquiryActionToast');
+      if (!toast) return;
+      toast.style.display = 'block';
+      if (isError) {
+        toast.style.background = '#fff0f0';
+        toast.style.border = '1px solid #f0c4c4';
+        toast.style.color = '#962c2c';
+      } else {
+        toast.style.background = '#edf8ef';
+        toast.style.border = '1px solid #b8dfc0';
+        toast.style.color = '#205b2c';
+      }
+      toast.innerHTML = msg;
+      toast.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 5000);
+    }
+
+    function toggleReplyDrawer(inqId) {
+      const drawer = document.getElementById('reply-drawer-' + inqId);
+      if (!drawer) return;
+      const isOpen = drawer.classList.contains('open');
+      // Close any other open drawers on this card
+      const editDrawer = document.getElementById('edit-drawer-' + inqId);
+      if (editDrawer) editDrawer.classList.remove('open');
+
+      drawer.classList.toggle('open');
+      if (!isOpen) {
+        const txt = document.getElementById('reply-text-' + inqId);
+        if (txt) setTimeout(() => txt.focus(), 150);
+      }
+    }
+
+    function toggleEditDrawer(inqId) {
+      const drawer = document.getElementById('edit-drawer-' + inqId);
+      if (!drawer) return;
+      const isOpen = drawer.classList.contains('open');
+      // Close any other open drawers on this card
+      const replyDrawer = document.getElementById('reply-drawer-' + inqId);
+      if (replyDrawer) replyDrawer.classList.remove('open');
+
+      drawer.classList.toggle('open');
+      if (!isOpen) {
+        const sub = document.getElementById('edit-subject-' + inqId);
+        if (sub) setTimeout(() => sub.focus(), 150);
+      }
+    }
+
+    // 1. REAL REPLY ACTION (Backend AJAX)
+    function submitReplyAction(inqId) {
+      const txtEl = document.getElementById('reply-text-' + inqId);
+      const btn = document.getElementById('reply-submit-btn-' + inqId);
+      if (!txtEl || !txtEl.value.trim()) {
+        alert('Please enter a reply message.');
+        return;
+      }
+      const replyText = txtEl.value.trim();
+      const origBtnHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = 'Sending...';
+
+      const lang = window.location.pathname.split('/')[1] || 'en';
+      const endpoint = `/${lang}/inquiries/reply/${encodeURIComponent(inqId)}/`;
+
+      fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRFToken': window.csrfToken,
+          'X-Requested-With': 'XMLHttpRequest'
+        },
+        body: JSON.stringify({
+          message: replyText,
+          sender_name: '{{ user_name|default:"Rajesh Lagdhir" }}'
+        })
+      })
+      .then(res => res.json())
+      .then(data => {
+        btn.disabled = false;
+        btn.innerHTML = origBtnHtml;
+
+        if (data.status === 'success') {
+          // Append new message bubble to thread
+          let threadList = document.getElementById('inq-thread-list-' + inqId);
+          if (threadList) {
+            threadList.style.display = 'flex';
+            const nowTime = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            const bubble = document.createElement('div');
+            bubble.className = 'dash-thread-bubble user-bubble';
+            bubble.innerHTML = `
+              <div class="dash-thread-header">
+                <span class="dash-thread-sender">{{ user_name|default:"Rajesh Lagdhir" }}</span>
+                <span class="dash-thread-time">Just now</span>
+              </div>
+              <div>${escapeHtml(replyText)}</div>
+            `;
+            threadList.appendChild(bubble);
+          }
+
+          // Update status badge
+          const statusBadge = document.getElementById('inq-status-badge-' + inqId);
+          if (statusBadge) {
+            statusBadge.className = 'status-badge green';
+            statusBadge.textContent = 'Responded';
+          }
+
+          txtEl.value = '';
+          toggleReplyDrawer(inqId);
+          showInquiryToast('<strong>Reply Sent!</strong> Your message has been appended to thread #' + inqId + '.', false);
+        } else {
+          showInquiryToast('<strong>Error:</strong> ' + (data.message || 'Could not send reply.'), true);
+        }
+      })
+      .catch(err => {
+        btn.disabled = false;
+        btn.innerHTML = origBtnHtml;
+        showInquiryToast('<strong>Network Error:</strong> Could not connect to inquiry server.', true);
+      });
+    }
+
+    // 2. REAL EDIT / CHANGE ACTION (Backend AJAX)
+    function submitEditAction(inqId) {
+      const subEl = document.getElementById('edit-subject-' + inqId);
+      const phoneEl = document.getElementById('edit-phone-' + inqId);
+      const msgEl = document.getElementById('edit-msg-' + inqId);
+      const btn = document.getElementById('edit-submit-btn-' + inqId);
+
+      if (!msgEl || !msgEl.value.trim()) {
+        alert('Inquiry message cannot be empty.');
+        return;
+      }
+
+      const subject = subEl ? subEl.value.trim() : '';
+      const phone = phoneEl ? phoneEl.value.trim() : '';
+      const message = msgEl.value.trim();
+
+      const origBtnHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = 'Saving...';
+
+      const lang = window.location.pathname.split('/')[1] || 'en';
+      const endpoint = `/${lang}/inquiries/edit/${encodeURIComponent(inqId)}/`;
+
+      fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRFToken': window.csrfToken,
+          'X-Requested-With': 'XMLHttpRequest'
+        },
+        body: JSON.stringify({
+          subject: subject,
+          phone: phone,
+          message: message
+        })
+      })
+      .then(res => res.json())
+      .then(data => {
+        btn.disabled = false;
+        btn.innerHTML = origBtnHtml;
+
+        if (data.status === 'success') {
+          // Update live DOM view
+          const subjectDisplay = document.getElementById('inq-subject-display-' + inqId);
+          if (subjectDisplay && subject) subjectDisplay.textContent = subject;
+
+          const msgDisplay = document.getElementById('inq-msg-display-' + inqId);
+          if (msgDisplay) msgDisplay.textContent = message;
+
+          const phoneDisplay = document.getElementById('inq-phone-display-' + inqId);
+          if (phoneDisplay && phone) phoneDisplay.textContent = phone;
+
+          toggleEditDrawer(inqId);
+          showInquiryToast(`<strong>Updated!</strong> Inquiry #${inqId} has been updated successfully.`, false);
+        } else {
+          showInquiryToast('<strong>Error:</strong> ' + (data.message || 'Could not update inquiry.'), true);
+        }
+      })
+      .catch(err => {
+        btn.disabled = false;
+        btn.innerHTML = origBtnHtml;
+        showInquiryToast('<strong>Network Error:</strong> Could not connect to update inquiry.', true);
+      });
+    }
+
+    // 3. REAL DELETE ACTION (Backend AJAX)
+    function deleteInquiryAction(inqId) {
+      if (!confirm(`Are you sure you want to permanently delete Inquiry #${inqId}?`)) {
+        return;
+      }
+
+      const card = document.getElementById('inquiry-card-' + inqId);
+      if (card) {
+        card.style.transition = 'all 0.28s ease';
+        card.style.opacity = '0.3';
+        card.style.transform = 'scale(0.97)';
+      }
+
+      const lang = window.location.pathname.split('/')[1] || 'en';
+      const endpoint = `/${lang}/inquiries/delete/${encodeURIComponent(inqId)}/`;
+
+      fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRFToken': window.csrfToken,
+          'X-Requested-With': 'XMLHttpRequest'
+        }
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.status === 'success') {
+          if (card) {
+            card.remove();
+          }
+
+          // Decrement counters
+          const totalEl = document.getElementById('inquiryCountTotal');
+          const filterAllEl = document.getElementById('filterCountAll');
+          if (totalEl) {
+            const cur = Math.max(0, parseInt(totalEl.textContent || '1', 10) - 1);
+            totalEl.textContent = cur;
+            if (filterAllEl) filterAllEl.textContent = cur;
+          }
+
+          showInquiryToast(`<strong>Deleted!</strong> Inquiry #${inqId} was permanently removed.`, false);
+        } else {
+          if (card) {
+            card.style.opacity = '1';
+            card.style.transform = 'none';
+          }
+          showInquiryToast('<strong>Error:</strong> ' + (data.message || 'Could not delete inquiry.'), true);
+        }
+      })
+      .catch(err => {
+        if (card) {
+          card.style.opacity = '1';
+          card.style.transform = 'none';
+        }
+        showInquiryToast('<strong>Network Error:</strong> Could not delete inquiry.', true);
+      });
+    }
+
+    // Filter tickets by tab: All / Pending / Responded
+    function filterInquiryCards(filter, btn) {
+      const btns = btn.parentElement.querySelectorAll('.dash-filter-btn');
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const cards = document.querySelectorAll('.dash-ticket-card');
+      cards.forEach(card => {
+        const st = (card.getAttribute('data-status') || '').toLowerCase();
+        if (filter === 'all') {
+          card.style.display = '';
+        } else if (filter === 'pending' && (st === 'pending' || st === 'in review' || st === 'open')) {
+          card.style.display = '';
+        } else if (filter === 'responded' && st === 'responded') {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function escapeHtml(str) {
+      return (str || '').replace(/[&<>'"]/g, 
+        tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+      );
+    }
+
+        // ------------------------------------------------------------------------
+    // NEW INQUIRY MODAL & SEARCH CONTROLLER
+    // ------------------------------------------------------------------------
+    function openNewInquiryModal() {
+      const modal = document.getElementById('newInquiryModal');
+      if (modal) {
+        modal.style.display = 'flex';
+        modal.classList.add('open');
+        document.body.classList.add('modal-open');
+        const canvas = document.querySelector('.app-canvas') || document.getElementById('appCanvas');
+        if (canvas) canvas.style.overflow = 'hidden';
+      }
+    }
+
+    function closeNewInquiryModal() {
+      const modal = document.getElementById('newInquiryModal');
+      if (modal) {
+        modal.style.display = 'none';
+        modal.classList.remove('open');
+        document.body.classList.remove('modal-open');
+        const canvas = document.querySelector('.app-canvas') || document.getElementById('appCanvas');
+        if (canvas) canvas.style.overflow = '';
+      }
+      const alertBox = document.getElementById('modalInquiryAlert');
+      if (alertBox) alertBox.style.display = 'none';
+    }
+
+    function searchInquiryCards(query) {
+      const q = (query || '').toLowerCase().trim();
+      const cards = document.querySelectorAll('.dash-ticket-card');
+      cards.forEach(card => {
+        const id = (card.getAttribute('data-inquiry-id') || '').toLowerCase();
+        const sub = (card.getAttribute('data-subject') || '').toLowerCase();
+        const msg = (card.getAttribute('data-msg') || '').toLowerCase();
+        if (!q || id.includes(q) || sub.includes(q) || msg.includes(q)) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // ------------------------------------------------------------------------
+    // INITIALIZATION & TAB RESTORATION
+    // ------------------------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', function() {
+      // Check URL query ?tab=
+      const urlParams = new URLSearchParams(window.location.search);
+      const requestedTab = urlParams.get('tab') || window.initialActiveTab || 'overview';
+      switchTab(requestedTab);
+
+      // Handle browser back/forward buttons
+      window.addEventListener('popstate', function(e) {
+        const params = new URLSearchParams(window.location.search);
+        switchTab(params.get('tab') || 'overview');
+      });
+
+      // Modal Concierge Form AJAX (Submit new ticket)
+      const modalForm = document.getElementById('modalConciergeForm');
+      const modalSubmitBtn = document.getElementById('modalSubmitBtn');
+      const modalAlert = document.getElementById('modalInquiryAlert');
+
+      if (modalForm) {
+        modalForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const origText = modalSubmitBtn.innerHTML;
+          modalSubmitBtn.disabled = true;
+          modalSubmitBtn.innerHTML = 'Sending...';
+
+          const fd = new FormData(modalForm);
+          const lang = window.location.pathname.split('/')[1] || 'en';
+
+          fetch(`/${lang}/contact/`, {
+            method: 'POST',
+            body: fd,
+            headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' }
+          })
+          .then(res => res.json())
+          .then(data => {
+            modalSubmitBtn.disabled = false;
+            modalSubmitBtn.innerHTML = origText;
+
+            if (data.status === 'success') {
+              const inqId = data.inquiry_id;
+              const name = fd.get('name') || 'You';
+              const email = fd.get('email') || '';
+              const phone = fd.get('phone') || '';
+              const cat = fd.get('category') || 'General';
+              const subInput = fd.get('subject') || 'Concierge Inquiry';
+              const fullSub = `[${cat}] ${subInput}`;
+              const msg = fd.get('message') || '';
+
+              const listContainer = document.getElementById('dashInquiriesListContainer');
+              const emptyCard = document.getElementById('noInquiriesCard');
+              if (emptyCard) emptyCard.remove();
+
+              if (listContainer) {
+                const newCard = document.createElement('div');
+                newCard.className = 'dash-ticket-card';
+                newCard.id = 'inquiry-card-' + inqId;
+                newCard.setAttribute('data-inquiry-id', inqId);
+                newCard.setAttribute('data-status', 'pending');
+                newCard.setAttribute('data-subject', fullSub.toLowerCase());
+                newCard.setAttribute('data-msg', msg.toLowerCase());
+                newCard.innerHTML = `
+                  <div class="dash-ticket-top">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                      <span class="dash-ticket-id">#${inqId}</span>
+                      <span class="status-badge amber" id="inq-status-badge-${inqId}">In Review</span>
+                    </div>
+                    <div style="font-size:12px; color:#888d95;">Just now</div>
+                  </div>
+                  <h4 class="dash-ticket-title" id="inq-subject-display-${inqId}">${escapeHtml(fullSub)}</h4>
+                  <div class="dash-ticket-meta">
+                    <span>${escapeHtml(name)}</span>
+                    <span>${escapeHtml(email)}</span>
+                    ${phone ? `<span id="inq-phone-display-${inqId}">${escapeHtml(phone)}</span>` : ''}
+                  </div>
+                  <div class="dash-ticket-msg-box" id="inq-msg-display-${inqId}">${escapeHtml(msg)}</div>
+                  <div id="inq-thread-box-${inqId}">
+                    <div class="dash-ticket-thread" id="inq-thread-list-${inqId}" style="display:none;"></div>
+                  </div>
+                  <div class="dash-ticket-actions">
+                    <button type="button" class="dash-ticket-btn reply" onclick="toggleReplyDrawer('${inqId}')">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 17 4 12 9 7"></polyline><path d="M20 18v-2a4 4 0 0 0-4-4H4"></path></svg>
+                      <span>Reply</span>
+                    </button>
+                    <button type="button" class="dash-ticket-btn edit" onclick="toggleEditDrawer('${inqId}')">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                      <span>Edit / Update</span>
+                    </button>
+                    <button type="button" class="dash-ticket-btn delete" onclick="deleteInquiryAction('${inqId}')">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                      <span>Delete</span>
+                    </button>
+                  </div>
+                  <div class="dash-inline-drawer" id="reply-drawer-${inqId}">
+                    <div class="dash-drawer-title">Reply to Inquiry (#${inqId})</div>
+                    <textarea class="dash-drawer-textarea" id="reply-text-${inqId}" placeholder="Type your reply message..."></textarea>
+                    <div class="dash-drawer-btn-row">
+                      <button type="button" class="dash-ticket-btn" onclick="toggleReplyDrawer('${inqId}')">Cancel</button>
+                      <button type="button" class="btn-action-primary" style="font-size:12px; padding:6px 14px;" id="reply-submit-btn-${inqId}" onclick="submitReplyAction('${inqId}')">Send Reply &rarr;</button>
+                    </div>
+                  </div>
+                  <div class="dash-inline-drawer" id="edit-drawer-${inqId}">
+                    <div class="dash-drawer-title">Edit / Update Inquiry (#${inqId})</div>
+                    <div style="margin-bottom:6px;">
+                      <label style="font-size:10.5px; font-weight:700; color:#475569; text-transform:uppercase;">Subject Title</label>
+                      <input type="text" class="dash-drawer-input" id="edit-subject-${inqId}" value="${escapeHtml(fullSub)}" />
+                    </div>
+                    <div style="margin-bottom:6px;">
+                      <label style="font-size:10.5px; font-weight:700; color:#475569; text-transform:uppercase;">Phone Number</label>
+                      <input type="text" class="dash-drawer-input" id="edit-phone-${inqId}" value="${escapeHtml(phone)}" />
+                    </div>
+                    <div style="margin-bottom:8px;">
+                      <label style="font-size:10.5px; font-weight:700; color:#475569; text-transform:uppercase;">Inquiry Message</label>
+                      <textarea class="dash-drawer-textarea" id="edit-msg-${inqId}">${escapeHtml(msg)}</textarea>
+                    </div>
+                    <div class="dash-drawer-btn-row">
+                      <button type="button" class="dash-ticket-btn" onclick="toggleEditDrawer('${inqId}')">Cancel</button>
+                      <button type="button" class="btn-action-primary" style="font-size:12px; padding:6px 14px;" id="edit-submit-btn-${inqId}" onclick="submitEditAction('${inqId}')">Save Changes &check;</button>
+                    </div>
+                  </div>
+                `;
+                listContainer.prepend(newCard);
+
+                const totalEl = document.getElementById('inquiryCountTotal');
+                const filterAllEl = document.getElementById('filterCountAll');
+                if (totalEl) {
+                  const cur = parseInt(totalEl.textContent || '0', 10) + 1;
+                  totalEl.textContent = cur;
+                  if (filterAllEl) filterAllEl.textContent = cur;
+                }
+              }
+
+              modalForm.reset();
+              closeNewInquiryModal();
+              showInquiryToast(`<strong>Inquiry Submitted!</strong> Ticket #${inqId} is now visible below.`, false);
+            } else {
+              modalAlert.style.display = 'block';
+              modalAlert.style.background = '#fdf0f0';
+              modalAlert.style.border = '1px solid #f6c8c8';
+              modalAlert.style.color = '#9b1c1c';
+              modalAlert.innerHTML = `<strong>Error:</strong> ${data.message || 'Could not send inquiry.'}`;
+            }
+          })
+          .catch(() => modalForm.submit());
+        });
+      }
+
+      // Tab Concierge Form AJAX (Submit new ticket)
+      const tabForm = document.getElementById('dashTabConciergeForm');
+      const tabSubmitBtn = document.getElementById('dashTabSubmitBtn');
+      const tabAlert = document.getElementById('dashTabInquiryAlert');
+
+      if (tabForm) {
+        tabForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const origText = tabSubmitBtn.innerHTML;
+          tabSubmitBtn.disabled = true;
+          tabSubmitBtn.innerHTML = 'Submitting Inquiry...';
+
+          const fd = new FormData(tabForm);
+          const lang = window.location.pathname.split('/')[1] || 'en';
+
+          fetch(`/${lang}/contact/`, {
+            method: 'POST',
+            body: fd,
+            headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' }
+          })
+          .then(res => res.json())
+          .then(data => {
+            tabSubmitBtn.disabled = false;
+            tabSubmitBtn.innerHTML = origText;
+
+            if (data.status === 'success') {
+              tabAlert.style.display = 'block';
+              tabAlert.style.background = '#eaf5eb';
+              tabAlert.style.border = '1px solid #b7dfca';
+              tabAlert.style.color = '#1e5a26';
+              tabAlert.innerHTML = `<strong>Inquiry Submitted!</strong> Ref #${data.inquiry_id}. Our footwear authenticators will respond promptly.`;
+
+              // Prepend newly created ticket card dynamically
+              const inqId = data.inquiry_id;
+              const name = fd.get('name') || 'You';
+              const email = fd.get('email') || '';
+              const phone = fd.get('phone') || '';
+              const cat = fd.get('category') || 'General';
+              const subInput = fd.get('subject') || 'Concierge Inquiry';
+              const fullSub = `[${cat}] ${subInput}`;
+              const msg = fd.get('message') || '';
+
+              const listContainer = document.getElementById('dashInquiriesListContainer');
+              const emptyCard = document.getElementById('noInquiriesCard');
+              if (emptyCard) emptyCard.remove();
+
+              if (listContainer) {
+                const newCard = document.createElement('div');
+                newCard.className = 'dash-ticket-card';
+                newCard.id = 'inquiry-card-' + inqId;
+                newCard.setAttribute('data-inquiry-id', inqId);
+                newCard.setAttribute('data-status', 'pending');
+                newCard.innerHTML = `
+                  <div class="dash-ticket-top">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                      <span class="dash-ticket-id">#${inqId}</span>
+                      <span class="status-badge amber" id="inq-status-badge-${inqId}">In Review</span>
+                    </div>
+                    <div style="font-size:11.5px; color:#888d95;">Just now</div>
+                  </div>
+                  <h4 class="dash-ticket-title" id="inq-subject-display-${inqId}">${escapeHtml(fullSub)}</h4>
+                  <div class="dash-ticket-meta">
+                    <span>${escapeHtml(name)}</span>
+                    <span>${escapeHtml(email)}</span>
+                    ${phone ? `<span id="inq-phone-display-${inqId}">${escapeHtml(phone)}</span>` : ''}
+                  </div>
+                  <div class="dash-ticket-msg-box" id="inq-msg-display-${inqId}">${escapeHtml(msg)}</div>
+                  <div id="inq-thread-box-${inqId}">
+                    <div class="dash-ticket-thread" id="inq-thread-list-${inqId}" style="display:none;"></div>
+                  </div>
+                  <div class="dash-ticket-actions">
+                    <button type="button" class="dash-ticket-btn reply" onclick="toggleReplyDrawer('${inqId}')">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 17 4 12 9 7"></polyline><path d="M20 18v-2a4 4 0 0 0-4-4H4"></path></svg>
+                      Reply
+                    </button>
+                    <button type="button" class="dash-ticket-btn edit" onclick="toggleEditDrawer('${inqId}')">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                      Edit / Change
+                    </button>
+                    <button type="button" class="dash-ticket-btn delete" onclick="deleteInquiryAction('${inqId}')">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                      Delete
+                    </button>
+                  </div>
+                  <div class="dash-inline-drawer" id="reply-drawer-${inqId}">
+                    <div class="dash-drawer-title">Send Follow-up Reply (#${inqId})</div>
+                    <textarea class="dash-drawer-textarea" id="reply-text-${inqId}" placeholder="Type your follow-up reply..."></textarea>
+                    <div class="dash-drawer-btn-row">
+                      <button type="button" class="dash-ticket-btn" onclick="toggleReplyDrawer('${inqId}')">Cancel</button>
+                      <button type="button" class="btn-action-primary" style="font-size:12px; padding:6px 14px;" id="reply-submit-btn-${inqId}" onclick="submitReplyAction('${inqId}')">Send Reply &rarr;</button>
+                    </div>
+                  </div>
+                  <div class="dash-inline-drawer" id="edit-drawer-${inqId}">
+                    <div class="dash-drawer-title">Edit Inquiry Details (#${inqId})</div>
+                    <div style="margin-bottom:6px;">
+                      <label style="font-size:10.5px; font-weight:700; color:#475569; text-transform:uppercase;">Subject Title</label>
+                      <input type="text" class="dash-drawer-input" id="edit-subject-${inqId}" value="${escapeHtml(fullSub)}" />
+                    </div>
+                    <div style="margin-bottom:6px;">
+                      <label style="font-size:10.5px; font-weight:700; color:#475569; text-transform:uppercase;">Phone Number</label>
+                      <input type="text" class="dash-drawer-input" id="edit-phone-${inqId}" value="${escapeHtml(phone)}" />
+                    </div>
+                    <div style="margin-bottom:8px;">
+                      <label style="font-size:10.5px; font-weight:700; color:#475569; text-transform:uppercase;">Inquiry Message</label>
+                      <textarea class="dash-drawer-textarea" id="edit-msg-${inqId}">${escapeHtml(msg)}</textarea>
+                    </div>
+                    <div class="dash-drawer-btn-row">
+                      <button type="button" class="dash-ticket-btn" onclick="toggleEditDrawer('${inqId}')">Cancel</button>
+                      <button type="button" class="btn-action-primary" style="font-size:12px; padding:6px 14px;" id="edit-submit-btn-${inqId}" onclick="submitEditAction('${inqId}')">Save Changes &check;</button>
+                    </div>
+                  </div>
+                `;
+                listContainer.prepend(newCard);
+
+                // Increment counters
+                const totalEl = document.getElementById('inquiryCountTotal');
+                const filterAllEl = document.getElementById('filterCountAll');
+                if (totalEl) {
+                  const cur = parseInt(totalEl.textContent || '0', 10) + 1;
+                  totalEl.textContent = cur;
+                  if (filterAllEl) filterAllEl.textContent = cur;
+                }
+              }
+
+              tabForm.reset();
+            } else {
+              tabAlert.style.display = 'block';
+              tabAlert.style.background = '#fdf0f0';
+              tabAlert.style.border = '1px solid #f6c8c8';
+              tabAlert.style.color = '#9b1c1c';
+              tabAlert.innerHTML = `<strong>Error:</strong> ${data.message || 'Could not send inquiry.'}`;
+            }
+          })
+          .catch(() => tabForm.submit());
+        });
+      }
+    });
+  
+    // ------------------------------------------------------------------------
+    // OFFICIAL TAX INVOICE & AUTHENTICITY RECEIPT MODAL ENGINE
+    // ------------------------------------------------------------------------
+    function openInvoiceReceiptModal(orderId) {
+      const modal = document.getElementById('dashInvoiceReceiptModal');
+      if (!modal) return;
+
+      // Find payment record from window.allPayments
+      const payments = window.allPayments || [];
+      const pay = payments.find(p => String(p.order_id) === String(orderId) || String(p.payment_id) === String(orderId)) || payments[0];
+
+      if (pay) {
+        document.getElementById('rcptInvoiceNum').textContent = 'INV-' + (pay.order_id || 'LS-2026-8942');
+        document.getElementById('rcptInvoiceDate').textContent = pay.date || new Date().toLocaleDateString('en-GB');
+        document.getElementById('rcptPayerName').textContent = pay.payer_name || 'Collector';
+        document.getElementById('rcptPayerContact').innerHTML = (pay.payer_email || '') + ' &bull; ' + (pay.payer_phone || '');
+        document.getElementById('rcptPayerAddress').textContent = pay.payer_address || (pay.payer_city || 'Ahmedabad, Gujarat');
+        
+        const methodBadge = document.getElementById('rcptMethodBadge');
+        if (methodBadge) {
+          methodBadge.textContent = pay.payment_method || 'UPI';
+          methodBadge.className = 'status-badge ' + (pay.method_badge || 'blue');
+        }
+
+        const statusBadge = document.getElementById('rcptStatusBadge');
+        if (statusBadge) {
+          statusBadge.textContent = (pay.payment_status || 'PAID') + ' • ' + (pay.method_type || 'Online');
+        }
+
+        document.getElementById('rcptTxnId').textContent = pay.payment_id || ('PAY-' + pay.order_id);
+        document.getElementById('rcptOrderId').textContent = pay.formatted_order_id || ('#' + pay.order_id);
+
+        // Build itemized table
+        const tbody = document.getElementById('rcptItemsTableBody');
+        const items = pay.items && pay.items.length > 0 ? pay.items : [{
+          name: pay.shoe_name || 'Footwear Model',
+          brand: pay.shoe_brand || 'Footwear',
+          size: pay.shoe_size || 'UK 9',
+          price: pay.amount || '0.00',
+          quantity: 1,
+          subtotal: pay.amount || '0.00'
+        }];
+
+        let rawTotal = pay.raw_amount || parseFloat(String(pay.amount).replace(/,/g, '')) || 0;
+        let taxableSubtotal = (rawTotal / 1.18);
+        let gstAmt = rawTotal - taxableSubtotal;
+
+        let rowsHtml = '';
+        items.forEach(it => {
+          let itPrice = parseFloat(String(it.price).replace(/,/g, '')) || 0;
+          let itTaxable = (itPrice / 1.18);
+          let itGst = itPrice - itTaxable;
+          rowsHtml += `
+            <tr>
+              <td>
+                <div style="font-weight:700; color:#121316;">${escapeHtml(it.name)}</div>
+                <div style="font-size:11px; color:#64748b;">${escapeHtml(it.brand)} &bull; Verified Authentic &bull; 100% Deadstock</div>
+              </td>
+              <td>${escapeHtml(it.size || 'UK 9')}</td>
+              <td style="text-align:center;">${it.quantity || 1}</td>
+              <td style="text-align:right;">₹${itTaxable.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
+              <td style="text-align:right;">₹${itGst.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
+              <td style="text-align:right; font-weight:700;">₹${it.subtotal || it.price}</td>
+            </tr>
+          `;
+        });
+        if (tbody) tbody.innerHTML = rowsHtml;
+
+        document.getElementById('rcptSubtotal').textContent = '₹' + taxableSubtotal.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        document.getElementById('rcptGst').textContent = '₹' + gstAmt.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        document.getElementById('rcptGrandTotal').textContent = '₹' + (pay.amount || rawTotal.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2}));
+      }
+
+      modal.classList.add('open');
+      modal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeInvoiceReceiptModal() {
+      const modal = document.getElementById('dashInvoiceReceiptModal');
+      if (modal) {
+        modal.classList.remove('open');
+        modal.style.display = 'none';
+      }
+      document.body.style.overflow = '';
+    }
+
+    function printInvoiceReceipt() {
+      window.print();
+    }
+
+    // ------------------------------------------------------------------------
+    // ORDER DETAILS MODAL CONTROLLER
+    // ------------------------------------------------------------------------
+    function openOrderModal(orderId) {
+      const modal = document.getElementById('dashOrderDetailsModal');
+      if (!modal) {
+        // Fallback to receipt modal
+        openInvoiceReceiptModal(orderId);
+        return;
+      }
+      
+      const orders = window.serverOrders || [];
+      const order = orders.find(o => String(o.id) === String(orderId) || String(o.order_id) === String(orderId)) || (window.allPayments && window.allPayments.find(p => String(p.order_id) === String(orderId)));
+      
+      if (order) {
+        const orderNumEl = document.getElementById('modalOrderNum');
+        const orderStatusEl = document.getElementById('modalOrderStatus');
+        const orderDateEl = document.getElementById('modalOrderDate');
+        const orderCustomerEl = document.getElementById('modalOrderCustomer');
+        const orderAddressEl = document.getElementById('modalOrderAddress');
+        const orderTotalEl = document.getElementById('modalOrderTotal');
+        const orderGrandTotalEl = document.getElementById('modalOrderGrandTotal');
+        const itemsListEl = document.getElementById('modalOrderItemsList');
+
+        if (orderNumEl) orderNumEl.textContent = '#' + (order.order_id || order.id);
+        if (orderStatusEl) orderStatusEl.textContent = order.status || order.payment_status || 'Confirmed';
+        if (orderDateEl) orderDateEl.textContent = order.date || order.created_at || 'Recently placed';
+        if (orderCustomerEl) orderCustomerEl.textContent = order.payer_name || order.full_name || 'Customer';
+        if (orderAddressEl) orderAddressEl.textContent = order.payer_address || (order.city + ', ' + order.state);
+        if (orderTotalEl) orderTotalEl.textContent = '₹' + (order.amount || order.total || '0.00');
+        if (orderGrandTotalEl) orderGrandTotalEl.textContent = '₹' + (order.amount || order.total || '0.00');
+
+        if (itemsListEl) {
+          itemsListEl.innerHTML = `
+            <div style="display:flex; align-items:center; gap:12px; background:#faf8f5; border:1px solid #eeeae3; border-radius:8px; padding:10px 14px;">
+              <div style="font-weight:700; color:#121316; font-size:13.5px;">${escapeHtml(order.shoe_name || order.name || 'Footwear Model')}</div>
+              <div style="margin-left:auto; font-weight:800; font-size:14px; color:#121316;">₹${order.amount || order.total}</div>
+            </div>
+          `;
+        }
+      }
+
+      modal.classList.add('open');
+      modal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeOrderModal() {
+      const modal = document.getElementById('dashOrderDetailsModal');
+      if (modal) {
+        modal.classList.remove('open');
+        modal.style.display = 'none';
+      }
+      document.body.style.overflow = '';
+    }
+
+    // ------------------------------------------------------------------------
+    // PAYMENTS TAB FILTERS & SEARCH
+    // ------------------------------------------------------------------------
+    function filterPaymentRows(type, btnEl) {
+      // Toggle button active classes
+      const btns = document.querySelectorAll('#panel-payments .dash-filter-btn');
+      btns.forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      const rows = document.querySelectorAll('.payment-row-item');
+      rows.forEach(r => {
+        const methodType = r.getAttribute('data-method-type') || '';
+        const status = (r.getAttribute('data-status') || '').toLowerCase();
+
+        let visible = true;
+        if (type === 'online') {
+          visible = (methodType === 'online');
+        } else if (type === 'offline') {
+          visible = (methodType === 'offline');
+        } else if (type === 'settled') {
+          visible = (status === 'paid' || status === 'completed');
+        }
+
+        r.style.display = visible ? '' : 'none';
+      });
+    }
+
+    function searchPaymentRows(query) {
+      const q = (query || '').toLowerCase().trim();
+      const rows = document.querySelectorAll('.payment-row-item');
+
+      rows.forEach(r => {
+        const pId = (r.getAttribute('data-payment-id') || '').toLowerCase();
+        const oId = (r.getAttribute('data-order-id') || '').toLowerCase();
+        const payer = (r.getAttribute('data-payer') || '').toLowerCase();
+        const phone = (r.getAttribute('data-phone') || '').toLowerCase();
+        const city = (r.getAttribute('data-city') || '').toLowerCase();
+        const shoe = (r.getAttribute('data-shoe') || '').toLowerCase();
+
+        const match = !q || pId.includes(q) || oId.includes(q) || payer.includes(q) || phone.includes(q) || city.includes(q) || shoe.includes(q);
+        r.style.display = match ? '' : 'none';
+      });
+    }
+
+    // Close modals on clicking outside or ESC key
+    window.addEventListener('click', function(e) {
+      const invoiceModal = document.getElementById('dashInvoiceReceiptModal');
+      if (invoiceModal && e.target === invoiceModal) {
+        closeInvoiceReceiptModal();
+      }
+      const orderModal = document.getElementById('dashOrderDetailsModal');
+      if (orderModal && e.target === orderModal) {
+        closeOrderModal();
+      }
+      const inqModal = document.getElementById('newInquiryModal');
+      if (inqModal && e.target === inqModal) {
+        closeNewInquiryModal();
+      }
+    });
+
+    window.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeInvoiceReceiptModal();
+        closeOrderModal();
+        closeNewInquiryModal();
+      }
+    });
+
+    // Modal background scroll prevention
+    window.addEventListener('wheel', function(e) {
+      const openModal = document.querySelector('.dash-modal-backdrop.open, .dash-modal-backdrop[style*="flex"]');
+      if (!openModal) return;
+      const modalBox = e.target.closest('.dash-modal-box');
+      if (!modalBox) {
+        e.preventDefault();
+        return;
+      }
+      const canUp = modalBox.scrollTop > 0;
+      const canDown = modalBox.scrollTop + modalBox.clientHeight < modalBox.scrollHeight - 1;
+      if ((e.deltaY < 0 && !canUp) || (e.deltaY > 0 && !canDown)) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+</script>
+  <script src="{% static 'js/data.js' %}?v=3.2"></script>
+  <script src="{% static 'js/store.js' %}?v=3.2"></script>
+  <script src="{% static 'js/dashboard.js' %}?v=4.0"></script>
+</body>
+</html>

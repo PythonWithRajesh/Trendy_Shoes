@@ -1,0 +1,985 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SaaS Plan & Quota Management | {{ store_name|default:'Listed Shoes Merchant Suite' }}</title>
+  <meta name="description" content="Manage your footwear boutique SaaS subscription tier, shoe catalog quota, and platform commission rates." />
+
+  <!-- Google Fonts: Instrument Serif & IBM Plex Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Core & Merchant Suite Stylesheets -->
+  <link rel="stylesheet" href="{% static 'css/variables.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/base.css' %}?v=13.1" />
+  <link rel="stylesheet" href="{% static 'css/components.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/seller-dashboard.css' %}?v=14.1" />
+
+  <style>
+    /* SaaS Plan Hub Specific Styles */
+    .saas-hero-card {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border-radius: 16px;
+      padding: 30px 36px;
+      color: #ffffff;
+      margin-bottom: 28px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.15);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .saas-hero-left h1 {
+      font-size: 24px;
+      font-weight: 800;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .saas-hero-left p {
+      font-size: 13.5px;
+      color: #94a3b8;
+      margin: 0;
+      max-width: 540px;
+      line-height: 1.5;
+    }
+
+    .saas-current-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34d399;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    .saas-quota-box {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 20px 24px;
+      min-width: 290px;
+      backdrop-filter: blur(8px);
+    }
+
+    .saas-quota-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .saas-quota-count {
+      font-size: 14px;
+      font-weight: 800;
+      color: #38bdf8;
+    }
+
+    .saas-progress-track {
+      background: rgba(255, 255, 255, 0.15);
+      height: 8px;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .saas-progress-bar {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.4s ease;
+    }
+
+    .saas-quota-meta {
+      font-size: 11.5px;
+      color: #94a3b8;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Billing Toggle Switch */
+    .billing-toggle-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .billing-toggle-pill {
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 30px;
+      display: inline-flex;
+      border: 1px solid #e2e8f0;
+    }
+
+    .billing-toggle-btn {
+      padding: 8px 20px;
+      border-radius: 24px;
+      border: none;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 700;
+      color: #64748b;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .billing-toggle-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.15);
+    }
+
+    .save-badge {
+      background: #dcfce7;
+      color: #15803d;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 12px;
+      margin-left: 6px;
+    }
+
+    /* 3 Tiers Grid */
+    .saas-tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    .saas-tier-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+    }
+
+    .saas-tier-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.08);
+      border-color: #cbd5e1;
+    }
+
+    .saas-tier-card.popular {
+      border: 2px solid #059669;
+      box-shadow: 0 12px 28px rgba(5, 150, 105, 0.12);
+    }
+
+    .saas-tier-card.popular:hover {
+      box-shadow: 0 20px 40px rgba(5, 150, 105, 0.18);
+    }
+
+    .popular-ribbon {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #059669;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 20px;
+      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.35);
+    }
+
+    .tier-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .tier-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .tier-price {
+      font-size: 34px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+
+    .tier-period {
+      font-size: 13px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .tier-tagline {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 22px;
+      line-height: 1.45;
+      min-height: 38px;
+    }
+
+    .tier-divider {
+      height: 1px;
+      background: #f1f5f9;
+      margin-bottom: 22px;
+    }
+
+    .tier-features-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tier-feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: #334155;
+      line-height: 1.4;
+    }
+
+    .tier-feature-item svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: #059669;
+      margin-top: 2px;
+    }
+
+    .tier-feature-item.muted {
+      color: #94a3b8;
+    }
+
+    .tier-feature-item.muted svg {
+      color: #cbd5e1;
+    }
+
+    .tier-action-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      text-decoration: none;
+    }
+
+    .tier-action-btn.current {
+      background: #f1f5f9;
+      color: #475569;
+      border-color: #cbd5e1;
+      cursor: default;
+    }
+
+    .tier-action-btn.upgrade {
+      background: #059669;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+    }
+
+    .tier-action-btn.upgrade:hover {
+      background: #047857;
+      transform: translateY(-1px);
+    }
+
+    .tier-action-btn.enterprise {
+      background: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+    }
+
+    .tier-action-btn.enterprise:hover {
+      background: #1e293b;
+      transform: translateY(-1px);
+    }
+
+    /* Comparison Table Card */
+    .saas-comparison-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02);
+      margin-bottom: 28px;
+    }
+
+    .saas-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 18px;
+    }
+
+    .saas-table th {
+      text-align: left;
+      padding: 14px 16px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #475569;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .saas-table td {
+      padding: 14px 16px;
+      font-size: 13px;
+      color: #334155;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .saas-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .saas-table tr:hover td {
+      background: #fafafa;
+    }
+  </style>
+  <!-- Responsive Sidebar Brand Logo Styles (Expanded vs Collapsed) -->
+  <style>
+    .listed-shoes-logo, .sidebar-logo-icon {
+      width: 104px !important; height: 48px !important; min-width: 104px !important; max-width: 104px !important;
+      border-radius: 16px !important; background: #909e8f !important; border: none !important;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12) !important; color: #ffffff !important; display: flex !important;
+      flex-direction: column !important; align-items: center !important; justify-content: center !important;
+      flex-shrink: 0 !important; text-decoration: none !important; line-height: 1.15 !important;
+      transition: width 0.25s ease, height 0.25s ease !important; cursor: pointer;
+    }
+    .listed-shoes-logo .ls-logo-line-top, .sidebar-logo-icon .ls-logo-line-top {
+      font-family: Georgia, 'Times New Roman', serif !important; font-size: 14px !important; font-weight: 700 !important;
+      letter-spacing: 2.2px !important; line-height: 1.1 !important; color: #ffffff !important; text-transform: uppercase !important; display: block !important; text-align: center !important;
+    }
+    .listed-shoes-logo .ls-logo-line-bot, .sidebar-logo-icon .ls-logo-line-bot {
+      font-family: Georgia, 'Times New Roman', serif !important; font-size: 15px !important; font-weight: 700 !important;
+      letter-spacing: 2.2px !important; line-height: 1.1 !important; color: #ffffff !important; text-transform: uppercase !important; display: block !important; text-align: center !important;
+    }
+    .app-sidebar.collapsed .sidebar-header {
+      padding: 14px 6px !important; display: flex !important; flex-direction: column !important;
+      align-items: center !important; justify-content: center !important; gap: 10px !important; min-height: 68px !important;
+    }
+    .app-sidebar.collapsed .sidebar-brand-box {
+      display: flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; margin: 0 auto !important;
+    }
+    .app-sidebar.collapsed .listed-shoes-logo, .app-sidebar.collapsed .sidebar-logo-icon {
+      width: 54px !important; height: 38px !important; min-width: 54px !important; max-width: 54px !important;
+      border-radius: 9px !important; padding: 2px 1px !important; margin: 0 auto !important;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.22) !important;
+    }
+    .app-sidebar.collapsed .listed-shoes-logo .ls-logo-line-top, .app-sidebar.collapsed .sidebar-logo-icon .ls-logo-line-top {
+      font-size: 7.5px !important; letter-spacing: 1px !important; line-height: 1.05 !important;
+    }
+    .app-sidebar.collapsed .listed-shoes-logo .ls-logo-line-bot, .app-sidebar.collapsed .sidebar-logo-icon .ls-logo-line-bot {
+      font-size: 8.5px !important; letter-spacing: 1px !important; line-height: 1.05 !important;
+    }
+    .app-sidebar.collapsed .sidebar-collapse-btn {
+      margin: 0 auto !important;
+    }
+  </style>
+
+</head>
+
+<body>
+  <!-- Toast Notification Container -->
+  <div id="sellerToastContainer" class="seller-toast-container" aria-live="polite"></div>
+
+  <!-- CSRF Token Meta -->
+  {% csrf_token %}
+  <script>
+    window.csrfToken = document.querySelector('[name=csrfmiddlewaretoken]') ? document.querySelector('[name=csrfmiddlewaretoken]').value : '';
+  </script>
+
+  <!-- Fullscreen App Root (Pure Merchant Suite) -->
+  <div class="app-root">
+
+    <!-- ====================================================================
+         LEFT PERSISTENT SIDEBAR NAVIGATION
+         ==================================================================== -->
+    <aside class="app-sidebar" id="appSidebar">
+      <!-- Brand Header -->
+      <div class="sidebar-header">
+        <a href="{% url 'seller_dashboard' %}" class="sidebar-brand-box" title="Listed Shoes Merchant Suite">
+          <div class="sidebar-logo-icon">
+            <span class="ls-logo-line-top">LISTED</span>
+            <span class="ls-logo-line-bot">SHOES</span>
+          </div>
+        </a>
+
+        <button type="button" class="sidebar-collapse-btn" id="sidebarCollapseBtn" aria-label="Toggle Sidebar" title="Collapse / Expand Sidebar">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Navigation Menu -->
+      <nav class="sidebar-nav">
+        <!-- Section: Store Operations -->
+        <div class="sidebar-section-label">Store Operations</div>
+
+        <!-- 1. Store Overview -->
+        <a href="{% url 'seller_dashboard' %}" class="sidebar-link" title="Store Overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+          <span class="sidebar-text">Store Overview</span>
+        </a>
+
+        <!-- 2. Manage Inventory -->
+        <a href="{% url 'seller_products' %}" class="sidebar-link" title="Manage Shoes & Stock">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="sidebar-text">Manage Inventory</span>
+          <span class="sidebar-badge" id="sidebar-inventory-badge">{{ active_catalog_count|default:'0' }}</span>
+        </a>
+
+        <!-- 3. + List New Shoe -->
+        <a href="{% url 'add_shoe' %}" class="sidebar-link" title="List a new shoe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+          </svg>
+          <span class="sidebar-text">+ List New Shoe</span>
+        </a>
+
+        <!-- 4. Orders & Packing -->
+        <a href="{% url 'seller_orders' %}" class="sidebar-link" title="Orders & Packing">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="1" y="3" width="15" height="13"></rect>
+            <polygon points="16 8 20 8 23 11 23 16 16 8"></polygon>
+            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+          </svg>
+          <span class="sidebar-text">Orders & Packing</span>
+          <span class="sidebar-badge green" id="sidebar-orders-badge">{{ pipeline_pack_count|default:'0' }}</span>
+        </a>
+
+        <!-- 5. Price Inquiries -->
+        <a href="{% url 'seller_inquiries' %}" class="sidebar-link" title="Customer Inquiries & Price Offers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span class="sidebar-text">Price Inquiries</span>
+          <span class="sidebar-badge blue" id="sidebar-inquiries-badge">{{ pending_inquiries_count|default:'0' }}</span>
+        </a>
+
+        <!-- 6. SaaS Plan (ACTIVE) -->
+        <a href="{% url 'seller_plan' %}" class="sidebar-link active" title="SaaS Plans & Listing Quota">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          <span class="sidebar-text">SaaS Plan</span>
+        </a>
+
+        <!-- 7. Payout Analytics -->
+        <a href="{% url 'seller_payouts' %}" class="sidebar-link" title="Financials & Payout Analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="1" x2="12" y2="23"></line>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+          <span class="sidebar-text">Payout Analytics</span>
+        </a>
+
+        <!-- 8. Boutique Settings -->
+        <a href="{% url 'seller_settings' %}" class="sidebar-link" title="Edit Boutique Profile & Storefront Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span class="sidebar-text">Boutique Settings</span>
+        </a>
+
+        <!-- Section: Sales Channels -->
+        <div class="sidebar-section-label" style="margin-top:20px;">Sales Channels</div>
+
+        <a href="{% if seller_shop %}{% url 'shop_by_slug' seller_shop.slug %}{% else %}{% url 'shops' %}{% endif %}" target="_blank" class="sidebar-link" title="Open Public Storefront">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+          <span class="sidebar-text">Public Storefront</span>
+        </a>
+
+        <a href="{% url 'home' %}" target="_blank" class="sidebar-link" title="Browse Marketplace">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span class="sidebar-text">Marketplace</span>
+        </a>
+      </nav>
+
+      <!-- Sidebar Sign Out -->
+      <div style="padding: 16px; border-top: 1px solid #f1f5f9; margin-top: auto;">
+        <a href="{% url 'logout' %}" class="sidebar-link" style="color: #ef4444;" title="Sign out of your account">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          <span class="sidebar-text">Sign Out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Mobile Drawer Backdrop Overlay -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- ====================================================================
+         RIGHT SCROLLABLE APPLICATION CANVAS
+         ==================================================================== -->
+    <main class="app-canvas" id="appCanvas">
+
+      <!-- Topbar Header -->
+      <header class="dash-topbar" style="margin-bottom: 24px;">
+        <div class="dash-topbar-left">
+          <button type="button" class="dash-mobile-menu-toggle" id="dashMobileMenuBtn" aria-label="Open Navigation" title="Open Navigation Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="dash-page-title-wrap">
+            <h1 class="dash-page-title">SaaS Plan & Quota Management</h1>
+            <div class="dash-breadcrumb">
+              <span>Store Operations</span>
+              <span class="bc-sep">/</span>
+              <span class="bc-current">Boutique SaaS Subscription</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-topbar-right">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <a href="{% url 'seller_products' %}" class="dash-action-btn secondary" style="font-size:12.5px; padding:7px 14px; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
+              <span>Manage Stock</span>
+            </a>
+            <a href="{% url 'add_shoe' %}" class="dash-action-btn primary" style="font-size:12.5px; padding:7px 14px; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+              <span>+ List Shoe</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Active Plan & Quota Hero Banner -->
+      <section class="saas-hero-card">
+        <div class="saas-hero-left">
+          <div class="saas-current-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"></circle></svg>
+            <span>Current Tier: {{ sub_plan|upper }}</span>
+          </div>
+          <h1>{{ store_name }} Subscription</h1>
+          <p>
+            Your boutique is active with <strong>{{ commission_rate }}% platform commission</strong>.
+            {% if is_unlimited %}
+              You have <strong>unlimited listing quota</strong> to scale your sneaker business without caps.
+            {% else %}
+              You have used <strong>{{ quota_used }} of {{ quota_max }} listings</strong> in your current tier.
+            {% endif %}
+          </p>
+        </div>
+
+        <div class="saas-quota-box">
+          <div class="saas-quota-header">
+            <span>Shoe Listings Quota</span>
+            <span class="saas-quota-count">
+              {{ quota_used }} / {% if is_unlimited %}&infin;{% else %}{{ quota_max }}{% endif %}
+            </span>
+          </div>
+          <div class="saas-progress-track">
+            <div class="saas-progress-bar" style="width: {{ quota_pct }}%; background: {% if quota_pct >= 90 %}#ef4444{% elif quota_pct >= 70 %}#f59e0b{% else %}#10b981{% endif %};"></div>
+          </div>
+          <div class="saas-quota-meta">
+            <span>{{ quota_pct }}% Capacity Used</span>
+            <span>{% if is_unlimited %}Unlimited Listings{% elif is_quota_full %}Quota Full{% else %}{{ quota_remaining }} Left{% endif %}</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Billing Cycle Toggle Switch -->
+      <div class="billing-toggle-wrap">
+        <div class="billing-toggle-pill">
+          <button type="button" class="billing-toggle-btn active" id="btnMonthlyBilling" onclick="setBillingCycle('monthly')">
+            Monthly Billing
+          </button>
+          <button type="button" class="billing-toggle-btn" id="btnYearlyBilling" onclick="setBillingCycle('yearly')">
+            Annual Billing <span class="save-badge">Save 17%</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 Tier Pricing & Upgrade Cards Grid -->
+      <section class="saas-tiers-grid">
+        
+        <!-- Tier 1: Starter Free -->
+        <div class="saas-tier-card {% if sub_plan == 'starter' or sub_plan == 'free' %}current-card{% endif %}">
+          <div>
+            <div class="tier-name">STARTER BOUTIQUE</div>
+            <div class="tier-price-row">
+              <span class="tier-price">₹0</span>
+              <span class="tier-period">/ forever</span>
+            </div>
+            <div class="tier-tagline">Ideal for individual curators and sneaker collectors listing personal grails.</div>
+            <div class="tier-divider"></div>
+
+            <ul class="tier-features-list">
+              <li class="tier-feature-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>10 Shoe Listings</strong> maximum quota</span>
+              </li>
+              <li class="tier-feature-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>8% Platform Commission</strong> on sales</span>
+              </li>
+              <li class="tier-feature-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Storefront subdomain (<code>*.listedshoes.in</code>)</span>
+              </li>
+              <li class="tier-feature-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Standard order fulfillment & packaging</span>
+              </li>
+              <li class="tier-feature-item muted">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                <span>Advanced analytics suite</span>
+              </li>
+              <li class="tier-feature-item muted">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                <span>Custom domain connection</span>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            {% if sub_plan == 'starter' or sub_plan == 'free' %}
+              <button class="tier-action-btn current" disabled>Current Active Plan</button>
+            {% else %}
+              <button class="tier-action-btn" onclick="subscribeToPlan('starter')">Downgrade to Starter</button>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Tier 2: Growth Pro (Recommended) -->
+        <div class="saas-tier-card popular {% if sub_plan == 'pro' or sub_plan == 'growth' or sub_plan == 'growth_pro' %}current-card{% endif %}">
+          <div class="popular-ribbon">Most Popular</div>
+          <div>
+            <div class="tier-name" style="color:#059669;">GROWTH PRO</div>
+            <div class="tier-price-row">
+              <span class="tier-price" id="proPriceTag">₹1,499</span>
+              <span class="tier-period" id="proPeriodTag">/ month</span>
+            </div>
+            <div class="tier-tagline">Scaling retail shoe stores, boutique curators, and consignment businesses.</div>
+            <div class="tier-divider"></div>
+
+            <ul class="tier-features-list">
+              <li class="tier-feature-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>150 Shoe Listings</strong> (15x catalog capacity)</span>
+              </li>
+              <li class="tier-feature-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>4% Low Commission</strong> (50% fee discount)</span>
+              </li>
+              <li class="tier-feature-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Verified Boutique Badge</strong> in Marketplace</span>
+              </li>
+              <li class="tier-feature-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Full sales, orders & payout analytics</span>
+              </li>
+              <li class="tier-feature-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Direct buyer price negotiation & flash deals</span>
+              </li>
+              <li class="tier-feature-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Priority courier label generation</span>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            {% if sub_plan == 'pro' or sub_plan == 'growth' or sub_plan == 'growth_pro' %}
+              <button class="tier-action-btn current" disabled>Current Active Plan</button>
+            {% else %}
+              <button class="tier-action-btn upgrade" onclick="subscribeToPlan('pro')">
+                <span>Upgrade to Growth Pro</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Tier 3: Enterprise Elite -->
+        <div class="saas-tier-card {% if sub_plan == 'enterprise' or sub_plan == 'elite' or sub_plan == 'seller_pro' %}current-card{% endif %}">
+          <div>
+            <div class="tier-name">ENTERPRISE ELITE</div>
+            <div class="tier-price-row">
+              <span class="tier-price" id="entPriceTag">₹4,999</span>
+              <span class="tier-period" id="entPeriodTag">/ month</span>
+            </div>
+            <div class="tier-tagline">National footwear distributors, consortium brands, and multi-location sneaker vaults.</div>
+            <div class="tier-divider"></div>
+
+            <ul class="tier-features-list">
+              <li class="tier-feature-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Unlimited Shoe Listings</strong> (No limits)</span>
+              </li>
+              <li class="tier-feature-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>1.5% Ultra-Low Commission</strong></span>
+              </li>
+              <li class="tier-feature-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Custom Domain Support</strong> (<code>brand.com</code>)</span>
+              </li>
+              <li class="tier-feature-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Instant automated payout bank settlements</span>
+              </li>
+              <li class="tier-feature-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Dedicated VIP account manager</span>
+              </li>
+              <li class="tier-feature-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>REST API access & bulk CSV auto-sync</span>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            {% if sub_plan == 'enterprise' or sub_plan == 'elite' or sub_plan == 'seller_pro' %}
+              <button class="tier-action-btn current" disabled>Current Active Plan</button>
+            {% else %}
+              <button class="tier-action-btn enterprise" onclick="subscribeToPlan('enterprise')">
+                <span>Upgrade to Enterprise</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+            {% endif %}
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Tier Comparison Matrix -->
+      <section class="saas-comparison-card">
+        <h3 style="font-size:16px; font-weight:800; color:#0f172a; margin:0 0 4px;">Detailed Plan Comparison</h3>
+        <p style="font-size:13px; color:#64748b; margin:0 0 16px;">Everything you need to know about our tiered boutique pricing and capabilities.</p>
+
+        <div style="overflow-x:auto;">
+          <table class="saas-table">
+            <thead>
+              <tr>
+                <th style="width:36%;">Feature & Capability</th>
+                <th style="width:21%;">Starter Free</th>
+                <th style="width:21%;">Growth Pro (₹1,499)</th>
+                <th style="width:22%;">Enterprise Elite (₹4,999)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Listing Quota Limit</strong></td>
+                <td>10 Shoes</td>
+                <td>150 Shoes</td>
+                <td><span style="color:#059669; font-weight:700;">Unlimited</span></td>
+              </tr>
+              <tr>
+                <td><strong>Platform Commission on Sales</strong></td>
+                <td>8.0%</td>
+                <td><span style="color:#059669; font-weight:700;">4.0%</span></td>
+                <td><span style="color:#059669; font-weight:700;">1.5%</span></td>
+              </tr>
+              <tr>
+                <td><strong>Subdomain Storefront</strong></td>
+                <td>Yes (<code>slug.listedshoes.in</code>)</td>
+                <td>Yes</td>
+                <td>Yes</td>
+              </tr>
+              <tr>
+                <td><strong>Custom Domain Support</strong></td>
+                <td><span style="color:#94a3b8;">&times;</span></td>
+                <td><span style="color:#94a3b8;">&times;</span></td>
+                <td><span style="color:#059669; font-weight:700;">Included</span></td>
+              </tr>
+              <tr>
+                <td><strong>Financial & Payout Analytics</strong></td>
+                <td>Basic</td>
+                <td>Full Breakdown</td>
+                <td>Advanced + Audit Export</td>
+              </tr>
+              <tr>
+                <td><strong>Direct Price Counter-Offers</strong></td>
+                <td>Standard</td>
+                <td>Priority Desk</td>
+                <td>Priority Desk + Automation</td>
+              </tr>
+              <tr>
+                <td><strong>Settlement Speed</strong></td>
+                <td>Standard (T+3)</td>
+                <td>Fast (T+1)</td>
+                <td>Instant Automated</td>
+              </tr>
+              <tr>
+                <td><strong>Support SLA</strong></td>
+                <td>Email Support</td>
+                <td>24/7 Priority Chat</td>
+                <td>Dedicated Account Rep</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Toast Notification Logic & Plan Upgrade Handlers -->
+  <script>
+    let currentBillingCycle = 'monthly';
+
+    function setBillingCycle(cycle) {
+      currentBillingCycle = cycle;
+      const btnM = document.getElementById('btnMonthlyBilling');
+      const btnY = document.getElementById('btnYearlyBilling');
+      const proPrice = document.getElementById('proPriceTag');
+      const proPeriod = document.getElementById('proPeriodTag');
+      const entPrice = document.getElementById('entPriceTag');
+      const entPeriod = document.getElementById('entPeriodTag');
+
+      if (cycle === 'yearly') {
+        btnM.classList.remove('active');
+        btnY.classList.add('active');
+        if (proPrice) proPrice.textContent = '₹14,990';
+        if (proPeriod) proPeriod.textContent = '/ year';
+        if (entPrice) entPrice.textContent = '₹49,990';
+        if (entPeriod) entPeriod.textContent = '/ year';
+      } else {
+        btnY.classList.remove('active');
+        btnM.classList.add('active');
+        if (proPrice) proPrice.textContent = '₹1,499';
+        if (proPeriod) proPeriod.textContent = '/ month';
+        if (entPrice) entPrice.textContent = '₹4,999';
+        if (entPeriod) entPeriod.textContent = '/ month';
+      }
+    }
+
+    async function subscribeToPlan(planCode) {
+      if (!confirm(`Are you sure you want to switch to the ${planCode.toUpperCase()} plan (${currentBillingCycle})?`)) {
+        return;
+      }
+
+      showSellerToast(`Processing upgrade to ${planCode.toUpperCase()}...`);
+
+      try {
+        const resp = await fetch('/api/saas/subscribe/', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': window.csrfToken
+          },
+          body: JSON.stringify({
+            plan_code: planCode,
+            billing_cycle: currentBillingCycle
+          })
+        });
+
+        const data = await resp.json();
+        if (data.status === 'success') {
+          showSellerToast(data.message || 'Subscription upgraded successfully!');
+          setTimeout(() => {
+            window.location.reload();
+          }, 1200);
+        } else {
+          alert(data.message || 'Error subscribing to plan.');
+        }
+      } catch (err) {
+        console.error('Subscription error:', err);
+        alert('Failed to connect to subscription server. Please try again.');
+      }
+    }
+
+    function showSellerToast(msg) {
+      const container = document.getElementById('sellerToastContainer');
+      if (!container) return;
+      const toast = document.createElement('div');
+      toast.className = 'seller-toast';
+      toast.style.cssText = 'background:#0f172a; color:#ffffff; padding:12px 20px; border-radius:8px; margin-top:10px; font-size:13px; font-weight:600; box-shadow:0 8px 24px rgba(0,0,0,0.25); display:flex; align-items:center; gap:10px; border-left:4px solid #10b981; animation:slideIn 0.3s ease;';
+      toast.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>${msg}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-10px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 4000);
+    }
+
+    // Sidebar collapse persistence
+    const sidebar = document.getElementById('appSidebar');
+    const collapseBtn = document.getElementById('sidebarCollapseBtn');
+    if (collapseBtn && sidebar) {
+      collapseBtn.addEventListener('click', () => {
+        sidebar.classList.toggle('collapsed');
+        localStorage.setItem('ls_sidebar_collapsed', sidebar.classList.contains('collapsed'));
+      });
+      if (localStorage.getItem('ls_sidebar_collapsed') === 'true') {
+        sidebar.classList.add('collapsed');
+      }
+    }
+  </script>
+  <script src="{% static 'js/seller-mobile.js' %}?v=1.0"></script>
+</body>
+</html>

@@ -1,0 +1,1727 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Listed Shoes | The Marketplace for Footwear Lovers, Independent Sellers & Brands
+{% endblock %}
+
+{% block header_class %}is-dark-top{% endblock %}
+
+
+
+{% block content %}
+    <!-- Accessibility Skip Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <!-- ======================================================================
+       MAIN CONTENT
+       ====================================================================== -->
+    <div id="main-content">
+      <!-- 1. TOP HERO SECTION (HERITAGE FOREST GREEN WITH AMBIENT LIGHTING) -->
+      <section class="hero-reference-dark">
+        <div class="hero-ref-container">
+          <div class="hero-ref-grid">
+            <!-- Left Editorial Copy -->
+            <div class="hero-ref-left">
+              <div class="hero-eyebrow-dark">
+                <span class="hero-eyebrow-dot"></span>
+                <span>No commissions · No fees per sale</span>
+              </div>
+              <h1 class="hero-heading-dark">
+                <span>The marketplace for </span><em>shoes</em><br />
+                <em>lovers, independent</em><br />
+                <em>sellers and collectors</em>
+              </h1>
+              <p class="hero-subtitle-dark">
+                Catalogue your sneaker collection with AI, set up your own
+                online shop, and browse the marketplace.
+              </p>
+              <p class="hero-tagline-dark">
+                For sneaker lovers, by sneaker lovers.
+              </p>
+              <div class="hero-cta-group-dark">
+                {% if request.session.user_id or request.user.is_authenticated %}
+                  {% if request.session.role == 'seller' %}
+                    <a href="{% url 'seller_dashboard' %}" class="btn-hero-cream">Seller Dashboard</a>
+                  {% elif request.session.role == 'admin' %}
+                    <a href="{% url 'custom_admin' %}" class="btn-hero-cream">Admin Console</a>
+                  {% else %}
+                    <a href="{% url 'dashboard' %}" class="btn-hero-cream">My Account</a>
+                  {% endif %}
+                {% else %}
+                  <a href="{% url 'register' %}" class="btn-hero-cream">Register</a>
+                {% endif %}
+                <a href="{% url 'marketplace' %}" class="btn-hero-outline"
+                  >View Marketplace</a
+                >
+              </div>
+              <p class="hero-foot-dark">
+                {% if request.session.user_id or request.user.is_authenticated %}
+                  Welcome back, <strong>{% if request.session.user_name %}{{ request.session.user_name }}{% else %}{{ request.user.username }}{% endif %}</strong>! Ready to manage or browse sneakers?
+                {% else %}
+                  Start free with your first 10 sneakers. Upgrade for unlimited.
+                  <a href="{% url 'pricing' %}">See pricing</a>
+                {% endif %}
+              </p>
+            </div>
+
+            <!-- Right 2x2 Floating Staggered Cards (Exact Reference Cascade) -->
+            <div class="hero-floating-grid">
+              <!-- Left Column -->
+              <div class="hero-float-col stagger-offset">
+                <!-- Card 1 -->
+                <a
+                  href="/product/?id=ls-001"
+                  id="float-card-1"
+                  class="hero-float-card"
+                >
+                  <div class="hero-float-img-wrap">
+                    <img
+                      src="{% static 'images/shoes/jordan_1_chicago.jpg' %}"
+                      alt="Nike Air Jordan 1 Retro High"
+                      loading="eager"
+                    />
+                  </div>
+                  <div class="hero-float-card-meta">
+                    <div class="hero-float-name">Air Jordan 1 Retro High</div>
+                    <div class="hero-float-sub-row">
+                      <span class="hero-float-sub-text">Nike · US 9</span>
+                      <span class="hero-float-badge">₹18,999</span>
+                    </div>
+                  </div>
+                </a>
+
+                <!-- Card 2 -->
+                <a
+                  href="/product/?id=ls-002"
+                  id="float-card-2"
+                  class="hero-float-card"
+                >
+                  <div class="hero-float-img-wrap">
+                    <img
+                      src="{% static 'images/shoes/adidas_samba_og.jpg' %}"
+                      alt="Adidas Samba OG"
+                      loading="eager"
+                    />
+                  </div>
+                  <div class="hero-float-card-meta">
+                    <div class="hero-float-name">Samba OG Core White</div>
+                    <div class="hero-float-sub-row">
+                      <span class="hero-float-sub-text">Adidas · US 8</span>
+                      <span class="hero-float-badge">₹11,499</span>
+                    </div>
+                  </div>
+                </a>
+              </div>
+
+              <!-- Right Column -->
+              <div class="hero-float-col">
+                <!-- Card 3 -->
+                <a
+                  href="/product/?id=ls-004"
+                  id="float-card-3"
+                  class="hero-float-card"
+                >
+                  <div class="hero-float-img-wrap">
+                    <img
+                      src="{% static 'images/shoes/nb_990v6_grey.jpg' %}"
+                      alt="New Balance 990v6"
+                      loading="eager"
+                    />
+                  </div>
+                  <div class="hero-float-card-meta">
+                    <div class="hero-float-name">New Balance 990v6</div>
+                    <div class="hero-float-sub-row">
+                      <span class="hero-float-sub-text"
+                        >New Balance · US 9.5</span
+                      >
+                      <span class="hero-float-badge">₹14,999</span>
+                    </div>
+                  </div>
+                </a>
+
+                <!-- Card 4 -->
+                <a
+                  href="/product/?id=ls-005"
+                  id="float-card-4"
+                  class="hero-float-card"
+                >
+                  <div class="hero-float-img-wrap">
+                    <img
+                      src="{% static 'images/shoes/nike_dunk_low.jpg' %}"
+                      alt="Nike Dunk Low Retro"
+                      loading="eager"
+                    />
+                  </div>
+                  <div class="hero-float-card-meta">
+                    <div class="hero-float-name">Nike Dunk Low</div>
+                    <div class="hero-float-sub-row">
+                      <span class="hero-float-sub-text">Nike · US 10</span>
+                      <span class="hero-float-badge">₹12,999</span>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. THREE CORE VALUE PROPOSITIONS STRIP (MATCHING SCREENSHOT BOTTOM STRIP) -->
+      <section class="value-strip-reference">
+        <div class="value-strip-container">
+          <div class="value-strip-items">
+            <div class="value-strip-item">
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"
+                />
+                <circle cx="12" cy="13" r="4" />
+              </svg>
+              <span>Browse our collection</span>
+            </div>
+            <span class="value-strip-sep">|</span>
+            <div class="value-strip-item">
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+              <span>Buy from verified sellers</span>
+            </div>
+            <span class="value-strip-sep">|</span>
+            <div class="value-strip-item">
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path
+                  d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+                />
+              </svg>
+              <span>Start your own shoe shop</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. HERO PRODUCT CAROUSEL / HORIZONTAL DISCOVERY STRIP (EXACT NEW ARRIVALS REFERENCE) -->
+      <section
+        class="product-strip-section"
+        style="
+          background: #fcfcf9;
+          border-bottom: 1px solid #e8e5dc;
+          padding: 2.5rem 0 3.5rem;
+        "
+      >
+        <div
+          class="container"
+          style="max-width: 1200px; margin: 0 auto; padding: 0 20px"
+        >
+          <!-- Header -->
+          <div
+            class="strip-header"
+            style="
+              margin-bottom: 1.75rem;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            "
+          >
+            <div>
+              <h2
+                style="
+                  font-family: serif;
+                  font-size: clamp(28px, 2.5vw, 36px);
+                  font-weight: 400;
+                  color: #1a251b;
+                  margin: 0 0 4px 0;
+                  line-height: 1.15;
+                "
+              >
+                New Arrivals
+              </h2>
+              <p
+                style="
+                  font-family: sans-serif;
+                  font-size: 14px;
+                  color: #6e796c;
+                  margin: 0;
+                "
+              >
+                Discover the latest additions to our sneaker marketplace
+              </p>
+            </div>
+            <div>
+              <a
+                href="{% url 'marketplace' %}"
+                style="
+                  display: inline-flex;
+                  align-items: center;
+                  padding: 8px 18px;
+                  border: 1px solid #1a251b;
+                  border-radius: 6px;
+                  font-family: sans-serif;
+                  font-size: 13px;
+                  font-weight: 600;
+                  color: #1a251b;
+                  text-decoration: none;
+                "
+                >View Marketplace</a
+              >
+            </div>
+          </div>
+
+          <!-- Relative Container for Overlay Buttons -->
+          <div class="strip-wrapper-relative">
+            <!-- Left Arrow Button -->
+            <button
+              class="strip-arrow-btn prev-btn"
+              id="strip-scroll-left-btn"
+              aria-label="Scroll left"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+              >
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+
+            <!-- Products Horizontal Container -->
+            <div class="strip-scroll-wrap" id="hero-strip-container">
+              <!-- Card 1 -->
+              <a href="/product/?id=ls-001" class="shoe-strip-card">
+                <div class="shoe-img-box">
+                  <img
+                    src="https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=600&q=80"
+                    alt="Air Jordan 1 High OG Chicago"
+                  />
+                </div>
+                <div class="shoe-details">
+                  <div class="shoe-main-info">
+                    <h3 class="shoe-title">Air Jordan 1 High OG</h3>
+                    <p class="shoe-subtitle">'Chicago' Lost & Found</p>
+                  </div>
+                  <div class="shoe-footer-info">
+                    <span class="shoe-year">2022</span>
+                    <span class="shoe-price">₹28,999</span>
+                  </div>
+                </div>
+              </a>
+
+              <!-- Card 2 -->
+              <a href="/product/?id=ls-002" class="shoe-strip-card">
+                <div class="shoe-img-box">
+                  <img
+                    src="https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?auto=format&fit=crop&w=600&q=80"
+                    alt="Adidas Samba OG Cloud White"
+                  />
+                </div>
+                <div class="shoe-details">
+                  <div class="shoe-main-info">
+                    <h3 class="shoe-title">Samba OG</h3>
+                    <p class="shoe-subtitle">Adidas Originals • Cloud White</p>
+                  </div>
+                  <div class="shoe-footer-info">
+                    <span class="shoe-year">2023</span>
+                    <span class="shoe-price">₹9,499</span>
+                  </div>
+                </div>
+              </a>
+
+              <!-- Card 3 -->
+              <a href="/product/?id=ls-003" class="shoe-strip-card">
+                <div class="shoe-img-box">
+                  <img
+                    src="https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=600&q=80"
+                    alt="New Balance 990v6 Castlerock"
+                  />
+                </div>
+                <div class="shoe-details">
+                  <div class="shoe-main-info">
+                    <h3 class="shoe-title">990v6 Made in USA</h3>
+                    <p class="shoe-subtitle">New Balance • Castlerock Grey</p>
+                  </div>
+                  <div class="shoe-footer-info">
+                    <span class="shoe-year">2023</span>
+                    <span class="shoe-price">₹21,999</span>
+                  </div>
+                </div>
+              </a>
+
+              <!-- Card 4 -->
+              <a href="/product/?id=ls-004" class="shoe-strip-card">
+                <div class="shoe-img-box">
+                  <img
+                    src="https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=600&q=80"
+                    alt="Nike Dunk Low Retro Panda"
+                  />
+                </div>
+                <div class="shoe-details">
+                  <div class="shoe-main-info">
+                    <h3 class="shoe-title">Dunk Low Retro</h3>
+                    <p class="shoe-subtitle">Nike • White / Black 'Panda'</p>
+                  </div>
+                  <div class="shoe-footer-info">
+                    <span class="shoe-year">2021</span>
+                    <span class="shoe-price">₹10,499</span>
+                  </div>
+                </div>
+              </a>
+
+              <!-- Card 5 -->
+              <a href="/product/?id=ls-005" class="shoe-strip-card">
+                <div class="shoe-img-box">
+                  <img
+                    src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=600&q=80"
+                    alt="Salomon XT-6 Black"
+                  />
+                </div>
+                <div class="shoe-details">
+                  <div class="shoe-main-info">
+                    <h3 class="shoe-title">XT-6 Sportstyle</h3>
+                    <p class="shoe-subtitle">Salomon • Black / Phantom</p>
+                  </div>
+                  <div class="shoe-footer-info">
+                    <span class="shoe-year">2023</span>
+                    <span class="shoe-price">₹18,999</span>
+                  </div>
+                </div>
+              </a>
+
+              <!-- Card 6 -->
+              <a href="/product/?id=ls-006" class="shoe-strip-card">
+                <div class="shoe-img-box">
+                  <img
+                    src="https://images.unsplash.com/photo-1582588678413-dbf45f4823e9?auto=format&fit=crop&w=600&q=80"
+                    alt="Air Jordan 4 Retro Military Black"
+                  />
+                </div>
+                <div class="shoe-details">
+                  <div class="shoe-main-info">
+                    <h3 class="shoe-title">Air Jordan 4 Retro</h3>
+                    <p class="shoe-subtitle">'Military Black'</p>
+                  </div>
+                  <div class="shoe-footer-info">
+                    <span class="shoe-year">2022</span>
+                    <span class="shoe-price">₹31,500</span>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <!-- Right Arrow Button (On Top of Photos) -->
+            <button
+              class="strip-arrow-btn next-btn"
+              id="strip-scroll-right-btn"
+              aria-label="Scroll right"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+              >
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Smooth Scroll JS -->
+      <script>
+        const container = document.getElementById("hero-strip-container");
+
+        document
+          .getElementById("strip-scroll-right-btn")
+          .addEventListener("click", function () {
+            container.scrollBy({ left: 300, behavior: "smooth" });
+          });
+
+        document
+          .getElementById("strip-scroll-left-btn")
+          .addEventListener("click", function () {
+            container.scrollBy({ left: -300, behavior: "smooth" });
+          });
+      </script>
+      <!-- 5. CREATE YOUR COLLECTION WITH AI-POWERED ANALYSIS (EXACT REFERENCE SECTION) -->
+      <section class="section-ai-ref">
+        <div class="container">
+          <div class="ai-ref-header">
+            <div
+              style="
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                background: rgba(38, 54, 42, 0.08);
+                border: 1px solid rgba(38, 54, 42, 0.15);
+                border-radius: 9999px;
+                padding: 4px 12px;
+                font-size: 12px;
+                font-weight: 700;
+                color: #26362a;
+                margin-bottom: 12px;
+              "
+            >
+              <span>✨ AI Powered</span>
+            </div>
+            <h2 class="ai-ref-title">
+              Create your collection with AI-Powered Analysis
+            </h2>
+            <p class="ai-ref-subtitle">
+              Our advanced AI automatically identifies sneaker details from a
+              single photo, helping you catalog, price and organize your
+              collection faster.
+            </p>
+            <div class="ai-ref-checks">
+              <div class="ai-check-item">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#26362a"
+                  stroke-width="2.5"
+                >
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Instant detection of Brand, Silhouette & Colorway</span>
+              </div>
+              <div class="ai-check-item">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#26362a"
+                  stroke-width="2.5"
+                >
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Calculates real-time resale market estimate</span>
+              </div>
+            </div>
+
+            <!-- Toggle Pill -->
+            <div class="ai-toggle-wrap">
+              <span class="ai-toggle-label active" id="ai-label-single">Single photo</span>
+              <div class="ai-toggle-pill" id="ai-demo-toggle" role="switch" aria-checked="false" aria-label="Toggle Single or Multiple Shoes">
+                <div class="ai-toggle-knob"></div>
+              </div>
+              <span class="ai-toggle-label" id="ai-label-multi">Multiple</span>
+            </div>
+          </div>
+
+          <!-- Split Showcase Card -->
+          <div class="ai-showcase-card">
+            <!-- Left: Scanner Viewport + Controls -->
+            <div class="ai-scan-left-col">
+              <div class="ai-scan-viewer" id="ai-scan-viewer" style="--ai-split: 50%;">
+
+                <!-- BEFORE Layer (Left of center line: hazy / blurred raw photo) -->
+                <div class="ai-compare-layer ai-compare-before" id="ai-layer-before">
+                  <img
+                    id="ai-scanner-image-before"
+                    class="ai-scan-img"
+                    src="{% static 'images/shoes/jordan_1_chicago.jpg' %}"
+                    alt="Raw Sneaker Photo Before HD Filter"
+                  />
+                  <div class="ai-multi-grid" id="ai-multi-grid-before" style="display: none;"></div>
+                </div>
+
+                <!-- AFTER Layer (Right of center line: crystal-clear HD + AI overlay) -->
+                <div class="ai-compare-layer ai-compare-after" id="ai-layer-after">
+                  <img
+                    id="ai-scanner-image"
+                    class="ai-scan-img"
+                    src="{% static 'images/shoes/jordan_1_chicago.jpg' %}"
+                    alt="Sneaker Under AI HD Analysis"
+                  />
+                  <div class="ai-multi-grid" id="ai-multi-grid-after" style="display: none;"></div>
+
+                  <div class="ai-scan-overlay" id="ai-scan-overlay">
+                    <div class="ai-radar-beam"></div>
+                    <div class="ai-bounding-box ai-box-swoosh" id="ai-bounding-box">
+                      <span class="ai-box-tag" id="ai-box-tag">Nike Swoosh: 99.8%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Mode Tags -->
+                <span class="ai-split-tag ai-split-tag-before" id="ai-tag-before">Before · Blur</span>
+                <span class="ai-split-tag ai-split-tag-after" id="ai-tag-after">After · HD + AI</span>
+
+                <!-- Interactive Draggable Center Divider Line -->
+                <div class="ai-split-divider" id="ai-split-divider">
+                  <div class="ai-split-knob" id="ai-split-knob" title="Drag left or right to compare Blur vs HD">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="9 18 3 12 9 6"></polyline>
+                      <polyline points="15 6 21 12 15 18"></polyline>
+                    </svg>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Controls Bar cleanly below viewport -->
+              <div class="ai-scan-controls-bar">
+                <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                  <button type="button" class="ai-mode-btn" id="ai-btn-before">Before</button>
+                  <button type="button" class="ai-mode-btn active" id="ai-btn-split">AI Analysis</button>
+                  <button type="button" class="ai-mode-btn" id="ai-btn-after">After (HD)</button>
+                </div>
+                <button type="button" class="ai-switch-pair-btn" id="switch-ai-sample-btn">
+                  Scan Another Pair ↻
+                </button>
+              </div>
+            </div>
+
+            <!-- Right: Structured Spec Sheet Table -->
+            <div class="ai-spec-table-wrap">
+              <table class="ai-spec-table">
+                <thead id="ai-spec-table-head">
+                  <tr>
+                    <th>Field</th>
+                    <th>Value</th>
+                  </tr>
+                </thead>
+                <tbody id="ai-spec-table-body">
+                  <tr>
+                    <td>Brand</td>
+                    <td>Nike</td>
+                  </tr>
+                  <tr>
+                    <td>Model</td>
+                    <td>Air Jordan 1</td>
+                  </tr>
+                  <tr>
+                    <td>Colorway</td>
+                    <td>Chicago</td>
+                  </tr>
+                  <tr>
+                    <td>Release Year</td>
+                    <td>2026</td>
+                  </tr>
+                  <tr>
+                    <td>Category</td>
+                    <td>Basketball</td>
+                  </tr>
+                  <tr>
+                    <td>SKU</td>
+                    <td>DZ5485-612</td>
+                  </tr>
+                  <tr>
+                    <td>Size</td>
+                    <td>US 9</td>
+                  </tr>
+                  <tr>
+                    <td>Condition</td>
+                    <td>Excellent (Deadstock)</td>
+                  </tr>
+                  <tr>
+                    <td>Estimated Value</td>
+                    <td style="color: #2e7d32; font-weight: 800">₹21,500</td>
+                  </tr>
+                  <tr>
+                    <td>Market Price</td>
+                    <td style="color: #2e7d32; font-weight: 800">₹20,999</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. POWERFUL FEATURES SECTION (EXACT 3x3 GRID MATCH) -->
+      <section class="section-features-ref">
+        <div class="container">
+          <div class="features-ref-header">
+            <h2 class="features-ref-title">Powerful Features</h2>
+            <p class="features-ref-subtitle">
+              From AI photo recognition and smart organization to planned drops,
+              online payments, and B2B wholesale — everything you need to manage
+              and sell your sneaker collection professionally.
+            </p>
+          </div>
+
+          <div class="features-ref-grid">
+            <!-- Card 1 -->
+            <div class="feature-ref-card">
+              <div class="feature-ref-icon">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"
+                  />
+                  <circle cx="12" cy="13" r="4" />
+                </svg>
+              </div>
+              <h3 class="feature-ref-title">AI-Powered Shoe Analysis</h3>
+              <p class="feature-ref-desc">
+                Identify brand, model, SKU, colorway and estimated market value
+                from a photo.
+              </p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="feature-ref-card">
+              <div class="feature-ref-icon">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                  <polyline points="9 22 9 12 15 12 15 22" />
+                </svg>
+              </div>
+              <h3 class="feature-ref-title">Public Shoe Shops</h3>
+              <p class="feature-ref-desc">
+                Create your own public sneaker shop and showcase your
+                collection.
+              </p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="feature-ref-card">
+              <div class="feature-ref-icon">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                  <polyline points="2 17 12 22 22 17" />
+                  <polyline points="2 12 12 17 22 12" />
+                </svg>
+              </div>
+              <h3 class="feature-ref-title">Smart Organization</h3>
+              <p class="feature-ref-desc">
+                Organize shoes by brand, model, category, size and condition.
+              </p>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="feature-ref-card">
+              <div class="feature-ref-icon">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                  <circle cx="8.5" cy="8.5" r="1.5" />
+                  <polyline points="21 15 16 10 5 21" />
+                </svg>
+              </div>
+              <h3 class="feature-ref-title">Image Optimization</h3>
+              <p class="feature-ref-desc">
+                Automatically improve and prepare sneaker images for marketplace
+                listings.
+              </p>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="feature-ref-card">
+              <div class="feature-ref-icon">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="9" cy="21" r="1" />
+                  <circle cx="20" cy="21" r="1" />
+                  <path
+                    d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"
+                  />
+                </svg>
+              </div>
+              <h3 class="feature-ref-title">Inquiries & Sales</h3>
+              <p class="feature-ref-desc">
+                Manage buyer inquiries, orders and sales from one place.
+              </p>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="feature-ref-card">
+              <div class="feature-ref-icon">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
+              <h3 class="feature-ref-title">Secure & Private</h3>
+              <p class="feature-ref-desc">
+                Protect seller information and provide secure marketplace
+                transactions.
+              </p>
+            </div>
+
+            <!-- Card 7 -->
+            <div class="feature-ref-card">
+              <div class="feature-ref-icon">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+              </div>
+              <h3 class="feature-ref-title">Planned Drops & Releases</h3>
+              <p class="feature-ref-desc">
+                Schedule upcoming sneaker releases and notify interested buyers.
+              </p>
+            </div>
+
+            <!-- Card 8 -->
+            <div class="feature-ref-card">
+              <div class="feature-ref-icon">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                  <polyline points="17 6 23 6 23 12" />
+                </svg>
+              </div>
+              <h3 class="feature-ref-title">Online Payments</h3>
+              <p class="feature-ref-desc">
+                Allow buyers to securely purchase sneakers online.
+              </p>
+            </div>
+
+            <!-- Card 9 -->
+            <div class="feature-ref-card">
+              <div class="feature-ref-icon">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
+                  />
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                  <line x1="12" y1="22.08" x2="12" y2="12" />
+                </svg>
+              </div>
+              <h3 class="feature-ref-title">Wholesale (B2B)</h3>
+              <p class="feature-ref-desc">
+                Support bulk sneaker sellers, retailers and professional
+                resellers.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. FEATURED SHOPS SECTION (EXACT 3x3 GRID WITH LOGO BANNERS & 3 THUMBNAILS) -->
+      <section class="section-shops-ref">
+        <div class="container">
+          <div class="shops-ref-header">
+            <h2 class="shops-ref-title">Featured Shops</h2>
+            <p class="shops-ref-subtitle">
+              Discover curated sneaker collections from our community of sellers
+              and collectors.
+            </p>
+          </div>
+
+          <!-- Vertical Shop Cards Grid -->
+          <div class="shops-vgrid">
+            {% for db_shop in featured_shops %}
+            <article class="shop-vcard">
+              <div class="shop-vheader">
+                <div class="shop-vtitle-wrap">
+                  <h3 class="shop-vname">
+                    <a href="{% url 'shop_detail' %}?shop={{ db_shop.slug }}">{{ db_shop.name }}</a>
+                  </h3>
+                  <span class="shop-vmeta">{{ db_shop.location }} • {{ db_shop.shoe_count }}+ shoes • ★ {{ db_shop.rating }}</span>
+                </div>
+                <a href="{% url 'shop_detail' %}?shop={{ db_shop.slug }}" class="shop-vlink">Visit Shop &rarr;</a>
+              </div>
+              <p class="shop-vbio">{{ db_shop.bio }}</p>
+              <div class="shop-vitems">
+                {% for item in db_shop.items %}
+                <a href="/en/product/?id={{ item.id }}" class="shop-vitem">
+                  <div class="shop-vthumb">
+                    <img src="{{ item.img }}" alt="{{ item.name }}" loading="lazy" />
+                  </div>
+                  <div class="shop-vinfo">
+                    <span class="shop-vitem-name">{{ item.name }}</span>
+                    <span class="shop-vitem-price">{{ item.price }}</span>
+                  </div>
+                </a>
+                {% endfor %}
+              </div>
+            </article>
+            {% endfor %}
+
+            <!-- Card 1: PARIS SOLE ARCHIVE (Paris) -->
+            <article class="shop-vcard">
+              <div class="shop-vheader">
+                <div class="shop-vtitle-wrap">
+                  <h3 class="shop-vname">
+                    <a href="s/shop-rouge-bleu/"
+                      >PARIS SOLE ARCHIVE</a
+                    >
+                  </h3>
+                  <span class="shop-vmeta"
+                    >Paris, France • 140+ shoes • ★ 4.97</span
+                  >
+                </div>
+                <a
+                  href="s/shop-rouge-bleu/"
+                  class="shop-vlink"
+                  >Visit Shop &rarr;</a
+                >
+              </div>
+              <p class="shop-vbio">
+                French archive runners, heritage track footwear, and rare
+                European retro drops with authenticated certificates.
+              </p>
+
+              <!-- Products Grid (First Code Images) -->
+              <div class="shop-vitems">
+                <a href="/product/?id=ls-001" class="shop-vitem">
+                  <div class="shop-vthumb">
+                    <img
+                      src="{% static 'images/shoes/jordan_1_chicago.jpg' %}"
+                      alt="Air Jordan 1 High OG Chicago"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="shop-vinfo">
+                    <span class="shop-vitem-name"
+                      >Air Jordan 1 High OG 'Chicago'</span
+                    >
+                    <span class="shop-vitem-price">₹28,999</span>
+                  </div>
+                </a>
+                <a href="/product/?id=ls-007" class="shop-vitem">
+                  <div class="shop-vthumb">
+                    <img
+                      src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=600&q=80"
+                      alt="Nike Air Max 1 '86 OG Big Bubble"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="shop-vinfo">
+                    <span class="shop-vitem-name"
+                      >Nike Air Max 1 '86 OG Big Bubble</span
+                    >
+                    <span class="shop-vitem-price">₹14,999</span>
+                  </div>
+                </a>
+                <a href="/product/?id=ls-008" class="shop-vitem">
+                  <div class="shop-vthumb">
+                    <img
+                      src="{% static 'images/shoes/salomon_xt6.jpg' %}"
+                      alt="Salomon XT-6 Black / Phantom"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="shop-vinfo">
+                    <span class="shop-vitem-name"
+                      >Salomon XT-6 Black / Phantom</span
+                    >
+                    <span class="shop-vitem-price">₹18,999</span>
+                  </div>
+                </a>
+              </div>
+            </article>
+
+            <!-- Card 2: SOLE & KICKS AMSTERDAM (Amsterdam) -->
+            <article class="shop-vcard">
+              <div class="shop-vheader">
+                <div class="shop-vtitle-wrap">
+                  <h3 class="shop-vname">
+                    <a href="s/shop-kicks-pieter/"
+                      >SOLE & KICKS AMSTERDAM</a
+                    >
+                  </h3>
+                  <span class="shop-vmeta"
+                    >Amsterdam, Netherlands • 98+ shoes • ★ 4.92</span
+                  >
+                </div>
+                <a
+                  href="s/shop-kicks-pieter/"
+                  class="shop-vlink"
+                  >Visit Shop &rarr;</a
+                >
+              </div>
+              <p class="shop-vbio">
+                Curated Dutch footwear boutique specializing in deadstock Jordan
+                retros, limited Dunks, and terrace culture staples.
+              </p>
+
+              <!-- Products Grid (First Code Images) -->
+              <div class="shop-vitems">
+                <a href="/product/?id=ls-002" class="shop-vitem">
+                  <div class="shop-vthumb">
+                    <img
+                      src="{% static 'images/shoes/adidas_samba_og.jpg' %}"
+                      alt="Adidas Samba OG Cloud White"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="shop-vinfo">
+                    <span class="shop-vitem-name"
+                      >Adidas Samba OG Cloud White</span
+                    >
+                    <span class="shop-vitem-price">₹9,499</span>
+                  </div>
+                </a>
+                <a href="/product/?id=ls-009" class="shop-vitem">
+                  <div class="shop-vthumb">
+                    <img
+                      src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=600&q=80"
+                      alt="Adidas Gazelle Indoor Blue"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="shop-vinfo">
+                    <span class="shop-vitem-name"
+                      >Adidas Gazelle Indoor Blue</span
+                    >
+                    <span class="shop-vitem-price">₹11,999</span>
+                  </div>
+                </a>
+                <a href="/product/?id=ls-004" class="shop-vitem">
+                  <div class="shop-vthumb">
+                    <img
+                      src="{% static 'images/shoes/nike_dunk_low.jpg' %}"
+                      alt="Nike Dunk Low Retro Panda"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="shop-vinfo">
+                    <span class="shop-vitem-name"
+                      >Nike Dunk Low Retro Panda</span
+                    >
+                    <span class="shop-vitem-price">₹10,499</span>
+                  </div>
+                </a>
+              </div>
+            </article>
+
+            <!-- Card 3: ARCELLI (Milan) -->
+            <article class="shop-vcard">
+              <div class="shop-vheader">
+                <div class="shop-vtitle-wrap">
+                  <h3 class="shop-vname">
+                    <a href="s/shop-arcelli/">ARCELLI</a>
+                  </h3>
+                  <span class="shop-vmeta"
+                    >Milan, Italy • 110+ shoes • ★ 4.96</span
+                  >
+                </div>
+                <a href="s/shop-arcelli/" class="shop-vlink"
+                  >Visit Shop &rarr;</a
+                >
+              </div>
+              <p class="shop-vbio">
+                Handcrafted luxury sneakers, Italian leather silhouettes, and
+                premier streetwear collaborations direct from Lombardy.
+              </p>
+
+              <!-- Products Grid (First Code Images) -->
+              <div class="shop-vitems">
+                <a href="/product/?id=ls-003" class="shop-vitem">
+                  <div class="shop-vthumb">
+                    <img
+                      src="{% static 'images/shoes/nb_990v6_grey.jpg' %}"
+                      alt="New Balance 990v6 Castlerock Grey"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="shop-vinfo">
+                    <span class="shop-vitem-name">New Balance 990v6</span>
+                    <span class="shop-vitem-price">₹21,999</span>
+                  </div>
+                </a>
+                <a href="/product/?id=ls-010" class="shop-vitem">
+                  <div class="shop-vthumb">
+                    <img
+                      src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=80"
+                      alt="New Balance 2002R Protection Pack"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="shop-vinfo">
+                    <span class="shop-vitem-name">New Balance 2002R</span>
+                    <span class="shop-vitem-price">₹16,499</span>
+                  </div>
+                </a>
+                <a href="/product/?id=ls-011" class="shop-vitem">
+                  <div class="shop-vthumb">
+                    <img
+                      src="https://images.unsplash.com/photo-1607522370275-f14206abe5d3?auto=format&fit=crop&w=600&q=80"
+                      alt="New Balance 550 White Grey"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="shop-vinfo">
+                    <span class="shop-vitem-name">New Balance 550</span>
+                    <span class="shop-vitem-price">₹11,999</span>
+                  </div>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- All Shops Button -->
+          <div class="all-shops-btn-wrap">
+            <a href="{% url 'shops' %}" class="all-shops-btn">
+              <span>All Shops</span>
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. READY TO START YOUR COLLECTION? (HERITAGE FOREST CTA BANNER) -->
+      <section class="section-cta-ref">
+        <div class="container">
+          <h2 class="cta-ref-title">Ready to Start Your Collection?</h2>
+          <p class="cta-ref-subtitle">
+            Join ListedShoes today and transform how you discover, manage and
+            sell sneakers.
+          </p>
+          <div
+            style="
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              gap: 1rem;
+              flex-wrap: wrap;
+              margin-top: 1.5rem;
+            "
+          >
+            {% if request.session.user_id or request.user.is_authenticated %}
+              {% if request.session.role == 'seller' %}
+                <a href="{% url 'seller_dashboard' %}" class="btn-hero-cream">Seller Dashboard</a>
+              {% elif request.session.role == 'admin' %}
+                <a href="{% url 'custom_admin' %}" class="btn-hero-cream">Admin Console</a>
+              {% else %}
+                <a href="{% url 'dashboard' %}" class="btn-hero-cream">My Account</a>
+              {% endif %}
+            {% else %}
+              <a href="{% url 'register' %}" class="btn-hero-cream">Sign Up Free</a>
+            {% endif %}
+            <a
+              href="{% url 'marketplace' %}"
+              class="btn-hero-outline"
+              style="border-color: rgba(255, 255, 255, 0.4)"
+              >Explore Marketplace</a
+            >
+          </div>
+        </div>
+      </section>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    <script id="home-server-shoes-data" type="application/json">{{ server_shoes_json|default:'[]'|safe }}</script>
+    <script>
+      try {
+        window.serverShoes = JSON.parse(document.getElementById('home-server-shoes-data').textContent || '[]');
+      } catch (e) {
+        window.serverShoes = [];
+      }
+      document.addEventListener('DOMContentLoaded', function () {
+        // 1. Populate Hero Strip (6 items with clean vertical cards, prioritizing live DB shoes)
+        const stripContainer = document.getElementById('hero-strip-container');
+        const allProducts = (window.Store && typeof window.Store.getProducts === 'function')
+          ? window.Store.getProducts()
+          : (Array.isArray(window.serverShoes) ? window.serverShoes : []);
+
+        if (stripContainer) {
+          const stripItems = allProducts.slice(0, 6);
+          stripContainer.innerHTML = stripItems.map(item => `
+            <a href="/{{ request.LANGUAGE_CODE|default:'en' }}/product/?id=${item.id}" class="strip-item-card" style="text-decoration:none; color:inherit; background:#ffffff; border:1px solid #ece8de; border-radius:10px; padding:12px; display:flex; flex-direction:column; transition:transform 0.2s ease, box-shadow 0.2s ease;">
+              <div class="strip-thumb" style="width:100%; aspect-ratio:1/1; background:#ffffff; display:flex; align-items:center; justify-content:center; margin-bottom:10px; overflow:hidden;">
+                <img src="${item.images[0]}" alt="${item.name}" style="width:100%; height:100%; object-fit:contain; object-position:center; transition:transform 0.3s ease;" />
+              </div>
+              <div style="font-family: var(--font-sans); font-size: 13px; font-weight: 700; color: #1a251b; line-height: 1.3; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${item.name}</div>
+              <div style="font-family: var(--font-sans); font-size: 11.5px; color: #889286; margin-bottom: 8px;">${item.brand}</div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top: auto; padding-top: 6px; border-top: 1px solid #f2eee6; font-family: var(--font-sans);">
+                <span style="font-size: 11px; color: #6e796c; font-weight: 500;">${item.releaseYear || 2023}</span>
+                <span style="font-size: 13px; font-weight: 800; color: #1a251b;">${window.formatINR(item.sellingPrice)}</span>
+              </div>
+            </a>
+          `).join('');
+
+          // Horizontal scroll button
+          const scrollBtn = document.getElementById('strip-scroll-right-btn');
+          if (scrollBtn) {
+            scrollBtn.addEventListener('click', () => {
+              stripContainer.scrollBy({ left: 300, behavior: 'smooth' });
+            });
+          }
+        }
+
+        // 2. Interactive AI Analysis Simulation (Single = 1 Shoe, Multiple = 2-3 Shoes + Blur/HD Split Line)
+        const aiSamples = [
+          {
+            img: "{% static 'images/shoes/jordan_1_chicago.jpg' %}",
+            tag: 'Nike Swoosh: 99.8%',
+            brand: 'Nike',
+            model: 'Air Jordan 1 Retro High OG',
+            colorway: 'Chicago (Lost & Found)',
+            sku: 'DZ5485-612',
+            year: '2022',
+            size: 'US 9',
+            condition: '10/10 Brand New (Deadstock)',
+            retail: '₹16,995',
+            resale: '₹34,500',
+            auth: '99.4% Verified Genuine'
+          },
+          {
+            img: "{% static 'images/shoes/adidas_samba_og.jpg' %}",
+            tag: 'Adidas 3-Stripes: 99.7%',
+            brand: 'Adidas',
+            model: 'Samba OG Core White',
+            colorway: 'Cloud White / Gum Sole',
+            sku: 'B75806',
+            year: '2024',
+            size: 'UK 8',
+            condition: '10/10 Brand New',
+            retail: '₹10,999',
+            resale: '₹12,499',
+            auth: '99.8% Verified Genuine'
+          },
+          {
+            img: "{% static 'images/shoes/nb_990v6_grey.jpg' %}",
+            tag: "NB 'N' Logo: 99.5%",
+            brand: 'New Balance',
+            model: '990v6 Made in USA',
+            colorway: 'Castlerock Titanium Grey',
+            sku: 'M990GL6',
+            year: '2024',
+            size: 'US 9.5',
+            condition: '10/10 Brand New',
+            retail: '₹22,499',
+            resale: '₹24,999',
+            auth: '99.1% Verified Genuine'
+          },
+          {
+            img: "{% static 'images/shoes/nike_dunk_low.jpg' %}",
+            tag: 'Nike Dunk Stitch: 99.6%',
+            brand: 'Nike',
+            model: 'Nike Dunk Low Retro',
+            colorway: 'Midnight Olive & Sail',
+            sku: 'DD1391-106',
+            year: '2025',
+            size: 'US 10',
+            condition: '10/10 Brand New (Deadstock)',
+            retail: '₹9,695',
+            resale: '₹12,999',
+            auth: '99.5% Verified Genuine'
+          },
+          {
+            img: "{% static 'images/shoes/salomon_xt6.jpg' %}",
+            tag: 'Salomon Agile Chassis: 99.7%',
+            brand: 'Salomon',
+            model: 'XT-6 GORE-TEX',
+            colorway: 'Stealth Black / Moss Silver',
+            sku: 'L47450600',
+            year: '2025',
+            size: 'UK 8.5',
+            condition: '10/10 Brand New',
+            retail: '₹18,999',
+            resale: '₹21,499',
+            auth: '99.7% Verified Genuine'
+          }
+        ];
+
+        const aiMultiBatches = [
+          [
+            aiSamples[0],
+            aiSamples[1],
+            aiSamples[2]
+          ],
+          [
+            aiSamples[3],
+            aiSamples[4]
+          ]
+        ];
+
+        let currentAiIndex = 0;
+        let currentBatchIndex = 0;
+        let isMultiMode = false;
+        let splitPercent = 50;
+
+        const viewerEl = document.getElementById('ai-scan-viewer');
+        const aiImgAfter = document.getElementById('ai-scanner-image');
+        const aiImgBefore = document.getElementById('ai-scanner-image-before');
+        const multiBeforeEl = document.getElementById('ai-multi-grid-before');
+        const multiAfterEl = document.getElementById('ai-multi-grid-after');
+        const overlayEl = document.getElementById('ai-scan-overlay');
+        const boxEl = document.getElementById('ai-bounding-box');
+        const boxTagEl = document.getElementById('ai-box-tag');
+        const tagBeforeEl = document.getElementById('ai-tag-before');
+        const tagAfterEl = document.getElementById('ai-tag-after');
+
+        const btnBefore = document.getElementById('ai-btn-before');
+        const btnSplit = document.getElementById('ai-btn-split');
+        const btnAfter = document.getElementById('ai-btn-after');
+        const switchBtn = document.getElementById('switch-ai-sample-btn');
+        const tableHead = document.getElementById('ai-spec-table-head');
+        const tableBody = document.getElementById('ai-spec-table-body');
+        const demoToggle = document.getElementById('ai-demo-toggle');
+        const singleLabel = document.getElementById('ai-label-single');
+        const multiLabel = document.getElementById('ai-label-multi');
+
+        function buildMultiGridHtml(batch) {
+          return batch.map((s, idx) => `
+            <div class="ai-multi-item">
+              <img src="${s.img}" alt="${s.model}" />
+              <div class="ai-multi-item-tag">
+                <span class="ai-multi-item-name">#${idx + 1} ${s.model}</span>
+                <span class="ai-multi-item-price">${s.resale}</span>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        function updateSplitPosition(pct) {
+          splitPercent = Math.max(0, Math.min(100, pct));
+          if (viewerEl) {
+            viewerEl.style.setProperty('--ai-split', splitPercent + '%');
+          }
+          if (tagBeforeEl) tagBeforeEl.style.opacity = splitPercent < 14 ? '0' : '1';
+          if (tagAfterEl) tagAfterEl.style.opacity = splitPercent > 86 ? '0' : '1';
+
+          [btnBefore, btnSplit, btnAfter].forEach(b => b && b.classList.remove('active'));
+          if (splitPercent >= 90 && btnBefore) {
+            btnBefore.classList.add('active');
+          } else if (splitPercent <= 10 && btnAfter) {
+            btnAfter.classList.add('active');
+          } else if (btnSplit) {
+            btnSplit.classList.add('active');
+          }
+        }
+
+        function renderAiScannerView() {
+          if (!isMultiMode) {
+            const sample = aiSamples[currentAiIndex];
+            if (aiImgBefore) { aiImgBefore.src = sample.img; aiImgBefore.style.display = 'block'; }
+            if (aiImgAfter) { aiImgAfter.src = sample.img; aiImgAfter.style.display = 'block'; }
+            if (multiBeforeEl) multiBeforeEl.style.display = 'none';
+            if (multiAfterEl) multiAfterEl.style.display = 'none';
+            if (boxEl) boxEl.style.display = 'block';
+            if (boxTagEl) boxTagEl.textContent = sample.tag || `${sample.brand}: 99.6%`;
+            if (switchBtn) switchBtn.textContent = 'Scan Another Pair ↻';
+
+            if (tableHead) {
+              tableHead.innerHTML = '<tr><th>Field</th><th>Value</th></tr>';
+            }
+            if (tableBody) {
+              tableBody.innerHTML = `
+                <tr><td>Detected Mode</td><td>Single Shoe (1 Pair)</td></tr>
+                <tr><td>Brand</td><td>${sample.brand}</td></tr>
+                <tr><td>Model</td><td>${sample.model}</td></tr>
+                <tr><td>Colorway</td><td>${sample.colorway}</td></tr>
+                <tr><td>SKU Code</td><td>${sample.sku}</td></tr>
+                <tr><td>Release Year</td><td>${sample.year}</td></tr>
+                <tr><td>Condition Score</td><td>${sample.condition}</td></tr>
+                <tr><td>Original Retail</td><td>${sample.retail}</td></tr>
+                <tr><td>Estimated Market</td><td style="color:#2e7d32; font-weight:800;">${sample.resale}</td></tr>
+                <tr><td>Authenticity Score</td><td><span style="color:#2e7d32; font-weight:800;">${sample.auth}</span></td></tr>
+              `;
+            }
+          } else {
+            const batch = aiMultiBatches[currentBatchIndex];
+            const html = buildMultiGridHtml(batch);
+            const isTwo = batch.length === 2;
+            if (aiImgBefore) aiImgBefore.style.display = 'none';
+            if (aiImgAfter) aiImgAfter.style.display = 'none';
+            if (multiBeforeEl) {
+              multiBeforeEl.innerHTML = html;
+              multiBeforeEl.classList.toggle('is-two', isTwo);
+              multiBeforeEl.style.display = 'grid';
+            }
+            if (multiAfterEl) {
+              multiAfterEl.innerHTML = html;
+              multiAfterEl.classList.toggle('is-two', isTwo);
+              multiAfterEl.style.display = 'grid';
+            }
+            if (boxEl) boxEl.style.display = 'none';
+            if (switchBtn) switchBtn.textContent = 'Scan Next Batch ↻';
+
+            if (tableHead) {
+              tableHead.innerHTML = `<tr><th>Detected (${batch.length} Pairs)</th><th>Estimate</th></tr>`;
+            }
+            if (tableBody) {
+              const rows = batch.map((item, idx) => `
+                <tr>
+                  <td>
+                    <div style="font-weight:700; color:#1c241e;">#${idx + 1} ${item.model}</div>
+                    <div style="font-size:11px; color:#6d746e;">${item.brand} · ${item.size || 'US 9'} · ${item.auth}</div>
+                  </td>
+                  <td style="color:#2e7d32; font-weight:800;">${item.resale}</td>
+                </tr>
+              `).join('');
+              const totalVal = batch.reduce((sum, item) => sum + (parseInt(String(item.resale).replace(/[^0-9]/g, ''), 10) || 0), 0);
+              tableBody.innerHTML = rows + `
+                <tr><td>Scan Mode</td><td>Multiple (${batch.length} Pairs)</td></tr>
+                <tr><td>Total Batch Estimate</td><td style="color:#1b241d; font-weight:800;">₹${totalVal.toLocaleString('en-IN')}</td></tr>
+              `;
+            }
+          }
+        }
+
+        function setAiMultiMode(multi, showToastFlag = true) {
+          isMultiMode = Boolean(multi);
+          if (demoToggle) {
+            demoToggle.classList.toggle('active', isMultiMode);
+            demoToggle.setAttribute('aria-checked', isMultiMode ? 'true' : 'false');
+          }
+          if (singleLabel) singleLabel.classList.toggle('active', !isMultiMode);
+          if (multiLabel) multiLabel.classList.toggle('active', isMultiMode);
+          renderAiScannerView();
+          if (showToastFlag && typeof window.showToast === 'function') {
+            const count = isMultiMode ? aiMultiBatches[currentBatchIndex].length : 1;
+            window.showToast(isMultiMode ? `Multiple mode: showing ${count} shoes together` : 'Single photo mode: showing 1 shoe');
+          }
+        }
+
+        // Draggable Before / After Center Split Filter (Mouse + Touch)
+        if (viewerEl) {
+          let isDraggingSplit = false;
+          const setSplitFromClientX = (clientX) => {
+            const rect = viewerEl.getBoundingClientRect();
+            if (!rect.width) return;
+            const pct = ((clientX - rect.left) / rect.width) * 100;
+            updateSplitPosition(pct);
+          };
+
+          viewerEl.addEventListener('pointerdown', (e) => {
+            isDraggingSplit = true;
+            if (viewerEl.setPointerCapture) {
+              try { viewerEl.setPointerCapture(e.pointerId); } catch (err) {}
+            }
+            setSplitFromClientX(e.clientX);
+          });
+          viewerEl.addEventListener('pointermove', (e) => {
+            if (!isDraggingSplit) return;
+            setSplitFromClientX(e.clientX);
+          });
+          const stopDrag = (e) => {
+            isDraggingSplit = false;
+            if (viewerEl.releasePointerCapture) {
+              try { viewerEl.releasePointerCapture(e.pointerId); } catch (err) {}
+            }
+          };
+          viewerEl.addEventListener('pointerup', stopDrag);
+          viewerEl.addEventListener('pointercancel', stopDrag);
+        }
+
+        if (btnBefore) {
+          btnBefore.addEventListener('click', () => {
+            if (overlayEl) overlayEl.style.opacity = '0.25';
+            updateSplitPosition(100);
+          });
+        }
+        if (btnSplit) {
+          btnSplit.addEventListener('click', () => {
+            if (overlayEl) overlayEl.style.opacity = '1';
+            updateSplitPosition(50);
+          });
+        }
+        if (btnAfter) {
+          btnAfter.addEventListener('click', () => {
+            if (overlayEl) overlayEl.style.opacity = '1';
+            updateSplitPosition(0);
+          });
+        }
+
+        if (switchBtn) {
+          switchBtn.addEventListener('click', () => {
+            if (isMultiMode) {
+              currentBatchIndex = (currentBatchIndex + 1) % aiMultiBatches.length;
+              renderAiScannerView();
+              const cnt = aiMultiBatches[currentBatchIndex].length;
+              window.showToast(`AI Scanner analyzed ${cnt}-pair batch!`);
+            } else {
+              currentAiIndex = (currentAiIndex + 1) % aiSamples.length;
+              renderAiScannerView();
+              window.showToast(`AI Scanner analyzed ${aiSamples[currentAiIndex].model}!`);
+            }
+          });
+        }
+
+        if (demoToggle) {
+          demoToggle.addEventListener('click', () => setAiMultiMode(!isMultiMode, true));
+        }
+        if (singleLabel) {
+          singleLabel.addEventListener('click', () => setAiMultiMode(false, true));
+        }
+        if (multiLabel) {
+          multiLabel.addEventListener('click', () => setAiMultiMode(true, true));
+        }
+
+        // Initial Render
+        renderAiScannerView();
+        updateSplitPosition(50);
+
+        // 3. Populate 9 Featured Shops Matching Screenshot 3x3 Layout
+        const shopsContainer = document.getElementById('featured-shops-reference-grid');
+        if (shopsContainer) {
+          const referenceShops = [
+            {
+              name: 'Sneaker Vault',
+              location: 'Tokyo · 48 shoes',
+              logoHtml: '<div style="display:flex; align-items:center; gap:8px;"><span style="font-family:\'Instrument Serif\', Georgia, serif; font-size:1.5rem; font-weight:700; color:#8d2b2b;">SV</span><span class="shop-ref-name" style="font-size:1.1rem; font-weight:800; color:#233527;">SNEAKER VAULT</span></div>',
+              bio: 'Rare & collectible sneakers, Tier-0 Jordan 1s, SB Dunk Grails, and verified collector pairs.',
+              slug: 'shop-sneaker-vault',
+              thumbs: [
+                'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=400&q=80',
+                'https://images.unsplash.com/photo-1582588678413-dbf45f4823e9?auto=format&fit=crop&w=400&q=80',
+                'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=400&q=80'
+              ]
+            },
+            {
+              name: 'Kicks Culture',
+              location: 'New York · 64 shoes',
+              logoHtml: '<span class="shop-ref-name" style="font-size:1.2rem; font-weight:900; letter-spacing:-0.02em; color:#1a251b;">KICKS CULTURE</span>',
+              bio: 'Premium streetwear sneakers, limited edition Dunks, and authentic retro collaborations.',
+              slug: 'shop-kicks-pieter',
+              thumbs: [
+                'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=400&q=80',
+                'https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=400&q=80',
+                'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=400&q=80'
+              ]
+            },
+            {
+              name: 'Sole Society',
+              location: 'Berlin · 32 shoes',
+              logoHtml: '<span class="shop-ref-name" style="font-size:1.15rem; font-weight:800; color:#1a251b; letter-spacing:0.08em;">SOLE SOCIETY</span>',
+              bio: 'Authentic everyday sneakers, Japanese archive models, and classic terrace daily drivers.',
+              slug: 'shop-sole-society',
+              thumbs: [
+                'https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=400&q=80',
+                'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=400&q=80',
+                'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=80'
+              ]
+            },
+            {
+              name: 'Urban Kicks',
+              location: 'Paris · 52 shoes',
+              logoHtml: '<span class="shop-ref-name" style="font-size:1.15rem; font-weight:700; color:#1a251b; letter-spacing:-0.02em;">URBAN KICKS</span>',
+              bio: 'Limited edition releases, terrace staples, Sambas, Gazelles, and contemporary silhouettes.',
+              slug: 'shop-urban-kicks',
+              thumbs: [
+                'https://images.unsplash.com/photo-1582588678413-dbf45f4823e9?auto=format&fit=crop&w=400&q=80',
+                'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=400&q=80',
+                'https://images.unsplash.com/photo-1607522370275-f14206abe5d3?auto=format&fit=crop&w=400&q=80'
+              ]
+            },
+            {
+              name: 'The Sneaker Room',
+              location: 'Milan · 41 shoes',
+              logoHtml: '<div style="display:inline-block; border:1.5px solid #8d6e4f; padding:3px 18px; border-radius:18px;"><span class="shop-ref-name" style="font-family:\'Instrument Serif\', serif; font-size:1.25rem; letter-spacing:0.08em; color:#5c4731; font-weight:400;">THE SNEAKER ROOM</span></div>',
+              bio: 'Collector\'s selection of deadstock grails, verified batch numbers and provenance logs.',
+              slug: 'shop-the-sneaker-room',
+              thumbs: [
+                'https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=400&q=80',
+                'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=400&q=80',
+                'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=80'
+              ]
+            },
+            {
+              name: 'Sole Hunters',
+              location: 'Amsterdam · 29 shoes',
+              logoHtml: '<span class="shop-ref-name" style="font-size:1.1rem; font-weight:800; letter-spacing:0.12em; color:#2c3b2f;">SOLE HUNTERS</span>',
+              bio: 'Rare and exclusive pairs, Salomon XT-6, gorpcore models, and weather-proof Gore-Tex grails.',
+              slug: 'shop-the-shoe-collector',
+              thumbs: [
+                'https://images.unsplash.com/photo-1600269452121-4f2416e55c28?auto=format&fit=crop&w=400&q=80',
+                'https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=400&q=80',
+                'https://images.unsplash.com/photo-1582588678413-dbf45f4823e9?auto=format&fit=crop&w=400&q=80'
+              ]
+            },
+            {
+              name: 'Rouge & Bleu Footwear',
+              location: 'Lyon · 38 shoes',
+              logoHtml: '<span style="font-size:9.5px; letter-spacing:0.18em; color:#b71c1c; font-weight:800; display:block; line-height:1; margin-bottom:2px;">PARIS ARCHIVE</span><span class="shop-ref-name accent-red" style="font-size:1.3rem; font-weight:900; letter-spacing:-0.02em;">ROUGE & BLEU</span>',
+              bio: 'French archive runners, heritage track footwear, and rare European retro drops with certificates.',
+              slug: 'shop-rouge-bleu',
+              thumbs: [
+                'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=80',
+                'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=400&q=80',
+                'https://images.unsplash.com/photo-1582588678413-dbf45f4823e9?auto=format&fit=crop&w=400&q=80'
+              ]
+            },
+            {
+              name: 'Wijn & Kicks Pieter',
+              location: 'Rotterdam · 45 shoes',
+              logoHtml: '<div style="display:inline-block; border:1.5px solid #233527; padding:2px 10px; border-radius:4px;"><span class="shop-ref-name" style="font-size:1.05rem; letter-spacing:0.08em; font-weight:800;">KICKS · PIETER</span></div>',
+              bio: 'Curated Dutch boutique specializing in deadstock Jordan retros, limited Dunks and collector releases.',
+              slug: 'shop-street-sole',
+              thumbs: [
+                'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=80',
+                'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=400&q=80',
+                'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=400&q=80'
+              ]
+            },
+            {
+              name: 'Arcelli Leather',
+              location: 'Florence · 22 shoes',
+              logoHtml: '<span class="shop-ref-name accent-gold" style="font-family:\'Instrument Serif\', Georgia, serif; font-size:1.6rem; letter-spacing:0.06em; font-weight:400; text-transform:uppercase;">ARCELLI</span>',
+              bio: 'Handcrafted luxury sneakers, Italian leather silhouettes, and premier streetwear collaborations.',
+              slug: 'shop-arcelli',
+              thumbs: [
+                'https://images.unsplash.com/photo-1607522370275-f14206abe5d3?auto=format&fit=crop&w=400&q=80',
+                'https://images.unsplash.com/photo-1512374382149-233c42b6a83b?auto=format&fit=crop&w=400&q=80',
+                'https://images.unsplash.com/photo-1600269452121-4f2416e55c28?auto=format&fit=crop&w=400&q=80'
+              ]
+            }
+          ];
+
+          shopsContainer.innerHTML = referenceShops.map(s => `
+            <div class="shop-ref-card">
+              <div class="shop-ref-banner-logo" style="min-height: 48px; display: flex; align-items: center;">
+                ${s.logoHtml}
+              </div>
+              <p class="shop-ref-bio">${s.bio}</p>
+              <div class="shop-ref-recent-label">Recent Additions</div>
+              <div class="shop-ref-thumbs-row">
+                ${s.thumbs.map(t => `
+                  <div class="shop-ref-thumb">
+                    <img src="${t}" alt="Product preview" />
+                  </div>
+                `).join('')}
+              </div>
+              <a href="s/${s.slug}/" class="shop-ref-link">Visit Shop →</a>
+            </div>
+          `).join('');
+        }
+
+        // 4. Guaranteed Working Rotation Code
+        const floatingShoes = [
+          { id: "ls-001", name: "Air Jordan 1 Retro High", brand: "Nike · US 9", price: "₹18,999", img: "{% static 'images/shoes/jordan_1_chicago.jpg' %}" },
+          { id: "ls-002", name: "Samba OG Core White", brand: "Adidas · US 8", price: "₹11,499", img: "{% static 'images/shoes/adidas_samba_og.jpg' %}" },
+          { id: "ls-004", name: "New Balance 990v6", brand: "New Balance · US 9.5", price: "₹14,999", img: "{% static 'images/shoes/nb_990v6_grey.jpg' %}" },
+          { id: "ls-005", name: "Nike Dunk Low", brand: "Nike · US 10", price: "₹12,999", img: "{% static 'images/shoes/nike_dunk_low.jpg' %}" },
+          { id: "ls-008", name: "Salomon XT-6 GORE-TEX", brand: "Salomon · UK 8.5", price: "₹21,499", img: "{% static 'images/shoes/salomon_xt6.jpg' %}" }
+        ];
+
+        let activeIndices = [0, 1, 2, 3];
+
+        setInterval(() => {
+          // Randomly pick card 1, 2, 3 or 4
+          const cardNum = Math.floor(Math.random() * 4) + 1;
+          const cardEl = document.getElementById(`float-card-${cardNum}`);
+
+          if (!cardEl) return;
+
+          // Pick new shoe index
+          const availableIndices = floatingShoes
+            .map((_, i) => i)
+            .filter(i => !activeIndices.includes(i));
+
+          if (availableIndices.length === 0) return;
+
+          const nextIndex = availableIndices[Math.floor(Math.random() * availableIndices.length)];
+          const item = floatingShoes[nextIndex];
+
+          activeIndices[cardNum - 1] = nextIndex;
+
+          // Change image & content
+          cardEl.style.opacity = '0.2';
+
+          setTimeout(() => {
+            cardEl.href = `/product/?id=${item.id}`;
+
+            const img = cardEl.querySelector('img');
+            const name = cardEl.querySelector('.hero-float-name');
+            const brand = cardEl.querySelector('.hero-float-sub-text');
+            const price = cardEl.querySelector('.hero-float-badge');
+
+            if (img) img.src = item.img;
+            if (name) name.textContent = item.name;
+            if (brand) brand.textContent = item.brand;
+            if (price) price.textContent = item.price;
+
+            cardEl.style.opacity = '1';
+          }, 300);
+
+        }, 2500); // Switches every 2.5 seconds
+      });
+    </script>
+
+{% endblock %}

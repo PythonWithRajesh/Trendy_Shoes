@@ -1,0 +1,648 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Contact Us | Listed Shoes{% endblock %}
+
+{% block extra_css %}
+<style>
+    :root {
+        --contact-bg: #f7f5f0;
+        --contact-card: #ffffff;
+        --contact-text: #1a231c;
+        --contact-muted: #687169;
+        --contact-border: #e3ded5;
+        --contact-accent: #2e3d32;
+        --contact-hover: #1f2a22;
+        --contact-radius: 14px;
+    }
+
+    .contact-page {
+        min-height: 100vh;
+        padding: 65px 20px 80px;
+        background: var(--contact-bg);
+        color: var(--contact-text);
+        font-family: inherit;
+    }
+
+    .contact-container {
+        width: 100%;
+        max-width: 760px;
+        margin: 0 auto;
+    }
+
+    .contact-heading {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .contact-badge {
+        display: inline-block;
+        padding: 8px 15px;
+        margin-bottom: 18px;
+        border: 1px solid #d5dfd5;
+        border-radius: 30px;
+        background: #edf2ed;
+        color: var(--contact-accent);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+    }
+
+    .contact-heading h1 {
+        margin: 0 0 15px;
+        color: var(--contact-text);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(32px, 5vw, 48px);
+        font-weight: 600;
+        line-height: 1.2;
+    }
+
+    .contact-heading p {
+        max-width: 560px;
+        margin: 0 auto;
+        color: var(--contact-muted);
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .contact-card {
+        padding: 38px;
+        background: var(--contact-card);
+        border: 1px solid var(--contact-border);
+        border-radius: var(--contact-radius);
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.045);
+    }
+
+    .contact-card-header {
+        margin-bottom: 28px;
+        padding-bottom: 22px;
+        border-bottom: 1px solid #eeeae3;
+    }
+
+    .contact-card-header h2 {
+        margin: 0 0 8px;
+        color: var(--contact-text);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 25px;
+        font-weight: 600;
+    }
+
+    .contact-card-header p {
+        margin: 0;
+        color: var(--contact-muted);
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 21px;
+    }
+
+    .contact-form-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .contact-form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .contact-form-group label {
+        color: var(--contact-text);
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .contact-required {
+        color: #c0392b;
+    }
+
+    .contact-form-group input,
+    .contact-form-group select,
+    .contact-form-group textarea {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        padding: 13px 14px;
+        box-sizing: border-box;
+        border: 1px solid #d9d5cd;
+        border-radius: 8px;
+        outline: none;
+        background: #fcfbf9;
+        color: var(--contact-text);
+        font-family: inherit;
+        font-size: 14px;
+        transition: border-color 0.2s ease,
+                    box-shadow 0.2s ease,
+                    background 0.2s ease;
+    }
+
+    .contact-form-group input,
+    .contact-form-group select {
+        min-height: 48px;
+    }
+
+    .contact-form-group textarea {
+        min-height: 150px;
+        resize: vertical;
+        line-height: 1.7;
+    }
+
+    .contact-form-group input::placeholder,
+    .contact-form-group textarea::placeholder {
+        color: #999b95;
+    }
+
+    .contact-form-group input:focus,
+    .contact-form-group select:focus,
+    .contact-form-group textarea:focus {
+        border-color: var(--contact-accent);
+        background: #ffffff;
+        box-shadow: 0 0 0 3px rgba(46, 61, 50, 0.10);
+    }
+
+    .contact-submit {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        min-height: 52px;
+        margin-top: 4px;
+        padding: 14px 22px;
+        border: none;
+        border-radius: 8px;
+        background: var(--contact-accent);
+        color: #ffffff;
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .contact-submit:hover {
+        background: var(--contact-hover);
+        transform: translateY(-1px);
+    }
+
+    .contact-submit:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    .contact-submit svg {
+        width: 19px;
+        height: 19px;
+        flex-shrink: 0;
+    }
+
+    .contact-privacy {
+        margin: 0;
+        color: var(--contact-muted);
+        font-size: 12px;
+        line-height: 1.7;
+        text-align: center;
+    }
+
+    .contact-alert {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 22px;
+        padding: 15px 17px;
+        border-radius: 8px;
+        font-size: 14px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    }
+
+    .contact-alert-success {
+        border: 1px solid #b8dfc0;
+        background: #edf8ef;
+        color: #205b2c;
+    }
+
+    .contact-alert-error {
+        border: 1px solid #f0c4c4;
+        background: #fff0f0;
+        color: #962c2c;
+    }
+
+    .contact-alert svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+    }
+
+    .contact-alert[hidden] {
+        display: none;
+    }
+
+    @media (max-width: 600px) {
+        .contact-page {
+            padding: 38px 14px 55px;
+        }
+
+        .contact-heading {
+            margin-bottom: 25px;
+        }
+
+        .contact-heading h1 {
+            font-size: 32px;
+        }
+
+        .contact-heading p {
+            font-size: 14px;
+        }
+
+        .contact-card {
+            padding: 23px 18px;
+            border-radius: 11px;
+        }
+
+        .contact-card-header h2 {
+            font-size: 22px;
+        }
+
+        .contact-form-row {
+            grid-template-columns: 1fr;
+            gap: 21px;
+        }
+
+        .contact-form {
+            gap: 20px;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<main class="contact-page">
+    <div class="contact-container">
+
+        <!-- Page Heading -->
+        <header class="contact-heading">
+            <span class="contact-badge">Listed Shoes Support</span>
+
+            <h1>Get in Touch</h1>
+        </header>
+
+
+        <!-- Contact Form Card -->
+        <section class="contact-card">
+
+            <div class="contact-card-header">
+                <h2>Send Us a Message</h2>
+                <p>
+                    Fill out the form below with your details.
+                    Fields marked with <span class="contact-required">*</span>
+                    are required.
+                </p>
+            </div>
+
+
+            <!-- AJAX response message -->
+            <div
+                id="contact-live-alert"
+                class="contact-alert"
+                role="status"
+                aria-live="polite"
+                hidden>
+            </div>
+
+
+            <!-- Django messages -->
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="contact-alert
+                        {% if 'error' in message.tags %}
+                            contact-alert-error
+                        {% else %}
+                            contact-alert-success
+                        {% endif %}"
+                        role="status">
+
+                        <span>{{ message }}</span>
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+
+            <form
+                action="{% url 'contact' %}"
+                method="POST"
+                class="contact-form"
+                id="contact-form">
+
+                {% csrf_token %}
+
+                <!-- Name and Email -->
+                <div class="contact-form-row">
+
+                    <div class="contact-form-group">
+                        <label for="contact-name">
+                            Full Name <span class="contact-required">*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="contact-name"
+                            name="name"
+                            placeholder="Enter your full name"
+                            value="{{ initial.name|default:'' }}"
+                            autocomplete="name"
+                            maxlength="60"
+                            pattern="[A-Za-z\s]+"
+                            title="Only letters and spaces allowed"
+                            required>
+                    </div>
+
+
+                    <div class="contact-form-group">
+                        <label for="contact-email">
+                            Email Address <span class="contact-required">*</span>
+                        </label>
+
+                        <input
+                            type="email"
+                            id="contact-email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            value="{{ initial.email|default:'' }}"
+                            autocomplete="email"
+                            maxlength="254"
+                            required>
+                    </div>
+
+                </div>
+
+
+                <!-- Phone and Inquiry Topic -->
+                <div class="contact-form-row">
+
+                    <div class="contact-form-group">
+                        <label for="contact-phone">
+                            Phone Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="contact-phone"
+                            name="phone"
+                            placeholder="10-digit Phone Number"
+                            autocomplete="tel"
+                            maxlength="10"
+                            inputmode="numeric"
+                            pattern="[0-9]{10}"
+                            title="Must be exactly 10 digits">
+                    </div>
+
+
+                    <div class="contact-form-group">
+                        <label for="contact-category">
+                            Inquiry Topic <span class="contact-required">*</span>
+                        </label>
+
+                        <select
+                            id="contact-category"
+                            name="category"
+                            required>
+
+                            <option value="General Inquiries">
+                                General Inquiry
+                            </option>
+
+                            <option value="Product Inquiry">
+                                Product Inquiry
+                            </option>
+
+                            <option value="Order Status & Shipping">
+                                Order & Shipping
+                            </option>
+
+                            <option value="Returns & Refunds">
+                                Returns & Refunds
+                            </option>
+
+                            <option value="Seller Support">
+                                Seller Support
+                            </option>
+
+                            <option value="Account Support">
+                                Account Support
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+                    </div>
+
+                </div>
+
+
+                <!-- Subject -->
+                <div class="contact-form-group">
+                    <label for="contact-subject">
+                        Subject
+                    </label>
+
+                    <input
+                        type="text"
+                        id="contact-subject"
+                        name="subject"
+                        placeholder="What is your inquiry about?"
+                        maxlength="200">
+                </div>
+
+
+                <!-- Order Reference -->
+                <div class="contact-form-group">
+                    <label for="contact-order-ref">
+                        Order ID / Product Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="contact-order-ref"
+                        name="order_ref"
+                        placeholder="Enter your order ID or shoe name"
+                        maxlength="100">
+                </div>
+
+
+                <!-- Message -->
+                <div class="contact-form-group">
+                    <label for="contact-message">
+                        Your Message <span class="contact-required">*</span>
+                    </label>
+
+                    <textarea
+                        id="contact-message"
+                        name="message"
+                        placeholder="Please describe your question or issue..."
+                        maxlength="5000"
+                        required></textarea>
+                </div>
+
+
+                <!-- Submit Button -->
+                <button
+                    type="submit"
+                    class="contact-submit"
+                    id="contact-submit-btn">
+
+                    <span>Send Message</span>
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        aria-hidden="true">
+
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+
+                </button>
+
+
+                <p class="contact-privacy">
+                    Your information will be used to respond to your inquiry.
+                    Please do not include passwords or other sensitive information.
+                </p>
+
+            </form>
+
+        </section>
+
+    </div>
+</main>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("contact-form");
+    const submitButton = document.getElementById("contact-submit-btn");
+    const liveAlert = document.getElementById("contact-live-alert");
+
+    if (!form || !submitButton || !liveAlert) {
+        return;
+    }
+
+    const originalButtonHTML = submitButton.innerHTML;
+
+    function showAlert(type, message) {
+        liveAlert.className =
+            "contact-alert " +
+            (type === "success"
+                ? "contact-alert-success"
+                : "contact-alert-error");
+
+        liveAlert.replaceChildren();
+
+        const text = document.createElement("span");
+        text.textContent = message;
+
+        liveAlert.appendChild(text);
+        liveAlert.hidden = false;
+
+        liveAlert.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }
+
+    form.addEventListener("submit", async function (event) {
+        /*
+         * Use normal Django form submission unless the server
+         * explicitly supports AJAX and returns JSON.
+         */
+        event.preventDefault();
+
+        if (!form.reportValidity()) {
+            return;
+        }
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Sending Message...";
+
+        liveAlert.hidden = true;
+
+        try {
+            const response = await fetch(form.action, {
+                method: "POST",
+                body: new FormData(form),
+                headers: {
+                    "X-Requested-With": "XMLHttpRequest",
+                    "Accept": "application/json"
+                },
+                credentials: "same-origin"
+            });
+
+            const contentType =
+                response.headers.get("content-type") || "";
+
+            if (!contentType.includes("application/json")) {
+                /*
+                 * A normal Django redirect or HTML response means
+                 * the view may not support AJAX. Submit normally.
+                 */
+                form.removeEventListener("submit", arguments.callee);
+                form.submit();
+                return;
+            }
+
+            const data = await response.json();
+
+            if (!response.ok || data.status !== "success") {
+                showAlert(
+                    "error",
+                    data.message ||
+                    "Unable to send your message. Please try again."
+                );
+                return;
+            }
+
+            showAlert(
+                "success",
+                data.message ||
+                "Your message has been submitted successfully."
+            );
+
+            form.reset();
+
+        } catch (error) {
+            /*
+             * Do not silently lose the message if the AJAX
+             * request fails. Display a helpful error instead.
+             */
+            showAlert(
+                "error",
+                "We could not submit your message. Please check your connection and try again."
+            );
+
+        } finally {
+            submitButton.disabled = false;
+            submitButton.innerHTML = originalButtonHTML;
+        }
+    });
+});
+</script>
+{% endblock %}

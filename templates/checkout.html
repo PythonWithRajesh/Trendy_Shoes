@@ -1,0 +1,786 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Checkout | Listed Shoes{% endblock %}
+{% block meta_description %}Secure escrow checkout for authentic footwear purchases on Listed Shoes.{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/checkout.css' %}?v=7.0" />
+<style>
+  .checkout-editorial-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .checkout-editorial-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--color-primary);
+    margin: 0.5rem 0 0.25rem;
+  }
+
+  .checkout-security-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    background: #eef3ed;
+    color: #1b7a48;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .btn-remove-addr {
+    background: transparent;
+    border: 1px solid transparent;
+    padding: 3px 8px;
+    border-radius: 6px;
+    color: #94a3b8;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.15s ease;
+  }
+  .btn-remove-addr:hover {
+    background: #fee2e2 !important;
+    color: #dc2626 !important;
+    border-color: #fca5a5 !important;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="section" id="checkout-page-view">
+  <div class="container">
+
+    <!-- Breadcrumb Navigation -->
+    <div class="hiw-breadcrumbs">
+      <a href="{% url 'home' %}">Home</a>
+      <span>&rsaquo;</span>
+      <a href="{% url 'cart' %}">Shopping Cart</a>
+      <span>&rsaquo;</span>
+      <strong>Secure Checkout</strong>
+    </div>
+
+    <!-- Editorial Header with SSL Badge -->
+    <div class="checkout-editorial-header">
+      <div>
+        <h1 class="checkout-editorial-title">Luxury Escrow Checkout</h1>
+        <p style="font-size: var(--font-sm); color: var(--color-text-secondary); margin: 0;">
+          All purchases are held in secure escrow until physical authentication and verified delivery.
+        </p>
+      </div>
+      <div class="checkout-security-pill">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        </svg>
+        <span>256-Bit SSL Encrypted Escrow</span>
+      </div>
+    </div>
+
+    <!-- 4-Step Progress Node Bar -->
+    <div class="checkout-steps-bar">
+      <div class="checkout-step-node active" id="step-node-1">
+        <div class="checkout-step-number">1</div>
+        <span>Address</span>
+      </div>
+      <div style="width: 30px; height: 1px; background: var(--color-border);"></div>
+      <div class="checkout-step-node" id="step-node-2">
+        <div class="checkout-step-number">2</div>
+        <span>Delivery</span>
+      </div>
+      <div style="width: 30px; height: 1px; background: var(--color-border);"></div>
+      <div class="checkout-step-node" id="step-node-3">
+        <div class="checkout-step-number">3</div>
+        <span>Payment</span>
+      </div>
+      <div style="width: 30px; height: 1px; background: var(--color-border);"></div>
+      <div class="checkout-step-node" id="step-node-4">
+        <div class="checkout-step-number">4</div>
+        <span>Review</span>
+      </div>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="cart-layout" style="display: grid;">
+
+      <!-- Interactive Step Panels -->
+      <div style="min-width: 0;">
+
+        <!-- ==========================================
+             STEP 1: SHIPPING & SAVED ADDRESSES PANEL
+             ========================================== -->
+        <div class="checkout-panel" id="panel-step-1"
+          style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: clamp(1.5rem, 4vw, 2.5rem);">
+
+          <div
+            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 8px;">
+            <div>
+              <h2 style="font-size: var(--font-xl); font-weight: 800; margin: 0; color: var(--color-primary);">1.
+                Delivery Address</h2>
+              <p style="font-size: var(--font-xs); color: var(--color-text-secondary); margin: 4px 0 0 0;">Select your
+                saved address or add a new delivery address.</p>
+            </div>
+            <button type="button" id="btn-toggle-new-addr" class="btn btn-secondary btn-sm"
+              style="font-weight: 700; font-size: 12px; display: inline-flex; align-items: center; gap: 6px;">
+              <span id="toggle-addr-icon">+</span>
+              <span id="toggle-addr-text">Add New Address</span>
+            </button>
+          </div>
+
+          <!-- Saved Addresses List -->
+          <div id="saved-addresses-container"
+            style="display: flex; flex-direction: column; gap: 0.75rem; margin: 1.25rem 0;">
+
+            {% if saved_addresses %}
+              {% for addr in saved_addresses %}
+              <label class="address-option-card {% if addr.isDefault or forloop.first %}selected{% endif %}" data-id="{{ addr.id }}" data-db-id="{{ addr.dbId }}"
+                style="padding: 1.15rem; display: flex; align-items: flex-start; gap: 12px; cursor: pointer; {% if addr.isDefault or forloop.first %}border-color: var(--color-accent); background-color: rgba(38, 51, 39, 0.04);{% else %}border-color: var(--color-border); background-color: #ffffff;{% endif %}">
+                <input type="radio" name="selected_address_id" value="{{ addr.id }}" {% if addr.isDefault or forloop.first %}checked{% endif %}
+                  style="accent-color: var(--color-accent); margin-top: 4px;" />
+                <div style="flex: 1;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
+                    <div style="font-weight: 700; font-size: var(--font-sm); display: flex; align-items: center; gap: 8px;">
+                      <span class="addr-card-name">{{ addr.fullName }}</span>
+                      <span style="font-size: 10px; background: #e8ede7; color: var(--color-accent); font-weight: 700; padding: 2px 8px; border-radius: 12px; text-transform: uppercase;">{{ addr.type|default:'Home' }}</span>
+                      {% if addr.isDefault or forloop.first %}<span style="font-size: 10px; background: #e8f5e9; color: #1b7a48; font-weight: 700; padding: 2px 8px; border-radius: 12px;">Default</span>{% endif %}
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                      <span style="font-size: 12px; font-weight: 600; color: var(--color-text-secondary);" class="addr-card-phone">{{ addr.phone }}</span>
+                      <button type="button" class="btn-remove-addr" data-id="{{ addr.id }}" data-db-id="{{ addr.dbId }}" title="Remove this address">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <polyline points="3 6 5 6 21 6"></polyline>
+                          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        </svg>
+                        <span>Remove</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div style="font-size: 13px; color: var(--color-text-secondary); margin-top: 4px; line-height: 1.5;" class="addr-card-text">
+                    {{ addr.addressLine }}{% if addr.city %}, {{ addr.city }}{% endif %}{% if addr.state %}, {{ addr.state }}{% endif %} - <strong>{{ addr.pincode }}</strong>
+                  </div>
+                </div>
+              </label>
+              {% endfor %}
+            {% else %}
+              <div style="padding: 1.5rem; text-align: center; background: #fafaf9; border: 1.5px dashed #ded6c9; border-radius: 8px; color: #78716c; font-size: 13px;">
+                No saved addresses yet. Click <strong>"+ Add New Address"</strong> above to add your delivery address.
+              </div>
+            {% endif %}
+
+          </div>
+
+          <!-- New Address Form Box -->
+          <div id="new-address-form-box"
+            style="display: none; background: var(--color-bg-alt); border: 1.5px dashed var(--color-border); border-radius: var(--radius-sm); padding: 1.5rem; margin-top: 1rem; margin-bottom: 1.5rem;">
+            <div
+              style="font-weight: 700; font-size: var(--font-sm); margin-bottom: 1rem; display: flex; align-items: center; gap: 6px; color: var(--color-text-primary);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              <span>Add New Delivery Address</span>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+              <div class="form-group">
+                <label class="form-label" for="new-ship-name">Recipient Full Name *</label>
+                <input type="text" id="new-ship-name" class="form-input" placeholder="Enter recipient full name" maxlength="60" pattern="[A-Za-z\s]+" title="Only letters and spaces allowed" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="new-ship-phone">Contact Phone Number *</label>
+                <input type="tel" id="new-ship-phone" class="form-input" placeholder="10-digit Mobile No" maxlength="10" inputmode="numeric" pattern="[0-9]{10}" title="Must be exactly 10 digits" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="new-ship-address">Street Address, Flat / Apartment *</label>
+              <input type="text" id="new-ship-address" class="form-input"
+                placeholder="House/Flat No., Building Name, Street Area" />
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 1rem;">
+              <div class="form-group">
+                <label class="form-label" for="new-ship-city">City *</label>
+                <input type="text" id="new-ship-city" class="form-input" placeholder="Enter city" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="new-ship-state">State *</label>
+                <input type="text" id="new-ship-state" class="form-input" placeholder="Enter state" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="new-ship-pin">PIN Code *</label>
+                <input type="text" id="new-ship-pin" class="form-input" placeholder="6-digit PIN code" maxlength="6" />
+              </div>
+            </div>
+
+            <div
+              style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; flex-wrap: wrap; gap: 10px;">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="font-size: 12px; font-weight: 700;">Address Type:</span>
+                <span class="new-addr-type-pill active" data-type="Home"
+                  style="padding: 4px 12px; font-size: 11px; font-weight: 700; border-radius: 12px; border: 1px solid var(--color-accent); background: var(--color-accent); color: #fff; cursor: pointer;">Home</span>
+                <span class="new-addr-type-pill" data-type="Work"
+                  style="padding: 4px 12px; font-size: 11px; font-weight: 700; border-radius: 12px; border: 1px solid var(--color-border); background: #fff; color: var(--color-text-secondary); cursor: pointer;">Work
+                  / Office</span>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-cancel-new-addr">Cancel</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-save-new-addr">Save & Use This
+                  Address</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Deliver Button -->
+          <div class="checkout-step-actions"
+            style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--color-border); flex-wrap: wrap; gap: 1rem;">
+            <div
+              style="font-size: 11.5px; color: var(--color-text-muted); display: flex; align-items: center; gap: 5px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1b7a48" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Insured courier delivery across India</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-lg" id="btn-to-delivery" style="min-width: 230px;">
+              Deliver to this Address →
+            </button>
+          </div>
+
+        </div>
+
+        <!-- ==========================================
+             STEP 2: DELIVERY SPEED PANEL
+             ========================================== -->
+        <div class="checkout-panel" id="panel-step-2"
+          style="display: none; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: clamp(1.5rem, 4vw, 2.5rem);">
+          <div class="checkout-step-head" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
+            <h2 style="font-size: var(--font-xl); font-weight: 800; margin: 0; color: var(--color-primary);">2. Delivery
+              Speed & Handling</h2>
+            <span style="font-size: 11px; color: var(--color-text-muted);">Step 2 of 4</span>
+          </div>
+          <p style="font-size: var(--font-xs); color: var(--color-text-secondary); margin-bottom: 1.5rem;">All packages
+            are double-boxed with tamper-evident authentication seals.</p>
+
+          <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem;">
+            <!-- Priority Express -->
+            <label class="delivery-option-card selected"
+              style="padding: 1rem; display: flex; justify-content: space-between; align-items: center;">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <input type="radio" name="delivery_option" value="express"
+                  data-name="Insured Priority Express (2-3 Days)" checked style="accent-color: var(--color-accent);" />
+                <div>
+                  <div style="font-weight: 700; font-size: var(--font-sm);">Insured Priority Express (2-3 Days)</div>
+                  <div style="font-size: 11px; color: var(--color-text-muted);">BlueDart / Delhivery Priority with live
+                    tracking SMS</div>
+                </div>
+              </div>
+              <div style="font-weight: 700; font-size: var(--font-sm); color: var(--color-accent);">+₹499</div>
+            </label>
+
+            <!-- Standard Courier -->
+            <label class="delivery-option-card"
+              style="padding: 1rem; display: flex; justify-content: space-between; align-items: center;">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <input type="radio" name="delivery_option" value="standard"
+                  data-name="Standard Ground Courier (4-5 Days)" style="accent-color: var(--color-accent);" />
+                <div>
+                  <div style="font-weight: 700; font-size: var(--font-sm);">Standard Ground Courier (4-5 Days)</div>
+                  <div style="font-size: 11px; color: var(--color-text-muted);">Economical reliable insured transit
+                  </div>
+                </div>
+              </div>
+              <div style="font-weight: 700; font-size: var(--font-sm); color: #15803d;">FREE</div>
+            </label>
+          </div>
+
+          <div class="checkout-step-actions" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <button type="button" class="btn btn-secondary btn-back-step">← Back to Address</button>
+            <button type="button" class="btn btn-primary btn-lg" id="btn-to-payment">Continue to Payment →</button>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             STEP 3: PAYMENT METHOD (RAZORPAY & COD)
+             ========================================== -->
+        <div class="checkout-panel" id="panel-step-3"
+          style="display: none; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: clamp(1.5rem, 4vw, 2.5rem);">
+          <div class="checkout-step-head" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
+            <h2 style="font-size: var(--font-xl); font-weight: 800; margin: 0; color: var(--color-primary);">3. Payment
+              Method</h2>
+            <span
+              style="font-size: 11px; background: #e8f5e9; color: #1b7a48; font-weight: 700; padding: 3px 10px; border-radius: 12px; display: inline-flex; align-items: center; gap: 4px;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+              Escrow Protected
+            </span>
+          </div>
+          <p style="font-size: var(--font-xs); color: var(--color-text-secondary); margin-bottom: 1.5rem;">Select Online
+            Payment (Razorpay) or Offline Payment (Cash on Delivery).</p>
+
+          <div style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem;">
+
+            <!-- Option 1: RAZORPAY ONLINE GATEWAY -->
+            <div>
+              <label class="payment-option-card selected"
+                style="padding: 1.15rem; display: flex; align-items: flex-start; gap: 12px; cursor: pointer;">
+                <input type="radio" name="payment_option" value="razorpay"
+                  data-name="Razorpay Secure Online (UPI, Cards, NetBanking)" checked
+                  style="accent-color: var(--color-accent); margin-top: 4px;" />
+                <div style="flex: 1;">
+                  <div
+                    style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
+                    <div
+                      style="font-weight: 700; font-size: var(--font-base); display: flex; align-items: center; gap: 8px;">
+                      <span>Online Payment (Razorpay Secure Gateway)</span>
+                      <span
+                        style="font-size: 10px; background: #072654; color: #ffffff; font-weight: 700; padding: 2px 7px; border-radius: 4px; letter-spacing: 0.04em;">RAZORPAY</span>
+                    </div>
+                    <span
+                      style="font-size: 11px; background: #e8f5e9; color: #1b7a48; font-weight: 700; padding: 2px 8px; border-radius: 12px;">Instant
+                      Escrow</span>
+                  </div>
+                  <div style="font-size: 12px; color: var(--color-text-secondary); margin-top: 3px;">
+                    Pay instantly with UPI (Google Pay, PhonePe, Paytm, BHIM), Debit / Credit Cards, NetBanking & EMI
+                  </div>
+                </div>
+              </label>
+
+              <!-- Razorpay Official Checkout Info -->
+              <div id="pay-sub-razorpay" class="pay-subbox"
+                style="margin-top: 0.6rem; padding: 1.15rem 1.25rem; background: var(--color-bg-alt); border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
+                <div style="font-size: 13px; font-weight: 700; color: var(--color-text-primary); margin-bottom: 8px;">
+                  Pay safely using official Razorpay Checkout
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;">
+                  <span style="font-size: 11px; background: #fff; border: 1px solid var(--color-border); padding: 4px 10px; border-radius: 14px; font-weight: 600;">UPI &amp; QR</span>
+                  <span style="font-size: 11px; background: #fff; border: 1px solid var(--color-border); padding: 4px 10px; border-radius: 14px; font-weight: 600;">Credit / Debit Cards</span>
+                  <span style="font-size: 11px; background: #fff; border: 1px solid var(--color-border); padding: 4px 10px; border-radius: 14px; font-weight: 600;">NetBanking</span>
+                  <span style="font-size: 11px; background: #fff; border: 1px solid var(--color-border); padding: 4px 10px; border-radius: 14px; font-weight: 600;">Wallets &amp; EMI</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: #4a5c4d;">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1b7a48" stroke-width="2.5">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  </svg>
+                  <span>Secured with 256-Bit SSL · Official Razorpay Checkout opens on payment</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Option 2: CASH ON DELIVERY (OFFLINE) -->
+            <div>
+              <label class="payment-option-card"
+                style="padding: 1.15rem; display: flex; align-items: flex-start; gap: 12px; cursor: pointer;">
+                <input type="radio" name="payment_option" value="cod"
+                  data-name="Cash on Delivery (Doorstep Verification)"
+                  style="accent-color: var(--color-accent); margin-top: 4px;" />
+                <div style="flex: 1;">
+                  <div
+                    style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
+                    <div style="font-weight: 700; font-size: var(--font-base);">Offline Payment (Cash on Delivery)</div>
+                    <span
+                      style="font-size: 11px; background: #fff8e6; color: #785400; font-weight: 700; padding: 2px 8px; border-radius: 12px; border: 1px solid #f0d599;">Pay
+                      on Arrival</span>
+                  </div>
+                  <div style="font-size: 12px; color: var(--color-text-secondary); margin-top: 3px;">
+                    Pay in cash or scan delivery courier's UPI QR upon parcel arrival at doorstep
+                  </div>
+                </div>
+              </label>
+
+              <!-- COD Sub-Box -->
+              <div id="pay-sub-cod" class="pay-subbox"
+                style="display: none; margin-top: 0.6rem; padding: 1.25rem; background: #fffcf5; border: 1px solid #edd9af; border-radius: var(--radius-sm); font-size: 12.5px; color: #5c4000; line-height: 1.6;">
+                <div
+                  style="font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; color: #785400;">
+                  <span>📦 100% Doorstep Inspection Guaranteed</span>
+                </div>
+                <div>Inspect the outer authentication seals and packaging before handing over cash or scanning the
+                  courier's QR code.</div>
+                <div style="margin-top: 8px; font-size: 11px; color: #856404; font-weight: 600;">✓ Available for your
+                  verified PIN code.</div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="checkout-step-actions" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <button type="button" class="btn btn-secondary btn-back-step">← Back to Delivery</button>
+            <button type="button" class="btn btn-primary btn-lg" id="btn-to-review"
+              style="min-width: 230px;">Review &amp; Continue →</button>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             STEP 4: REVIEW & CONFIRM PANEL
+             ========================================== -->
+        <div class="checkout-panel" id="panel-step-4"
+          style="display: none; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: clamp(1.5rem, 4vw, 2.5rem);">
+          <div class="checkout-step-head" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
+            <h2 style="font-size: var(--font-xl); font-weight: 800; margin: 0; color: var(--color-primary);">4. Review &
+              Confirm Order</h2>
+            <span style="font-size: 11px; color: var(--color-text-muted);">Step 4 of 4</span>
+          </div>
+          <p style="font-size: var(--font-xs); color: var(--color-text-secondary); margin-bottom: 1.5rem;">Review your
+            order details. Place order online via Razorpay or offline via Cash on Delivery.</p>
+
+          <div style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.75rem;">
+
+            <!-- Review: Shipping Destination -->
+            <div class="checkout-review-card"
+              style="background: var(--color-bg-alt); padding: 1.25rem; border-radius: var(--radius-sm); border: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;">
+              <div>
+                <div
+                  style="font-size: 10.5px; text-transform: uppercase; font-weight: 700; color: var(--color-text-muted); margin-bottom: 4px; letter-spacing: 0.04em;">
+                  1. Delivery Destination</div>
+                <div style="font-size: 13px; line-height: 1.6;" id="review-address-text">
+                  <span style="color: var(--color-text-muted);">No delivery address selected yet.</span>
+                </div>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm btn-edit-step" data-target-step="1"
+                style="font-weight: 700; color: var(--color-accent); font-size: 12px;">Edit</button>
+            </div>
+
+            <!-- Review: Delivery Method -->
+            <div class="checkout-review-card"
+              style="background: var(--color-bg-alt); padding: 1.25rem; border-radius: var(--radius-sm); border: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;">
+              <div>
+                <div
+                  style="font-size: 10.5px; text-transform: uppercase; font-weight: 700; color: var(--color-text-muted); margin-bottom: 4px; letter-spacing: 0.04em;">
+                  2. Delivery Courier</div>
+                <div style="font-size: 13px; line-height: 1.6;">
+                  Courier: <strong id="review-delivery-text">Insured Priority Express (2-3 Days)</strong>
+                </div>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm btn-edit-step" data-target-step="2"
+                style="font-weight: 700; color: var(--color-accent); font-size: 12px;">Edit</button>
+            </div>
+
+            <!-- Review: Payment Method -->
+            <div class="checkout-review-card"
+              style="background: var(--color-bg-alt); padding: 1.25rem; border-radius: var(--radius-sm); border: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;">
+              <div>
+                <div
+                  style="font-size: 10.5px; text-transform: uppercase; font-weight: 700; color: var(--color-text-muted); margin-bottom: 4px; letter-spacing: 0.04em;">
+                  3. Payment Choice</div>
+                <div style="font-size: 13px; line-height: 1.6;">
+                  Method: <strong id="review-payment-text">Razorpay Secure Online (UPI, Cards, NetBanking)</strong><br>
+                  <span style="font-size: 12px; color: #1b7a48; font-weight: 600;">✓ Escrow Protected · 48h Inspection
+                    Guarantee</span>
+                </div>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm btn-edit-step" data-target-step="3"
+                style="font-weight: 700; color: var(--color-accent); font-size: 12px;">Edit</button>
+            </div>
+
+            <!-- Review: Final Amount Breakdown (Mobile & Desktop Visibility) -->
+            <div id="review-amount-card"
+              style="background: #f8faf8; padding: 1.15rem 1.25rem; border-radius: var(--radius-sm); border: 1px solid #d7e3d8; font-size: 13px;">
+              <div style="font-size: 10.5px; text-transform: uppercase; font-weight: 700; color: #1b7a48; margin-bottom: 8px; letter-spacing: 0.04em;">
+                4. Final Payable Breakdown</div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 4px; color: var(--color-text-secondary);">
+                <span>Items Subtotal</span>
+                <span id="rev-subtotal" style="font-weight: 600; color: var(--color-text-primary);">₹0</span>
+              </div>
+              <div id="rev-discount-row" style="display: none; justify-content: space-between; margin-bottom: 4px; color: #15803d; font-weight: 600;">
+                <span>Promo Discount</span>
+                <span id="rev-discount">-₹0</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 8px; color: var(--color-text-secondary);">
+                <span>Delivery Charges</span>
+                <span id="rev-shipping" style="font-weight: 600;">+₹499</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding-top: 8px; border-top: 1px solid #d7e3d8; font-size: 15px; font-weight: 800; color: var(--color-primary);">
+                <span>Total Payable</span>
+                <span id="rev-total" style="color: #072654;">₹0</span>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="checkout-step-actions" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <button type="button" class="btn btn-secondary btn-back-step">← Back to Payment</button>
+            <button type="button" class="btn btn-primary btn-lg" id="btn-place-order-final"
+              style="min-width: 280px; background: #072654; border-color: #072654;">
+              Pay with Razorpay & Place Order →
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Side: Order Summary -->
+      <aside class="cart-summary-card">
+        <h3
+          style="font-family: var(--font-serif); font-size: 1.35rem; font-weight: 400; margin-bottom: 1rem; color: var(--color-primary);">
+          Items in Order</h3>
+
+        <div id="chk-mini-items"
+          style="border-bottom: 1px solid var(--color-border); padding-bottom: 1rem; margin-bottom: 1rem;">
+          <!-- Mini items rendered dynamically via checkout.js -->
+        </div>
+
+        <div class="summary-row">
+          <span>Items Subtotal</span>
+          <span id="chk-subtotal" style="font-weight: 700;">₹0</span>
+        </div>
+
+        <div class="summary-row" id="chk-discount-row"
+          style="display: none; color: var(--color-success); font-weight: 600;">
+          <span>Promo Discount</span>
+          <span id="chk-discount">-₹0</span>
+        </div>
+
+        <div class="summary-row">
+          <span>Delivery Charges</span>
+          <span id="chk-shipping" style="font-weight: 700;">+₹499</span>
+        </div>
+
+        <div class="summary-row" style="font-size: 11.5px; color: var(--color-text-muted);">
+          <span>Estimated GST</span>
+          <span>Included (18%)</span>
+        </div>
+
+        <!-- Promo Code Input -->
+        <div style="margin: 1.25rem 0 0.5rem 0;">
+          <div style="display: flex; gap: 8px; width: 100%;">
+            <input type="text" id="chk-coupon-input" class="form-input" placeholder="Enter promo code"
+              style="flex: 1; min-width: 0; padding: 0.55rem 0.75rem; font-size: 12px; text-transform: uppercase;" />
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-apply-coupon" style="flex-shrink: 0; white-space: nowrap; padding: 0.55rem 1rem;">Apply</button>
+          </div>
+          <div id="chk-coupon-msg" style="display: none; font-size: 11.5px; margin-top: 5px; font-weight: 600;"></div>
+        </div>
+
+        <div class="summary-total-row"
+          style="border-top: 1.5px solid var(--color-border); padding-top: 0.75rem; margin-top: 0.5rem;">
+          <span>Total Payable</span>
+          <span id="chk-total" style="font-size: 1.25rem; color: var(--color-accent); font-weight: 800;">₹0</span>
+        </div>
+
+        <div
+          style="margin-top: 1rem; padding: 0.75rem; background: rgba(38, 51, 39, 0.04); border-radius: 6px; font-size: 11px; color: #4a5c4d; line-height: 1.5;">
+          🔒 <strong>Listed Shoes Escrow Shield</strong>: Payment is held safe until parcel arrival & inspection.
+        </div>
+      </aside>
+
+    </div>
+
+  </div>
+</main>
+
+<!-- ==========================================
+     OFFICIAL TAX INVOICE & RECEIPT MODAL
+     (Downloadable & Printable via window.print)
+     ========================================== -->
+<div class="modal-overlay" id="order-receipt-modal" role="dialog" aria-modal="true"
+  style="z-index: 10050 !important; padding: 1rem;">
+  <div class="modal-card"
+    style="max-width: 740px; padding: 0; background: #ffffff; border-radius: 14px; max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);">
+
+    <!-- Top Action Bar (Sticky / No Print) -->
+    <div class="receipt-no-print"
+      style="display: flex; justify-content: space-between; align-items: center; padding: 1.15rem 1.75rem; background: #f8faf8; border-bottom: 1px solid #e5dfd5; flex-wrap: wrap; gap: 10px; flex-shrink: 0;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <div
+          style="width: 34px; height: 34px; background: #dcfce7; color: #15803d; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; flex-shrink: 0;">
+          ✓</div>
+        <div>
+          <div style="font-weight: 800; font-size: 16px; color: #1a251c;">Order Placed Successfully!</div>
+          <div style="font-size: 11.5px; color: var(--color-text-secondary);">Your official payment receipt & tax
+            invoice is ready</div>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-print-receipt"
+          style="display: inline-flex; align-items: center; gap: 6px; font-weight: 700;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 6 2 18 2 18 9" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect x="6" y="14" width="12" height="8" />
+          </svg>
+          Download / Print Receipt
+        </button>
+        <button type="button" id="btn-close-receipt-modal" aria-label="Close invoice"
+          style="width: 32px; height: 32px; border-radius: 50%; background: #ffffff; border: 1px solid #d5cec2; font-size: 20px; cursor: pointer; color: #1a251c; display: inline-flex; align-items: center; justify-content: center; line-height: 1;">&times;</button>
+      </div>
+    </div>
+
+    <!-- Printable Invoice Sheet Area (Scrollable Middle Body) -->
+    <div id="receipt-printable-content" style="padding: 1.5rem 1.75rem; overflow-y: auto; flex: 1 1 auto;">
+
+      <!-- Brand & Invoice Header -->
+      <div class="invoice-brand-row">
+        <div>
+          <div class="invoice-brand-title">LISTED SHOES</div>
+          <div class="invoice-brand-tagline">Official Online Payment Receipt &amp; Tax Invoice</div>
+          <div class="invoice-brand-tagline">GSTIN: 24AAACL7890Q1Z5 &middot; CIN: U52100GJ2026PTC123456</div>
+        </div>
+        <div class="invoice-meta-right">
+          <div class="invoice-number-badge" id="rec-inv-num">PAYMENT RECEIPT #LS-INV-2026-9182</div>
+          <div class="invoice-meta-sub">Order ID: <strong id="rec-order-id"
+              style="color: var(--chk-forest);">#LS-9182</strong></div>
+          <div class="invoice-meta-sub">Paid On: <span id="rec-order-date">30 Oct 2026</span></div>
+          <div style="margin-top: 6px;">
+            <span id="rec-verified-badge" style="display: inline-block; font-size: 10.5px; font-weight: 800; padding: 3px 10px; border-radius: 12px; background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; letter-spacing: 0.4px; text-transform: uppercase;">&#10003; PAID &middot; RAZORPAY VERIFIED</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Customer & Payment Details Grid -->
+      <div class="invoice-info-grid">
+        <div>
+          <div class="invoice-info-col-title">BILLED &amp; SHIPPED TO</div>
+          <div id="rec-customer-info">
+            <strong id="rec-cust-name">{{ user_name|default:'' }}</strong> (<span id="rec-cust-phone">{{ user_phone|default:'' }}</span>)<br>
+            <span id="rec-cust-email" style="color: var(--chk-muted); font-size: 12px;">{{ user_email|default:'' }}</span><br>
+            <span id="rec-cust-address"></span><br>
+            <span id="rec-cust-city"></span>
+          </div>
+        </div>
+        <div>
+          <div class="invoice-info-col-title">RAZORPAY PAYMENT &amp; DISPATCH DETAILS</div>
+          <div>
+            Payment Method: <strong id="rec-pay-mode">Razorpay Secure Online</strong><br>
+            Payment ID: <code id="rec-pay-id"
+              style="font-family: monospace; background: #e8ede7; padding: 2px 6px; border-radius: 4px; font-size: 11px;">pay_...</code><br>
+            Razorpay Order ID: <code id="rec-rzp-order-id"
+              style="font-family: monospace; background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 11px;">order_...</code><br>
+            Payment Status: <span id="rec-pay-status" style="font-weight: 700; color: #166534;">PAID (RAZORPAY ESCROW SECURED)</span><br>
+            Delivery Mode: <strong id="rec-courier-name">Insured Priority Express</strong><br>
+            Tracking Ref: <code id="rec-tracking-num"
+              style="font-family: monospace; font-size: 11px;">DELHIVERY-LS-99128</code>
+          </div>
+        </div>
+      </div>
+
+      <!-- Items Table -->
+      <div class="invoice-table-wrap">
+        <table class="invoice-table">
+          <thead>
+            <tr>
+              <th style="padding: 10px 12px; font-weight: 700;">Item &amp; Description</th>
+              <th style="padding: 10px 12px; font-weight: 700; text-align: center;">Size</th>
+              <th style="padding: 10px 12px; font-weight: 700; text-align: center;">Qty</th>
+              <th style="padding: 10px 12px; font-weight: 700; text-align: right;">Unit Price</th>
+              <th style="padding: 10px 12px; font-weight: 700; text-align: right;">Total Amount</th>
+            </tr>
+          </thead>
+          <tbody id="rec-items-tbody">
+            <!-- Populated dynamically via JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Total Breakdown & Guarantee -->
+      <div class="invoice-total-section">
+        <div class="invoice-guarantee-box">
+          <div
+            style="display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: #166534; margin-bottom: 5px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.5">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            <span>100% Authenticity Verified Guarantee</span>
+          </div>
+          <div>All footwear is physically inspected by specialists and dispatched in double-boxed packaging with
+            tamper-evident security seals.</div>
+        </div>
+        <div class="invoice-amounts-box">
+          <div class="invoice-amount-line">
+            <span>Items Subtotal:</span>
+            <strong id="rec-subtotal">&#8377;28,999</strong>
+          </div>
+          <div class="invoice-amount-line" style="font-size: 12px; color: var(--chk-muted);">
+            <span>Taxable Base (Excl. 18% GST):</span>
+            <span id="rec-taxable">&#8377;24,575.42</span>
+          </div>
+          <div class="invoice-amount-line" style="font-size: 12px; color: var(--chk-muted);">
+            <span>CGST (9%) + SGST (9%):</span>
+            <span id="rec-gst-total">&#8377;4,423.58</span>
+          </div>
+          <div class="invoice-amount-line" id="rec-discount-row">
+            <span style="color: #166534;">Promo Discount:</span>
+            <strong id="rec-discount" style="color: #166534;">-&#8377;0</strong>
+          </div>
+          <div class="invoice-amount-line">
+            <span>Delivery &amp; Insurance:</span>
+            <strong id="rec-shipping">+&#8377;499</strong>
+          </div>
+          <div class="invoice-grand-total-line">
+            <span>Total Paid:</span>
+            <span id="rec-total" style="color: var(--chk-forest);">&#8377;29,498</span>
+          </div>
+          <div style="font-size: 10.5px; color: var(--chk-muted); text-align: right; margin-top: 3px;">(Currency: INR &middot; Includes 18% GST &amp; Escrow Protection)</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Action Footer (Sticky Bottom / No Print) -->
+    <div class="receipt-no-print"
+      style="display: flex; justify-content: flex-end; gap: 10px; padding: 1rem 1.75rem; background: #f8faf8; border-top: 1px solid #e5dfd5; flex-wrap: wrap; flex-shrink: 0;">
+      <a href="#" id="rec-btn-download-pdf" download target="_blank" class="btn btn-primary btn-sm"
+        style="display:inline-flex; align-items:center; gap:6px; background:#1b7a48; border-color:#1b7a48; text-decoration:none; color:#ffffff;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        Download Tax Invoice (PDF)
+      </a>
+      <a href="{% url 'marketplace' %}" class="btn btn-secondary btn-sm" style="font-weight: 600;">Continue Shopping</a>
+      <a href="{% url 'orders' %}" id="rec-btn-view-orders" class="btn-rec-action-orders">View in My Orders &rarr;</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- Offline Cash on Delivery Order Confirmation Modal (No Online Payment Receipt / PDF) -->
+<div class="modal-overlay" id="cod-confirm-modal" role="dialog" aria-modal="true" style="z-index: 10050 !important; padding: 1rem;">
+  <div class="modal-card" style="max-width: 480px !important; padding: 1.75rem !important; background: #ffffff !important; border-radius: 16px !important; text-align: center;">
+    <div style="width: 52px; height: 52px; margin: 0 auto 14px; border-radius: 50%; background: #dcfce7; color: #166534; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800; border: 2px solid #bbf7d0;">✓</div>
+    <h3 style="font-family: var(--font-serif); font-size: 1.65rem; font-weight: 400; color: #1a251c; margin: 0 0 8px;">Order Confirmed (COD)</h3>
+    <p style="font-size: 13.5px; color: #4a5c4d; line-height: 1.55; margin: 0 0 16px;">
+      Order <strong id="cod-confirm-order-id" style="color: #1a251c;">#LS-ORDER</strong> has been placed with <strong>Cash on Delivery</strong>. Pay in cash or courier UPI QR on arrival (<strong id="cod-confirm-total" style="color: #1b7a48;">₹0</strong>).
+    </p>
+    <div style="background: #fffcf5; border: 1px solid #edd9af; border-radius: 10px; padding: 10px 14px; font-size: 12px; color: #785400; font-weight: 600; margin-bottom: 18px;">
+      Offline COD orders do not generate an online payment receipt or PDF.
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <a href="{% url 'orders' %}" id="cod-confirm-orders-btn" class="btn btn-primary" style="width: 100%; justify-content: center; text-decoration: none;">View in My Orders &rarr;</a>
+      <a href="{% url 'marketplace' %}" class="btn btn-secondary" style="width: 100%; justify-content: center; text-decoration: none;">Continue Shopping</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<!-- Razorpay Official Checkout JS -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+  window.csrfToken = "{{ csrf_token }}";
+  window.serverShoes = {{ server_shoes_json|safe|default:'[]' }};
+  window.serverProduct = {{ buy_now_shoe_json|safe|default:'null' }};
+  window.serverSavedAddresses = {{ saved_addresses_json|safe|default:'null' }};
+  window.serverUserData = {
+    name: "{{ user_name|escapejs }}",
+    email: "{{ user_email|escapejs }}",
+    phone: "{{ user_phone|escapejs }}",
+    address: "{{ user_address|escapejs }}"
+  };
+  window.serverRzpReceiptOrder = {{ rzp_receipt_order_json|safe|default:'null' }};
+  window.serverRzpError = "{{ rzp_error|escapejs|default:'' }}";
+</script>
+<script src="{% static 'js/checkout.js' %}?v=13.0"></script>
+{% endblock %}

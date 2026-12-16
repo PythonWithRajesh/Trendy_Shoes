@@ -1,0 +1,3070 @@
+[
+  {
+    "id": "ls-001",
+    "name": "Air Jordan 1 Retro High OG",
+    "brand": "Nike",
+    "model": "Air Jordan 1 High",
+    "sku": "DZ5485-612",
+    "category": "Sneakers",
+    "subCategory": "Basketball",
+    "gender": "Unisex",
+    "colorway": "Chicago Lost & Found",
+    "material": "Cracked Leather & Rubber Cupsole",
+    "condition": "New",
+    "releaseYear": 2022,
+    "releaseDate": "Nov 19, 2022",
+    "retailPrice": 16995,
+    "sellingPrice": 28999,
+    "discount": 0,
+    "stock": 4,
+    "sizes": [
+      7.5,
+      8,
+      8.5,
+      9,
+      9.5,
+      10,
+      10.5,
+      11
+    ],
+    "availableSizes": [
+      8,
+      8.5,
+      9,
+      10,
+      10.5
+    ],
+    "seller": {
+      "id": "shop-01",
+      "name": "Sneaker Vault",
+      "location": "Mumbai, IN",
+      "verified": true,
+      "rating": 4.95,
+      "reviewCount": 312
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1582588678413-dbf45f4823e9?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "The Air Jordan 1 Retro High OG brings back the coveted 1985 silhouette with vintage aesthetics, cracked white leather quarter panels, aged sail midsoles, and varsity red overlays.",
+    "features": [
+      "Full grain leather upper with cracked finish",
+      "Encapsulated Air-Sole unit in heel",
+      "Solid rubber cupsole with deep flex grooves",
+      "Original vintage-inspired box & receipt replica"
+    ],
+    "authenticityStatus": "Verified Authentic by Listed Check",
+    "country": "United States",
+    "shipping": "Insured 2-3 Day Express",
+    "tags": [
+      "Retro",
+      "Grail",
+      "High Top",
+      "Bred"
+    ],
+    "isFeatured": true,
+    "isNewArrival": false,
+    "isTrending": true,
+    "badge": "Trending"
+  },
+  {
+    "id": "ls-002",
+    "name": "Adidas Samba OG",
+    "brand": "Adidas",
+    "model": "Samba OG",
+    "sku": "B75806",
+    "category": "Casual",
+    "subCategory": "Terrace",
+    "gender": "Unisex",
+    "colorway": "Cloud White / Core Black / Gum",
+    "material": "Full Grain Leather & Suede T-Toe",
+    "condition": "New",
+    "releaseYear": 2023,
+    "releaseDate": "Jan 10, 2023",
+    "retailPrice": 8999,
+    "sellingPrice": 9499,
+    "discount": 0,
+    "stock": 12,
+    "sizes": [
+      6,
+      7,
+      8,
+      8.5,
+      9,
+      9.5,
+      10,
+      11
+    ],
+    "availableSizes": [
+      6,
+      7,
+      8,
+      8.5,
+      9,
+      9.5,
+      10,
+      11
+    ],
+    "seller": {
+      "id": "shop-02",
+      "name": "Sole Society",
+      "location": "Bengaluru, IN",
+      "verified": true,
+      "rating": 4.88,
+      "reviewCount": 189
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "Born on the indoor football pitch in 1950, the Adidas Samba OG has transcended sport to become an essential lifestyle staple featuring soft leather and the timeless gum rubber outsole.",
+    "features": [
+      "Premium leather upper with suede T-toe overlay",
+      "Gold foil Samba branding on quarter panel",
+      "Textured low-profile gum sole",
+      "Comfortable synthetic leather lining"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "Germany",
+    "shipping": "Standard Free Shipping",
+    "tags": [
+      "Terrace",
+      "Classic",
+      "Low Top",
+      "Minimalist"
+    ],
+    "isFeatured": true,
+    "isNewArrival": true,
+    "isTrending": true,
+    "badge": "New"
+  },
+  {
+    "id": "ls-003",
+    "name": "New Balance 990v6 Made in USA",
+    "brand": "New Balance",
+    "model": "990v6",
+    "sku": "M990GL6",
+    "category": "Running",
+    "subCategory": "Lifestyle",
+    "gender": "Men",
+    "colorway": "Castlerock Grey",
+    "material": "Pigskin Suede & Breathable Mesh",
+    "condition": "New",
+    "releaseYear": 2023,
+    "releaseDate": "Feb 15, 2023",
+    "retailPrice": 21999,
+    "sellingPrice": 21999,
+    "discount": 0,
+    "stock": 6,
+    "sizes": [
+      8,
+      8.5,
+      9,
+      9.5,
+      10,
+      10.5,
+      11
+    ],
+    "availableSizes": [
+      8,
+      9,
+      9.5,
+      10,
+      11
+    ],
+    "seller": {
+      "id": "shop-03",
+      "name": "Footwear Archive",
+      "location": "New Delhi, IN",
+      "verified": true,
+      "rating": 4.98,
+      "reviewCount": 420
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "The pinnacle of American craftsmanship, the 990v6 features FuelCell foam cushioning underfoot for relentless comfort paired with hand-finished pigskin suede panels.",
+    "features": [
+      "FuelCell midsole foam delivers a propulsive feel",
+      "ENCAP midsole cushioning combines lightweight foam with durable polyurethane rim",
+      "Made in USA with at least 70% domestic value",
+      "Reflective 3M detailing for nighttime visibility"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "United States",
+    "shipping": "Insured Priority Courier",
+    "tags": [
+      "Made In USA",
+      "Comfort",
+      "Grey",
+      "Dada Shoe"
+    ],
+    "isFeatured": true,
+    "isNewArrival": true,
+    "isTrending": false,
+    "badge": "Verified"
+  },
+  {
+    "id": "ls-004",
+    "name": "Nike Dunk Low Retro",
+    "brand": "Nike",
+    "model": "Dunk Low",
+    "sku": "DD1391-100",
+    "category": "Sneakers",
+    "subCategory": "Skate / Casual",
+    "gender": "Unisex",
+    "colorway": "Black / White (Panda)",
+    "material": "Smooth Synthetic & Leather",
+    "condition": "New",
+    "releaseYear": 2021,
+    "releaseDate": "Mar 10, 2021",
+    "retailPrice": 8295,
+    "sellingPrice": 10499,
+    "discount": 0,
+    "stock": 15,
+    "sizes": [
+      6,
+      7,
+      8,
+      8.5,
+      9,
+      9.5,
+      10,
+      11
+    ],
+    "availableSizes": [
+      6,
+      7,
+      8,
+      9,
+      9.5,
+      10
+    ],
+    "seller": {
+      "id": "shop-01",
+      "name": "Sneaker Vault",
+      "location": "Mumbai, IN",
+      "verified": true,
+      "rating": 4.95,
+      "reviewCount": 312
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "Created for the hardwood but adopted by streets and skate parks, the Dunk Low Panda remains an undisputed modern icon with its crisp monochrome leather blocking.",
+    "features": [
+      "Crisp leather upper softens and gains vintage character with wear",
+      "Foam midsole offers lightweight, responsive cushioning",
+      "Padded low-cut collar looks sleek and feels plush",
+      "Rubber outsole with classic hoops pivot circle"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "Vietnam",
+    "shipping": "Fast Dispatch",
+    "tags": [
+      "Panda",
+      "Low",
+      "Monochrome",
+      "Everyday"
+    ],
+    "isFeatured": true,
+    "isNewArrival": false,
+    "isTrending": true,
+    "badge": "Trending"
+  },
+  {
+    "id": "ls-005",
+    "name": "ASICS GEL-Kayano 14",
+    "brand": "ASICS",
+    "model": "GEL-Kayano 14",
+    "sku": "1201A019-108",
+    "category": "Running",
+    "subCategory": "Y2K Tech",
+    "gender": "Unisex",
+    "colorway": "Cream / Pure Silver",
+    "material": "Metallic Synthetic & Open Mesh",
+    "condition": "New",
+    "releaseYear": 2023,
+    "releaseDate": "May 02, 2023",
+    "retailPrice": 13999,
+    "sellingPrice": 15999,
+    "discount": 0,
+    "stock": 5,
+    "sizes": [
+      7,
+      8,
+      8.5,
+      9,
+      9.5,
+      10,
+      11
+    ],
+    "availableSizes": [
+      8,
+      8.5,
+      9,
+      10
+    ],
+    "seller": {
+      "id": "shop-04",
+      "name": "Urban Kicks",
+      "location": "Hyderabad, IN",
+      "verified": true,
+      "rating": 4.82,
+      "reviewCount": 96
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1582588678413-dbf45f4823e9?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "Conveying a late 2000s aesthetic, the GEL-Kayano 14 resurfaces with its original midsole tooling featuring signature GEL technology cushioning and TRUSSTIC support system.",
+    "features": [
+      "Original 2008 tooling and aesthetic",
+      "GEL technology cushioning provides superb shock absorption",
+      "TRUSSTIC support system preserves structural integrity",
+      "Breathable layered mesh with metallic synthetic overlays"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "Japan",
+    "shipping": "Insured Express",
+    "tags": [
+      "Y2K",
+      "Silver",
+      "Metallic",
+      "Comfort Runner"
+    ],
+    "isFeatured": true,
+    "isNewArrival": true,
+    "isTrending": true,
+    "badge": "Trending"
+  },
+  {
+    "id": "ls-006",
+    "name": "New Balance 2002R Protection Pack",
+    "brand": "New Balance",
+    "model": "2002R",
+    "sku": "M2002RDA",
+    "category": "Casual",
+    "subCategory": "Deconstructed",
+    "gender": "Men",
+    "colorway": "Rain Cloud Grey",
+    "material": "Rough Suede & Perforated Mesh",
+    "condition": "Like New",
+    "releaseYear": 2021,
+    "releaseDate": "Jul 01, 2021",
+    "retailPrice": 14999,
+    "sellingPrice": 18499,
+    "discount": 0,
+    "stock": 3,
+    "sizes": [
+      8,
+      8.5,
+      9,
+      9.5,
+      10
+    ],
+    "availableSizes": [
+      8.5,
+      9,
+      10
+    ],
+    "seller": {
+      "id": "shop-03",
+      "name": "Footwear Archive",
+      "location": "New Delhi, IN",
+      "verified": true,
+      "rating": 4.98,
+      "reviewCount": 420
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "Designed by Yue Wu with a refined \"refined future\" concept, the 2002R Protection Pack showcases distressed raw-edge suede panels over a technical N-ergy cushioned sole.",
+    "features": [
+      "ABZORB midsole absorbs impact through cushioning and compression resistance",
+      "N-ergy outsole provides superior shock absorption",
+      "Rough-cut pigskin suede upper detailing",
+      "Stability Web outsole technology provides added arch support"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "United States",
+    "shipping": "Standard Delivery",
+    "tags": [
+      "Deconstructed",
+      "Protection Pack",
+      "Grey Suede"
+    ],
+    "isFeatured": true,
+    "isNewArrival": false,
+    "isTrending": true,
+    "badge": "Limited"
+  },
+  {
+    "id": "ls-007",
+    "name": "Air Jordan 4 Retro",
+    "brand": "Nike",
+    "model": "Air Jordan 4",
+    "sku": "DC7770-160",
+    "category": "Basketball",
+    "subCategory": "Sneakers",
+    "gender": "Men",
+    "colorway": "Military Black",
+    "material": "Smooth Leather & Neutral Grey Suede",
+    "condition": "New",
+    "releaseYear": 2022,
+    "releaseDate": "May 21, 2022",
+    "retailPrice": 17995,
+    "sellingPrice": 32499,
+    "discount": 0,
+    "stock": 2,
+    "sizes": [
+      8,
+      8.5,
+      9,
+      9.5,
+      10,
+      11
+    ],
+    "availableSizes": [
+      9,
+      9.5,
+      10
+    ],
+    "seller": {
+      "id": "shop-01",
+      "name": "Sneaker Vault",
+      "location": "Mumbai, IN",
+      "verified": true,
+      "rating": 4.95,
+      "reviewCount": 312
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1575537302964-96cd47c06b1b?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "Constructed with smooth white leather, light grey suede mudguards, and black TPU wings and heel counter, the AJ4 Military Black is one of the most balanced colorways in Jordan history.",
+    "features": [
+      "Quarter panel and vamp netting for breathability",
+      "Sculpted polyurethane midsole with visible Air cushioning",
+      "Molded plastic eyelets and TPU wing tabs",
+      "Herringbone traction pattern on rubber outsole"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "United States",
+    "shipping": "Vault Insured Armored Shipping",
+    "tags": [
+      "Grail",
+      "Retro 4",
+      "Tinker Hatfield"
+    ],
+    "isFeatured": true,
+    "isNewArrival": true,
+    "isTrending": true,
+    "badge": "Limited"
+  },
+  {
+    "id": "ls-008",
+    "name": "Salomon XT-6 Gore-Tex",
+    "brand": "Salomon",
+    "model": "XT-6 GTX",
+    "sku": "L41663500",
+    "category": "Training",
+    "subCategory": "Trail / Gorpcore",
+    "gender": "Unisex",
+    "colorway": "Black / Phantom / Star Sapphire",
+    "material": "Abrasion-resistant TPU & GORE-TEX membrane",
+    "condition": "New",
+    "releaseYear": 2023,
+    "releaseDate": "Oct 05, 2023",
+    "retailPrice": 18999,
+    "sellingPrice": 18999,
+    "discount": 0,
+    "stock": 8,
+    "sizes": [
+      7.5,
+      8,
+      8.5,
+      9,
+      9.5,
+      10,
+      10.5
+    ],
+    "availableSizes": [
+      8,
+      8.5,
+      9,
+      10
+    ],
+    "seller": {
+      "id": "shop-05",
+      "name": "The Sneaker Room",
+      "location": "Pune, IN",
+      "verified": true,
+      "rating": 4.89,
+      "reviewCount": 140
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "The preferred footwear of ultra-distance athletes under harsh conditions, modernised with PFC-free GORE-TEX waterproof protection and rugged Sensifit lockdown.",
+    "features": [
+      "GORE-TEX membrane keeps feet dry from outside and inside moisture",
+      "Downhill chassis and lug geometry deliver enhanced stability",
+      "Quicklace minimalistic strong lace for one-pull tightening",
+      "Mud Contagrip built for maximum grip on loose, rugged surfaces"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "France",
+    "shipping": "Express Delivery",
+    "tags": [
+      "Gorpcore",
+      "Waterproof",
+      "Trail",
+      "Quicklace"
+    ],
+    "isFeatured": false,
+    "isNewArrival": true,
+    "isTrending": true,
+    "badge": "New"
+  },
+  {
+    "id": "ls-009",
+    "name": "Nike Air Max 1 '86 OG Big Bubble",
+    "brand": "Nike",
+    "model": "Air Max 1",
+    "sku": "DQ3989-100",
+    "category": "Sneakers",
+    "subCategory": "Lifestyle",
+    "gender": "Unisex",
+    "colorway": "Sport Red / Neutral Grey",
+    "material": "Suede, Mesh & Polyurethane",
+    "condition": "New",
+    "releaseYear": 2023,
+    "releaseDate": "Mar 26, 2023",
+    "retailPrice": 12795,
+    "sellingPrice": 14499,
+    "discount": 0,
+    "stock": 7,
+    "sizes": [
+      7,
+      8,
+      8.5,
+      9,
+      9.5,
+      10,
+      11
+    ],
+    "availableSizes": [
+      7,
+      8,
+      8.5,
+      9,
+      10
+    ],
+    "seller": {
+      "id": "shop-02",
+      "name": "Sole Society",
+      "location": "Bengaluru, IN",
+      "verified": true,
+      "rating": 4.88,
+      "reviewCount": 189
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "Re-engineering the holy grail: the true 1986 four-window \"Big Bubble\" unit before it was resized due to cold-weather cracking. A historical milestone in sneaker architecture.",
+    "features": [
+      "Oversized vintage four-chamber Air window",
+      "Original materials with sport red felt suede overlays",
+      "Aged aesthetic on tongue label and packaging",
+      "Classic waffle pattern rubber traction sole"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "United States",
+    "shipping": "Standard Shipping",
+    "tags": [
+      "Big Bubble",
+      "Air Max Day",
+      "Heritage"
+    ],
+    "isFeatured": false,
+    "isNewArrival": false,
+    "isTrending": false,
+    "badge": "Verified"
+  },
+  {
+    "id": "ls-010",
+    "name": "Adidas Campus 00s",
+    "brand": "Adidas",
+    "model": "Campus 00s",
+    "sku": "HQ8708",
+    "category": "Casual",
+    "subCategory": "Skate",
+    "gender": "Unisex",
+    "colorway": "Core Black / Footwear White",
+    "material": "Thick Suede & Padded Mesh Tongue",
+    "condition": "New",
+    "releaseYear": 2023,
+    "releaseDate": "Jan 20, 2023",
+    "retailPrice": 9999,
+    "sellingPrice": 10999,
+    "discount": 0,
+    "stock": 9,
+    "sizes": [
+      6,
+      7,
+      8,
+      8.5,
+      9,
+      10,
+      11
+    ],
+    "availableSizes": [
+      7,
+      8,
+      8.5,
+      9,
+      10
+    ],
+    "seller": {
+      "id": "shop-06",
+      "name": "Street Sole",
+      "location": "Kolkata, IN",
+      "verified": true,
+      "rating": 4.84,
+      "reviewCount": 88
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1518002171953-a080ee817e1f?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "Remixing the iconic Campus 80s silhouette with chunky early 2000s skate proportion: fat laces, puff tongue, and wide serrated 3-Stripes.",
+    "features": [
+      "Supple premium suede upper",
+      "Exaggerated fat laces and padded tongue",
+      "Off-white vintage midsole",
+      "Herringbone pattern rubber outsole"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "Germany",
+    "shipping": "Fast Dispatch",
+    "tags": [
+      "Chunky",
+      "Y2K Skate",
+      "Fat Laces"
+    ],
+    "isFeatured": false,
+    "isNewArrival": true,
+    "isTrending": true,
+    "badge": "Trending"
+  },
+  {
+    "id": "ls-011",
+    "name": "New Balance 550",
+    "brand": "New Balance",
+    "model": "550",
+    "sku": "BB550WT1",
+    "category": "Casual",
+    "subCategory": "Vintage Hoops",
+    "gender": "Unisex",
+    "colorway": "White / Green",
+    "material": "Perforated Leather & Suede Toe Cap",
+    "condition": "New",
+    "releaseYear": 2021,
+    "releaseDate": "Jun 24, 2021",
+    "retailPrice": 10999,
+    "sellingPrice": 12499,
+    "discount": 0,
+    "stock": 11,
+    "sizes": [
+      7,
+      8,
+      8.5,
+      9,
+      9.5,
+      10,
+      10.5,
+      11
+    ],
+    "availableSizes": [
+      7,
+      8,
+      8.5,
+      9,
+      9.5,
+      10
+    ],
+    "seller": {
+      "id": "shop-03",
+      "name": "Footwear Archive",
+      "location": "New Delhi, IN",
+      "verified": true,
+      "rating": 4.98,
+      "reviewCount": 420
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1516478177764-9fe5bd7e9717?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "Originally released in 1989 on basketball courts, the 550 was resurrected from the archives to define clean street sophistication with collegiate green accents.",
+    "features": [
+      "Premium leather upper with perforated quarter panels",
+      "Vintage-tinted rubber cupsole",
+      "Debossed 550 model stamp on forefoot",
+      "Breathable mesh collar"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "United States",
+    "shipping": "Insured Delivery",
+    "tags": [
+      "Vintage Hoops",
+      "ALD Vibe",
+      "White Green"
+    ],
+    "isFeatured": true,
+    "isNewArrival": false,
+    "isTrending": true,
+    "badge": "Verified"
+  },
+  {
+    "id": "ls-012",
+    "name": "Converse Chuck 70 Vintage Canvas",
+    "brand": "Converse",
+    "model": "Chuck 70",
+    "sku": "162050C",
+    "category": "Casual",
+    "subCategory": "Heritage High",
+    "gender": "Unisex",
+    "colorway": "Black / Egret / Black",
+    "material": "12oz Heavyweight Canvas & Gloss Rubber",
+    "condition": "New",
+    "releaseYear": 2023,
+    "releaseDate": "Permanent Collection",
+    "retailPrice": 5999,
+    "sellingPrice": 5999,
+    "discount": 0,
+    "stock": 18,
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "availableSizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "seller": {
+      "id": "shop-07",
+      "name": "Premium Kicks",
+      "location": "Chennai, IN",
+      "verified": true,
+      "rating": 4.87,
+      "reviewCount": 76
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1607522370275-f14206abe5d3?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1582588678413-dbf45f4823e9?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "An ode to the 1970s original Chuck Taylor All Star. Rebuilt with heavier 12oz canvas, higher varnished rubber foxing, and cushioned OrthoLite insoles.",
+    "features": [
+      "Premium 12-ounce organic cotton canvas",
+      "Vintage stitching details and higher rubber sidewalls",
+      "OrthoLite insole cushioning for all-day comfort",
+      "Iconic vintage All Star ankle license plate"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "United States",
+    "shipping": "Standard Free Shipping",
+    "tags": [
+      "Chuck 70",
+      "Essential",
+      "High Top",
+      "Canvas"
+    ],
+    "isFeatured": false,
+    "isNewArrival": false,
+    "isTrending": false,
+    "badge": "Sale"
+  },
+  {
+    "id": "ls-013",
+    "name": "Vans Old Skool Core Classics",
+    "brand": "Vans",
+    "model": "Old Skool",
+    "sku": "VN000D3HY28",
+    "category": "Casual",
+    "subCategory": "Skate",
+    "gender": "Unisex",
+    "colorway": "Black / White",
+    "material": "Sturdy Canvas & Suede Uppers",
+    "condition": "New",
+    "releaseYear": 2023,
+    "releaseDate": "Permanent Collection",
+    "retailPrice": 5499,
+    "sellingPrice": 4999,
+    "discount": 9,
+    "stock": 14,
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "availableSizes": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "seller": {
+      "id": "shop-06",
+      "name": "Street Sole",
+      "location": "Kolkata, IN",
+      "verified": true,
+      "rating": 4.84,
+      "reviewCount": 88
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "First debuted in 1977 as \"Style 36\" showcasing the famous Vans sidestripe sketched by Paul Van Doren, remaining a skate subculture badge of honor.",
+    "features": [
+      "Durable suede and canvas uppers",
+      "Reinforced toe caps to withstand repeated wear",
+      "Supportive padded collars for flexibility",
+      "Signature rubber waffle outsoles"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "United States",
+    "shipping": "Fast Dispatch",
+    "tags": [
+      "Sidestripe",
+      "Skateboarding",
+      "Waffle Sole"
+    ],
+    "isFeatured": false,
+    "isNewArrival": false,
+    "isTrending": false,
+    "badge": "Sale"
+  },
+  {
+    "id": "ls-014",
+    "name": "Puma Suede Classic XXI",
+    "brand": "Puma",
+    "model": "Suede Classic",
+    "sku": "374915-01",
+    "category": "Casual",
+    "subCategory": "B-Boy Heritage",
+    "gender": "Unisex",
+    "colorway": "Peacoat Navy / White",
+    "material": "Full Suede Upper & Synthetic Lining",
+    "condition": "New",
+    "releaseYear": 2023,
+    "releaseDate": "Permanent Collection",
+    "retailPrice": 6999,
+    "sellingPrice": 6299,
+    "discount": 10,
+    "stock": 8,
+    "sizes": [
+      7,
+      8,
+      8.5,
+      9,
+      10,
+      11
+    ],
+    "availableSizes": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "seller": {
+      "id": "shop-07",
+      "name": "Premium Kicks",
+      "location": "Chennai, IN",
+      "verified": true,
+      "rating": 4.87,
+      "reviewCount": 76
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "Steeped in 1968 Olympic history and 1980s b-boy breakdancing revolution, the Suede Classic XXI stays loyal to the heritage silhouette with refined craftsmanship.",
+    "features": [
+      "Classic low-rise silhouette with full suede upper",
+      "Comfort sockliner for instant step-in cushioning",
+      "PUMA Formstrip on medial and lateral sides",
+      "Rubber midsole and textured grip outsole"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "Germany",
+    "shipping": "Standard Free Shipping",
+    "tags": [
+      "Suede",
+      "B-Boy",
+      "Formstrip"
+    ],
+    "isFeatured": false,
+    "isNewArrival": false,
+    "isTrending": false,
+    "badge": "Verified"
+  },
+  {
+    "id": "ls-015",
+    "name": "Reebok Club C 85 Vintage",
+    "brand": "Reebok",
+    "model": "Club C 85",
+    "sku": "V67899",
+    "category": "Casual",
+    "subCategory": "Tennis Heritage",
+    "gender": "Unisex",
+    "colorway": "Chalk / Glen Green",
+    "material": "Garment Leather & Terry Cloth Lining",
+    "condition": "New",
+    "releaseYear": 2022,
+    "releaseDate": "Mar 15, 2022",
+    "retailPrice": 7999,
+    "sellingPrice": 7999,
+    "discount": 0,
+    "stock": 10,
+    "sizes": [
+      7,
+      8,
+      8.5,
+      9,
+      10,
+      11
+    ],
+    "availableSizes": [
+      7,
+      8,
+      8.5,
+      9,
+      10
+    ],
+    "seller": {
+      "id": "shop-02",
+      "name": "Sole Society",
+      "location": "Bengaluru, IN",
+      "verified": true,
+      "rating": 4.88,
+      "reviewCount": 189
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1595341888016-a392ef81b7de?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1582588678413-dbf45f4823e9?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "Clean court lines, supple garment leather, and a nostalgic Union Jack window box emblem give the Club C 85 Vintage unmatched retro minimalism.",
+    "features": [
+      "Supple garment leather for instant broken-in comfort",
+      "Molded EVA midsole provides lightweight cushioning",
+      "High-abrasion rubber outsole adds durable responsiveness",
+      "Plush terry cloth interior lining"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "United Kingdom",
+    "shipping": "Standard Delivery",
+    "tags": [
+      "Tennis",
+      "Vintage Chalk",
+      "Minimalist"
+    ],
+    "isFeatured": false,
+    "isNewArrival": false,
+    "isTrending": false,
+    "badge": "Verified"
+  },
+  {
+    "id": "ls-016",
+    "name": "Timberland 6-Inch Premium Waterproof Boot",
+    "brand": "Timberland",
+    "model": "6-Inch Premium",
+    "sku": "TB010061713",
+    "category": "Boots",
+    "subCategory": "Outdoor / Work",
+    "gender": "Men",
+    "colorway": "Wheat Nubuck",
+    "material": "Waterproof Better Leather & PrimaLoft",
+    "condition": "New",
+    "releaseYear": 2023,
+    "releaseDate": "Permanent Collection",
+    "retailPrice": 19999,
+    "sellingPrice": 19999,
+    "discount": 0,
+    "stock": 4,
+    "sizes": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "availableSizes": [
+      8,
+      9,
+      10
+    ],
+    "seller": {
+      "id": "shop-08",
+      "name": "The Shoe Collector",
+      "location": "Chandigarh, IN",
+      "verified": true,
+      "rating": 4.91,
+      "reviewCount": 115
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "The original yellow boot that started it all in 1973. Direct-attach, seam-sealed waterproof construction with 400g of PrimaLoft ECO insulation.",
+    "features": [
+      "Premium waterproof nubuck leather from a silver-rated tannery",
+      "Seam-sealed waterproof construction",
+      "400 grams of PrimaLoft insulation keeps feet warm",
+      "Anti-fatigue removable footbed provides all-day support"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "United States",
+    "shipping": "Heavy Parcel Insured Shipping",
+    "tags": [
+      "Yellow Boot",
+      "Waterproof",
+      "Heritage Rugged"
+    ],
+    "isFeatured": true,
+    "isNewArrival": false,
+    "isTrending": false,
+    "badge": "Verified"
+  },
+  {
+    "id": "ls-017",
+    "name": "Nike Air Force 1 '07",
+    "brand": "Nike",
+    "model": "Air Force 1",
+    "sku": "CW2288-111",
+    "category": "Sneakers",
+    "subCategory": "Classic",
+    "gender": "Unisex",
+    "colorway": "Triple White",
+    "material": "Crisp Full Grain Leather",
+    "condition": "New",
+    "releaseYear": 2023,
+    "releaseDate": "Permanent Collection",
+    "retailPrice": 8495,
+    "sellingPrice": 8495,
+    "discount": 0,
+    "stock": 20,
+    "sizes": [
+      6,
+      7,
+      8,
+      8.5,
+      9,
+      9.5,
+      10,
+      11,
+      12
+    ],
+    "availableSizes": [
+      6,
+      7,
+      8,
+      8.5,
+      9,
+      9.5,
+      10,
+      11,
+      12
+    ],
+    "seller": {
+      "id": "shop-01",
+      "name": "Sneaker Vault",
+      "location": "Mumbai, IN",
+      "verified": true,
+      "rating": 4.95,
+      "reviewCount": 312
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1600269452121-4f2416e55c28?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "The radiance lives on with the b-ball icon that puts a fresh spin on what you know best: stitched overlays, bold accents and the perfect amount of flash.",
+    "features": [
+      "Stitched leather overlays on the upper add heritage style",
+      "Originally designed for performance hoops, Nike Air cushioning adds lightweight comfort",
+      "Padded low-cut collar looks sleek and feels great",
+      "Perforations on the toe for breathability"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "United States",
+    "shipping": "Same Day Dispatch",
+    "tags": [
+      "Triple White",
+      "Uptowns",
+      "All Time Classic"
+    ],
+    "isFeatured": false,
+    "isNewArrival": false,
+    "isTrending": true,
+    "badge": "Trending"
+  },
+  {
+    "id": "ls-018",
+    "name": "Adidas Gazelle Indoor",
+    "brand": "Adidas",
+    "model": "Gazelle Indoor",
+    "sku": "H06122",
+    "category": "Casual",
+    "subCategory": "Terrace",
+    "gender": "Unisex",
+    "colorway": "Blue Fusion / Cloud White / Gold Metallic",
+    "material": "Velvety Suede & Translucent Gum Sole",
+    "condition": "New",
+    "releaseYear": 2023,
+    "releaseDate": "Apr 12, 2023",
+    "retailPrice": 11999,
+    "sellingPrice": 11999,
+    "discount": 0,
+    "stock": 6,
+    "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "availableSizes": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "seller": {
+      "id": "shop-02",
+      "name": "Sole Society",
+      "location": "Bengaluru, IN",
+      "verified": true,
+      "rating": 4.88,
+      "reviewCount": 189
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1543508282-6319a3e2621f?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "Reviving a 1979 classic with translucent gum rubber wrap-around cupsoles and premium vibrant pigskin suede that pays homage to indoor sports archives.",
+    "features": [
+      "Plush pigskin suede upper with contrast leather stripes",
+      "Translucent gum rubber wrap-around cupsole",
+      "Trefoil pattern tread provides superior multi-directional grip",
+      "Metallic gold Gazelle lettering"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "Germany",
+    "shipping": "Standard Free Shipping",
+    "tags": [
+      "Gazelle",
+      "Translucent Gum",
+      "Bright Suede"
+    ],
+    "isFeatured": false,
+    "isNewArrival": true,
+    "isTrending": false,
+    "badge": "New"
+  },
+  {
+    "id": "ls-019",
+    "name": "ASICS GEL-NYC",
+    "brand": "ASICS",
+    "model": "GEL-NYC",
+    "sku": "1201A789-103",
+    "category": "Sneakers",
+    "subCategory": "Y2K Tech",
+    "gender": "Unisex",
+    "colorway": "White / Steel Grey",
+    "material": "Mesh, Synthetic Leather & GEL Midsole",
+    "condition": "New",
+    "releaseYear": 2023,
+    "releaseDate": "Mar 03, 2023",
+    "retailPrice": 13999,
+    "sellingPrice": 14999,
+    "discount": 0,
+    "stock": 8,
+    "sizes": [
+      7.5,
+      8,
+      8.5,
+      9,
+      9.5,
+      10,
+      11
+    ],
+    "availableSizes": [
+      8,
+      8.5,
+      9,
+      10
+    ],
+    "seller": {
+      "id": "shop-04",
+      "name": "Urban Kicks",
+      "location": "Hyderabad, IN",
+      "verified": true,
+      "rating": 4.82,
+      "reviewCount": 96
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1579338559194-a162d19bf842?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1582588678413-dbf45f4823e9?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "Sourcing inspiration from heritage performance running styles. Upper references the GEL-NIMBUS 3 while tooling is borrowed from the GEL-CUMULUS 16.",
+    "features": [
+      "Combination of lightweight foams and GEL technology inserts",
+      "Dual GEL units in the heel and forefoot for advanced comfort",
+      "Retro runner mesh with dimensional synthetic leather panels",
+      "Durable rubber outsole with high-abrasion zones"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "Japan",
+    "shipping": "Insured Courier",
+    "tags": [
+      "NYC Hybrid",
+      "Comfort Tech",
+      "Silver Grey"
+    ],
+    "isFeatured": true,
+    "isNewArrival": true,
+    "isTrending": false,
+    "badge": "New"
+  },
+  {
+    "id": "ls-020",
+    "name": "Nike Air Max 90 Infrared",
+    "brand": "Nike",
+    "model": "Air Max 90",
+    "sku": "CT1685-100",
+    "category": "Sneakers",
+    "subCategory": "Heritage",
+    "gender": "Unisex",
+    "colorway": "White / Black / Cool Grey / Radiant Red",
+    "material": "Stitched Overlays & TPU Accents",
+    "condition": "New",
+    "releaseYear": 2020,
+    "releaseDate": "Nov 09, 2020",
+    "retailPrice": 11495,
+    "sellingPrice": 16999,
+    "discount": 0,
+    "stock": 3,
+    "sizes": [
+      8,
+      8.5,
+      9,
+      9.5,
+      10
+    ],
+    "availableSizes": [
+      8,
+      9,
+      10
+    ],
+    "seller": {
+      "id": "shop-01",
+      "name": "Sneaker Vault",
+      "location": "Mumbai, IN",
+      "verified": true,
+      "rating": 4.95,
+      "reviewCount": 312
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "Recrafted with original 1990 recraft shape, plush collar, TPU ribbing and the incendiary Radiant Red / Infrared accents that forever marked Nike history.",
+    "features": [
+      "Max Air cushioning in heel delivers unbelievable comfort",
+      "Padded low-top collar feels soft and comfortable",
+      "Rubber Waffle outsole adds heritage look, traction and durability",
+      "Stitched overlays and TPU accents add durability"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "United States",
+    "shipping": "Vault Insured Shipping",
+    "tags": [
+      "Infrared",
+      "Tinker Hatfield",
+      "OG Shape"
+    ],
+    "isFeatured": false,
+    "isNewArrival": false,
+    "isTrending": false,
+    "badge": "Verified"
+  },
+  {
+    "id": "ls-021",
+    "name": "Air Jordan 3 Retro 'White Cement Reimagined'",
+    "brand": "Jordan",
+    "model": "Air Jordan 3",
+    "sku": "DN3707-100",
+    "category": "Sneakers",
+    "subCategory": "Retro Basketball",
+    "gender": "Men",
+    "colorway": "Summit White / Fire Red / Cement Grey",
+    "material": "Full Grain Leather & Elephant Print",
+    "condition": "New",
+    "releaseYear": 2023,
+    "releaseDate": "Mar 11, 2023",
+    "retailPrice": 19995,
+    "sellingPrice": 26500,
+    "discount": 0,
+    "stock": 4,
+    "sizes": [
+      8,
+      8.5,
+      9,
+      9.5,
+      10,
+      10.5,
+      11
+    ],
+    "availableSizes": [
+      8,
+      8.5,
+      9,
+      10,
+      11
+    ],
+    "seller": {
+      "id": "shop-the-sneaker-room",
+      "name": "Deadstock Room",
+      "location": "New York, US",
+      "verified": true,
+      "rating": 4.94,
+      "reviewCount": 440
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1597045566677-8cf032ed6634?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "Celebrating 35 years of the iconic AJ3 with aged sail accents, OG elephant print overlays, and Nike Air branding on the heel tab.",
+    "features": [
+      "Original 1988 specification shape",
+      "Visible Air-Sole unit",
+      "Genuine leather upper",
+      "Vintage finish midsole"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "United States",
+    "shipping": "Insured Priority",
+    "tags": [
+      "Elephant Print",
+      "Tinker Hatfield",
+      "OG All"
+    ],
+    "isFeatured": true,
+    "isNewArrival": false,
+    "isTrending": true,
+    "badge": "Grail"
+  },
+  {
+    "id": "ls-022",
+    "name": "Nike Dunk Low Retro 'Syracuse'",
+    "brand": "Nike",
+    "model": "Dunk Low",
+    "sku": "CU1726-101",
+    "category": "Sneakers",
+    "subCategory": "Collegiate",
+    "gender": "Unisex",
+    "colorway": "Orange Blaze / White",
+    "material": "Smooth Leather",
+    "condition": "New",
+    "releaseYear": 2022,
+    "releaseDate": "Nov 01, 2022",
+    "retailPrice": 8995,
+    "sellingPrice": 18000,
+    "discount": 0,
+    "stock": 5,
+    "sizes": [
+      7,
+      8,
+      8.5,
+      9,
+      9.5,
+      10
+    ],
+    "availableSizes": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "seller": {
+      "id": "shop-the-sneaker-room",
+      "name": "Deadstock Room",
+      "location": "New York, US",
+      "verified": true,
+      "rating": 4.94,
+      "reviewCount": 440
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1605348532760-6753d2c43329?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "Direct homage to the legendary 1985 Be True To Your School pack with vibrant Syracuse orange overlays on crisp white leather.",
+    "features": [
+      "Plush low-cut padded collar",
+      "Perforated toe box for ventilation",
+      "Contrast orange rubber pivot outsole"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "United States",
+    "shipping": "Fast Dispatch",
+    "tags": [
+      "Be True",
+      "College",
+      "Dunk"
+    ],
+    "isFeatured": true,
+    "isNewArrival": false,
+    "isTrending": true,
+    "badge": "Trending"
+  },
+  {
+    "id": "ls-023",
+    "name": "Air Jordan 4 Retro 'Bred Reimagined'",
+    "brand": "Jordan",
+    "model": "Air Jordan 4",
+    "sku": "FV5029-006",
+    "category": "Sneakers",
+    "subCategory": "Retro Basketball",
+    "gender": "Men",
+    "colorway": "Black / Fire Red / Cement Grey / Summit White",
+    "material": "Premium Tumbled Leather",
+    "condition": "New",
+    "releaseYear": 2024,
+    "releaseDate": "Feb 17, 2024",
+    "retailPrice": 19995,
+    "sellingPrice": 27500,
+    "discount": 0,
+    "stock": 6,
+    "sizes": [
+      8,
+      8.5,
+      9,
+      9.5,
+      10,
+      10.5,
+      11
+    ],
+    "availableSizes": [
+      8,
+      9,
+      9.5,
+      10,
+      11
+    ],
+    "seller": {
+      "id": "shop-the-sneaker-room",
+      "name": "Deadstock Room",
+      "location": "New York, US",
+      "verified": true,
+      "rating": 4.94,
+      "reviewCount": 440
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "Reimagining the 1989 classic in supple tumbled black leather replacing original nubuck, complete with Nike Air heel insignia.",
+    "features": [
+      "Premium leather replacement for nubuck",
+      "Molded plastic eyelets and wings",
+      "Visible Air unit in heel"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "United States",
+    "shipping": "Vault Insured",
+    "tags": [
+      "Bred",
+      "Reimagined",
+      "OG Heel"
+    ],
+    "isFeatured": true,
+    "isNewArrival": true,
+    "isTrending": true,
+    "badge": "Trending"
+  },
+  {
+    "id": "ls-024",
+    "name": "Travis Scott x Air Jordan 1 Low 'Reverse Mocha'",
+    "brand": "Jordan",
+    "model": "Air Jordan 1 Low",
+    "sku": "DM7866-162",
+    "category": "Sneakers",
+    "subCategory": "Archive & Grails",
+    "gender": "Unisex",
+    "colorway": "Sail / University Red / Ridgerock",
+    "material": "Nubuck & Tumbled Leather",
+    "condition": "New",
+    "releaseYear": 2022,
+    "releaseDate": "Jul 21, 2022",
+    "retailPrice": 15995,
+    "sellingPrice": 89999,
+    "discount": 0,
+    "stock": 2,
+    "sizes": [
+      8,
+      8.5,
+      9,
+      9.5,
+      10
+    ],
+    "availableSizes": [
+      8.5,
+      9,
+      10
+    ],
+    "seller": {
+      "id": "shop-sneaker-vault",
+      "name": "Sneaker Vault",
+      "location": "Mumbai, IN",
+      "verified": true,
+      "rating": 4.95,
+      "reviewCount": 520
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1656944227421-416b1d2186c9?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "Featuring the signature oversized backward Swoosh, Cactus Jack heel embroidery, and an aged sail midsole on rich Ridgerock nubuck.",
+    "features": [
+      "Signature backward oversized Swoosh",
+      "Cactus Jack and Wings heel embroidery",
+      "Dual-laced package with wax laces"
+    ],
+    "authenticityStatus": "Verified Authentic by Listed Check",
+    "country": "United States",
+    "shipping": "Armored Vault Courier",
+    "tags": [
+      "Travis Scott",
+      "Cactus Jack",
+      "Grail"
+    ],
+    "isFeatured": true,
+    "isNewArrival": false,
+    "isTrending": true,
+    "badge": "Grail"
+  },
+  {
+    "id": "ls-025",
+    "name": "Air Jordan 4 Retro 'Military Black'",
+    "brand": "Jordan",
+    "model": "Air Jordan 4",
+    "sku": "DH6927-111",
+    "category": "Sneakers",
+    "subCategory": "Retro Basketball",
+    "gender": "Unisex",
+    "colorway": "White / Black / Neutral Grey",
+    "material": "Smooth Leather & Grey Suede Mudguard",
+    "condition": "New",
+    "releaseYear": 2022,
+    "releaseDate": "May 21, 2022",
+    "retailPrice": 17995,
+    "sellingPrice": 31500,
+    "discount": 0,
+    "stock": 5,
+    "sizes": [
+      7.5,
+      8,
+      8.5,
+      9,
+      9.5,
+      10,
+      11
+    ],
+    "availableSizes": [
+      8,
+      8.5,
+      9,
+      10
+    ],
+    "seller": {
+      "id": "shop-sneaker-vault",
+      "name": "Sneaker Vault",
+      "location": "Mumbai, IN",
+      "verified": true,
+      "rating": 4.95,
+      "reviewCount": 520
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1579198413527-1d9d1a80dff8?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1582588678413-dbf45f4823e9?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "A monochrome spin on the 1989 Military Blue, swapping blue for pitch black accents with light grey suede toe accents.",
+    "features": [
+      "White leather upper with grey suede overlay",
+      "Black molded TPU eyelets and heel tab",
+      "Polyurethane midsole with visible Air"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "United States",
+    "shipping": "Insured Priority",
+    "tags": [
+      "Military",
+      "Clean Retro",
+      "Black White"
+    ],
+    "isFeatured": true,
+    "isNewArrival": false,
+    "isTrending": true,
+    "badge": "Trending"
+  },
+  {
+    "id": "ls-026",
+    "name": "Salomon XT-6 'Vanilla Ice / White'",
+    "brand": "Salomon",
+    "model": "XT-6",
+    "sku": "L41751400",
+    "category": "Running",
+    "subCategory": "Gorpcore & Trail",
+    "gender": "Unisex",
+    "colorway": "Vanilla Ice / White / Almond Milk",
+    "material": "Abrasion-resistant TPU & Mono-mesh",
+    "condition": "New",
+    "releaseYear": 2023,
+    "releaseDate": "Aug 10, 2023",
+    "retailPrice": 17999,
+    "sellingPrice": 19500,
+    "discount": 0,
+    "stock": 7,
+    "sizes": [
+      7,
+      8,
+      8.5,
+      9,
+      9.5,
+      10,
+      10.5
+    ],
+    "availableSizes": [
+      8,
+      8.5,
+      9,
+      10
+    ],
+    "seller": {
+      "id": "shop-the-shoe-collector",
+      "name": "Collectors Club",
+      "location": "Stockholm, SE",
+      "verified": true,
+      "rating": 4.93,
+      "reviewCount": 390
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1588117305388-c2631a279f82?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "Originally launched in 2013 for ultra-distance runners, the XT-6 has become the world’s quintessential gorpcore trail silhouette.",
+    "features": [
+      "Agile Chassis System (ACS) for downhill stabilization",
+      "Quicklace single-pull closure",
+      "Contagrip chevron lug outsole"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "France",
+    "shipping": "Tracked Air Dispatch",
+    "tags": [
+      "Gorpcore",
+      "Trail Running",
+      "Quicklace"
+    ],
+    "isFeatured": true,
+    "isNewArrival": true,
+    "isTrending": true,
+    "badge": "Trending"
+  },
+  {
+    "id": "ls-027",
+    "name": "Salomon ACS Pro Advanced Metal",
+    "brand": "Salomon",
+    "model": "ACS Pro",
+    "sku": "L41639500",
+    "category": "Running",
+    "subCategory": "Gorpcore & Trail",
+    "gender": "Unisex",
+    "colorway": "Metal / Frost Grey / Silver",
+    "material": "Kurim Envelope Structure & 3D Open Mesh",
+    "condition": "New",
+    "releaseYear": 2023,
+    "releaseDate": "Sep 15, 2023",
+    "retailPrice": 19999,
+    "sellingPrice": 18499,
+    "discount": 8,
+    "stock": 6,
+    "sizes": [
+      7.5,
+      8,
+      8.5,
+      9,
+      10,
+      11
+    ],
+    "availableSizes": [
+      8,
+      9,
+      10
+    ],
+    "seller": {
+      "id": "shop-the-shoe-collector",
+      "name": "Collectors Club",
+      "location": "Stockholm, SE",
+      "verified": true,
+      "rating": 4.93,
+      "reviewCount": 390
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1600269452121-4f2416e55c28?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "Technical mid-2000s icon re-engineered with modern Kurim cage construction and dual Airflow lateral ventilation openings.",
+    "features": [
+      "Dual lateral Airflow channels",
+      "Kurim structural cage",
+      "Molded OrthoLite sockliner"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "France",
+    "shipping": "Insured Express",
+    "tags": [
+      "ACS Pro",
+      "Technical Cage",
+      "Silver Runner"
+    ],
+    "isFeatured": true,
+    "isNewArrival": true,
+    "isTrending": false,
+    "badge": "New"
+  },
+  {
+    "id": "ls-028",
+    "name": "Hoka One One Tor Ultra Low Taupe",
+    "brand": "Hoka",
+    "model": "Tor Ultra Low",
+    "sku": "1130310-TP",
+    "category": "Running",
+    "subCategory": "Gorpcore & Trail",
+    "gender": "Unisex",
+    "colorway": "Taupe / Castlerock / Sand",
+    "material": "Sierra Leather, Cordura Mesh & eVent Waterproof",
+    "condition": "New",
+    "releaseYear": 2023,
+    "releaseDate": "Oct 20, 2023",
+    "retailPrice": 19500,
+    "sellingPrice": 21000,
+    "discount": 0,
+    "stock": 4,
+    "sizes": [
+      8,
+      8.5,
+      9,
+      9.5,
+      10,
+      11
+    ],
+    "availableSizes": [
+      8.5,
+      9,
+      10
+    ],
+    "seller": {
+      "id": "shop-the-shoe-collector",
+      "name": "Collectors Club",
+      "location": "Stockholm, SE",
+      "verified": true,
+      "rating": 4.93,
+      "reviewCount": 390
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1582588678413-dbf45f4823e9?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "The definitive hybrid hiker combining running shoe cushioning with high-traction Vibram Megagrip lugged outsoles.",
+    "features": [
+      "Vibram Megagrip outsole with 5mm lugs",
+      "eVent waterproof bootie lining",
+      "Meta-Rocker geometry for smooth transition"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "United States",
+    "shipping": "Priority Express",
+    "tags": [
+      "Vibram",
+      "Waterproof",
+      "Hoka"
+    ],
+    "isFeatured": false,
+    "isNewArrival": false,
+    "isTrending": true,
+    "badge": "Verified"
+  },
+  {
+    "id": "ls-029",
+    "name": "Maison Margiela Replica GAT White",
+    "brand": "Maison Margiela",
+    "model": "Replica Sneaker",
+    "sku": "S57WS0236",
+    "category": "Casual",
+    "subCategory": "Archive & Luxury",
+    "gender": "Unisex",
+    "colorway": "White / Light Grey Suede / Natural Gum",
+    "material": "100% Italian Nappa Calfskin & Suede",
+    "condition": "New",
+    "releaseYear": 2023,
+    "releaseDate": "Jan 15, 2023",
+    "retailPrice": 48000,
+    "sellingPrice": 42500,
+    "discount": 11,
+    "stock": 3,
+    "sizes": [
+      40,
+      41,
+      42,
+      43,
+      44
+    ],
+    "availableSizes": [
+      41,
+      42,
+      43
+    ],
+    "seller": {
+      "id": "shop-maison-sneaker",
+      "name": "Maison Sneaker",
+      "location": "Lyon, FR",
+      "verified": true,
+      "rating": 4.95,
+      "reviewCount": 180
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1607522370275-f14206abe5d3?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "Inspired by 1970s Austrian sports shoes. Crafted from ultra-supple Italian calfskin with leather insoles and signature numerical tongue patch.",
+    "features": [
+      "Handcrafted in Italy",
+      "Signature white basting stitch on heel",
+      "Soft lambskin interior lining"
+    ],
+    "authenticityStatus": "Verified Luxury Provenance",
+    "country": "Italy",
+    "shipping": "White Glove Insured",
+    "tags": [
+      "Margiela",
+      "GAT",
+      "Luxury Nappa"
+    ],
+    "isFeatured": true,
+    "isNewArrival": false,
+    "isTrending": true,
+    "badge": "Luxury"
+  },
+  {
+    "id": "ls-030",
+    "name": "Common Projects Original Achilles Low",
+    "brand": "Common Projects",
+    "model": "Original Achilles",
+    "sku": "CP-1528-0506",
+    "category": "Casual",
+    "subCategory": "Archive & Luxury",
+    "gender": "Men",
+    "colorway": "Triple White",
+    "material": "Full-Grain Italian Leather & Stitched Margom Sole",
+    "condition": "New",
+    "releaseYear": 2023,
+    "releaseDate": "Mar 10, 2023",
+    "retailPrice": 36000,
+    "sellingPrice": 31000,
+    "discount": 14,
+    "stock": 5,
+    "sizes": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "availableSizes": [
+      41,
+      42,
+      43,
+      44
+    ],
+    "seller": {
+      "id": "shop-maison-sneaker",
+      "name": "Maison Sneaker",
+      "location": "Lyon, FR",
+      "verified": true,
+      "rating": 4.95,
+      "reviewCount": 180
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "The archetype of luxury minimalism. Clean lines, stitched Margom rubber cupsole, and proprietary gold foil article number stamp.",
+    "features": [
+      "Signature gold foil serial code on heel",
+      "Italian leather lining and footbed",
+      "Hand-stitched Margom outsole"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "Italy",
+    "shipping": "Priority Express",
+    "tags": [
+      "Minimalist",
+      "Italian Leather",
+      "Achilles"
+    ],
+    "isFeatured": false,
+    "isNewArrival": false,
+    "isTrending": false,
+    "badge": "Verified"
+  },
+  {
+    "id": "ls-031",
+    "name": "Nike Air Max 95 OG 'Neon'",
+    "brand": "Nike",
+    "model": "Air Max 95",
+    "sku": "CT1689-001",
+    "category": "Sneakers",
+    "subCategory": "Archive & Grails",
+    "gender": "Men",
+    "colorway": "Black / Neon Yellow / Light Graphite",
+    "material": "Layered Suede Ribbing & Breathable Mesh",
+    "condition": "New",
+    "releaseYear": 2020,
+    "releaseDate": "Dec 17, 2020",
+    "retailPrice": 15995,
+    "sellingPrice": 22500,
+    "discount": 0,
+    "stock": 4,
+    "sizes": [
+      8,
+      8.5,
+      9,
+      9.5,
+      10,
+      11
+    ],
+    "availableSizes": [
+      8.5,
+      9,
+      10
+    ],
+    "seller": {
+      "id": "shop-kicks-lab",
+      "name": "Kicks Lab Harinoki",
+      "location": "Kyoto, JP",
+      "verified": true,
+      "rating": 4.96,
+      "reviewCount": 470
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1512374382149-233c42b6a83b?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "Sergio Lozano’s human anatomy-inspired masterpiece featuring graduated grey ribs, spine-like lace loops, and iconic forefoot Neon Air bubbles.",
+    "features": [
+      "Dual-chamber forefoot and heel visible Air",
+      "Anatomy-inspired suede gradient panels",
+      "3M reflective heel and tongue accents"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "Japan",
+    "shipping": "Tracked Air Express",
+    "tags": [
+      "Neon",
+      "Air Max 95",
+      "Sergio Lozano"
+    ],
+    "isFeatured": true,
+    "isNewArrival": false,
+    "isTrending": true,
+    "badge": "Grail"
+  },
+  {
+    "id": "ls-032",
+    "name": "New Balance 991v2 Made in UK",
+    "brand": "New Balance",
+    "model": "991v2",
+    "sku": "U991GL2",
+    "category": "Running",
+    "subCategory": "Archive & Luxury",
+    "gender": "Unisex",
+    "colorway": "Grey / Castlerock / Silver",
+    "material": "Premium Pigskin Suede & ABZORB SBS Pods",
+    "condition": "New",
+    "releaseYear": 2024,
+    "releaseDate": "Jan 25, 2024",
+    "retailPrice": 22999,
+    "sellingPrice": 24999,
+    "discount": 0,
+    "stock": 5,
+    "sizes": [
+      7.5,
+      8,
+      8.5,
+      9,
+      9.5,
+      10,
+      10.5
+    ],
+    "availableSizes": [
+      8,
+      8.5,
+      9,
+      10
+    ],
+    "seller": {
+      "id": "shop-kicks-lab",
+      "name": "Kicks Lab Harinoki",
+      "location": "Kyoto, JP",
+      "verified": true,
+      "rating": 4.96,
+      "reviewCount": 470
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "Handcrafted in Flimby, Cumbria. Upgraded with modern FuelCell midsole cushioning while maintaining the iconic English heritage silhouette.",
+    "features": [
+      "Made in UK Flimby factory",
+      "Full-length FuelCell foam with ABZORB SBS",
+      "Reflective N logo and tongue badge"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "United Kingdom",
+    "shipping": "Insured Tracked",
+    "tags": [
+      "Made in UK",
+      "Flimby",
+      "FuelCell"
+    ],
+    "isFeatured": true,
+    "isNewArrival": true,
+    "isTrending": false,
+    "badge": "New"
+  },
+  {
+    "id": "ls-033",
+    "name": "Air Jordan 1 High 1985 Neutral Grey",
+    "brand": "Jordan",
+    "model": "Air Jordan 1 High 85",
+    "sku": "BQ4422-100",
+    "category": "Sneakers",
+    "subCategory": "Archive & Grails",
+    "gender": "Men",
+    "colorway": "White / Neutral Grey",
+    "material": "Heavyweight Spec Calfskin & Suede Swoosh",
+    "condition": "New",
+    "releaseYear": 2021,
+    "releaseDate": "Feb 10, 2021",
+    "retailPrice": 19995,
+    "sellingPrice": 145000,
+    "discount": 0,
+    "stock": 1,
+    "sizes": [
+      9,
+      9.5,
+      10
+    ],
+    "availableSizes": [
+      9.5
+    ],
+    "seller": {
+      "id": "shop-chateau-kicks",
+      "name": "Château de Kicks",
+      "location": "Bordeaux, FR",
+      "verified": true,
+      "rating": 4.99,
+      "reviewCount": 510
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1767440557889-6170f1fd85e2?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "The holy grail of 1985 reproductions. True-to-original toe-spring, thick cut leather collars, individual hangtag, and retro tote bag.",
+    "features": [
+      "1985 original pattern cut and high collar",
+      "Neutral grey suede Swoosh and ankle collar",
+      "Numbered hangtag with individual pair count"
+    ],
+    "authenticityStatus": "Triple Verified Museum Grade",
+    "country": "France",
+    "shipping": "Armored Vault Courier",
+    "tags": [
+      "1985 Cut",
+      "Neutral Grey",
+      "Historic Grail"
+    ],
+    "isFeatured": true,
+    "isNewArrival": false,
+    "isTrending": true,
+    "badge": "Grail"
+  },
+  {
+    "id": "ls-034",
+    "name": "Adidas Forum 84 High OG Blue",
+    "brand": "Adidas",
+    "model": "Forum 84 High",
+    "sku": "FY7793",
+    "category": "Casual",
+    "subCategory": "Retro Basketball",
+    "gender": "Unisex",
+    "colorway": "Cloud White / Blue Thread / Off White",
+    "material": "Aged Leather, Diluted Suede & Ankle Strap",
+    "condition": "New",
+    "releaseYear": 2021,
+    "releaseDate": "Jan 22, 2021",
+    "retailPrice": 11999,
+    "sellingPrice": 12999,
+    "discount": 0,
+    "stock": 6,
+    "sizes": [
+      7.5,
+      8,
+      8.5,
+      9,
+      9.5,
+      10,
+      11
+    ],
+    "availableSizes": [
+      8,
+      8.5,
+      9,
+      10
+    ],
+    "seller": {
+      "id": "shop-chateau-kicks",
+      "name": "Château de Kicks",
+      "location": "Bordeaux, FR",
+      "verified": true,
+      "rating": 4.99,
+      "reviewCount": 510
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1696979863070-4cafe8e1ce0b?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "The 1984 hardwood luxury icon revived with genuine dilluted blue suede stripes, crinkled ankle leather, and signature cross-strap ankle lockdown.",
+    "features": [
+      "Signature X-ankle strap with velcro lock",
+      "Aged sail rubber midsole",
+      "Trefoil debossed quarter branding"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "Germany",
+    "shipping": "Standard Express",
+    "tags": [
+      "Forum 84",
+      "High Top",
+      "Vintage Basketball"
+    ],
+    "isFeatured": false,
+    "isNewArrival": false,
+    "isTrending": false,
+    "badge": "Verified"
+  },
+  {
+    "id": "ls-035",
+    "name": "Veja Campo Extra White Black Sole",
+    "brand": "Veja",
+    "model": "Campo",
+    "sku": "CP0501537",
+    "category": "Casual",
+    "subCategory": "Sustainable",
+    "gender": "Unisex",
+    "colorway": "Extra White / Black",
+    "material": "ChromeFree Leather & Amazonian Wild Rubber",
+    "condition": "New",
+    "releaseYear": 2023,
+    "releaseDate": "Apr 05, 2023",
+    "retailPrice": 14500,
+    "sellingPrice": 13500,
+    "discount": 7,
+    "stock": 8,
+    "sizes": [
+      39,
+      40,
+      41,
+      42,
+      43,
+      44
+    ],
+    "availableSizes": [
+      40,
+      41,
+      42,
+      43
+    ],
+    "seller": {
+      "id": "shop-copenhagen-sole",
+      "name": "Copenhagen Sole",
+      "location": "Copenhagen, DK",
+      "verified": true,
+      "rating": 4.91,
+      "reviewCount": 290
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1670809782681-49adc203cb5f?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "Sustainably crafted from ChromeFree bovine leather in Southern Brazil, lined with 100% recycled polyester tech fabric and wild rubber soles.",
+    "features": [
+      "ChromeFree eco-tanned leather",
+      "Amazonian forest wild rubber sole",
+      "Organic cotton laces"
+    ],
+    "authenticityStatus": "Verified Sustainable",
+    "country": "Brazil",
+    "shipping": "Eco Courier",
+    "tags": [
+      "Veja",
+      "Sustainable",
+      "ChromeFree"
+    ],
+    "isFeatured": false,
+    "isNewArrival": false,
+    "isTrending": false,
+    "badge": "Verified"
+  },
+  {
+    "id": "ls-036",
+    "name": "New Balance 990v4 Core Grey",
+    "brand": "New Balance",
+    "model": "990v4",
+    "sku": "U990GR4",
+    "category": "Running",
+    "subCategory": "Archive & Luxury",
+    "gender": "Unisex",
+    "colorway": "Castlerock Grey / Silver",
+    "material": "Pigskin Suede & ENCAP Cushioning",
+    "condition": "New",
+    "releaseYear": 2023,
+    "releaseDate": "Jul 28, 2023",
+    "retailPrice": 21999,
+    "sellingPrice": 20500,
+    "discount": 7,
+    "stock": 5,
+    "sizes": [
+      8,
+      8.5,
+      9,
+      9.5,
+      10,
+      11
+    ],
+    "availableSizes": [
+      8.5,
+      9,
+      10
+    ],
+    "seller": {
+      "id": "shop-copenhagen-sole",
+      "name": "Copenhagen Sole",
+      "location": "Copenhagen, DK",
+      "verified": true,
+      "rating": 4.91,
+      "reviewCount": 290
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1515955656352-a1fa3ffcd111?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "Beloved Teddy Santis favourite silhouette. Premium pigskin suede, 3M reflective tabs, and lightweight ENCAP foam midsole support.",
+    "features": [
+      "Made in USA domestic craftsmanship",
+      "ENCAP midsole durability rim",
+      "Classic 990v4 mesh quarter vents"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "United States",
+    "shipping": "Insured Tracked",
+    "tags": [
+      "Made in USA",
+      "990v4",
+      "Grey Dada"
+    ],
+    "isFeatured": true,
+    "isNewArrival": false,
+    "isTrending": true,
+    "badge": "Verified"
+  },
+  {
+    "id": "ls-037",
+    "name": "Off-White x Nike Dunk Low Lot 01 of 50",
+    "brand": "Nike",
+    "model": "Dunk Low Off-White",
+    "sku": "DM1602-127",
+    "category": "Sneakers",
+    "subCategory": "Archive & Grails",
+    "gender": "Men",
+    "colorway": "White / Metallic Silver / Sail",
+    "material": "Smooth Leather, Metallic Canvas & Overlace Cable",
+    "condition": "New",
+    "releaseYear": 2021,
+    "releaseDate": "Aug 09, 2021",
+    "retailPrice": 15995,
+    "sellingPrice": 78000,
+    "discount": 0,
+    "stock": 2,
+    "sizes": [
+      8.5,
+      9,
+      9.5,
+      10
+    ],
+    "availableSizes": [
+      9,
+      9.5
+    ],
+    "seller": {
+      "id": "shop-pacific-grails",
+      "name": "Pacific Grails",
+      "location": "San Francisco, US",
+      "verified": true,
+      "rating": 4.93,
+      "reviewCount": 340
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1528701800487-ba01fea498c0?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "The apex grail of Virgil Abloh’s Dear Summer 50-pair collection. Triple white leather base with gleaming metallic silver Swoosh and sail sole.",
+    "features": [
+      "Metallic silver foil Swoosh",
+      "Flywire secondary lace system",
+      "Lot 01 badge on lateral midsole",
+      "Signature Helvetica medial text"
+    ],
+    "authenticityStatus": "Triple Verified Listed Check",
+    "country": "United States",
+    "shipping": "Armored Vault Courier",
+    "tags": [
+      "Virgil Abloh",
+      "Off-White",
+      "Lot 01"
+    ],
+    "isFeatured": true,
+    "isNewArrival": false,
+    "isTrending": true,
+    "badge": "Grail"
+  },
+  {
+    "id": "ls-038",
+    "name": "Nike SB Dunk Low 'What The Paul'",
+    "brand": "Nike",
+    "model": "SB Dunk Low",
+    "sku": "CZ2239-600",
+    "category": "Sneakers",
+    "subCategory": "Skate & Streetwear",
+    "gender": "Men",
+    "colorway": "Multi-Color / Multi-Material Mashup",
+    "material": "Elephant Print, Mexican Blanket & Rainbow Suede",
+    "condition": "New",
+    "releaseYear": 2021,
+    "releaseDate": "May 24, 2021",
+    "retailPrice": 12995,
+    "sellingPrice": 55000,
+    "discount": 0,
+    "stock": 2,
+    "sizes": [
+      8.5,
+      9,
+      9.5,
+      10
+    ],
+    "availableSizes": [
+      9,
+      10
+    ],
+    "seller": {
+      "id": "shop-pacific-grails",
+      "name": "Pacific Grails",
+      "location": "San Francisco, US",
+      "verified": true,
+      "rating": 4.93,
+      "reviewCount": 340
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "Celebrating skate icon Paul Rodriguez’s signature Nike lineage, combining motifs from the P-Rod 1 J-Rod, Mexican Blanket, and Stash collaborations.",
+    "features": [
+      "Asymmetrical left and right shoe patchwork",
+      "Zoom Air unit in sockliner",
+      "P-Rod championship lace dubrae"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "United States",
+    "shipping": "Insured Courier",
+    "tags": [
+      "What The",
+      "P-Rod",
+      "SB Dunk"
+    ],
+    "isFeatured": true,
+    "isNewArrival": false,
+    "isTrending": true,
+    "badge": "Grail"
+  },
+  {
+    "id": "ls-039",
+    "name": "Air Max 1 Travis Scott Baroque Brown",
+    "brand": "Nike",
+    "model": "Air Max 1",
+    "sku": "DO9392-200",
+    "category": "Sneakers",
+    "subCategory": "Archive & Grails",
+    "gender": "Unisex",
+    "colorway": "Baroque Brown / Lemon Drop / Wheat",
+    "material": "Nubuck, Patterned Webbing & Reverse Swoosh",
+    "condition": "New",
+    "releaseYear": 2022,
+    "releaseDate": "May 27, 2022",
+    "retailPrice": 14995,
+    "sellingPrice": 36000,
+    "discount": 0,
+    "stock": 3,
+    "sizes": [
+      8,
+      8.5,
+      9,
+      9.5,
+      10
+    ],
+    "availableSizes": [
+      8.5,
+      9,
+      10
+    ],
+    "seller": {
+      "id": "shop-pacific-grails",
+      "name": "Pacific Grails",
+      "location": "San Francisco, US",
+      "verified": true,
+      "rating": 4.93,
+      "reviewCount": 340
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1562183241-b937e95585b6?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "Outdoor-inspired iteration featuring earthy Baroque Brown overlays, patterned ghillie lace webbing, and opaque bubble window.",
+    "features": [
+      "Reverse oversized Swoosh",
+      "Cactus Corporation rubberized patch",
+      "Hiker-style round rope laces"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "United States",
+    "shipping": "Insured Priority",
+    "tags": [
+      "Travis Scott",
+      "Air Max 1",
+      "Baroque Brown"
+    ],
+    "isFeatured": false,
+    "isNewArrival": false,
+    "isTrending": true,
+    "badge": "Trending"
+  },
+  {
+    "id": "ls-040",
+    "name": "Peaceminusone x Nike Kwondo 1",
+    "brand": "Nike",
+    "model": "Kwondo 1",
+    "sku": "DH2482-100",
+    "category": "Casual",
+    "subCategory": "Archive & Luxury",
+    "gender": "Unisex",
+    "colorway": "Triple White Brogue",
+    "material": "Premium Wingtip Brogue Leather",
+    "condition": "New",
+    "releaseYear": 2021,
+    "releaseDate": "Dec 03, 2021",
+    "retailPrice": 15995,
+    "sellingPrice": 21500,
+    "discount": 0,
+    "stock": 4,
+    "sizes": [
+      7.5,
+      8,
+      8.5,
+      9,
+      9.5,
+      10
+    ],
+    "availableSizes": [
+      8,
+      9,
+      10
+    ],
+    "seller": {
+      "id": "shop-seoul-kicks",
+      "name": "Seoul Kicks Boutique",
+      "location": "Seoul, KR",
+      "verified": true,
+      "rating": 4.94,
+      "reviewCount": 410
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1514327605112-b887c0e61c0a?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1607522370275-f14206abe5d3?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "Designed in collaboration with K-pop icon G-Dragon. Fusing classical wingtip golf brogue details with Taekwondo athletic shoe aesthetics.",
+    "features": [
+      "Removable brogue lace shroud",
+      "Embroidered Peaceminusone daisy logo on heel",
+      "Semi-translucent sole with floral emblem"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "South Korea",
+    "shipping": "Tracked Air Dispatch",
+    "tags": [
+      "G-Dragon",
+      "Kwondo 1",
+      "Brogue"
+    ],
+    "isFeatured": false,
+    "isNewArrival": false,
+    "isTrending": false,
+    "badge": "Verified"
+  },
+  {
+    "id": "ls-041",
+    "name": "Kasina x Nike Dunk Low 'Road Sign'",
+    "brand": "Nike",
+    "model": "Dunk Low",
+    "sku": "CZ6501-100",
+    "category": "Sneakers",
+    "subCategory": "Archive & Grails",
+    "gender": "Men",
+    "colorway": "Sail / Neptune Green / Industrial Blue",
+    "material": "Rough-Cut Suede & Smooth Leather",
+    "condition": "New",
+    "releaseYear": 2020,
+    "releaseDate": "Sep 18, 2020",
+    "retailPrice": 11995,
+    "sellingPrice": 38000,
+    "discount": 0,
+    "stock": 2,
+    "sizes": [
+      8.5,
+      9,
+      9.5,
+      10
+    ],
+    "availableSizes": [
+      9,
+      10
+    ],
+    "seller": {
+      "id": "shop-seoul-kicks",
+      "name": "Seoul Kicks Boutique",
+      "location": "Seoul, KR",
+      "verified": true,
+      "rating": 4.94,
+      "reviewCount": 410
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1581605405669-fcdf81165afa?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "Honouring Korean streetwear pioneer Kasina and travel along the Gyeongbu Expressway between Busan and Seoul with custom road sign hangtags.",
+    "features": [
+      "Expressway highway signage graphics",
+      "Hairy Neptune Green suede overlays",
+      "Kasina logo embroidered on lateral heel"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "South Korea",
+    "shipping": "Insured Courier",
+    "tags": [
+      "Kasina",
+      "Seoul",
+      "Collector"
+    ],
+    "isFeatured": true,
+    "isNewArrival": false,
+    "isTrending": true,
+    "badge": "Grail"
+  },
+  {
+    "id": "ls-042",
+    "name": "New Balance 1906R Protection Pack Castlerock",
+    "brand": "New Balance",
+    "model": "1906R",
+    "sku": "M1906DA",
+    "category": "Running",
+    "subCategory": "Y2K Tech Runners",
+    "gender": "Unisex",
+    "colorway": "Castlerock / Harbour Grey / Titanium",
+    "material": "Deconstructed Raw-Edged Suede & Open Mesh",
+    "condition": "New",
+    "releaseYear": 2023,
+    "releaseDate": "Jan 06, 2023",
+    "retailPrice": 15999,
+    "sellingPrice": 16999,
+    "discount": 0,
+    "stock": 6,
+    "sizes": [
+      7.5,
+      8,
+      8.5,
+      9,
+      9.5,
+      10,
+      11
+    ],
+    "availableSizes": [
+      8,
+      8.5,
+      9,
+      10
+    ],
+    "seller": {
+      "id": "shop-heritage-runners",
+      "name": "Heritage Runners",
+      "location": "Melbourne, AU",
+      "verified": true,
+      "rating": 4.89,
+      "reviewCount": 190
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "The raw-edge deconstructed aesthetic applied to the 2000s tech runner, complete with N-Lock lacing webbing and N-ergy cushioning.",
+    "features": [
+      "Raw, jagged suede overlays",
+      "N-Lock lace webbing system",
+      "N-ergy shock absorbing sole with Stability Web"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "United States",
+    "shipping": "Express Priority",
+    "tags": [
+      "Protection Pack",
+      "1906R",
+      "Y2K Tech"
+    ],
+    "isFeatured": true,
+    "isNewArrival": true,
+    "isTrending": true,
+    "badge": "Trending"
+  },
+  {
+    "id": "ls-043",
+    "name": "Rick Owens Geobasket Black Milk",
+    "brand": "Rick Owens",
+    "model": "Geobasket",
+    "sku": "RU01B1894-LPO",
+    "category": "Casual",
+    "subCategory": "Archive & Luxury",
+    "gender": "Unisex",
+    "colorway": "Black / Milk White",
+    "material": "Full Grain Italian Bull Leather & Shark-Tooth Sole",
+    "condition": "New",
+    "releaseYear": 2023,
+    "releaseDate": "Mar 01, 2023",
+    "retailPrice": 88000,
+    "sellingPrice": 74000,
+    "discount": 16,
+    "stock": 2,
+    "sizes": [
+      41,
+      42,
+      43,
+      44
+    ],
+    "availableSizes": [
+      42,
+      43
+    ],
+    "seller": {
+      "id": "shop-antwerp-guild",
+      "name": "Antwerp Footwear Guild",
+      "location": "Antwerp, BE",
+      "verified": true,
+      "rating": 4.97,
+      "reviewCount": 330
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1603808033192-082d6919d3e1?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=80"
+    ],
+    "description": "The definitive architectural high-top. Oversized padded tongue, geometric contrast piping, side zip fastening, and razor shark-tooth sole.",
+    "features": [
+      "Extended exaggerated padded tongue",
+      "Heavy-duty silver side zip for easy entry",
+      "Handcrafted in Concordia, Italy"
+    ],
+    "authenticityStatus": "Verified Luxury Provenance",
+    "country": "Italy",
+    "shipping": "White Glove Armored Delivery",
+    "tags": [
+      "Rick Owens",
+      "Geobasket",
+      "Avant-Garde"
+    ],
+    "isFeatured": true,
+    "isNewArrival": false,
+    "isTrending": true,
+    "badge": "Luxury"
+  },
+  {
+    "id": "ls-044",
+    "name": "Balenciaga Track Sneaker 2.0 Triple Black",
+    "brand": "Balenciaga",
+    "model": "Track 2.0",
+    "sku": "568614-W2GN1-1000",
+    "category": "Running",
+    "subCategory": "Archive & Luxury",
+    "gender": "Unisex",
+    "colorway": "Triple Black",
+    "material": "176 Separate Layered Polyurethane & Mesh Panels",
+    "condition": "New",
+    "releaseYear": 2023,
+    "releaseDate": "Jun 12, 2023",
+    "retailPrice": 79000,
+    "sellingPrice": 68000,
+    "discount": 14,
+    "stock": 3,
+    "sizes": [
+      40,
+      41,
+      42,
+      43,
+      44
+    ],
+    "availableSizes": [
+      41,
+      42,
+      43
+    ],
+    "seller": {
+      "id": "shop-antwerp-guild",
+      "name": "Antwerp Footwear Guild",
+      "location": "Antwerp, BE",
+      "verified": true,
+      "rating": 4.97,
+      "reviewCount": 330
+    },
+    "images": [
+      "/static/images/shoes/balenciaga_track_black.jpg",
+      "/static/images/shoes/balenciaga_track_black.jpg"
+    ],
+    "description": "Hyper-complex multi-panel construction composed of 176 individual elements. Sculpted dynamic sole pushes modern footwear design boundaries.",
+    "features": [
+      "176 complex cut and sewn elements",
+      "Track.2 metallic logo badge on tongue",
+      "Embroidered shoe size on toe edge"
+    ],
+    "authenticityStatus": "Verified Luxury Provenance",
+    "country": "Italy",
+    "shipping": "White Glove Delivery",
+    "tags": [
+      "Balenciaga",
+      "Track 2",
+      "Chunky Tech"
+    ],
+    "isFeatured": false,
+    "isNewArrival": false,
+    "isTrending": true,
+    "badge": "Luxury"
+  },
+  {
+    "id": "ls-045",
+    "name": "Nike Air Force 1 Low GORE-TEX Medium Olive",
+    "brand": "Nike",
+    "model": "Air Force 1 GTX",
+    "sku": "CK2630-200",
+    "category": "Casual",
+    "subCategory": "Gorpcore & Trail",
+    "gender": "Unisex",
+    "colorway": "Medium Olive / Deep Forest / Gold",
+    "material": "Waterproof Leather, Ballistic Nylon & GORE-TEX",
+    "condition": "New",
+    "releaseYear": 2022,
+    "releaseDate": "Oct 14, 2022",
+    "retailPrice": 13995,
+    "sellingPrice": 14999,
+    "discount": 0,
+    "stock": 5,
+    "sizes": [
+      7.5,
+      8,
+      8.5,
+      9,
+      9.5,
+      10,
+      11
+    ],
+    "availableSizes": [
+      8,
+      9,
+      10
+    ],
+    "seller": {
+      "id": "shop-north-kicks",
+      "name": "North Kicks Vault",
+      "location": "Toronto, CA",
+      "verified": true,
+      "rating": 4.9,
+      "reviewCount": 250
+    },
+    "images": [
+      "/static/images/shoes/nike_af1_olive.jpg",
+      "/static/images/shoes/nike_af1_olive.jpg"
+    ],
+    "description": "Military winterized execution of the AF1. Sealed waterproof bootie inner lining and tonal GORE-TEX embroidery on the rear lateral heel.",
+    "features": [
+      "GORE-TEX waterproof breathable membrane",
+      "Water-wicking flat laces",
+      "Tough lugged pivot circle rubber sole"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "United States",
+    "shipping": "Priority Express",
+    "tags": [
+      "GORE-TEX",
+      "Waterproof",
+      "Air Force 1"
+    ],
+    "isFeatured": false,
+    "isNewArrival": false,
+    "isTrending": false,
+    "badge": "Verified"
+  },
+  {
+    "id": "ls-046",
+    "name": "Arc'teryx Norvan Nivalis GTX Black",
+    "brand": "Arc'teryx",
+    "model": "Norvan Nivalis GTX",
+    "sku": "X000007284",
+    "category": "Running",
+    "subCategory": "Gorpcore & Trail",
+    "gender": "Unisex",
+    "colorway": "Black / Dark Solitude",
+    "material": "Water-resistant Stretch Gaiter & Vibram Litebase",
+    "condition": "New",
+    "releaseYear": 2023,
+    "releaseDate": "Nov 05, 2023",
+    "retailPrice": 24000,
+    "sellingPrice": 23000,
+    "discount": 4,
+    "stock": 4,
+    "sizes": [
+      8,
+      8.5,
+      9,
+      9.5,
+      10,
+      11
+    ],
+    "availableSizes": [
+      8.5,
+      9,
+      10
+    ],
+    "seller": {
+      "id": "shop-north-kicks",
+      "name": "North Kicks Vault",
+      "location": "Toronto, CA",
+      "verified": true,
+      "rating": 4.9,
+      "reviewCount": 250
+    },
+    "images": [
+      "/static/images/shoes/salomon_xt6.jpg",
+      "/static/images/shoes/salomon_xt6.jpg"
+    ],
+    "description": "Engineered for sub-zero mountain trail running. Features an integrated water-shedding zip gaiter and sticky Vibram Megagrip Litebase.",
+    "features": [
+      "Integrated water-shedding zip gaiter",
+      "Vibram Litebase Megagrip with 6mm lugs",
+      "GORE-TEX waterproof inner membrane"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "Canada",
+    "shipping": "Vault Tracked",
+    "tags": [
+      "Arc'teryx",
+      "GORE-TEX",
+      "Alpine Running"
+    ],
+    "isFeatured": true,
+    "isNewArrival": true,
+    "isTrending": false,
+    "badge": "New"
+  },
+  {
+    "id": "ls-047",
+    "name": "New Balance 2002R GORE-TEX Magnet Grey",
+    "brand": "New Balance",
+    "model": "2002R GTX",
+    "sku": "M2002RXA",
+    "category": "Running",
+    "subCategory": "Gorpcore & Trail",
+    "gender": "Unisex",
+    "colorway": "Magnet / Grey / Mood Indigo",
+    "material": "Weatherized Suede, Ripstop & GORE-TEX Membrane",
+    "condition": "New",
+    "releaseYear": 2023,
+    "releaseDate": "Sep 22, 2023",
+    "retailPrice": 18999,
+    "sellingPrice": 19999,
+    "discount": 0,
+    "stock": 6,
+    "sizes": [
+      7.5,
+      8,
+      8.5,
+      9,
+      9.5,
+      10,
+      10.5,
+      11
+    ],
+    "availableSizes": [
+      8,
+      8.5,
+      9,
+      10
+    ],
+    "seller": {
+      "id": "shop-north-kicks",
+      "name": "North Kicks Vault",
+      "location": "Toronto, CA",
+      "verified": true,
+      "rating": 4.9,
+      "reviewCount": 250
+    },
+    "images": [
+      "/static/images/shoes/nb_2002r_magnet.jpg",
+      "/static/images/shoes/nb_2002r_magnet.jpg"
+    ],
+    "description": "Distressed vintage-treated suede uppers concealing a 100% waterproof GORE-TEX membrane, resting on shock-absorbing N-ergy cushioning.",
+    "features": [
+      "GORE-TEX waterproof bootie",
+      "Aged pre-distressed finish",
+      "N-ergy shock absorption and ABZORB heel cushioning"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "United States",
+    "shipping": "Insured Tracked",
+    "tags": [
+      "2002R",
+      "GORE-TEX",
+      "New Balance"
+    ],
+    "isFeatured": true,
+    "isNewArrival": false,
+    "isTrending": true,
+    "badge": "Trending"
+  },
+  {
+    "id": "ls-048",
+    "name": "Nike Waffle Trainer 2 Vintage Sail",
+    "brand": "Nike",
+    "model": "Waffle Trainer 2",
+    "sku": "DH1349-100",
+    "category": "Casual",
+    "subCategory": "Collegiate",
+    "gender": "Unisex",
+    "colorway": "Sail / Starfish Orange / Summit White",
+    "material": "Nylon Upper, Suede Overlays & Exposed Foam Tongue",
+    "condition": "New",
+    "releaseYear": 2022,
+    "releaseDate": "May 10, 2022",
+    "retailPrice": 7995,
+    "sellingPrice": 8999,
+    "discount": 0,
+    "stock": 8,
+    "sizes": [
+      7,
+      8,
+      8.5,
+      9,
+      9.5,
+      10,
+      11
+    ],
+    "availableSizes": [
+      8,
+      8.5,
+      9,
+      10,
+      11
+    ],
+    "seller": {
+      "id": "shop-heritage-runners",
+      "name": "Heritage Runners",
+      "location": "Melbourne, AU",
+      "verified": true,
+      "rating": 4.89,
+      "reviewCount": 190
+    },
+    "images": [
+      "/static/images/shoes/nike_waffle_sail.jpg",
+      "/static/images/shoes/nike_waffle_sail.jpg"
+    ],
+    "description": "Faithful to Bill Bowerman’s 1974 blueprint, boasting the legendary waffle iron rubber lug outsole and exposed foam tongue.",
+    "features": [
+      "Iconic rubber waffle lug outsole",
+      "Exposed sponge foam collar and tongue",
+      "Vintage nylon and hairy suede panels"
+    ],
+    "authenticityStatus": "Verified Authentic",
+    "country": "United States",
+    "shipping": "Standard Express",
+    "tags": [
+      "Waffle Sole",
+      "Bowerman 1974",
+      "Heritage"
+    ],
+    "isFeatured": false,
+    "isNewArrival": false,
+    "isTrending": false,
+    "badge": "Verified"
+  }
+]

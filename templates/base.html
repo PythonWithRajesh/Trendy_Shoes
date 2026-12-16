@@ -1,0 +1,3700 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <base href="/{{ request.LANGUAGE_CODE|default:'en' }}/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+
+    <title>{% block title %}Listed Shoes{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.ico">
+
+    <meta name="description" content="Discover shoes, brands, shops and prices at Listed Shoes.">
+
+    <!-- Google Fonts: Instrument Serif & IBM Plex Sans (Luxury Footwear Typography) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
+        rel="stylesheet" />
+
+    <!-- Core Design System (Listed Shoes aesthetic) -->
+    <link rel="stylesheet" href="{% static 'css/variables.css' %}?v=13.0" />
+    <link rel="stylesheet" href="{% static 'css/base.css' %}?v=13.2" />
+    <link rel="stylesheet" href="{% static 'css/components.css' %}?v=15.0" />
+    <link rel="stylesheet" href="{% static 'css/layout.css' %}?v=13.0" />
+    <link rel="stylesheet" href="{% static 'css/pages.css' %}?v=15.0" />
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}?v=14.0" />
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}?v=18.1" />
+
+    <style>
+        /* Footer Links Hover Fix - Ensure bright white text with smooth slide */
+        .site-footer .footer-link,
+        .footer-links-list a,
+        .footer-link {
+            color: #d1dbcf !important;
+            text-decoration: none !important;
+            transition: color 0.18s ease, transform 0.18s ease, text-shadow 0.18s ease !important;
+        }
+
+        .site-footer a.footer-link:hover,
+        .site-footer a.footer-link:focus,
+        .site-footer a.footer-link:active,
+        .site-footer .footer-links-list a:hover,
+        .site-footer .footer-links-list a:focus,
+        .site-footer .footer-links-list a:active,
+        .footer-links-list a:hover,
+        .footer-links-list a:focus,
+        .footer-links-list a:active,
+        .footer-link:hover,
+        .footer-link:focus,
+        .footer-link:active {
+            color: #ffffff !important;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5) !important;
+            transform: translateX(4px) !important;
+            text-decoration: none !important;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            min-height: 100%;
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+            overscroll-behavior-y: none;
+        }
+
+        body {
+            font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f4f1ea;
+            color: #3f4640;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: clip !important;
+            overscroll-behavior-y: none;
+            width: 100% !important;
+            max-width: 100vw !important;
+            margin: 0;
+            padding: 0;
+            position: relative;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body>main,
+        body>.main-content {
+            flex: 1 0 auto;
+            width: 100%;
+            display: block;
+            margin-top: 0 !important;
+            padding-top: 84px !important;
+        }
+
+        /* Prevent nested <main> or #main-content inside .main-content from adding double 76px white space */
+        main main,
+        .main-content main,
+        .main-content #main-content,
+        #main-content {
+            width: 100%;
+            display: block;
+            margin-top: 0 !important;
+            padding-top: 0 !important;
+        }
+
+        /* Full-bleed hero on Home page sits directly under fixed header */
+        .header.is-dark-top~.main-content,
+        .header.is-dark-top~main,
+        body.has-dark-hero>.main-content,
+        body:has(.header.is-dark-top)>.main-content,
+        body:has(.hero-reference-dark)>.main-content {
+            padding-top: 0 !important;
+        }
+
+        .hero-reference-dark {
+            margin-top: 0 !important;
+            padding-top: calc(84px + clamp(1.75rem, 3.5vw, 3rem)) !important;
+        }
+
+        .site-footer {
+            flex-shrink: 0;
+            margin-top: auto;
+            width: 100%;
+        }
+
+        /* STRICT DESKTOP/MOBILE ISOLATION:
+           Ensure mobile-only bottom nav and buy bars NEVER display on desktop/laptop screens */
+        @media (min-width: 769px) {
+
+            .mobile-bottom-nav,
+            .product-mobile-buy-bar {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)) !important;
+            }
+
+            .mobile-bottom-nav {
+                display: flex !important;
+            }
+        }
+
+        /* HEADER - ROCK-SOLID ADAPTIVE LUXURY BAR (PERMANENTLY FIXED AT TOP) */
+
+        .header {
+            width: 100%;
+            height: 84px !important;
+            min-height: 84px !important;
+            max-height: 84px !important;
+            background: var(--page-top-color, #f4f1ea);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 0 32px !important;
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            z-index: 1000 !important;
+            isolation: isolate;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+            transition:
+                background 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                background-color 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                border-color 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* 1. DARK TOP STATE (e.g. Home page with deep forest green hero section) */
+        .header.is-dark-top:not(.is-scrolled) {
+            background: #263327 !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+            box-shadow: none !important;
+        }
+
+        .header.is-dark-top:not(.is-scrolled) .nav > a,
+        .header.is-dark-top:not(.is-scrolled) .nav-dropdown-btn,
+        .header.is-dark-top:not(.is-scrolled) .signin-top {
+            color: rgba(255, 255, 255, 0.92);
+            font-weight: 500;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+        }
+
+        .header.is-dark-top:not(.is-scrolled) .nav > a:hover,
+        .header.is-dark-top:not(.is-scrolled) .nav-dropdown-btn:hover,
+        .header.is-dark-top:not(.is-scrolled) .nav-dropdown-wrap:hover .nav-dropdown-btn,
+        .header.is-dark-top:not(.is-scrolled) .nav-dropdown-wrap.open .nav-dropdown-btn,
+        .header.is-dark-top:not(.is-scrolled) .signin-top:hover {
+            color: #ffffff !important;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.35);
+        }
+
+        .header.is-dark-top:not(.is-scrolled) .logo {
+            background: #909e8f;
+            border: none;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+            color: #ffffff;
+        }
+
+        .header.is-dark-top:not(.is-scrolled) .signin-top {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            color: #ffffff;
+        }
+
+        .header.is-dark-top:not(.is-scrolled) .signin-top:hover {
+            background: rgba(255, 255, 255, 0.22);
+            border-color: #ffffff;
+            color: #ffffff;
+        }
+
+        .header.is-dark-top:not(.is-scrolled) .signup-top {
+            background: #ffffff;
+            border: 1.5px solid #ffffff;
+            color: #1e281f;
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+        }
+
+        .header.is-dark-top:not(.is-scrolled) .signup-top:hover {
+            background: #f1f5f9;
+            border-color: #f1f5f9;
+            color: #0f172a;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+        }
+
+        .header.is-dark-top:not(.is-scrolled) #lang-btn {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1.5px solid rgba(255, 255, 255, 0.32);
+            color: #ffffff;
+        }
+
+        .header.is-dark-top:not(.is-scrolled) #lang-btn:hover {
+            background: rgba(255, 255, 255, 0.22);
+            border-color: #ffffff;
+        }
+
+        .header.is-dark-top:not(.is-scrolled) .user-nav-avatar-btn {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.32);
+            color: #ffffff;
+        }
+
+        .header.is-dark-top:not(.is-scrolled) .user-nav-avatar-btn:hover {
+            background: rgba(255, 255, 255, 0.24);
+            border-color: rgba(255, 255, 255, 0.55);
+        }
+
+        /* 2. SCROLLED STATE (High-end frosted glass sticky bar on ALL pages) */
+        .header.is-scrolled {
+            background: rgba(244, 241, 234, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom-color: rgba(0, 0, 0, 0.08);
+            box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.07), 0 2px 6px -1px rgba(0, 0, 0, 0.04);
+        }
+
+        .header.is-deep-scroll {
+            background: rgba(244, 241, 234, 0.98);
+            box-shadow: 0 12px 36px -10px rgba(0, 0, 0, 0.10);
+        }
+
+        .header.is-scrolled .nav > a,
+        .header.is-scrolled .nav-dropdown-btn,
+        .header.is-scrolled .signin-top {
+            color: #1e293b;
+            font-weight: 500;
+            text-shadow: none;
+        }
+
+        .header.is-scrolled .nav > a:hover,
+        .header.is-scrolled .nav-dropdown-btn:hover,
+        .header.is-scrolled .nav-dropdown-wrap:hover .nav-dropdown-btn,
+        .header.is-scrolled .nav-dropdown-wrap.open .nav-dropdown-btn,
+        .header.is-scrolled .signin-top:hover {
+            color: #059669;
+            text-shadow: none;
+        }
+
+        .header.is-scrolled .logo {
+            background: #909e8f;
+            color: #ffffff;
+            border: none;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+        }
+
+        .header.is-scrolled .signin-top,
+        .header:not(.is-dark-top) .signin-top {
+            background: transparent;
+            border: 1.5px solid rgba(43, 58, 51, 0.22);
+            color: #1e281f;
+        }
+
+        .header.is-scrolled .signin-top:hover,
+        .header:not(.is-dark-top) .signin-top:hover {
+            background: rgba(43, 58, 51, 0.08);
+            border-color: rgba(43, 58, 51, 0.45);
+            color: #1e281f;
+        }
+
+        .header.is-scrolled .signup-top,
+        .header:not(.is-dark-top) .signup-top {
+            background: #1b241d;
+            border: 1.5px solid #1b241d;
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(27, 36, 29, 0.18);
+        }
+
+        .header.is-scrolled .signup-top:hover,
+        .header:not(.is-dark-top) .signup-top:hover {
+            background: #2b3a33;
+            border-color: #2b3a33;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(27, 36, 29, 0.24);
+        }
+
+        .header.is-scrolled #lang-btn,
+        .header:not(.is-dark-top) #lang-btn {
+            background: transparent;
+            border: 1.5px solid rgba(43, 58, 51, 0.22);
+            color: #1e281f;
+            box-shadow: none;
+        }
+
+        .header.is-scrolled #lang-btn:hover,
+        .header:not(.is-dark-top) #lang-btn:hover {
+            background: rgba(43, 58, 51, 0.08);
+            border-color: rgba(43, 58, 51, 0.45);
+            color: #1e281f;
+        }
+
+        .header.is-scrolled .user-nav-avatar-btn,
+        .header:not(.is-dark-top) .user-nav-avatar-btn {
+            background: transparent;
+            border: 1.5px solid rgba(43, 58, 51, 0.22);
+            color: #1e281f;
+            box-shadow: none;
+        }
+
+        .header.is-scrolled .user-nav-avatar-btn:hover,
+        .header:not(.is-dark-top) .user-nav-avatar-btn:hover {
+            background: rgba(43, 58, 51, 0.08);
+            border-color: rgba(43, 58, 51, 0.45);
+            transform: translateY(-1px);
+        }
+
+        .header.is-scrolled .user-nav-btn-name,
+        .header:not(.is-dark-top) .user-nav-btn-name {
+            color: #1e281f;
+        }
+
+        .header.is-scrolled .user-nav-chevron,
+        .header:not(.is-dark-top) .user-nav-chevron {
+            color: #475569;
+        }
+
+        /* 3. SCROLLED STATE (Silky smooth backdrop blur and soft shadow, no height shifting) */
+        .header.is-scrolled {
+            background: rgba(244, 241, 234, 0.94) !important;
+            border-bottom-color: rgba(0, 0, 0, 0.08) !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+        }
+
+        /* LOGO - STEADY STABLE PILL */
+
+        .logo-link {
+            text-decoration: none;
+            display: block;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            width: 140px;
+            height: 64px;
+            min-width: 140px;
+            max-width: 140px;
+            min-height: 64px;
+            max-height: 64px;
+            border-radius: 20px;
+            background: #909e8f;
+            border: none;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.08;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+        }
+
+        .logo:hover {
+            background: #829181;
+            transform: translateY(-1.5px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+        }
+
+        .logo div:first-child {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 2.2px;
+            line-height: 1.05;
+        }
+
+        .logo div:last-child {
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: 2.4px;
+            line-height: 1.05;
+            margin-top: 3px;
+        }
+
+        /* NAVIGATION */
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: nowrap !important;
+            gap: 24px;
+            margin-left: auto;
+            margin-right: clamp(16px, 3.5vw, 44px);
+            flex-shrink: 0;
+        }
+
+        .nav a,
+        .nav-dropdown-btn {
+            text-decoration: none;
+            color: #4f554f;
+            font-size: 14.5px;
+            font-weight: 550;
+            white-space: nowrap !important;
+            transition: color 0.2s ease, transform 0.2s ease;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 7px 5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: inherit;
+            line-height: 1.2;
+        }
+
+        .nav a:hover,
+        .nav-dropdown-btn:hover,
+        .nav-dropdown-wrap:hover .nav-dropdown-btn,
+        .nav-dropdown-wrap.open .nav-dropdown-btn {
+            color: #1b241d;
+        }
+
+        /* Nav 'More' Dropdown */
+        .nav-dropdown-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .nav-dropdown-arrow {
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            color: currentColor;
+            opacity: 0.75;
+        }
+
+        .nav-dropdown-wrap:hover .nav-dropdown-arrow,
+        .nav-dropdown-wrap.open .nav-dropdown-arrow {
+            transform: rotate(180deg);
+            opacity: 1;
+        }
+
+        .nav-dropdown-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 12px);
+            left: 50%;
+            transform: translateX(-50%) translateY(-6px);
+            background: #ffffff;
+            width: 200px;
+            min-width: 200px;
+            border-radius: 14px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            padding: 8px;
+            z-index: 10005;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+            box-sizing: border-box;
+            flex-direction: column;
+        }
+
+        .nav-dropdown-wrap:hover .nav-dropdown-menu,
+        .nav-dropdown-wrap.open .nav-dropdown-menu,
+        .nav-dropdown-menu.show {
+            display: flex !important;
+            flex-direction: column !important;
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .nav-dropdown-menu::before {
+            content: '';
+            position: absolute;
+            top: -14px;
+            left: 0;
+            right: 0;
+            height: 14px;
+        }
+
+        .nav-dropdown-item {
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            justify-content: flex-start !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+            gap: 11px;
+            padding: 9px 12px !important;
+            font-size: 13.5px;
+            font-weight: 500;
+            color: #334155 !important;
+            text-decoration: none !important;
+            border-radius: 8px;
+            transition: background 0.15s ease, color 0.15s ease;
+            white-space: nowrap !important;
+            cursor: pointer;
+        }
+
+        .nav-dropdown-item:hover {
+            background: #f4f6f4 !important;
+            color: #059669 !important;
+            padding-left: 12px !important;
+        }
+
+        .nav-dropdown-item svg {
+            color: #64748b;
+            transition: color 0.15s ease, transform 0.15s ease;
+            flex-shrink: 0;
+        }
+
+        .nav-dropdown-item:hover svg {
+            color: #059669 !important;
+            transform: scale(1.08);
+        }
+
+        .nav-dropdown-divider {
+            height: 1px;
+            width: 100% !important;
+            box-sizing: border-box !important;
+            background: #f1f5f9;
+            margin: 6px 0 !important;
+            flex-shrink: 0;
+        }
+
+        /* HEADER RIGHT */
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        /* LANGUAGE SELECTOR */
+
+        .language-selector {
+            position: relative;
+        }
+
+        #lang-btn {
+            background: transparent;
+            color: #1e281f;
+            border: 1.5px solid rgba(43, 58, 51, 0.22);
+            padding: 9px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 44px;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        #lang-btn:hover {
+            background: rgba(43, 58, 51, 0.08);
+            border-color: rgba(43, 58, 51, 0.45);
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: calc(100% + 8px);
+            background: #ffffff;
+            min-width: 185px;
+            max-height: 320px;
+            overflow-y: auto;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.13);
+            border-radius: 9px;
+            z-index: 10001;
+            border: 1px solid #e1e1e1;
+        }
+
+        .dropdown-content.show {
+            display: block;
+        }
+
+        .dropdown-content button {
+            width: 100%;
+            background: #ffffff;
+            color: #333333;
+            border: none;
+            padding: 12px 15px;
+            text-align: left;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .dropdown-content button:hover {
+            background: #f0f3ef;
+        }
+
+        .dropdown-content button.active {
+            background: #e7eee7;
+            font-weight: 700;
+        }
+
+        /* LOGIN / REGISTER BUTTONS */
+
+        .signin-top {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1e281f;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 9px 20px;
+            min-height: 44px;
+            border-radius: 10px;
+            border: 1.5px solid rgba(43, 58, 51, 0.22);
+            background: transparent;
+            font-family: inherit;
+        }
+
+        .signin-top:hover {
+            background: rgba(43, 58, 51, 0.08);
+            border-color: rgba(43, 58, 51, 0.45);
+            color: #1e281f;
+        }
+
+        .signup-top {
+            text-decoration: none;
+            padding: 8px 20px;
+            border-radius: 9px;
+            border: 1.5px solid #1b241d;
+            background: #1b241d;
+            color: #ffffff;
+            font-size: 13.5px;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 8px rgba(27, 36, 29, 0.18);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 40px;
+            font-family: inherit;
+        }
+
+        .signup-top:hover {
+            background: #2b3a33;
+            border-color: #2b3a33;
+            color: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(27, 36, 29, 0.24);
+        }
+
+        /* LOGGED IN USER AVATAR & DROPDOWN */
+        .user-nav-dropdown-wrap {
+            position: relative;
+        }
+
+        .user-nav-avatar-btn {
+            background: transparent;
+            color: #1e281f;
+            border: 1.5px solid rgba(43, 58, 51, 0.22);
+            border-radius: 50px;
+            padding: 4px 16px 4px 5px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            transition: all 0.2s ease;
+            box-shadow: none;
+            font-family: inherit;
+            min-height: 44px;
+        }
+
+        .header.is-dark-top:not(.is-scrolled) .user-nav-avatar-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1.5px solid rgba(255, 255, 255, 0.4);
+            color: #ffffff;
+        }
+
+        .header.is-dark-top:not(.is-scrolled) .user-nav-btn-name,
+        .header.is-dark-top:not(.is-scrolled) .user-nav-chevron {
+            color: #ffffff;
+        }
+
+        .user-nav-avatar-btn:hover {
+            background: rgba(43, 58, 51, 0.08);
+            border-color: rgba(43, 58, 51, 0.45);
+            transform: translateY(-1px);
+        }
+
+        .user-nav-avatar-circle {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #059669, #10b981);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-transform: uppercase;
+            box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+            flex-shrink: 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .user-nav-avatar-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            display: block;
+        }
+
+        .user-nav-btn-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: inherit;
+            max-width: 155px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding: 0 2px;
+            letter-spacing: 0.1px;
+        }
+
+        .user-nav-chevron {
+            font-size: 10px;
+            color: inherit;
+            transition: transform 0.2s ease;
+            margin-right: 2px;
+        }
+
+        .user-nav-dropdown-wrap.open .user-nav-chevron {
+            transform: rotate(180deg);
+        }
+
+        .user-nav-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: calc(100% + 8px);
+            background: #ffffff;
+            min-width: 210px;
+            border-radius: 14px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.14);
+            border: 1px solid #e5e7eb;
+            z-index: 10002;
+            overflow: hidden;
+            animation: userDropdownIn 0.18s ease;
+            padding: 6px 0;
+        }
+
+        .user-nav-menu.show {
+            display: block;
+        }
+
+        @keyframes userDropdownIn {
+            from {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .user-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 10px 18px;
+            font-size: 13.5px;
+            font-weight: 600;
+            font-family: inherit;
+            color: #334155;
+            background: transparent;
+            border: none;
+            text-align: left;
+            text-decoration: none;
+            cursor: pointer;
+            box-sizing: border-box;
+            transition: all 0.15s ease;
+        }
+
+        .user-nav-item:hover {
+            background: #f8fafc;
+            color: #059669;
+            padding-left: 18px;
+        }
+
+        .user-nav-item svg {
+            flex-shrink: 0;
+            color: #64748b;
+            transition: color 0.15s ease;
+        }
+
+        .user-nav-item:hover svg {
+            color: #059669;
+        }
+
+        .user-nav-divider {
+            height: 1px;
+            background: #f1f5f9;
+            margin: 4px 0;
+        }
+
+        .user-nav-item.signout {
+            color: #e11d48;
+            font-weight: 600;
+        }
+
+        .user-nav-item.signout svg {
+            color: #e11d48;
+        }
+
+        .user-nav-item.signout:hover {
+            background: #fff1f2;
+            color: #be123c;
+        }
+
+        .user-nav-item.signout:hover svg {
+            color: #be123c;
+        }
+
+        /* ====================================================================
+           LUXURY NOTIFICATION CENTER & BELL SYSTEM
+           ==================================================================== */
+        .header-notification-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .header-action-btn {
+            position: relative;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+        }
+
+        .notification-dropdown {
+            display: none;
+            position: absolute;
+            right: -60px;
+            top: calc(100% + 10px);
+            width: 360px;
+            max-width: calc(100vw - 24px);
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 20px 48px -8px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            z-index: 10003;
+            overflow: hidden;
+            animation: notifDropdownFade 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @media (max-width: 768px) {
+            .notification-dropdown {
+                position: fixed;
+                left: 12px;
+                right: 12px;
+                top: 68px;
+                width: auto;
+                max-width: none;
+            }
+        }
+
+        .notification-dropdown.show {
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes notifDropdownFade {
+            from {
+                opacity: 0;
+                transform: translateY(-8px) scale(0.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .notification-dropdown-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            background: #fdfbf7;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .notif-header-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14.5px;
+            font-weight: 700;
+            color: #0f172a;
+            letter-spacing: -0.01em;
+        }
+
+        .notif-badge-pill {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 20px;
+            background: #e6f4ea;
+            color: #059669;
+        }
+
+        .notif-mark-read-btn {
+            background: none;
+            border: none;
+            font-size: 12px;
+            font-weight: 600;
+            color: #64748b;
+            cursor: pointer;
+            padding: 4px 6px;
+            border-radius: 6px;
+            transition: all 0.15s ease;
+        }
+
+        .notif-mark-read-btn:hover {
+            color: #059669;
+            background: #f1f5f9;
+        }
+
+        .notification-list {
+            max-height: 380px;
+            overflow-y: auto;
+            padding: 6px 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .notification-list::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .notification-list::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        .notification-item {
+            position: relative;
+            display: flex;
+            gap: 12px;
+            padding: 12px 18px;
+            text-decoration: none;
+            color: inherit;
+            border-bottom: 1px solid #f8fafc;
+            transition: background 0.15s ease;
+            align-items: flex-start;
+        }
+
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+
+        .notification-item:hover {
+            background: #f8fafc;
+        }
+
+        .notification-item.unread {
+            background: #fbfdfb;
+        }
+
+        .notification-item.unread:hover {
+            background: #f2f7f3;
+        }
+
+        .notif-icon-wrap {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .notif-icon-wrap.type-order {
+            background: #eef2ff;
+            color: #4f46e5;
+        }
+
+        .notif-icon-wrap.type-concierge,
+        .notif-icon-wrap.type-inquiry {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .notif-icon-wrap.type-promo {
+            background: #ecfdf5;
+            color: #059669;
+        }
+
+        .notif-icon-wrap.type-system {
+            background: #f1f5f9;
+            color: #334155;
+        }
+
+        .notif-content-wrap {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .notif-item-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .notif-unread-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #059669;
+            display: inline-block;
+            margin-left: 6px;
+        }
+
+        .notif-item-message {
+            font-size: 12px;
+            color: #64748b;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .notif-item-time {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        .notif-empty-state {
+            padding: 36px 20px;
+            text-align: center;
+            color: #94a3b8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .notif-empty-state svg {
+            stroke: #cbd5e1;
+        }
+
+        .notif-empty-state p {
+            margin: 0;
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .notification-dropdown-footer {
+            padding: 10px 16px;
+            background: #faf8f5;
+            border-top: 1px solid #f1f5f9;
+            text-align: center;
+        }
+
+        .notif-view-all-link {
+            font-size: 12px;
+            font-weight: 700;
+            color: #059669;
+            text-decoration: none;
+            transition: color 0.15s ease;
+        }
+
+        .notif-view-all-link:hover {
+            color: #047857;
+            text-decoration: underline;
+        }
+
+
+        /* MAIN */
+
+        .main-content {
+            width: 100%;
+            min-height: calc(100vh - 84px);
+            margin-top: 0 !important;
+        }
+
+        /* Keep Google Translate's selector hidden; use our own dropdown.
+           Note: Google may change its generated markup at any time. */
+
+        #google_translate_element {
+            position: fixed !important;
+            left: -10000px !important;
+            top: 0 !important;
+            width: 1px !important;
+            height: 1px !important;
+            overflow: hidden !important;
+            clip-path: inset(50%) !important;
+            white-space: nowrap !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+
+        .goog-te-banner-frame,
+        .goog-te-banner-frame.skiptranslate,
+        iframe.goog-te-banner-frame,
+        .goog-te-balloon-frame,
+        #goog-gt-tt,
+        .goog-tooltip,
+        .goog-tooltip:hover,
+        .goog-te-gadget,
+        .goog-te-gadget-simple,
+        .goog-logo-link,
+        .goog-te-gadget span,
+        .goog-te-gadget img,
+        body>.skiptranslate,
+        .skiptranslate>iframe {
+            display: none !important;
+            visibility: hidden !important;
+            height: 0 !important;
+            width: 0 !important;
+            border: 0 !important;
+        }
+
+        html,
+        body,
+        body.translated-ltr,
+        body.translated-rtl {
+            top: 0 !important;
+            margin-top: 0 !important;
+            position: static !important;
+        }
+
+        /* Prevent Google's injected top gap from shifting the page. */
+        html {
+            margin-top: 0 !important;
+        }
+
+        /* RESPONSIVE */
+
+        /* RESPONSIVE NAVBAR SYSTEM */
+
+        /* Laptop & Compact Desktop (1101px - 1420px) - Keep 100% in 1 clean single row */
+        @media (min-width: 1101px) and (max-width: 1420px) {
+            .header {
+                padding: 8px 18px;
+                gap: 12px;
+            }
+
+            .logo {
+                width: 128px;
+                height: 58px;
+                min-height: 58px;
+                max-height: 58px;
+                border-radius: 18px;
+            }
+
+            .logo div:first-child {
+                font-size: 14.5px;
+                letter-spacing: 2px;
+            }
+
+            .logo div:last-child {
+                font-size: 15.5px;
+                letter-spacing: 2.2px;
+                margin-top: 2px;
+            }
+
+            .nav {
+                gap: 16px;
+                flex-wrap: nowrap !important;
+            }
+
+            .nav a,
+            .nav-dropdown-btn {
+                font-size: 13px;
+                letter-spacing: -0.1px;
+                white-space: nowrap !important;
+            }
+
+            .header-right {
+                gap: 8px;
+            }
+
+            .header-action-btn {
+                width: 34px;
+                height: 34px;
+            }
+
+            #lang-btn {
+                padding: 6px 9px;
+                font-size: 12.5px;
+                min-height: 36px;
+            }
+
+            .user-nav-avatar-btn {
+                padding: 2px 10px 2px 3px;
+                gap: 6px;
+            }
+
+            .user-nav-avatar-circle {
+                width: 28px;
+                height: 28px;
+                font-size: 12px;
+            }
+
+            .user-nav-btn-name {
+                max-width: 95px;
+                font-size: 12px;
+            }
+        }
+
+        /* Tablets & Mobile (<= 1100px) - Collapse desktop nav cleanly to mobile drawer */
+        @media (max-width: 1100px) {
+            .header {
+                flex-wrap: nowrap !important;
+                padding: 10px 18px;
+            }
+
+            .header .nav {
+                display: none !important;
+            }
+
+            .mobile-nav-toggle {
+                display: inline-flex !important;
+            }
+        }
+
+        /* Phones & Portrait Tablets (<= 768px) */
+        @media (max-width: 768px) {
+
+            /* Hide redundant wishlist, cart, top-bar user DP & top Sign In button on mobile (all live cleanly in bottom nav & drawer),
+               while keeping Notification Bell (when signed in) accessible on mobile */
+            #nav-wishlist-btn,
+            #nav-cart-btn,
+            .header #userNavDropdownWrap,
+            .header .user-nav-dropdown-wrap,
+            .header #topLoginLink,
+            .header .signin-top,
+            .header .signup-top {
+                display: none !important;
+            }
+
+            #nav-notification-btn {
+                width: 36px;
+                height: 36px;
+            }
+
+            .header {
+                height: 66px !important;
+                min-height: 66px !important;
+                max-height: 66px !important;
+                padding: 0 16px !important;
+            }
+
+            body>main,
+            body>.main-content {
+                padding-top: 66px !important;
+            }
+
+            main main,
+            .main-content main,
+            .main-content #main-content,
+            #main-content,
+            .header.is-dark-top~.main-content,
+            .header.is-dark-top~main,
+            body.has-dark-hero>.main-content,
+            body:has(.header.is-dark-top)>.main-content,
+            body:has(.hero-reference-dark)>.main-content {
+                padding-top: 0 !important;
+            }
+
+            .hero-reference-dark {
+                padding-top: calc(66px + 1.25rem) !important;
+            }
+
+            .logo {
+                width: 104px;
+                height: 50px;
+                min-height: 50px;
+                max-height: 50px;
+                border-radius: 16px;
+            }
+
+            .logo div:first-child {
+                font-size: 13px;
+                letter-spacing: 1.8px;
+            }
+
+            .logo div:last-child {
+                font-size: 14px;
+                letter-spacing: 2px;
+                margin-top: 2px;
+            }
+        }
+
+        /* Small Phones (<= 560px) */
+        @media (max-width: 560px) {
+            .header {
+                gap: 8px;
+                padding: 0 12px !important;
+                height: 60px !important;
+                min-height: 60px !important;
+                max-height: 60px !important;
+            }
+
+            body>main,
+            body>.main-content {
+                padding-top: 60px !important;
+            }
+
+            main main,
+            .main-content main,
+            .main-content #main-content,
+            #main-content,
+            .header.is-dark-top~.main-content,
+            .header.is-dark-top~main,
+            body.has-dark-hero>.main-content,
+            body:has(.header.is-dark-top)>.main-content,
+            body:has(.hero-reference-dark)>.main-content {
+                padding-top: 0 !important;
+            }
+
+            .hero-reference-dark {
+                padding-top: calc(60px + 1rem) !important;
+            }
+
+            .logo {
+                width: 96px;
+                height: 46px;
+                min-height: 46px;
+                max-height: 46px;
+                border-radius: 14px;
+            }
+
+            .logo div:first-child {
+                font-size: 12px;
+                letter-spacing: 1.4px;
+            }
+
+            .logo div:last-child {
+                font-size: 13px;
+                letter-spacing: 1.6px;
+                margin-top: 2px;
+            }
+
+            .header-right {
+                gap: 7px;
+                flex-wrap: nowrap;
+            }
+
+            #lang-btn {
+                padding: 6px 10px;
+                font-size: 12.5px;
+                min-height: 38px;
+                border-radius: 8px;
+            }
+
+            .header #topLoginLink,
+            .header .signin-top,
+            .header .signup-top {
+                display: none !important;
+            }
+
+            /* Sleek circular touch avatar for logged-in user on phones */
+            .user-nav-avatar-btn {
+                width: 38px;
+                height: 38px;
+                min-height: 38px;
+                padding: 0;
+                border-radius: 50%;
+                justify-content: center;
+            }
+
+            .user-nav-btn-name,
+            .user-nav-chevron {
+                display: none !important;
+            }
+
+            .user-nav-avatar-circle {
+                width: 32px;
+                height: 32px;
+                font-size: 13px;
+                margin: 0;
+            }
+
+            .mobile-nav-toggle {
+                width: 38px;
+                height: 38px;
+                min-height: 38px;
+                border-radius: 8px;
+            }
+        }
+
+        /* Action Buttons & Badges in Adaptive Header */
+        .header-action-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #3f4640;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+
+        .header-action-btn:hover {
+            background: rgba(0, 0, 0, 0.05);
+            color: #1e281f;
+        }
+
+        .header.is-dark-top:not(.is-scrolled) .header-action-btn {
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        .header.is-dark-top:not(.is-scrolled) .header-action-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+        }
+
+        .header.is-scrolled .header-action-btn {
+            color: #1e293b;
+        }
+
+        .header.is-scrolled .header-action-btn:hover {
+            background: rgba(0, 0, 0, 0.06);
+            color: #059669;
+        }
+
+        .action-badge {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            min-width: 16px;
+            height: 16px;
+            padding: 0 4px;
+            border-radius: 9999px;
+            background-color: #839685;
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+
+        .mobile-nav-toggle {
+            display: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            align-items: center;
+            justify-content: center;
+            color: #3f4640;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .mobile-nav-toggle:hover {
+            background: rgba(43, 58, 51, 0.08);
+            color: #1e281f;
+        }
+
+        .header.is-dark-top:not(.is-scrolled) .mobile-nav-toggle {
+            color: #ffffff;
+        }
+
+        .header.is-scrolled .mobile-nav-toggle {
+            color: #1e293b;
+        }
+
+
+
+        /* ====================================================================
+           LUXURY MOBILE NAVIGATION & SLIDEOUT DRAWER SYSTEM
+           ==================================================================== */
+        .mobile-drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(18, 26, 22, 0.6);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 99998;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .mobile-drawer-backdrop.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: min(340px, 86vw);
+            height: 100dvh;
+            max-height: 100vh;
+            background: #ffffff;
+            box-shadow: -10px 0 40px rgba(0, 0, 0, 0.18);
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            transform: translateX(100%);
+            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .mobile-drawer-backdrop.active .mobile-drawer {
+            transform: translateX(0);
+        }
+
+        .mobile-drawer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+            background: #faf8f5;
+        }
+
+        .mobile-drawer-close-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            background: #ffffff;
+            color: #334155;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .mobile-drawer-close-btn:hover {
+            background: #f1f5f9;
+            color: #0f172a;
+            transform: rotate(90deg);
+        }
+
+        .mobile-drawer-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 18px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .mobile-drawer-user-card {
+            background: #f4f6f4;
+            border: 1px solid rgba(5, 150, 105, 0.18);
+            border-radius: 12px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .mobile-drawer-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #059669, #10b981);
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .mobile-drawer-avatar-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            display: block;
+        }
+
+        .mobile-drawer-user-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .mobile-drawer-username {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: #1e281f;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .mobile-drawer-userrole {
+            font-size: 11.5px;
+            color: #059669;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .mobile-drawer-section-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: #94a3b8;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 0 6px;
+            margin-bottom: 6px;
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .mobile-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 14px;
+            font-size: 14.5px;
+            font-weight: 600;
+            color: #2b3a33;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.18s ease;
+        }
+
+        .mobile-nav-item:hover,
+        .mobile-nav-item.active {
+            background: #eef2ed;
+            color: #059669;
+            padding-left: 17px;
+        }
+
+        .mobile-nav-item svg {
+            color: #64748b;
+            flex-shrink: 0;
+            transition: color 0.18s ease;
+        }
+
+        .mobile-nav-item:hover svg,
+        .mobile-nav-item.active svg {
+            color: #059669;
+        }
+
+        .mobile-drawer-divider {
+            height: 1px;
+            background: rgba(0, 0, 0, 0.07);
+            margin: 4px 0;
+        }
+
+        .mobile-drawer-auth {
+            margin-top: auto;
+            padding-top: 16px;
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .mobile-drawer-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .mobile-drawer-btn-primary {
+            background: #1b241d;
+            color: #ffffff !important;
+            border: 1.5px solid #1b241d;
+            box-shadow: 0 4px 12px rgba(27, 36, 29, 0.2);
+        }
+
+        .mobile-drawer-btn-primary:hover {
+            background: #2b3a33;
+            transform: translateY(-1px);
+        }
+
+        .mobile-drawer-btn-secondary {
+            background: #ffffff;
+            color: #1e281f !important;
+            border: 1.5px solid rgba(43, 58, 51, 0.22);
+        }
+
+        .mobile-drawer-btn-secondary:hover {
+            background: #f8fafc;
+            border-color: rgba(43, 58, 51, 0.45);
+        }
+
+        .mobile-drawer-btn-danger {
+            background: #fef2f2;
+            color: #dc2626 !important;
+            border: 1.5px solid #fecaca;
+        }
+
+        .mobile-drawer-btn-danger:hover {
+            background: #fee2e2;
+        }
+
+        /* ==================================================================
+           SMART LUXURY LOADER (TOP PROGRESS BAR + FIRST-VISIT SPLASH)
+           ================================================================== */
+        #lsTopProgressBar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, #10b981 0%, #34d399 60%, #a7f3d0 100%);
+            box-shadow: 0 0 12px rgba(16, 185, 129, 0.75);
+            z-index: 100002;
+            opacity: 0;
+            pointer-events: none;
+            transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+        }
+
+        #lsTopProgressBar.is-active {
+            opacity: 1;
+        }
+
+        #lsLuxurySplash {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 50% 35%, #24332a 0%, #161e18 100%);
+            z-index: 100001;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s ease;
+        }
+
+        #lsLuxurySplash.is-hidden {
+            opacity: 0 !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+        }
+
+        .ls-splash-brand {
+            text-align: center;
+            transform: translateY(0);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #lsLuxurySplash.is-hidden .ls-splash-brand {
+            transform: translateY(-8px) scale(0.98);
+        }
+
+        .ls-splash-logo-top {
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.34em;
+            color: #10b981;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+
+        .ls-splash-logo-main {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: clamp(2.4rem, 5vw, 3.3rem);
+            font-weight: 400;
+            font-style: italic;
+            color: #f4f1ea;
+            line-height: 1;
+            letter-spacing: 0.02em;
+        }
+
+        .ls-splash-track {
+            width: 140px;
+            height: 2px;
+            background: rgba(244, 241, 234, 0.14);
+            border-radius: 999px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .ls-splash-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 45%;
+            background: linear-gradient(90deg, transparent, #10b981, #6ee7b7, transparent);
+            border-radius: 999px;
+            animation: lsSplashSweep 0.9s infinite cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .ls-splash-tag {
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 10.5px;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(244, 241, 234, 0.58);
+        }
+
+        @keyframes lsSplashSweep {
+            0% {
+                transform: translateX(-110%);
+            }
+
+            100% {
+                transform: translateX(240%);
+            }
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- TOP NAVIGATION PROGRESS BAR -->
+    <div id="lsTopProgressBar" aria-hidden="true"></div>
+
+    <!-- FIRST-VISIT LUXURY SPLASH LOADER -->
+    <div id="lsLuxurySplash" aria-hidden="true">
+        <div class="ls-splash-brand">
+            <div class="ls-splash-logo-top">LISTED</div>
+            <div class="ls-splash-logo-main">Shoes</div>
+        </div>
+        <div class="ls-splash-track">
+            <div class="ls-splash-bar"></div>
+        </div>
+        <div class="ls-splash-tag">Verified Authentic Marketplace</div>
+    </div>
+    <script>
+        (function () {
+            try {
+                if (sessionStorage.getItem('ls_splash_seen') === '1') {
+                    var sp = document.getElementById('lsLuxurySplash');
+                    if (sp) sp.classList.add('is-hidden');
+                }
+            } catch (e) { }
+        })();
+    </script>
+
+    <!-- GOOGLE TRANSLATE ENGINE -->
+    <div id="google_translate_element" aria-hidden="true"></div>
+
+    <!-- HEADER -->
+    {% block header %}
+    <header class="header {% block header_class %}{% endblock %}" id="mainHeader">
+
+        <!-- LOGO -->
+        <a href="{% url 'home' %}" class="logo-link">
+            <div class="logo">
+                <div>LISTED</div>
+                <div>Shoes</div>
+            </div>
+        </a>
+
+        <!-- NAVIGATION -->
+        <nav class="nav" aria-label="Main navigation">
+
+            <a href="{% url 'marketplace' %}">
+                Marketplace
+            </a>
+
+            <a href="{% url 'shops' %}">
+                Shops
+            </a>
+
+            <a href="{% url 'how_it_works' %}">
+                How it works
+            </a>
+
+            <!-- EXPLORE MORE DROPDOWN -->
+            <div class="nav-dropdown-wrap" id="navMoreDropdownWrap">
+                <button type="button" class="nav-dropdown-btn" id="navMoreBtn" aria-haspopup="true"
+                    aria-expanded="false">
+                    <span>More</span>
+                    <svg class="nav-dropdown-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 1l4 4 4-4" />
+                    </svg>
+                </button>
+                <div class="nav-dropdown-menu" id="navMoreMenu" role="menu">
+                    <a href="{% url 'brands' %}" class="nav-dropdown-item" role="menuitem">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                                d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                        </svg>
+                        <span>Brands</span>
+                    </a>
+                    <a href="{% url 'prices' %}" class="nav-dropdown-item" role="menuitem">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="12" y1="1" x2="12" y2="23" />
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                        </svg>
+                        <span>Shoes prices</span>
+                    </a>
+                    <a href="{% url 'resources' %}" class="nav-dropdown-item" role="menuitem">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                        </svg>
+                        <span>Resources</span>
+                    </a>
+                    <div class="nav-dropdown-divider"></div>
+                    <a href="{% url 'features' %}" class="nav-dropdown-item" role="menuitem">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polygon
+                                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                        </svg>
+                        <span>Features</span>
+                    </a>
+                    <a href="{% url 'pricing' %}" class="nav-dropdown-item" role="menuitem">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="2" y="4" width="20" height="16" rx="2" />
+                            <line x1="2" y1="10" x2="22" y2="10" />
+                        </svg>
+                        <span>Pricing</span>
+                    </a>
+                </div>
+            </div>
+
+            <a href="{% url 'contact' %}">
+                Contact
+            </a>
+
+            <a href="{% url 'about' %}">
+                About Us
+            </a>
+
+        </nav>
+
+        <!-- HEADER ACTIONS -->
+        <div class="header-right">
+
+            {% if request.session.user_id or request.user.is_authenticated %}
+            <!-- Notification Bell Trigger & Dropdown -->
+            <div class="header-notification-wrap" id="headerNotificationWrap">
+                <button type="button" class="header-action-btn" aria-label="Notifications" id="nav-notification-btn"
+                    title="Notifications" aria-expanded="false" aria-haspopup="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span class="action-badge nav-notification-badge" id="navNotificationBadge"
+                        style="display:none;">0</span>
+                </button>
+
+                <!-- Luxury Notification Dropdown Menu -->
+                <div class="notification-dropdown" id="notificationDropdown" role="menu"
+                    aria-label="Notifications Panel">
+                    <div class="notification-dropdown-header">
+                        <div class="notif-header-title">
+                            <span>Notifications</span>
+                            <span class="notif-badge-pill" id="notifPillCount">0 new</span>
+                        </div>
+                        <button type="button" class="notif-mark-read-btn" id="notifMarkAllReadBtn">
+                            Mark all read
+                        </button>
+                    </div>
+
+                    <div class="notification-list" id="notificationList">
+                        <div class="notif-empty-state">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5">
+                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                            </svg>
+                            <p>Loading alerts...</p>
+                        </div>
+                    </div>
+
+                    <div class="notification-dropdown-footer">
+                        <a href="{% if request.session.role == 'admin' %}{% url 'custom_admin' %}{% elif request.session.role == 'seller' %}{% url 'seller_dashboard' %}{% else %}{% url 'dashboard' %}{% endif %}"
+                            class="notif-view-all-link">
+                            View Activity Center &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+
+
+
+            {% if request.session.user_id or request.user.is_authenticated %}
+            <!-- Wishlist Trigger -->
+            <a href="{% url 'wishlist' %}" class="header-action-btn" aria-label="Saved Wishlist" id="nav-wishlist-btn"
+                title="Saved Wishlist">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                    </path>
+                </svg>
+                <span class="action-badge nav-wishlist-count" style="display:none;">0</span>
+            </a>
+
+            <!-- Cart Trigger -->
+            <a href="{% url 'cart' %}" class="header-action-btn" aria-label="Shopping Cart" id="nav-cart-btn"
+                title="Shopping Cart">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+                <span class="action-badge nav-cart-count" style="display:none;">0</span>
+            </a>
+            {% endif %}
+
+            <!-- LANGUAGE SELECTOR -->
+            <div class="language-selector">
+
+                <button id="lang-btn" type="button" aria-haspopup="true" aria-expanded="false"
+                    aria-controls="lang-dropdown">
+
+                    <span id="current-lang-text">EN</span>
+                    <span aria-hidden="true">▾</span>
+
+                </button>
+
+                <div id="lang-dropdown" class="dropdown-content" role="menu">
+
+                    <button type="button" data-lang="en" role="menuitem">
+                        English
+                    </button>
+
+                    <button type="button" data-lang="nl" role="menuitem">
+                        Nederlands
+                    </button>
+
+                    <button type="button" data-lang="fr" role="menuitem">
+                        Français
+                    </button>
+
+                    <button type="button" data-lang="de" role="menuitem">
+                        Deutsch
+                    </button>
+
+                    <button type="button" data-lang="da" role="menuitem">
+                        Dansk
+                    </button>
+
+                    <button type="button" data-lang="gu" role="menuitem">
+                        ગુજરાતી
+                    </button>
+
+                    <button type="button" data-lang="hi" role="menuitem">
+                        हिन्दी
+                    </button>
+
+                </div>
+
+            </div>
+
+            {% if request.session.user_id or request.user.is_authenticated %}
+            <!-- LOGGED IN USER AVATAR & DROPDOWN -->
+            <div class="user-nav-dropdown-wrap" id="userNavDropdownWrap">
+                <button type="button" class="user-nav-avatar-btn" id="userNavBtn" aria-haspopup="true"
+                    aria-expanded="false" aria-label="User Account Menu">
+                    <div class="user-nav-avatar-circle" id="userNavAvatarCircle">
+                        <img src="{{ user_avatar_url|default:'' }}" alt="Profile" class="user-nav-avatar-img" id="userNavAvatarImg" {% if not user_avatar_url %}style="display:none;"{% endif %} onerror="this.style.display='none'; var l=document.getElementById('userNavAvatarLetter'); if(l) l.style.display='';" />
+                        <span id="userNavAvatarLetter" {% if user_avatar_url %}style="display:none;"{% endif %}>{% if request.session.user_name %}{{ request.session.user_name|slice:":1"|upper }}{% elif request.user.first_name %}{{ request.user.first_name|slice:":1"|upper }}{% elif request.user.username %}{{ request.user.username|slice:":1"|upper }}{% else %}U{% endif %}</span>
+                    </div>
+                    <span class="user-nav-btn-name" id="userNavBtnName">{% if request.session.user_name %}{{ request.session.user_name }}{% elif request.user.first_name %}{{ request.user.get_full_name }}{% elif request.user.username %}{{ request.user.username }}{% else %}Account{% endif %}</span>
+                    <span class="user-nav-chevron" aria-hidden="true">▾</span>
+                </button>
+
+                <div class="user-nav-menu" id="userNavMenu" role="menu">
+                    <a href="{% url 'profile' %}" class="user-nav-item" role="menuitem">
+                        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                        </svg>
+                        <span>My Profile</span>
+                    </a>
+
+                    <button type="button" class="user-nav-item" id="navChangePhotoBtn" role="menuitem">
+                        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z" />
+                            <circle cx="12" cy="13" r="4" />
+                        </svg>
+                        <span>Change Photo</span>
+                    </button>
+
+                    <button type="button" class="user-nav-item" id="navRemovePhotoBtn" role="menuitem" {% if not user_avatar_url %}style="display:none;"{% endif %}>
+                        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                            viewBox="0 0 24 24">
+                            <polyline points="3 6 5 6 21 6" />
+                            <path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2" />
+                        </svg>
+                        <span>Remove Photo</span>
+                    </button>
+
+                    <input type="file" id="navAvatarFileInput" accept="image/jpeg,image/png,image/webp,image/gif" style="display:none;" />
+
+                    <a href="{% if request.session.role == 'admin' %}{% url 'custom_admin' %}{% elif request.session.role == 'seller' %}{% url 'seller_dashboard' %}{% else %}{% url 'dashboard' %}{% endif %}"
+                        class="user-nav-item" role="menuitem">
+                        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                        </svg>
+                        <span>{% if request.session.role == 'admin' %}Admin Panel{% elif request.session.role == 'seller' %}Seller Dashboard{% else %}Dashboard{% endif %}</span>
+                    </a>
+
+                    <a href="{% url 'orders' %}" class="user-nav-item" role="menuitem">
+                        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                        <span>My Orders</span>
+                    </a>
+
+                    <div class="user-nav-divider"></div>
+
+                    <a href="{% url 'logout' %}" class="user-nav-item signout" role="menuitem">
+                        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                        </svg>
+                        <span>Sign Out</span>
+                    </a>
+                </div>
+            </div>
+            {% else %}
+            <!-- SIGN IN BUTTON -->
+            <a id="topLoginLink" class="signin-top"
+                href="{% url 'login' %}?role={{ selected_role|default:'customer' }}">
+                Sign in
+            </a>
+            {% endif %}
+
+            <!-- Mobile Nav Toggle -->
+            <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation" type="button">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+
+        </div>
+
+    </header>
+    {% endblock header %}
+
+    <!-- MAIN PAGE CONTENT -->
+    <main class="main-content">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    {% block footer %}{% endblock %}
+
+
+    <!-- ====================================================================
+         INSTAGRAM-STYLE FLOATING CAPSULE MOBILE BOTTOM NAVIGATION BAR
+         ==================================================================== -->
+    <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile Bottom Navigation">
+        <a href="{% url 'home' %}" aria-label="Home" title="Home"
+            class="mobile-bottom-nav-item {% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="{% if request.resolver_match.url_name == 'home' %}currentColor{% else %}none{% endif %}" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22" stroke="{% if request.resolver_match.url_name == 'home' %}#ffffff{% else %}currentColor{% endif %}"></polyline>
+            </svg>
+            <span class="mobile-nav-label">Home</span>
+        </a>
+
+        <a href="{% url 'marketplace' %}" aria-label="Explore" title="Explore"
+            class="mobile-bottom-nav-item {% if request.resolver_match.url_name == 'marketplace' or request.resolver_match.url_name == 'product_detail' %}active{% endif %}">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{% if request.resolver_match.url_name == 'marketplace' or request.resolver_match.url_name == 'product_detail' %}2.5{% else %}2{% endif %}"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span class="mobile-nav-label">Explore</span>
+        </a>
+
+        <a href="{% url 'wishlist' %}" aria-label="Wishlist" title="Wishlist"
+            class="mobile-bottom-nav-item {% if request.resolver_match.url_name == 'wishlist' %}active{% endif %}">
+            <div class="mobile-bottom-icon-wrap">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="{% if request.resolver_match.url_name == 'wishlist' %}currentColor{% else %}none{% endif %}" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                    </path>
+                </svg>
+                <span class="mobile-nav-badge nav-wishlist-count" style="display:none;">0</span>
+            </div>
+            <span class="mobile-nav-label">Wishlist</span>
+        </a>
+
+        <a href="{% url 'cart' %}" aria-label="Bag" title="Shopping Bag"
+            class="mobile-bottom-nav-item {% if request.resolver_match.url_name == 'cart' or request.resolver_match.url_name == 'checkout' %}active{% endif %}">
+            <div class="mobile-bottom-icon-wrap">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{% if request.resolver_match.url_name == 'cart' or request.resolver_match.url_name == 'checkout' %}2.4{% else %}2{% endif %}"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+                <span class="mobile-nav-badge nav-cart-count" style="display:none;">0</span>
+            </div>
+            <span class="mobile-nav-label">Bag</span>
+        </a>
+
+        {% if request.session.user_id or request.user.is_authenticated %}
+        <a href="{% url 'profile' %}" aria-label="Profile" title="Profile"
+            class="mobile-bottom-nav-item {% if request.resolver_match.url_name == 'profile' %}active{% endif %}">
+            <span class="mobile-bottom-avatar-box">
+                <span class="mobile-bottom-avatar-wrap">
+                    <img src="{{ user_avatar_url|default:'' }}" alt="Profile" class="mobile-bottom-avatar-img" id="mobileBottomAvatarImg" {% if not user_avatar_url %}style="display:none;"{% endif %} onerror="this.style.display='none'; var l=document.getElementById('mobileBottomAvatarLetter'); if(l) l.style.display='flex';" />
+                    <span id="mobileBottomAvatarLetter" class="mobile-bottom-avatar-letter" {% if user_avatar_url %}style="display:none;"{% endif %}>{% if request.session.user_name %}{{ request.session.user_name|slice:":1"|upper }}{% elif request.user.first_name %}{{ request.user.first_name|slice:":1"|upper }}{% elif request.user.username %}{{ request.user.username|slice:":1"|upper }}{% else %}U{% endif %}</span>
+                </span>
+                <span class="mobile-bottom-status-dot" aria-hidden="true"></span>
+            </span>
+            <span class="mobile-nav-label">Profile</span>
+        </a>
+        {% else %}
+        <a href="{% url 'login' %}" aria-label="Sign In" title="Sign In"
+            class="mobile-bottom-nav-item {% if request.resolver_match.url_name == 'login' or request.resolver_match.url_name == 'register' %}active{% endif %}">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span class="mobile-nav-label">Sign In</span>
+        </a>
+        {% endif %}
+    </nav>
+
+    <!-- GLOBAL SEARCH MODAL (Ctrl+K) -->
+    <div class="search-modal-backdrop" id="search-modal-backdrop">
+        <div class="search-modal-box">
+            <div class="search-modal-input-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#888d95" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="search-modal-input" class="search-modal-input"
+                    placeholder="Search shoes, brands, shops, SKU..." autocomplete="off" />
+                <button id="search-modal-close" aria-label="Close search">&times;</button>
+            </div>
+            <div class="search-modal-results" id="search-modal-results"></div>
+        </div>
+    </div>
+
+    <!-- MOBILE SLIDEOUT DRAWER -->
+    <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop">
+        <div class="mobile-drawer">
+            <div class="mobile-drawer-header">
+                <a href="{% url 'home' %}" class="logo-link">
+                    <div class="logo" style="width: 88px; min-height: 46px; font-size: 15px;">
+                        <div>LISTED</div>
+                        <div>Shoes</div>
+                    </div>
+                </a>
+                <button id="mobile-drawer-close" class="mobile-drawer-close-btn" aria-label="Close navigation"
+                    type="button">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="mobile-drawer-body">
+                {% if request.session.user_id or request.user.is_authenticated %}
+                <!-- Logged in User Card -->
+                <div class="mobile-drawer-user-card">
+                    <div class="mobile-drawer-avatar" id="mobileDrawerAvatar">
+                        <img src="{{ user_avatar_url|default:'' }}" alt="Profile" class="mobile-drawer-avatar-img" id="mobileDrawerAvatarImg" {% if not user_avatar_url %}style="display:none;"{% endif %} onerror="this.style.display='none'; var l=document.getElementById('mobileDrawerAvatarLetter'); if(l) l.style.display='';" />
+                        <span id="mobileDrawerAvatarLetter" {% if user_avatar_url %}style="display:none;"{% endif %}>{% if request.session.user_name %}{{ request.session.user_name|slice:":1"|upper }}{% elif request.user.first_name %}{{ request.user.first_name|slice:":1"|upper }}{% elif request.user.username %}{{ request.user.username|slice:":1"|upper }}{% else %}U{% endif %}</span>
+                    </div>
+                    <div class="mobile-drawer-user-info">
+                        <div class="mobile-drawer-username">{% if request.session.user_name %}{{ request.session.user_name }}{% elif request.user.first_name %}{{ request.user.get_full_name }}{% elif request.user.username %}{{ request.user.username }}{% else %}Collector{% endif %}</div>
+                        <div class="mobile-drawer-userrole">{% if request.session.role == 'admin' %}Administrator{% elif request.session.role == 'seller' %}Verified Seller{% else %}Buyer &amp; Collector{% endif %}</div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Core Navigation -->
+                <div>
+                    <div class="mobile-drawer-section-title">Navigation</div>
+                    <nav class="mobile-nav-links">
+                        <a href="{% url 'marketplace' %}"
+                            class="mobile-nav-item {% if request.resolver_match.url_name == 'marketplace' %}active{% endif %}">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <span>Marketplace</span>
+                        </a>
+                        <a href="{% url 'shops' %}"
+                            class="mobile-nav-item {% if request.resolver_match.url_name == 'shops' %}active{% endif %}">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            </svg>
+                            <span>Shops</span>
+                        </a>
+                        <a href="{% url 'how_it_works' %}"
+                            class="mobile-nav-item {% if request.resolver_match.url_name == 'how_it_works' %}active{% endif %}">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                            </svg>
+                            <span>How it works</span>
+                        </a>
+                        <a href="{% url 'contact' %}"
+                            class="mobile-nav-item {% if request.resolver_match.url_name == 'contact' %}active{% endif %}">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                </path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            <span>Contact</span>
+                        </a>
+                        <a href="{% url 'about' %}"
+                            class="mobile-nav-item {% if request.resolver_match.url_name == 'about' %}active{% endif %}">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                            <span>About Us</span>
+                        </a>
+                    </nav>
+                </div>
+
+                <div class="mobile-drawer-divider"></div>
+
+                <!-- Explore More -->
+                <div>
+                    <div class="mobile-drawer-section-title">Explore More</div>
+                    <nav class="mobile-nav-links">
+                        <a href="{% url 'brands' %}"
+                            class="mobile-nav-item {% if request.resolver_match.url_name == 'brands' %}active{% endif %}">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path
+                                    d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                            </svg>
+                            <span>Brands</span>
+                        </a>
+                        <a href="{% url 'prices' %}"
+                            class="mobile-nav-item {% if request.resolver_match.url_name == 'prices' %}active{% endif %}">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <line x1="12" y1="1" x2="12" y2="23" />
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                            </svg>
+                            <span>Shoes prices</span>
+                        </a>
+                        <a href="{% url 'resources' %}"
+                            class="mobile-nav-item {% if request.resolver_match.url_name == 'resources' %}active{% endif %}">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                            </svg>
+                            <span>Resources</span>
+                        </a>
+                        <a href="{% url 'features' %}"
+                            class="mobile-nav-item {% if request.resolver_match.url_name == 'features' %}active{% endif %}">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polygon
+                                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                            </svg>
+                            <span>Features</span>
+                        </a>
+                        <a href="{% url 'pricing' %}"
+                            class="mobile-nav-item {% if request.resolver_match.url_name == 'pricing' %}active{% endif %}">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="2" y="4" width="20" height="16" rx="2" />
+                                <line x1="2" y1="10" x2="22" y2="10" />
+                            </svg>
+                            <span>Pricing</span>
+                        </a>
+                    </nav>
+                </div>
+
+                <!-- Account Actions at Bottom of Drawer -->
+                <div class="mobile-drawer-auth">
+                    {% if request.session.user_id or request.user.is_authenticated %}
+                    <a href="{% url 'profile' %}" class="mobile-drawer-btn mobile-drawer-btn-secondary">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                            viewBox="0 0 24 24">
+                            <path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                        </svg>
+                        <span>My Profile</span>
+                    </a>
+                    <a href="{% if request.session.role == 'admin' %}{% url 'custom_admin' %}{% elif request.session.role == 'seller' %}{% url 'seller_dashboard' %}{% else %}{% url 'dashboard' %}{% endif %}"
+                        class="mobile-drawer-btn mobile-drawer-btn-primary">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                            viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="7" height="7" />
+                            <rect x="14" y="3" width="7" height="7" />
+                            <rect x="14" y="14" width="7" height="7" />
+                            <rect x="3" y="14" width="7" height="7" />
+                        </svg>
+                        <span>{% if request.session.role == 'admin' %}Admin Panel{% elif request.session.role == 'seller' %}Seller Dashboard{% else %}My Dashboard{% endif %}</span>
+                    </a>
+                    <a href="{% url 'orders' %}" class="mobile-drawer-btn mobile-drawer-btn-secondary">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                            viewBox="0 0 24 24">
+                            <path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                        <span>My Orders</span>
+                    </a>
+                    <a href="{% url 'logout' %}" class="mobile-drawer-btn mobile-drawer-btn-danger">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                        </svg>
+                        <span>Sign Out</span>
+                    </a>
+                    {% else %}
+                    <a href="{% url 'login' %}" class="mobile-drawer-btn mobile-drawer-btn-primary">
+                        <span>Sign In</span>
+                    </a>
+                    <a href="{% url 'register' %}" class="mobile-drawer-btn mobile-drawer-btn-secondary">
+                        <span>Create Account</span>
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CORE SCRIPTS -->
+    <script src="{% static 'js/data.js' %}?v=8.0"></script>
+    <script src="{% static 'js/store.js' %}?v=10.1"></script>
+    <script src="{% static 'js/app.js' %}?v=8.1"></script>
+
+    <!-- PAGE-SPECIFIC JAVASCRIPT -->
+    {% block extra_js %}{% endblock %}
+
+    <!-- ADAPTIVE PAGE-COLOR HEADER + FROSTED GLASS ON SCROLL -->
+    <script>
+        (function () {
+            "use strict";
+
+            const header = document.querySelector(".header");
+            const main = document.querySelector(".main-content");
+            if (!header) return;
+
+            const initialDark = header.classList.contains("is-dark-top");
+            let ticking = false;
+
+            function isTransparent(color) {
+                return !color || color === "transparent" || color === "rgba(0, 0, 0, 0)" || /rgba\([^)]*,\s*0\s*\)$/.test(color);
+            }
+
+            function getLuminance(color) {
+                const match = String(color).match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
+                if (!match) return null;
+                const channels = [Number(match[1]), Number(match[2]), Number(match[3])].map(function (value) {
+                    value /= 255;
+                    return value <= 0.04045 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
+                });
+                return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+            }
+
+            function findPageTopColor() {
+                // Check if page has known dark hero sections
+                if (document.querySelector(".hero-reference-dark, .theme-dark-hero, [data-hero-theme='dark']")) {
+                    return "#263327";
+                }
+
+                if (!main) return window.getComputedStyle(document.body).backgroundColor || "rgb(244, 241, 234)";
+
+                // Known custom page containers
+                const knownWrapper = document.querySelector(
+                    ".shops-directory-page, .brands-page-section, .marketplace-shoes, .marketplace-container, .marketplace-wines, .wl-shell, .cart-layout, .db-page-section, .hiw-page-wrapper, .res-page-section, .profile-page-wrapper, .product-detail-page"
+                );
+                if (knownWrapper) {
+                    const ws = window.getComputedStyle(knownWrapper);
+                    if (!isTransparent(ws.backgroundColor)) return ws.backgroundColor;
+                }
+
+                const children = Array.from(main.children);
+                for (const child of children) {
+                    const rect = child.getBoundingClientRect();
+                    if (rect.width <= 0 || rect.height <= 0) continue;
+                    const style = window.getComputedStyle(child);
+                    if (!isTransparent(style.backgroundColor)) return style.backgroundColor;
+
+                    const descendants = Array.from(child.querySelectorAll("*"));
+                    for (const element of descendants) {
+                        const itemRect = element.getBoundingClientRect();
+                        if (itemRect.width <= 0 || itemRect.height <= 0) continue;
+                        if (itemRect.width < window.innerWidth * 0.50 || itemRect.height < 60) continue;
+                        const itemStyle = window.getComputedStyle(element);
+                        if (!isTransparent(itemStyle.backgroundColor)) return itemStyle.backgroundColor;
+                    }
+                }
+
+                return window.getComputedStyle(document.body).backgroundColor || "rgb(244, 241, 234)";
+            }
+
+            function applyPageTopColor() {
+                if (initialDark || document.querySelector(".hero-reference-dark")) {
+                    header.style.setProperty("--page-top-color", "#263327");
+                    header.classList.add("is-dark-top");
+                    return;
+                }
+
+                const color = findPageTopColor();
+                header.style.setProperty("--page-top-color", color);
+                const luminance = getLuminance(color);
+                header.classList.toggle("is-dark-top", luminance !== null && luminance < 0.40);
+            }
+
+            function updateHeaderOnScroll() {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+                const isDarkHero = initialDark || header.classList.contains("is-dark-top") || !!document.querySelector(".hero-reference-dark");
+                const threshold = isDarkHero ? 140 : 15;
+                header.classList.toggle("is-scrolled", scrollTop > threshold);
+                ticking = false;
+            }
+
+            function onScroll() {
+                if (!ticking) {
+                    window.requestAnimationFrame(updateHeaderOnScroll);
+                    ticking = true;
+                }
+            }
+
+            window.addEventListener("scroll", onScroll, { passive: true });
+            window.addEventListener("resize", function () {
+                applyPageTopColor();
+                updateHeaderOnScroll();
+            });
+            window.addEventListener("pageshow", function () {
+                applyPageTopColor();
+                updateHeaderOnScroll();
+            });
+            window.addEventListener("DOMContentLoaded", function () {
+                applyPageTopColor();
+                updateHeaderOnScroll();
+            });
+            window.addEventListener("load", function () {
+                applyPageTopColor();
+                updateHeaderOnScroll();
+            });
+
+            // Run immediately on parse
+            applyPageTopColor();
+            updateHeaderOnScroll();
+        })();
+    </script>
+
+    <!-- LANGUAGE SWITCHING -->
+    <script>
+        (function () {
+            "use strict";
+
+            const langBtn = document.getElementById("lang-btn");
+            const langDropdown = document.getElementById("lang-dropdown");
+            const currentLangText = document.getElementById("current-lang-text");
+
+            const supportedLanguages = {
+                en: "English",
+                nl: "Nederlands",
+                fr: "Français",
+                de: "Deutsch",
+                da: "Dansk",
+                gu: "ગુજરાતી",
+                hi: "हिन्दी"
+            };
+
+            let translateReady = false;
+            let pendingLanguage = null;
+
+            function readSavedLanguage() {
+                try {
+                    const saved = localStorage.getItem("listed_shoes_language");
+                    return supportedLanguages[saved] ? saved : "en";
+                } catch (error) {
+                    return "en";
+                }
+            }
+
+            function saveLanguage(lang) {
+                try {
+                    localStorage.setItem("listed_shoes_language", lang);
+                } catch (error) {
+                    // Continue even if browser storage is unavailable.
+                }
+            }
+
+            function setLanguageCookie(lang) {
+                const hostname = window.location.hostname;
+                const domains = [null];
+
+                if (
+                    hostname &&
+                    hostname !== "localhost" &&
+                    hostname !== "127.0.0.1" &&
+                    hostname.indexOf(".") !== -1
+                ) {
+                    domains.push("." + hostname);
+                }
+
+                domains.forEach(function (domain) {
+                    let cookie = "googtrans=";
+
+                    if (lang !== "en") {
+                        cookie += encodeURIComponent("/en/" + lang);
+                    }
+
+                    cookie += "; path=/; max-age=" +
+                        (lang === "en" ? "0" : "31536000") +
+                        "; SameSite=Lax";
+
+                    if (domain) {
+                        cookie += "; domain=" + domain;
+                    }
+
+                    document.cookie = cookie;
+                });
+            }
+
+            function getTranslateSelect() {
+                return document.querySelector(
+                    "#google_translate_element select.goog-te-combo"
+                );
+            }
+
+            function updateLanguageUI(lang) {
+                if (currentLangText) {
+                    currentLangText.textContent = lang.toUpperCase();
+                }
+
+                document.querySelectorAll("[data-lang]").forEach(function (button) {
+                    const isActive = button.dataset.lang === lang;
+
+                    button.classList.toggle("active", isActive);
+
+                    if (isActive) {
+                        button.setAttribute("aria-current", "true");
+                    } else {
+                        button.removeAttribute("aria-current");
+                    }
+                });
+            }
+
+            function applyLanguage(lang) {
+                if (!supportedLanguages[lang]) {
+                    return;
+                }
+
+                saveLanguage(lang);
+                updateLanguageUI(lang);
+                setLanguageCookie(lang);
+
+                if (langDropdown) {
+                    langDropdown.classList.remove("show");
+                }
+                if (langBtn) {
+                    langBtn.setAttribute("aria-expanded", "false");
+                }
+
+                if (!translateReady) {
+                    pendingLanguage = lang;
+
+                    // English is the original page language.
+                    if (lang === "en") {
+                        window.location.reload();
+                    }
+
+                    return;
+                }
+
+                const translateSelect = getTranslateSelect();
+
+                if (!translateSelect) {
+                    pendingLanguage = lang;
+
+                    // Retry after the translation engine initializes.
+                    setTimeout(function () {
+                        const retrySelect = getTranslateSelect();
+
+                        if (retrySelect) {
+                            translateReady = true;
+                            retrySelect.value = lang;
+
+                            retrySelect.dispatchEvent(
+                                new Event("change", { bubbles: true })
+                            );
+                        }
+                    }, 500);
+
+                    return;
+                }
+
+                if (lang === "en") {
+                    // Remove Google Translate's translated-page cookie.
+                    setLanguageCookie("en");
+                    window.location.reload();
+                    return;
+                }
+
+                translateSelect.value = lang;
+
+                translateSelect.dispatchEvent(
+                    new Event("change", { bubbles: true })
+                );
+            }
+
+            // Expose callback for Google Translate initialization.
+            window.googleTranslateElementInit = function () {
+                if (!window.google || !window.google.translate) {
+                    return;
+                }
+
+                new window.google.translate.TranslateElement(
+                    {
+                        pageLanguage: "en",
+                        includedLanguages: "en,nl,fr,de,da,gu,hi",
+                        autoDisplay: false
+                    },
+                    "google_translate_element"
+                );
+
+                let attempts = 0;
+
+                const timer = setInterval(function () {
+                    const translateSelect = getTranslateSelect();
+                    attempts++;
+
+                    if (translateSelect) {
+                        clearInterval(timer);
+                        translateReady = true;
+
+                        const lang = pendingLanguage || readSavedLanguage();
+
+                        if (lang !== "en") {
+                            translateSelect.value = lang;
+
+                            translateSelect.dispatchEvent(
+                                new Event("change", { bubbles: true })
+                            );
+                        }
+                    }
+
+                    if (attempts >= 30) {
+                        clearInterval(timer);
+                    }
+                }, 300);
+            };
+
+            // Dropdown open / close (only if language selector exists in navbar).
+            if (langBtn && langDropdown) {
+                langBtn.addEventListener("click", function (event) {
+                    event.stopPropagation();
+
+                    const isOpen = langDropdown.classList.toggle("show");
+
+                    langBtn.setAttribute("aria-expanded", String(isOpen));
+                });
+
+                langDropdown.querySelectorAll("[data-lang]").forEach(function (button) {
+                    button.addEventListener("click", function () {
+                        applyLanguage(button.dataset.lang);
+                    });
+                });
+
+                document.addEventListener("click", function (event) {
+                    if (!event.target.closest(".language-selector")) {
+                        langDropdown.classList.remove("show");
+                        langBtn.setAttribute("aria-expanded", "false");
+                    }
+                });
+
+                document.addEventListener("keydown", function (event) {
+                    if (event.key === "Escape") {
+                        langDropdown.classList.remove("show");
+                        langBtn.setAttribute("aria-expanded", "false");
+                        langBtn.focus();
+                    }
+                });
+            }
+
+            // Restore the saved language on every page.
+            const savedLanguage = readSavedLanguage();
+
+            updateLanguageUI(savedLanguage);
+
+            // Restore Google Translate cookie if local storage is available.
+            if (savedLanguage !== "en") {
+                setLanguageCookie(savedLanguage);
+            }
+
+        })();
+    </script>
+
+    <!-- Google Translate external script -->
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async>
+    </script>
+
+    <!-- Keep Google's injected banner/gadget from pushing the page down. -->
+    <script>
+        (function () {
+            "use strict";
+
+            const selectors = [
+                ".goog-te-banner-frame",
+                ".goog-te-banner-frame.skiptranslate",
+                "iframe.goog-te-banner-frame",
+                ".goog-te-balloon-frame",
+                "#goog-gt-tt",
+                ".goog-tooltip",
+                ".goog-logo-link",
+                ".goog-te-gadget",
+                ".goog-te-gadget-simple",
+                ".skiptranslate > iframe"
+            ];
+
+            function hideGoogleTranslateUI() {
+                selectors.forEach(function (selector) {
+                    document.querySelectorAll(selector).forEach(function (element) {
+                        element.style.setProperty("display", "none", "important");
+                        element.style.setProperty("visibility", "hidden", "important");
+                        element.style.setProperty("height", "0", "important");
+                        element.style.setProperty("width", "0", "important");
+                        element.style.setProperty("border", "0", "important");
+                    });
+                });
+
+                document.documentElement.style.setProperty("margin-top", "0", "important");
+                document.body.style.setProperty("top", "0", "important");
+                document.body.style.setProperty("margin-top", "0", "important");
+            }
+
+            hideGoogleTranslateUI();
+
+            const observer = new MutationObserver(hideGoogleTranslateUI);
+            observer.observe(document.documentElement, {
+                childList: true,
+                subtree: true,
+                attributes: true,
+                attributeFilter: ["style", "class"]
+            });
+
+            window.addEventListener("load", hideGoogleTranslateUI);
+            window.addEventListener("pageshow", hideGoogleTranslateUI);
+        })();
+    </script>
+
+    <!-- Nav More Dropdown Script -->
+    <script>
+        (function () {
+            "use strict";
+            const moreWrap = document.getElementById("navMoreDropdownWrap");
+            const moreBtn = document.getElementById("navMoreBtn");
+            const moreMenu = document.getElementById("navMoreMenu");
+
+            if (!moreBtn || !moreMenu || !moreWrap) return;
+
+            moreBtn.addEventListener("click", function (e) {
+                e.stopPropagation();
+                const isOpen = moreWrap.classList.toggle("open");
+                moreBtn.setAttribute("aria-expanded", String(isOpen));
+            });
+
+            document.addEventListener("click", function (e) {
+                if (!moreWrap.contains(e.target)) {
+                    moreWrap.classList.remove("open");
+                    moreBtn.setAttribute("aria-expanded", "false");
+                }
+            });
+
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape" && moreWrap.classList.contains("open")) {
+                    moreWrap.classList.remove("open");
+                    moreBtn.setAttribute("aria-expanded", "false");
+                    moreBtn.focus();
+                }
+            });
+        })();
+    </script>
+
+    <!-- User Nav Dropdown Script -->
+    <script>
+        (function () {
+            "use strict";
+            const userWrap = document.getElementById("userNavDropdownWrap");
+            const userBtn = document.getElementById("userNavBtn");
+            const userMenu = document.getElementById("userNavMenu");
+
+            if (!userBtn || !userMenu || !userWrap) return;
+
+            userBtn.addEventListener("click", function (e) {
+                e.stopPropagation();
+                const isOpen = userMenu.classList.toggle("show");
+                userWrap.classList.toggle("open", isOpen);
+                userBtn.setAttribute("aria-expanded", String(isOpen));
+            });
+
+            document.addEventListener("click", function (e) {
+                if (!userWrap.contains(e.target)) {
+                    userMenu.classList.remove("show");
+                    userWrap.classList.remove("open");
+                    userBtn.setAttribute("aria-expanded", "false");
+                }
+            });
+
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape" && userMenu.classList.contains("show")) {
+                    userMenu.classList.remove("show");
+                    userWrap.classList.remove("open");
+                    userBtn.setAttribute("aria-expanded", "false");
+                    userBtn.focus();
+                }
+            });
+
+            // Real-time Header User Name & Avatar Synchronization
+            function syncHeaderUserName() {
+                const nameEl = document.getElementById("userNavBtnName");
+                const avatarLetterEl = document.getElementById("userNavAvatarLetter");
+                const mobileLetterEl = document.getElementById("mobileDrawerAvatarLetter");
+                if (!nameEl) return;
+
+                let currentName = "";
+                if (window.serverUser && window.serverUser.fullName && window.serverUser.fullName !== "Collector") {
+                    currentName = window.serverUser.fullName;
+                } else {
+                    try {
+                        const stored = localStorage.getItem("listed_shoes_auth");
+                        if (stored) {
+                            const parsed = JSON.parse(stored);
+                            if (parsed && (parsed.fullName || parsed.name)) {
+                                currentName = parsed.fullName || parsed.name;
+                            }
+                        }
+                    } catch (e) { }
+                }
+
+                if (currentName && currentName.trim()) {
+                    const initial = currentName.trim().charAt(0).toUpperCase();
+                    nameEl.textContent = currentName.trim();
+                    if (avatarLetterEl) avatarLetterEl.textContent = initial;
+                    if (mobileLetterEl) mobileLetterEl.textContent = initial;
+                }
+            }
+
+            window.updateHeaderUserName = function (newName) {
+                if (!newName) return;
+                const nameEl = document.getElementById("userNavBtnName");
+                const avatarLetterEl = document.getElementById("userNavAvatarLetter");
+                const mobileLetterEl = document.getElementById("mobileDrawerAvatarLetter");
+                const bottomLetterEl = document.getElementById("mobileBottomAvatarLetter");
+                const initial = newName.trim().charAt(0).toUpperCase();
+                if (nameEl) nameEl.textContent = newName.trim();
+                if (avatarLetterEl) avatarLetterEl.textContent = initial;
+                if (mobileLetterEl) mobileLetterEl.textContent = initial;
+                if (bottomLetterEl) bottomLetterEl.textContent = initial;
+                if (window.serverUser) window.serverUser.fullName = newName.trim();
+            };
+
+            window.updateHeaderUserAvatar = function (avatarUrl) {
+                const cleanUrl = (avatarUrl || "").trim();
+                const targets = [
+                    { img: "userNavAvatarImg", letter: "userNavAvatarLetter" },
+                    { img: "mobileDrawerAvatarImg", letter: "mobileDrawerAvatarLetter" },
+                    { img: "mobileBottomAvatarImg", letter: "mobileBottomAvatarLetter", letterDisplay: "flex" },
+                    { img: "avatarPreviewImg", letter: "avatarInitialText" },
+                    { img: "dashProfileAvatarImg", letter: "dashProfileAvatarLetter" },
+                    { img: "dashHeroAvatarImg", letter: "dashHeroAvatarLetter" },
+                ];
+                targets.forEach(function (pair) {
+                    const imgEl = document.getElementById(pair.img);
+                    const letterEl = document.getElementById(pair.letter);
+                    if (imgEl) {
+                        if (cleanUrl) {
+                            imgEl.src = cleanUrl;
+                            imgEl.style.display = "block";
+                        } else {
+                            imgEl.removeAttribute("src");
+                            imgEl.style.display = "none";
+                        }
+                    }
+                    if (letterEl) {
+                        letterEl.style.display = cleanUrl ? "none" : (pair.letterDisplay || "");
+                    }
+                });
+                const removeBtn = document.getElementById("navRemovePhotoBtn");
+                if (removeBtn) {
+                    removeBtn.style.display = cleanUrl ? "flex" : "none";
+                }
+                const profileRemoveBtn = document.getElementById("profileRemovePhotoBtn");
+                if (profileRemoveBtn) {
+                    profileRemoveBtn.style.display = cleanUrl ? "inline-flex" : "none";
+                }
+                if (window.serverUser) {
+                    window.serverUser.avatarUrl = cleanUrl;
+                }
+            };
+
+            function getCsrfToken() {
+                if (window.csrfToken) return window.csrfToken;
+                const m = document.cookie.match(/csrftoken=([^;]+)/);
+                return m ? decodeURIComponent(m[1]) : "";
+            }
+
+            const changePhotoBtn = document.getElementById("navChangePhotoBtn");
+            const removePhotoBtn = document.getElementById("navRemovePhotoBtn");
+            const navFileInput = document.getElementById("navAvatarFileInput");
+
+            if (changePhotoBtn && navFileInput) {
+                changePhotoBtn.addEventListener("click", function (e) {
+                    e.stopPropagation();
+                    navFileInput.click();
+                });
+
+                navFileInput.addEventListener("change", async function () {
+                    const file = navFileInput.files && navFileInput.files[0];
+                    if (!file) return;
+
+                    const reader = new FileReader();
+                    reader.onload = function (ev) {
+                        if (ev.target && ev.target.result) {
+                            window.updateHeaderUserAvatar(ev.target.result);
+                        }
+                    };
+                    reader.readAsDataURL(file);
+
+                    const formData = new FormData();
+                    formData.append("profile_image", file);
+                    try {
+                        const res = await fetch("/api/user/avatar/", {
+                            method: "POST",
+                            body: formData,
+                            headers: { "X-CSRFToken": getCsrfToken() },
+                            credentials: "same-origin",
+                        });
+                        const data = await res.json();
+                        if (res.ok && data.status === "success") {
+                            window.updateHeaderUserAvatar(data.avatarUrl);
+                            userMenu.classList.remove("show");
+                            userWrap.classList.remove("open");
+                            userBtn.setAttribute("aria-expanded", "false");
+                            if (typeof window.showToast === "function") {
+                                window.showToast("Profile photo updated", "success");
+                            }
+                        } else {
+                            alert(data.message || "Could not upload profile photo.");
+                        }
+                    } catch (err) {
+                        alert("Failed to upload profile photo. Please try again.");
+                    } finally {
+                        navFileInput.value = "";
+                    }
+                });
+            }
+
+            if (removePhotoBtn) {
+                removePhotoBtn.addEventListener("click", async function (e) {
+                    e.stopPropagation();
+                    const formData = new FormData();
+                    formData.append("action", "remove");
+                    try {
+                        const res = await fetch("/api/user/avatar/", {
+                            method: "POST",
+                            body: formData,
+                            headers: { "X-CSRFToken": getCsrfToken() },
+                            credentials: "same-origin",
+                        });
+                        const data = await res.json();
+                        if (res.ok && data.status === "success") {
+                            window.updateHeaderUserAvatar("");
+                            userMenu.classList.remove("show");
+                            userWrap.classList.remove("open");
+                            userBtn.setAttribute("aria-expanded", "false");
+                        }
+                    } catch (err) { }
+                });
+            }
+
+            window.addEventListener("listedshoes:user-changed", function (e) {
+                if (e.detail && e.detail.name) {
+                    window.updateHeaderUserName(e.detail.name);
+                } else {
+                    syncHeaderUserName();
+                }
+            });
+
+            syncHeaderUserName();
+        })();
+    </script>
+
+    <!-- Luxury Notification System Client Script -->
+    <script>
+        (function () {
+            "use strict";
+            const notifWrap = document.getElementById("headerNotificationWrap");
+            const notifBtn = document.getElementById("nav-notification-btn");
+            const notifDropdown = document.getElementById("notificationDropdown");
+            const notifBadge = document.getElementById("navNotificationBadge");
+            const notifPill = document.getElementById("notifPillCount");
+            const notifList = document.getElementById("notificationList");
+            const markAllBtn = document.getElementById("notifMarkAllReadBtn");
+
+            if (!notifWrap || !notifBtn || !notifDropdown) return;
+
+            function getNotificationIcon(type) {
+                switch (type) {
+                    case 'order':
+                        return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>`;
+                    case 'concierge':
+                    case 'inquiry':
+                        return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>`;
+                    case 'promo':
+                        return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="5" x2="5" y2="19"></line><circle cx="6.5" cy="6.5" r="2.5"></circle><circle cx="17.5" cy="17.5" r="2.5"></circle></svg>`;
+                    default:
+                        return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`;
+                }
+            }
+
+            async function fetchNotifications() {
+                try {
+                    const res = await fetch('/api/notifications/', { credentials: 'same-origin' });
+                    if (!res.ok) return;
+                    const data = await res.json();
+                    if (data.status === 'success') {
+                        renderNotifications(data);
+                    }
+                } catch (e) {
+                    console.warn('[Notifications] Fetch error:', e);
+                }
+            }
+
+            function renderNotifications(data) {
+                const unread = data.unreadCount || 0;
+                const items = data.notifications || [];
+
+                if (notifBadge) {
+                    if (unread > 0) {
+                        notifBadge.textContent = unread > 99 ? '99+' : unread;
+                        notifBadge.style.display = 'flex';
+                    } else {
+                        notifBadge.style.display = 'none';
+                    }
+                }
+
+                if (notifPill) {
+                    notifPill.textContent = unread > 0 ? `${unread} new` : 'All caught up';
+                    notifPill.style.background = unread > 0 ? '#e6f4ea' : '#f1f5f9';
+                    notifPill.style.color = unread > 0 ? '#059669' : '#64748b';
+                }
+
+                if (!notifList) return;
+
+                if (!items.length) {
+                    notifList.innerHTML = `
+                        <div class="notif-empty-state">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                            </svg>
+                            <p>No new notifications right now</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                notifList.innerHTML = items.map(n => `
+                    <a href="${n.link || '#'}" class="notification-item ${n.isRead ? '' : 'unread'}" data-id="${n.id}">
+                        <div class="notif-icon-wrap type-${n.type || 'system'}">
+                            ${getNotificationIcon(n.type)}
+                        </div>
+                        <div class="notif-content-wrap">
+                            <div class="notif-item-title">
+                                <span>${n.title || 'Notification'}</span>
+                                ${!n.isRead ? '<span class="notif-unread-dot" title="Unread"></span>' : ''}
+                            </div>
+                            <div class="notif-item-message">${n.message || ''}</div>
+                            <div class="notif-item-time">${n.timeAgo || ''}</div>
+                        </div>
+                    </a>
+                `).join('');
+
+                notifList.querySelectorAll('.notification-item').forEach(item => {
+                    item.addEventListener('click', async function () {
+                        const notifId = this.getAttribute('data-id');
+                        if (notifId && this.classList.contains('unread')) {
+                            try {
+                                await fetch('/api/notifications/mark-read/', {
+                                    method: 'POST',
+                                    headers: {
+                                        'Content-Type': 'application/json',
+                                        'X-CSRFToken': window.csrfToken || ''
+                                    },
+                                    body: JSON.stringify({ id: notifId })
+                                });
+                                this.classList.remove('unread');
+                                const dot = this.querySelector('.notif-unread-dot');
+                                if (dot) dot.remove();
+                                const currentCount = parseInt(notifBadge.textContent, 10) || 0;
+                                const nextCount = Math.max(0, currentCount - 1);
+                                if (nextCount > 0) {
+                                    notifBadge.textContent = nextCount;
+                                } else {
+                                    notifBadge.style.display = 'none';
+                                    if (notifPill) {
+                                        notifPill.textContent = 'All caught up';
+                                        notifPill.style.background = '#f1f5f9';
+                                        notifPill.style.color = '#64748b';
+                                    }
+                                }
+                            } catch (err) { }
+                        }
+                    });
+                });
+            }
+
+            notifBtn.addEventListener("click", function (e) {
+                e.stopPropagation();
+                const userMenu = document.getElementById("userNavMenu");
+                const userWrap = document.getElementById("userNavDropdownWrap");
+                if (userMenu && userWrap) {
+                    userMenu.classList.remove("show");
+                    userWrap.classList.remove("open");
+                }
+                const langDropdown = document.getElementById("lang-dropdown");
+                if (langDropdown) langDropdown.classList.remove("show");
+
+                const isOpen = notifDropdown.classList.toggle("show");
+                notifBtn.setAttribute("aria-expanded", String(isOpen));
+                if (isOpen) {
+                    fetchNotifications();
+                }
+            });
+
+            if (markAllBtn) {
+                markAllBtn.addEventListener("click", async function (e) {
+                    e.stopPropagation();
+                    try {
+                        const res = await fetch('/api/notifications/mark-read/', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRFToken': window.csrfToken || ''
+                            },
+                            body: JSON.stringify({ all: true })
+                        });
+                        if (res.ok) {
+                            if (notifBadge) notifBadge.style.display = 'none';
+                            if (notifPill) {
+                                notifPill.textContent = 'All caught up';
+                                notifPill.style.background = '#f1f5f9';
+                                notifPill.style.color = '#64748b';
+                            }
+                            if (notifList) {
+                                notifList.querySelectorAll('.notification-item.unread').forEach(el => {
+                                    el.classList.remove('unread');
+                                });
+                                notifList.querySelectorAll('.notif-unread-dot').forEach(el => el.remove());
+                            }
+                        }
+                    } catch (err) {
+                        console.warn('[Notifications] Error marking all read:', err);
+                    }
+                });
+            }
+
+            document.addEventListener("click", function (e) {
+                if (!notifWrap.contains(e.target)) {
+                    notifDropdown.classList.remove("show");
+                    notifBtn.setAttribute("aria-expanded", "false");
+                }
+            });
+
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape" && notifDropdown.classList.contains("show")) {
+                    notifDropdown.classList.remove("show");
+                    notifBtn.setAttribute("aria-expanded", "false");
+                    notifBtn.focus();
+                }
+            });
+
+            fetchNotifications();
+            setInterval(fetchNotifications, 60000);
+        })();
+    </script>
+
+
+    <!-- Global Session, User & CSRF Data -->
+    <script>
+        window.csrfToken = "{{ csrf_token }}";
+        window.isUserLoggedIn = {% if request.session.user_id or request.user.is_authenticated %}true{% else %}false{% endif %};
+        window.requireLoginRedirect = function (message, nextUrl) {
+            if (message && typeof window.showToast === "function") {
+                window.showToast(message, "warning");
+            }
+            const langMatch = window.location.pathname.match(/^\/([a-z]{2})\//i);
+            const lang = langMatch ? langMatch[1] : "{{ request.LANGUAGE_CODE|default:'en' }}";
+            const targetNext = nextUrl || (window.location.pathname + window.location.search);
+            const loginTarget = `/${lang}/login/?next=${encodeURIComponent(targetNext)}`;
+            setTimeout(() => {
+                window.location.href = loginTarget;
+            }, message ? 450 : 0);
+            return false;
+        };
+        {% if request.session.user_id %}
+        window.serverUser = {
+            id: "usr-{{ request.session.user_id }}",
+            dbId: {{ request.session.user_id }},
+        fullName: "{{ request.session.user_name|default:'Collector'|escapejs }}",
+            email: "{{ request.session.user_email|default:''|escapejs }}",
+                role: "{{ request.session.role|default:'buyer'|escapejs }}",
+                    avatar: "{{ request.session.user_name|slice:':2'|upper|default:'LS'|escapejs }}",
+                    avatarUrl: "{{ user_avatar_url|default:''|escapejs }}"
+        };
+        {% elif request.user.is_authenticated %}
+        window.serverUser = {
+            id: "auth-{{ request.user.id }}",
+            dbId: {{ request.user.id }},
+            fullName: "{{ request.user.get_full_name|default:request.user.username|escapejs }}",
+            email: "{{ request.user.email|default:''|escapejs }}",
+            role: "{% if request.user.is_staff or request.user.is_superuser %}admin{% else %}buyer{% endif %}",
+            avatar: "{{ request.user.username|slice:':2'|upper|default:'LS'|escapejs }}",
+            avatarUrl: "{{ user_avatar_url|default:''|escapejs }}"
+        };
+        {% else %}
+        window.serverUser = null;
+        {% endif %}
+        if (window.Store && typeof window.Store.init === 'function') {
+            window.Store.init();
+        }
+    </script>
+
+
+    <!-- Mobile Drawer Bulletproof Script -->
+    <script>
+        (function () {
+            "use strict";
+            const toggleBtn = document.getElementById("mobile-nav-toggle");
+            const backdrop = document.getElementById("mobile-drawer-backdrop");
+            const closeBtn = document.getElementById("mobile-drawer-close");
+
+            if (!toggleBtn || !backdrop) return;
+
+            function openDrawer() {
+                backdrop.classList.add("active");
+                document.body.style.overflow = "hidden";
+            }
+
+            function closeDrawer() {
+                backdrop.classList.remove("active");
+                document.body.style.overflow = "";
+            }
+
+            toggleBtn.addEventListener("click", function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                openDrawer();
+            });
+
+            if (closeBtn) {
+                closeBtn.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    closeDrawer();
+                });
+            }
+
+            backdrop.addEventListener("click", function (e) {
+                if (e.target === backdrop) {
+                    closeDrawer();
+                }
+            });
+
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape" && backdrop.classList.contains("active")) {
+                    closeDrawer();
+                }
+            });
+
+            backdrop.querySelectorAll("a").forEach(function (link) {
+                link.addEventListener("click", function () {
+                    closeDrawer();
+                });
+            });
+        })();
+
+        /* SMART LUXURY LOADER & TOP PROGRESS CONTROLLER */
+        (function () {
+            var splash = document.getElementById('lsLuxurySplash');
+            var topBar = document.getElementById('lsTopProgressBar');
+            var trickleTimer = null;
+
+            function startTopBar() {
+                if (!topBar) return;
+                clearInterval(trickleTimer);
+                topBar.style.transition = 'none';
+                topBar.style.width = '0%';
+                topBar.classList.add('is-active');
+                void topBar.offsetWidth;
+                topBar.style.transition = 'width 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease';
+                topBar.style.width = '28%';
+                var current = 28;
+                trickleTimer = setInterval(function () {
+                    if (current < 86) {
+                        current += (90 - current) * 0.14;
+                        topBar.style.width = current.toFixed(1) + '%';
+                    }
+                }, 220);
+            }
+
+            function finishTopBar() {
+                if (!topBar) return;
+                clearInterval(trickleTimer);
+                topBar.style.width = '100%';
+                setTimeout(function () {
+                    topBar.classList.remove('is-active');
+                    setTimeout(function () {
+                        topBar.style.width = '0%';
+                    }, 260);
+                }, 180);
+            }
+
+            function hideSplash() {
+                if (!splash) return;
+                try {
+                    sessionStorage.setItem('ls_splash_seen', '1');
+                } catch (e) { }
+                splash.classList.add('is-hidden');
+            }
+
+            startTopBar();
+
+            if (document.readyState === 'complete' || document.readyState === 'interactive') {
+                setTimeout(hideSplash, 380);
+                setTimeout(finishTopBar, 250);
+            } else {
+                document.addEventListener('DOMContentLoaded', function () {
+                    setTimeout(hideSplash, 380);
+                    setTimeout(finishTopBar, 250);
+                });
+            }
+
+            window.addEventListener('load', function () {
+                hideSplash();
+                finishTopBar();
+            });
+
+            // Hard safety fallback so splash never blocks
+            setTimeout(function () {
+                hideSplash();
+                finishTopBar();
+            }, 1200);
+
+            // Reset progress bar when navigating back/forward via bfcache
+            window.addEventListener('pageshow', function () {
+                hideSplash();
+                finishTopBar();
+            });
+
+            // Trigger top progress bar on internal link clicks
+            document.addEventListener('click', function (e) {
+                if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                var link = e.target.closest('a[href]');
+                if (!link) return;
+                var href = link.getAttribute('href') || '';
+                if (!href || href.charAt(0) === '#' || href.indexOf('javascript:') === 0 || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0) return;
+                if (link.target === '_blank' || link.hasAttribute('download')) return;
+                try {
+                    var targetUrl = new URL(link.href, window.location.origin);
+                    if (targetUrl.origin !== window.location.origin) return;
+                    if (targetUrl.pathname === window.location.pathname && targetUrl.search === window.location.search && targetUrl.hash) return;
+                    startTopBar();
+                } catch (err) { }
+            });
+
+            // Trigger top progress bar on standard form submissions
+            document.addEventListener('submit', function (e) {
+                if (e.defaultPrevented) return;
+                startTopBar();
+            });
+
+            // Auto-dismiss flash message alerts (.auth-alert, .reset-message, .profile-alert, .contact-alert) after 3 seconds
+            function autoDismissFlashAlerts() {
+                var alerts = document.querySelectorAll('.auth-alert, .reset-message, .profile-alert, .contact-alert');
+                if (!alerts.length) return;
+                setTimeout(function () {
+                    alerts.forEach(function (el) {
+                        el.style.transition = 'opacity 0.35s ease, transform 0.35s ease, max-height 0.35s ease, margin 0.35s ease, padding 0.35s ease';
+                        el.style.opacity = '0';
+                        el.style.transform = 'translateY(-6px)';
+                        setTimeout(function () {
+                            var parent = el.parentElement;
+                            el.remove();
+                            if (parent && parent.children.length === 0 && (
+                                parent.classList.contains('reset-messages') ||
+                                parent.classList.contains('profile-alerts') ||
+                                !parent.className
+                            )) {
+                                parent.remove();
+                            }
+                        }, 360);
+                    });
+                }, 3000);
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', autoDismissFlashAlerts);
+            } else {
+                autoDismissFlashAlerts();
+            }
+        })();
+    </script>
+
+    <!-- Global Route Handler for #about, #contact, #reviews outside Product page -->
+    <script>
+        (function () {
+            function handleGlobalHashRoutes() {
+                var p = window.location.pathname;
+                if (p.indexOf('/product') !== -1) return;
+                var h = window.location.hash;
+                var langMatch = p.match(/^\/([a-z]{2})\//i);
+                var lang = langMatch ? langMatch[1] : 'en';
+                if (h === '#about') {
+                    window.location.href = '/' + lang + '/about/';
+                } else if (h === '#contact') {
+                    window.location.href = '/' + lang + '/contact/';
+                } else if (h === '#reviews') {
+                    window.location.href = '/' + lang + '/about/#reviews';
+                }
+            }
+            if (window.location.hash) {
+                setTimeout(handleGlobalHashRoutes, 60);
+            }
+            window.addEventListener('hashchange', handleGlobalHashRoutes);
+        })();
+    </script>
+
+    <!-- Universal Input Restrictions: Full Name (Letters Only) & Phone (10 Digits Only) -->
+    <script>
+        (function () {
+            document.addEventListener('input', function (e) {
+                var target = e.target;
+                if (!target || !target.tagName || target.tagName.toUpperCase() !== 'INPUT') return;
+
+                var id = (target.id || '').toLowerCase();
+                var name = (target.name || '').toLowerCase();
+                var type = (target.type || '').toLowerCase();
+
+                // 1. Phone numbers: Only digits, max 10
+                if (type === 'tel' || name === 'phone' || name === 'contact_phone' || id.indexOf('phone') !== -1) {
+                    target.maxLength = 10;
+                    var cleanedPhone = target.value.replace(/[^0-9]/g, '').slice(0, 10);
+                    if (target.value !== cleanedPhone) {
+                        target.value = cleanedPhone;
+                    }
+                }
+
+                // 2. Full names: Letters & spaces only (exclude search and file inputs)
+                var isNameField = (
+                    id === 'profile_name' ||
+                    id === 'contact-name' ||
+                    id === 'new-ship-name' ||
+                    id === 'reg-name' ||
+                    name === 'full_name' ||
+                    (name === 'name' && id.indexOf('search') === -1 && type === 'text')
+                );
+                if (isNameField && type !== 'hidden') {
+                    var cleanedName = target.value.replace(/[^A-Za-z\s]/g, '');
+                    if (target.value !== cleanedName) {
+                        target.value = cleanedName;
+                    }
+                }
+            }, true);
+        })();
+    </script>
+
+</body>
+
+</html>

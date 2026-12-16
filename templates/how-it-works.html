@@ -1,0 +1,293 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+How it works | Listed Shoes
+{% endblock %}
+
+{% block content %}
+<div class="hiw-page-wrapper" style="background-color: #f4f1ea; min-height: calc(100vh - 86px); padding: 1.5rem 0 4rem 0;">
+  <!-- Main Content Container -->
+  <div class="container" style="max-width: 1140px; padding-left: 1.5rem; padding-right: 1.5rem;">
+
+    <!-- Breadcrumb Navigation -->
+    <div class="hiw-breadcrumbs">
+      <a href="{% url 'home' %}">Home</a>
+      <span>&rsaquo;</span>
+      <strong>How it works</strong>
+    </div>
+
+    <!-- Header Section -->
+    <section class="hiw-header-wrap">
+      <h1 class="hiw-main-title">How it works</h1>
+      <p class="hiw-main-subtitle">
+        An accessible, affordable footwear exchange — for and by shoe lovers. Independent, personal, and we never take a commission on a sale.
+      </p>
+
+      <!-- Interactive Segmented Toggle Pill -->
+      <div class="hiw-toggle-wrap">
+        <button class="hiw-toggle-btn active" id="toggle-sellers-btn">For sellers</button>
+        <button class="hiw-toggle-btn" id="toggle-collectors-btn">For collectors</button>
+      </div>
+    </section>
+
+    <!-- Top 3 Highlight Cards -->
+    <section class="hiw-hero-grid-3" id="hiw-top-cards">
+      <!-- Card 1: Commission -->
+      <div class="hiw-metric-card">
+        <div class="hiw-metric-tag">COMMISSION</div>
+        <div class="hiw-metric-big">0%</div>
+        <h3 class="hiw-metric-title">We never take a cut</h3>
+        <p class="hiw-metric-desc" id="card-desc-1">
+          Every rupee from a sale is yours — no commission, no listing fees, not now, not ever.
+        </p>
+      </div>
+
+      <!-- Card 2: Payments & Shipping -->
+      <div class="hiw-metric-card">
+        <div class="hiw-metric-tag">PAYMENTS & SHIPPING</div>
+        <div class="hiw-metric-icon-circle">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b46a36" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 16V4m0 0L3 8m4-4l4 4m6 4v12m0 0l4-4m-4 4l-4-4"/>
+          </svg>
+        </div>
+        <h3 class="hiw-metric-title">Your way, either way</h3>
+        <p class="hiw-metric-desc" id="card-desc-2">
+          Take payment through UPI, card or escrow. Ship with platform insured labels, or handle delivery your own way.
+        </p>
+      </div>
+
+      <!-- Card 3: Trust & Community -->
+      <div class="hiw-metric-card">
+        <div class="hiw-metric-tag">TRUST & COMMUNITY</div>
+        <div class="hiw-metric-icon-circle">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b46a36" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <h3 class="hiw-metric-title">Built on trust</h3>
+        <p class="hiw-metric-desc" id="card-desc-3">
+          A community of shoe lovers, honest buyer reviews, and light-touch checks that keep out fakes and bots.
+        </p>
+      </div>
+    </section>
+
+    <!-- The Details: 6 Feature Cards Grid -->
+    <section class="hiw-section-wrap">
+      <div class="hiw-eyebrow">THE DETAILS</div>
+      <h2 class="hiw-sec-title">Everything on your terms</h2>
+
+      <div class="hiw-details-grid" id="hiw-details-grid">
+        <!-- Detail 1 -->
+        <div class="hiw-detail-card">
+          <div class="hiw-detail-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <line x1="12" y1="8" x2="12" y2="16"/>
+              <line x1="8" y1="12" x2="16" y2="12"/>
+            </svg>
+          </div>
+          <div class="hiw-detail-body">
+            <h4 id="detail-title-1">Keep 100% of every sale</h4>
+            <p id="detail-desc-1">We don't take a percentage and we never will. You set the price; what a buyer pays, you keep. We earn from optional subscriptions and tools — never from your sales.</p>
+          </div>
+        </div>
+
+        <!-- Detail 2 -->
+        <div class="hiw-detail-card">
+          <div class="hiw-detail-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+              <line x1="1" y1="10" x2="23" y2="10"/>
+            </svg>
+          </div>
+          <div class="hiw-detail-body">
+            <h4 id="detail-title-2">Payments, your way</h4>
+            <p id="detail-desc-2">Accept online payments on your shop through UPI, cards or escrow — with funds landing directly in your account. Prefer in-person pickup? Do that instead. Both are first-class.</p>
+          </div>
+        </div>
+
+        <!-- Detail 3 -->
+        <div class="hiw-detail-card">
+          <div class="hiw-detail-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="1" y="3" width="15" height="13"/>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+              <circle cx="5.5" cy="18.5" r="2.5"/>
+              <circle cx="18.5" cy="18.5" r="2.5"/>
+            </svg>
+          </div>
+          <div class="hiw-detail-body">
+            <h4 id="detail-title-3">Shipping, your way</h4>
+            <p id="detail-desc-3">Buy and print insured courier labels through the platform when handy, or pack and ship pairs yourself. You're never locked into one way of getting shoes to a buyer.</p>
+          </div>
+        </div>
+
+        <!-- Detail 4 -->
+        <div class="hiw-detail-card">
+          <div class="hiw-detail-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          </div>
+          <div class="hiw-detail-body">
+            <h4 id="detail-title-4">Trust community and reviews</h4>
+            <p id="detail-desc-4">Buyers and sellers are shoe lovers first. 5-star peer reviews build a track record over time, so trustworthy collectors stand out and everyone knows who they're dealing with.</p>
+          </div>
+        </div>
+
+        <!-- Detail 5 -->
+        <div class="hiw-detail-card">
+          <div class="hiw-detail-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div class="hiw-detail-body">
+            <h4 id="detail-title-5">Light-touch authenticity moderation</h4>
+            <p id="detail-desc-5">We take a quick look at new listings and sneaker condition tags to keep out obvious fakes and replica spam — just enough to protect the community, never so much that it slows you down.</p>
+          </div>
+        </div>
+
+        <!-- Detail 6 -->
+        <div class="hiw-detail-card">
+          <div class="hiw-detail-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <div class="hiw-detail-body">
+            <h4 id="detail-title-6">For and by shoe lovers</h4>
+            <p id="detail-desc-6">Independent collectors, archive curators, and boutique owners are all welcome. Whether you're clearing a few pairs or running a full storefront, there is a place for you here.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Founder Section: A note from Sneh with 3 Shoe Photos -->
+    <section class="hiw-founder-wrap">
+      <div class="hiw-eyebrow">THE FOUNDER</div>
+      <h2 class="hiw-sec-title">A note from Sneh</h2>
+
+      <div class="hiw-founder-letter">
+        <p>
+          Hi, I'm Sneh Prajapati, a shoe lover and sneaker collector from India. Ever since I laced up my first pair of original 1985 Air Jordan 1s back in 2014, I have been deeply in love with footwear culture, shoe design craftsmanship, and the vibrant community around rare grails.
+        </p>
+        <p>
+          Through Listed Shoes, I hope it will become easier for everyone to find, trade, and sell their favorite shoes without hefty 15–20% broker fees. It's really a community effort, and I'm actively seeking feedback, tips, and ideas for improving the platform. Please reach out if you have any questions or comments.
+        </p>
+        <div class="hiw-founder-sign">
+          Kind regards and happy collecting!<br>
+          <strong>Sneh Prajapati</strong>
+        </div>
+      </div>
+
+      <!-- 3 Shoe Photos in a Row -->
+      <div class="hiw-founder-photos-grid">
+        <div class="hiw-founder-img-card">
+          <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?w=800&auto=format&fit=crop&q=80" alt="Sneaker inspection and craftsmanship studio" loading="lazy" />
+        </div>
+        <div class="hiw-founder-img-card">
+          <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=800&auto=format&fit=crop&q=80" alt="Rare collectible sneaker held up close" loading="lazy" />
+        </div>
+        <div class="hiw-founder-img-card">
+          <img src="https://images.unsplash.com/photo-1512374382149-233c42b6a83b?w=800&auto=format&fit=crop&q=80" alt="Curated sneaker collector room and inventory shelves" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Call to Action -->
+    <section class="hiw-bottom-cta">
+      <a href="{% url 'register' %}" class="hiw-cta-btn">Start your free account</a>
+      <div class="hiw-cta-subtext">Free to start — no card, no commission.</div>
+    </section>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<!-- Interactive Pill Toggle Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const btnSellers = document.getElementById('toggle-sellers-btn');
+      const btnCollectors = document.getElementById('toggle-collectors-btn');
+
+      const sellerContent = {
+        cardDesc1: "Every rupee from a sale is yours — no commission, no listing fees, not now, not ever.",
+        cardDesc2: "Take payment through UPI, card or escrow. Ship with platform insured labels, or handle delivery your own way.",
+        cardDesc3: "A community of shoe lovers, honest buyer reviews, and light-touch checks that keep out fakes and bots.",
+        d1Title: "Keep 100% of every sale",
+        d1Desc: "We don't take a percentage and we never will. You set the price; what a buyer pays, you keep. We earn from optional subscriptions and tools — never from your sales.",
+        d2Title: "Payments, your way",
+        d2Desc: "Accept online payments on your shop through UPI, cards or escrow — with funds landing directly in your account. Prefer in-person pickup? Do that instead. Both are first-class.",
+        d3Title: "Shipping, your way",
+        d3Desc: "Buy and print insured courier labels through the platform when handy, or pack and ship pairs yourself. You're never locked into one way of getting shoes to a buyer.",
+        d4Title: "Trust community and reviews",
+        d4Desc: "Buyers and sellers are shoe lovers first. 5-star peer reviews build a track record over time, so trustworthy collectors stand out and everyone knows who they're dealing with.",
+        d5Title: "Light-touch authenticity moderation",
+        d5Desc: "We take a quick look at new listings and sneaker condition tags to keep out obvious fakes and replica spam — just enough to protect the community, never so much that it slows you down.",
+        d6Title: "For and by shoe lovers",
+        d6Desc: "Independent collectors, archive curators, and boutique owners are all welcome. Whether you're clearing a few pairs or running a full storefront, there is a place for you here."
+      };
+
+      const collectorContent = {
+        cardDesc1: "No buyer markups or hidden fees at checkout. You pay the exact asking price set directly by the collector or boutique.",
+        cardDesc2: "Pay securely via UPI, credit card or escrow protection. Enjoy insured, double-boxed doorstep courier delivery.",
+        cardDesc3: "Shop verified authentic footwear backed by 5-star community reviews, high-res condition photography and photo inspection.",
+        d1Title: "Direct access to rare pairs & boutiques",
+        d1Desc: "Browse rare deadstock grails, classic archival pairs, and everyday essentials straight from independent collectors and vetted shoe boutiques.",
+        d2Title: "Safe, escrow-backed checkout",
+        d2Desc: "Funds are securely held until you receive and verify the shoe pair in hand. Zero risk of lost parcels or mismatched condition tags.",
+        d3Title: "Double-boxed insured delivery",
+        d3Desc: "All shoes are packaged with protective bubble wrap and outer shipping cartons to keep original shoe boxes in pristine collector condition.",
+        d4Title: "Transparent market pricing & indexes",
+        d4Desc: "Check live secondary market trends, historical appreciation charts, and real resale prices to make sure you get the best deal.",
+        d5Title: "Verified authenticity inspection",
+        d5Desc: "Our multi-point review protocol inspects stitching, outsole patterns, box labels, and production stamps before certifying pairs.",
+        d6Title: "Portfolio & grail tracking tools",
+        d6Desc: "Build your personal shoe showcase, track the estimated market value of your collection, and get notified whenever a grail on your wishlist drops."
+      };
+
+      function updateContent(data) {
+        document.getElementById('card-desc-1').textContent = data.cardDesc1;
+        document.getElementById('card-desc-2').textContent = data.cardDesc2;
+        document.getElementById('card-desc-3').textContent = data.cardDesc3;
+
+        document.getElementById('detail-title-1').textContent = data.d1Title;
+        document.getElementById('detail-desc-1').textContent = data.d1Desc;
+
+        document.getElementById('detail-title-2').textContent = data.d2Title;
+        document.getElementById('detail-desc-2').textContent = data.d2Desc;
+
+        document.getElementById('detail-title-3').textContent = data.d3Title;
+        document.getElementById('detail-desc-3').textContent = data.d3Desc;
+
+        document.getElementById('detail-title-4').textContent = data.d4Title;
+        document.getElementById('detail-desc-4').textContent = data.d4Desc;
+
+        document.getElementById('detail-title-5').textContent = data.d5Title;
+        document.getElementById('detail-desc-5').textContent = data.d5Desc;
+
+        document.getElementById('detail-title-6').textContent = data.d6Title;
+        document.getElementById('detail-desc-6').textContent = data.d6Desc;
+      }
+
+      btnSellers.addEventListener('click', function () {
+        btnSellers.classList.add('active');
+        btnCollectors.classList.remove('active');
+        updateContent(sellerContent);
+      });
+
+      btnCollectors.addEventListener('click', function () {
+        btnCollectors.classList.add('active');
+        btnSellers.classList.remove('active');
+        updateContent(collectorContent);
+      });
+    });
+  </script>
+{% endblock %}

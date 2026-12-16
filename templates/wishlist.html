@@ -1,0 +1,302 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Saved Wishlist | Listed Shoes{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/wishlist.css' %}?v=2.0" />
+{% endblock %}
+
+{% block content %}
+<main class="wl-shell">
+  {% csrf_token %}
+
+  <!-- Breadcrumb -->
+  <div class="wl-breadcrumb">
+    <a href="{% url 'home' %}">Home</a>
+    <span class="wl-breadcrumb-sep">/</span>
+    <a href="{% url 'marketplace' %}">Marketplace</a>
+    <span class="wl-breadcrumb-sep">/</span>
+    <span style="color: var(--wl-ink); font-weight: 600;">Saved Wishlist</span>
+  </div>
+
+  <!-- Executive Hero Header -->
+  <div class="wl-hero">
+    <div class="wl-hero-title-group">
+      <h1>
+        Saved Wishlist
+        <span class="wl-hero-badge">
+          <span class="wl-pulse-dot"></span>
+          Real-Time Sync
+        </span>
+      </h1>
+      <p class="wl-hero-subtitle">
+        Your private collection of monitored sneakers, rare grails, and authentic price-tracked footwear.
+      </p>
+    </div>
+
+    <div class="wl-hero-actions">
+      <button type="button" class="wl-btn wl-btn-danger-outline" id="clear-wishlist-btn"
+        style="display:{% if total_count > 0 %}inline-flex{% else %}none{% endif %};">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="3 6 5 6 21 6" />
+          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+          <line x1="10" y1="11" x2="10" y2="17" />
+          <line x1="14" y1="11" x2="14" y2="17" />
+        </svg>
+        Clear Wishlist
+      </button>
+      <button type="button" class="wl-btn wl-btn-primary" id="move-all-bag-btn"
+        style="display:{% if total_count > 0 %}inline-flex{% else %}none{% endif %};">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <path d="M16 10a4 4 0 0 1-8 0" />
+        </svg>
+        Move All to Bag
+      </button>
+      <a href="{% url 'marketplace' %}" class="wl-btn wl-btn-outline">
+        Explore Catalog &rarr;
+      </a>
+    </div>
+  </div>
+
+  <!-- Executive KPI Strip -->
+  <div class="wl-kpi-grid">
+    <!-- KPI 1: Saved Count -->
+    <div class="wl-kpi-card">
+      <div class="wl-kpi-top">
+        <span class="wl-kpi-label">Saved Footwear</span>
+        <div class="wl-kpi-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+          </svg>
+        </div>
+      </div>
+      <div class="wl-kpi-value" id="kpi-count">{{ total_count }}</div>
+      <div class="wl-kpi-sub">Curated pairs in database</div>
+    </div>
+
+    <!-- KPI 2: Portfolio Valuation -->
+    <div class="wl-kpi-card">
+      <div class="wl-kpi-top">
+        <span class="wl-kpi-label">Portfolio Valuation</span>
+        <div class="wl-kpi-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+          </svg>
+        </div>
+      </div>
+      <div class="wl-kpi-value" id="kpi-valuation">&#8377;{{ total_valuation|floatformat:0 }}</div>
+      <div class="wl-kpi-sub">Total acquisition value</div>
+    </div>
+
+    <!-- KPI 3: In Stock Availability -->
+    <div class="wl-kpi-card">
+      <div class="wl-kpi-top">
+        <span class="wl-kpi-label">Availability</span>
+        <div class="wl-kpi-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+            <polyline points="22 4 12 14.01 9 11.01" />
+          </svg>
+        </div>
+      </div>
+      <div class="wl-kpi-value" id="kpi-instock">{{ instock_count }}</div>
+      <div class="wl-kpi-sub">Pairs ready for immediate shipping</div>
+    </div>
+
+    <!-- KPI 4: Average Pair Price -->
+    <div class="wl-kpi-card">
+      <div class="wl-kpi-top">
+        <span class="wl-kpi-label">Average Price</span>
+        <div class="wl-kpi-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="20" x2="18" y2="10" />
+            <line x1="12" y1="20" x2="12" y2="4" />
+            <line x1="6" y1="20" x2="6" y2="14" />
+          </svg>
+        </div>
+      </div>
+      <div class="wl-kpi-value" id="kpi-avg">&#8377;{{ avg_price|floatformat:0 }}</div>
+      <div class="wl-kpi-sub">Benchmark average per model</div>
+    </div>
+  </div>
+
+  <!-- Filters & Controls Bar -->
+  <div class="wl-toolbar" id="wl-toolbar" style="display:{% if total_count > 0 %}flex{% else %}none{% endif %};">
+    <div class="wl-toolbar-left">
+      <div class="wl-search-wrap">
+        <span class="wl-search-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </span>
+        <input type="text" id="wl-search-input" class="wl-search-input"
+          placeholder="Search by model, brand, colorway..." />
+      </div>
+
+      <select id="wl-brand-filter" class="wl-select">
+        <option value="all">All Brands</option>
+        <option value="Nike">Nike</option>
+        <option value="Adidas">Adidas</option>
+        <option value="Jordan">Jordan</option>
+        <option value="New Balance">New Balance</option>
+        <option value="ASICS">ASICS</option>
+        <option value="Yeezy">Yeezy</option>
+      </select>
+
+      <select id="wl-stock-filter" class="wl-select">
+        <option value="all">All Status</option>
+        <option value="instock">In Stock Only</option>
+      </select>
+    </div>
+
+    <div class="wl-toolbar-right">
+      <select id="wl-sort-select" class="wl-select">
+        <option value="date-desc">Recently Added</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="name-asc">Name: A to Z</option>
+      </select>
+
+      <div class="wl-view-toggle">
+        <button type="button" class="wl-view-btn active" id="view-grid-btn" title="Grid View"
+          aria-label="Grid View">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" />
+            <rect x="14" y="3" width="7" height="7" />
+            <rect x="14" y="14" width="7" height="7" />
+            <rect x="3" y="14" width="7" height="7" />
+          </svg>
+        </button>
+        <button type="button" class="wl-view-btn" id="view-table-btn" title="Table View" aria-label="Table View">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Active Wishlist Grid View -->
+  <div class="wl-grid" id="wl-products-grid"
+    style="display:{% if total_count > 0 %}grid{% else %}none{% endif %};">
+    <!-- Populated by JS -->
+  </div>
+
+  <!-- Active Wishlist Table View -->
+  <div class="wl-table-wrap" id="wl-table-wrap">
+    <table class="wl-table">
+      <thead>
+        <tr>
+          <th>Footwear Details</th>
+          <th>Boutique</th>
+          <th>Stock Status</th>
+          <th>Unit Price</th>
+          <th>Select Size</th>
+          <th style="text-align: right;">Action</th>
+        </tr>
+      </thead>
+      <tbody id="wl-table-body">
+        <!-- Populated by JS -->
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Luxury Empty State (Zero Emojis) -->
+  <div class="wl-empty-card" id="wl-empty-state"
+    style="display:{% if total_count == 0 %}block{% else %}none{% endif %};">
+    <div class="wl-empty-icon">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path
+          d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+      </svg>
+    </div>
+    <h2 class="wl-empty-title">Your Wishlist is Empty</h2>
+    <p class="wl-empty-desc">
+      You have not saved any pairs to your wishlist yet. Explore our curated catalog of authentic grails and save
+      footwear to monitor stock and price updates.
+    </p>
+    <a href="{% url 'marketplace' %}" class="wl-btn wl-btn-primary">
+      Explore Marketplace &rarr;
+    </a>
+  </div>
+
+  <!-- Curated Recommended Grails -->
+  <section class="wl-rec-section">
+    <div class="wl-rec-header">
+      <div>
+        <h2 class="wl-rec-title">Curated Trending Grails</h2>
+        <p class="wl-rec-subtitle">Hand-picked authentic pairs trending in the community.</p>
+      </div>
+      <a href="{% url 'marketplace' %}" class="wl-btn wl-btn-outline" style="font-size:12.5px; padding:6px 14px;">
+        View All Models &rarr;
+      </a>
+    </div>
+
+    <div class="wl-grid" id="wl-rec-grid">
+      {% for shoe in trending_shoes %}
+      <div class="wl-card">
+        <a href="{% url 'product_detail' %}?id=db-{{ shoe.id }}" class="wl-card-image-wrap">
+          <img
+            src="{{ shoe.image|default:'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=80' }}"
+            alt="{{ shoe.name }}" class="wl-card-image" loading="lazy" />
+          <div class="wl-card-stock-pill {% if shoe.stock > 0 %}instock{% else %}outstock{% endif %}">
+            <span class="wl-pulse-dot"
+              style="background:{% if shoe.stock > 0 %}#10b981{% else %}#ef4444{% endif %};"></span>
+            {% if shoe.stock > 0 %}In Stock{% else %}Sold Out{% endif %}
+          </div>
+        </a>
+        <div class="wl-card-body">
+          <div class="wl-card-meta">
+            <span class="wl-card-brand">{{ shoe.brand }}</span>
+            <span class="wl-card-date">Verified Authentic</span>
+          </div>
+          <a href="{% url 'product_detail' %}?id=db-{{ shoe.id }}" class="wl-card-title">{{ shoe.name }}</a>
+          <div class="wl-card-seller">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            {{ shoe.seller.name|default:'Listed Shoes Certified' }}
+          </div>
+          <div class="wl-card-price-row">
+            <span class="wl-card-price">&#8377;{{ shoe.price|floatformat:0 }}</span>
+            {% if shoe.retail_price and shoe.retail_price > shoe.price %}
+            <span class="wl-card-retail">&#8377;{{ shoe.retail_price|floatformat:0 }}</span>
+            {% endif %}
+          </div>
+          <div class="wl-card-controls">
+            <button type="button" class="wl-btn wl-btn-outline" style="flex:1; height:36px; font-size:12.5px;"
+              data-trending-save="db-{{ shoe.id }}"
+              onclick="saveTrendingToWishlist('db-{{ shoe.id }}')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+              </svg>
+              Save to Wishlist
+            </button>
+            <a href="{% url 'product_detail' %}?id=db-{{ shoe.id }}" class="wl-btn wl-btn-primary"
+              style="height:36px; padding:0 14px; font-size:12.5px;">
+              View
+            </a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+</main>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  window.serverShoes = {{ server_shoes_json | safe }};
+  window.serverWishlistShoes = {{ wishlist_shoes_json | safe }};
+  window.serverWishlistIds = {{ wishlist_ids_json | safe }};
+</script>
+<script src="{% static 'js/wishlist.js' %}?v=2.0"></script>
+{% endblock %}

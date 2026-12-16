@@ -1,0 +1,440 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ brand_name }} | Listed Shoes{% endblock %}
+
+{% block extra_css %}
+<!-- Google Fonts: Instrument Serif & IBM Plex Sans -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+  /* ==========================================================================
+     BRAND DETAIL PAGE - LUXURY FOOTWEAR MARKETPLACE
+     ========================================================================== */
+  .brand-detail-page {
+    background-color: #f5f3ee;
+    min-height: calc(100vh - 86px);
+    padding: 2.75rem 1.25rem 5rem;
+    color: #1e291f;
+    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .brand-detail-container {
+    max-width: 1040px;
+    margin: 0 auto;
+  }
+
+  /* --------------------------------------------------------------------------
+     1. HERO CARD (Banner with Real Photo + Title + Country)
+     -------------------------------------------------------------------------- */
+  .brand-hero-card {
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e5dfd4;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.035);
+    margin-bottom: 2.25rem;
+  }
+
+  .brand-hero-banner {
+    width: 100%;
+    height: clamp(240px, 30vw, 360px);
+    background-color: #263327;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .brand-hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: opacity 0.3s ease, transform 0.4s ease;
+  }
+
+  .brand-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.04) 0%, rgba(0, 0, 0, 0.32) 100%);
+    pointer-events: none;
+  }
+
+  .brand-hero-info {
+    padding: 24px 32px 28px 32px;
+    background: #ffffff;
+  }
+
+  .brand-hero-name {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: clamp(32px, 3.8vw, 44px);
+    font-weight: 400;
+    color: #1e291f;
+    line-height: 1.12;
+    margin: 0 0 6px 0;
+    letter-spacing: -0.01em;
+  }
+
+  .brand-hero-country {
+    font-family: 'IBM Plex Sans', -apple-system, sans-serif;
+    font-size: 14.5px;
+    color: #6d786d;
+    margin: 0;
+    font-weight: 400;
+  }
+
+  /* --------------------------------------------------------------------------
+     2. NAVIGATION & SECTION HEADING
+     -------------------------------------------------------------------------- */
+  .brand-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: #586558;
+    text-decoration: none;
+    margin-bottom: 1.25rem;
+    font-weight: 500;
+    transition: color 0.15s ease;
+  }
+
+  .brand-back-link:hover {
+    color: #1b241d;
+    text-decoration: underline;
+  }
+
+  .brand-shoes-heading {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: clamp(26px, 3vw, 32px);
+    font-weight: 400;
+    color: #1e291f;
+    margin: 0 0 1.25rem 0;
+  }
+
+  /* --------------------------------------------------------------------------
+     3. EMPTY NOTICE (Exact match from screenshot)
+     -------------------------------------------------------------------------- */
+  .brand-empty-notice {
+    font-size: 14.5px;
+    color: #6f7c6e;
+    margin: 0 0 3.5rem 0;
+    line-height: 1.6;
+  }
+
+  /* --------------------------------------------------------------------------
+     4. SHOES PRODUCT GRID
+     -------------------------------------------------------------------------- */
+  .brand-shoes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 22px;
+    margin-bottom: 3.5rem;
+  }
+
+  .brand-shoe-card {
+    background: #ffffff;
+    border: 1px solid #e7e2d6;
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    cursor: pointer;
+  }
+
+  .brand-shoe-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(27, 36, 29, 0.08);
+    border-color: #cfc8ba;
+  }
+
+  .brand-shoe-img-box {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: #faf8f5;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .brand-shoe-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  .brand-shoe-card:hover .brand-shoe-img-box img {
+    transform: scale(1.05);
+  }
+
+  .brand-shoe-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #1b241d;
+    color: #ffffff;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .brand-shoe-details {
+    padding: 16px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .brand-shoe-sub {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #79877b;
+    margin-bottom: 4px;
+  }
+
+  .brand-shoe-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1b241d;
+    line-height: 1.35;
+    margin: 0 0 12px 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .brand-shoe-bottom {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-top: 1px solid #f0ece3;
+    padding-top: 10px;
+  }
+
+  .brand-shoe-colorway {
+    font-size: 12px;
+    color: #79877b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand-shoe-price {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1b241d;
+  }
+
+  @media (max-width: 600px) {
+    .brand-detail-page {
+      padding: 1.5rem 1rem 3.5rem;
+    }
+    .brand-hero-info {
+      padding: 18px 20px 22px;
+    }
+    .brand-shoes-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .brand-shoes-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="brand-detail-page">
+  <div class="brand-detail-container">
+
+    <!-- Hero Card (Exact Screenshot Replica with Real Photo) -->
+    <div class="brand-hero-card">
+      <div class="brand-hero-banner" id="brand-hero-banner" {% if brand_cover %}style="background-image: url('{{ brand_cover }}');"{% endif %}>
+        <img
+          id="brand-hero-img"
+          src="{{ brand_cover }}"
+          alt="{{ brand_name }}"
+          class="brand-hero-img"
+          onerror="this.style.opacity='0.1';"
+        />
+        <div class="brand-hero-overlay"></div>
+      </div>
+      <div class="brand-hero-info">
+        <h1 class="brand-hero-name" id="brand-title">{{ brand_name }}</h1>
+        <p class="brand-hero-country" id="brand-country">{{ brand_country }}</p>
+      </div>
+    </div>
+
+    <!-- Back Link (Exact match: "← All producers" -> "← All brands") -->
+    <div>
+      <a href="{% url 'brands' %}" class="brand-back-link">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:middle; margin-right:4px;">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        All brands
+      </a>
+    </div>
+
+    <!-- Section Heading: Available Shoes -->
+    <h2 class="brand-shoes-heading">Available shoes</h2>
+
+    <!-- Shoe Grid or Clean Empty State -->
+    {% if shoes %}
+      <div class="brand-shoes-grid" id="brand-shoes-grid">
+        {% for shoe in shoes %}
+        <a
+          href="{% url 'product_detail' %}?id={{ shoe.id }}&img={{ shoe.image|urlencode }}"
+          class="brand-shoe-card"
+          title="{{ shoe.name }}"
+          data-img="{{ shoe.image }}"
+        >
+          <div class="brand-shoe-img-box">
+            <img
+              src="{{ shoe.image }}"
+              alt="{{ shoe.name }}"
+              loading="lazy"
+              onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80';"
+            />
+            {% if shoe.badge %}
+              <span class="brand-shoe-badge">{{ shoe.badge }}</span>
+            {% endif %}
+          </div>
+          <div class="brand-shoe-details">
+            <span class="brand-shoe-sub">{{ shoe.brand }}</span>
+            <h3 class="brand-shoe-title">{{ shoe.name }}</h3>
+            <div class="brand-shoe-bottom">
+              <span class="brand-shoe-colorway">{{ shoe.colorway|default:'Original Edition' }}</span>
+              <span class="brand-shoe-price">₹{{ shoe.price|floatformat:0 }}</span>
+            </div>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="brand-empty-notice" id="brand-empty-notice">
+        No shoes from this brand are listed right now.
+      </p>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  window.serverShoes = {{ server_shoes_json|default:'[]'|safe }};
+  
+  document.addEventListener('DOMContentLoaded', function () {
+    const params = new URLSearchParams(window.location.search);
+    const brandParam = params.get('brand') || params.get('slug') || '';
+    const imgParam = params.get('img') || params.get('image');
+
+    const heroImg = document.getElementById('brand-hero-img');
+    const heroBanner = document.getElementById('brand-hero-banner');
+
+    // 1. If an exact image URL was passed from the clicked brand card, display that exact photo!
+    if (imgParam && heroImg) {
+      heroImg.src = imgParam;
+      heroImg.style.display = 'block';
+      if (heroBanner) heroBanner.style.backgroundImage = `url('${imgParam}')`;
+    }
+
+    // 2. Interactive: hovering/clicking on any shoe card in "Available shoes" updates the banner to that shoe's photo!
+    document.querySelectorAll('.brand-shoe-card').forEach(card => {
+      card.addEventListener('mouseenter', function () {
+        const shoeImg = this.getAttribute('data-img') || this.querySelector('img')?.src;
+        if (shoeImg && heroImg) {
+          heroImg.src = shoeImg;
+          heroImg.style.display = 'block';
+          if (heroBanner) heroBanner.style.backgroundImage = `url('${shoeImg}')`;
+        }
+      });
+    });
+
+    // 3. Fallback for client-side Store products if needed
+    const grid = document.getElementById('brand-shoes-grid');
+    const emptyNotice = document.getElementById('brand-empty-notice');
+
+    if (!grid && window.Store && typeof window.Store.getProducts === 'function' && brandParam) {
+      const allProducts = window.Store.getProducts();
+      const normQuery = brandParam.toLowerCase().replace(/[^a-z0-9]/g, '');
+      
+      const matched = allProducts.filter(p => {
+        if (!p.brand) return false;
+        const normBrand = p.brand.toLowerCase().replace(/[^a-z0-9]/g, '');
+        return normQuery.includes(normBrand) || normBrand.includes(normQuery);
+      });
+
+      if (matched.length > 0 && emptyNotice) {
+        emptyNotice.style.display = 'none';
+        const newGrid = document.createElement('div');
+        newGrid.className = 'brand-shoes-grid';
+        newGrid.id = 'brand-shoes-grid';
+        newGrid.innerHTML = matched.map(shoe => `
+          <a
+            href="/en/product/?id=${shoe.id}&img=${encodeURIComponent(shoe.image)}"
+            class="brand-shoe-card"
+            title="${shoe.name}"
+            data-img="${shoe.image}"
+          >
+            <div class="brand-shoe-img-box">
+              <img
+                src="${shoe.image}"
+                alt="${shoe.name}"
+                loading="lazy"
+                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80';"
+              />
+              ${shoe.badge ? `<span class="brand-shoe-badge">${shoe.badge}</span>` : ''}
+            </div>
+            <div class="brand-shoe-details">
+              <span class="brand-shoe-sub">${shoe.brand}</span>
+              <h3 class="brand-shoe-title">${shoe.name}</h3>
+              <div class="brand-shoe-bottom">
+                <span class="brand-shoe-colorway">${shoe.colorway || 'Original Edition'}</span>
+                <span class="brand-shoe-price">${window.formatINR ? window.formatINR(shoe.price) : '₹' + Math.round(shoe.price)}</span>
+              </div>
+            </div>
+          </a>
+        `).join('');
+        emptyNotice.parentNode.appendChild(newGrid);
+
+        // Bind hover preview
+        newGrid.querySelectorAll('.brand-shoe-card').forEach(card => {
+          card.addEventListener('mouseenter', function () {
+            const shoeImg = this.getAttribute('data-img') || this.querySelector('img')?.src;
+            if (shoeImg && heroImg) {
+              heroImg.src = shoeImg;
+              heroImg.style.display = 'block';
+              if (heroBanner) heroBanner.style.backgroundImage = `url('${shoeImg}')`;
+            }
+          });
+        });
+      }
+    }
+  });
+</script>
+{% endblock %}

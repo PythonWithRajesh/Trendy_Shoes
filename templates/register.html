@@ -1,0 +1,859 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Create Account | Listed Shoes{% endblock %}
+
+{% block extra_css %}
+<style>
+  :root {
+    --page-top-color: #f4f1ea !important;
+  }
+
+  /* Exact Marketplace Header Background */
+  .header,
+  #mainHeader {
+    background: #f4f1ea !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
+  }
+
+  .header.is-dark-top {
+    background: #f4f1ea !important;
+  }
+
+  .header .nav a,
+  .header .signin-top {
+    color: #4f554f !important;
+  }
+
+  .header .nav a:hover,
+  .header .signin-top:hover {
+    color: #1b241d !important;
+  }
+
+  .header .signup-top {
+    background: #1b241d !important;
+    border-color: #1b241d !important;
+    color: #ffffff !important;
+  }
+
+  .header .signup-top:hover {
+    background: #2b3a33 !important;
+    border-color: #2b3a33 !important;
+  }
+
+  .header #lang-btn {
+    background: transparent !important;
+    border-color: rgba(27, 36, 29, 0.22) !important;
+    color: #1b241d !important;
+  }
+
+  .header #lang-btn:hover {
+    background: rgba(27, 36, 29, 0.06) !important;
+  }
+
+  /* Page Canvas */
+  body {
+    background-color: #f4f1ea !important;
+  }
+
+  .auth-page-wrap {
+    background-color: #f4f1ea !important;
+    min-height: calc(100vh - 84px) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 24px 16px 36px !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+  }
+
+  .auth-card.wide {
+    background: #ffffff;
+    border: 1px solid #e7e1d6;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(27, 36, 29, 0.05), 0 1px 3px rgba(27, 36, 29, 0.02);
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto !important;
+    padding: 1.25rem 1.75rem !important;
+    box-sizing: border-box !important;
+  }
+
+  .auth-header {
+    text-align: center;
+    margin-bottom: 0.75rem !important;
+  }
+
+  .auth-card.wide .auth-title {
+    font-size: 28px !important;
+    margin-bottom: 2px !important;
+    line-height: 1.15 !important;
+  }
+
+  .auth-card.wide .auth-subtitle {
+    font-size: 13px !important;
+    margin-bottom: 0 !important;
+  }
+
+  .auth-card.wide .auth-form-group {
+    margin-bottom: 0.55rem !important;
+  }
+
+  .auth-card.wide .auth-label {
+    font-size: 12px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .auth-card.wide .auth-input {
+    height: 38px !important;
+    padding: 0 12px !important;
+    font-size: 13px !important;
+  }
+
+  .auth-card.wide .pwd-strength-bar {
+    margin-top: 4px !important;
+  }
+
+  .auth-card.wide .pwd-strength-text,
+  .auth-card.wide .auth-hint {
+    font-size: 11px !important;
+    margin-top: 3px !important;
+  }
+
+  /* Role Cards */
+  .auth-role-card {
+    border: 1.5px solid #ded6c9 !important;
+    background: #ffffff !important;
+    transition: all 0.2s ease !important;
+  }
+
+  .auth-role-card:hover {
+    border-color: #1b241d !important;
+    background: #faf8f5 !important;
+  }
+
+  .auth-role-card.active {
+    border-color: #1b241d !important;
+    background: #faf8f5 !important;
+    box-shadow: 0 0 0 1px #1b241d !important;
+  }
+
+  .auth-role-card input[type="radio"],
+  .form-checkbox {
+    accent-color: #1b241d !important;
+  }
+
+  .auth-role-grid-centered {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 200px)) !important;
+    justify-content: center !important;
+    gap: 0.75rem !important;
+    margin: 0 auto !important;
+  }
+
+  .auth-role-card.centered {
+    text-align: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0.45rem 0.75rem !important;
+    position: relative !important;
+    min-height: 54px !important;
+  }
+
+  .auth-role-card.centered .auth-role-title {
+    justify-content: center !important;
+    font-size: 13.5px !important;
+    margin-bottom: 2px !important;
+  }
+
+  .auth-role-card.centered .auth-role-desc {
+    text-align: center !important;
+    font-size: 11px !important;
+  }
+
+  /* Luxury Obsidian Buttons - Zero Green */
+  .auth-btn-primary {
+    background: #1b241d !important;
+    color: #ffffff !important;
+    border: 1px solid #1b241d !important;
+    border-radius: 8px !important;
+    height: 42px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 2px 8px rgba(27, 36, 29, 0.16) !important;
+    transition: all 0.2s ease !important;
+  }
+
+  .auth-card.wide .auth-switch-link {
+    margin-top: 0.75rem !important;
+    font-size: 13px !important;
+  }
+
+  .auth-card.wide .auth-trust-badge {
+    margin-top: 0.5rem !important;
+    padding-top: 0.5rem !important;
+    padding-bottom: 0 !important;
+    font-size: 12px !important;
+  }
+
+  .auth-btn-primary:hover {
+    background: #2b3a33 !important;
+    border-color: #2b3a33 !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 18px rgba(27, 36, 29, 0.24) !important;
+  }
+
+  .auth-btn-primary:active {
+    background: #111827 !important;
+    transform: translateY(0) !important;
+  }
+
+  /* Inputs Focus */
+  .auth-input:focus {
+    border-color: #1b241d !important;
+    box-shadow: 0 0 0 3px rgba(27, 36, 29, 0.08) !important;
+  }
+
+  /* Links */
+  .auth-switch-link a {
+    color: #1b241d !important;
+    font-weight: 700 !important;
+  }
+
+  .auth-switch-link a:hover {
+    color: #000000 !important;
+    text-decoration: underline !important;
+  }
+
+  .auth-trust-badge a {
+    color: #647266 !important;
+    text-decoration: none !important;
+    transition: color 0.15s ease !important;
+  }
+
+  .auth-trust-badge a:hover {
+    color: #1b241d !important;
+  }
+
+  .auth-alert {
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+
+  .auth-alert-error {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #f87171;
+  }
+
+  .auth-alert-success {
+    background-color: #f7f5f0;
+    color: #1b241d;
+    border: 1px solid #ded8cc;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="auth-page-wrap">
+  {% if step == 'verify' %}
+  <!-- Step 2: 6-Digit Email OTP Verification Card -->
+  <div class="auth-card" style="max-width: 480px; margin: 0 auto; padding: 2.5rem 2.25rem; background: #ffffff; border: 1px solid #e7e1d6; border-radius: 16px; box-shadow: 0 10px 30px rgba(27, 36, 29, 0.05), 0 1px 3px rgba(27, 36, 29, 0.02); width: 100%;">
+    <div class="auth-header" style="text-align: center; margin-bottom: 1.5rem;">
+      <div style="width: 58px; height: 58px; margin: 0 auto 16px; background: #eaf5dd; color: #2d4a1d; border-radius: 14px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(45,74,29,0.08);">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+      <h1 class="auth-title" style="font-size: 24px; font-weight: 700; margin-bottom: 8px; color: #1b241d;">Verify Your Email</h1>
+      <p class="auth-subtitle" style="font-size: 13.5px; line-height: 1.6; color: #5c645e; margin: 0;">
+        We have sent a 6-digit verification code to <strong style="color: #1b241d;">{{ email }}</strong>.<br>Enter it below to complete your registration.
+      </p>
+    </div>
+
+    <!-- Django Messages Display -->
+    {% if messages %}
+    <div style="margin-bottom: 1.25rem;">
+      {% for message in messages %}
+      <div class="auth-alert {% if message.tags == 'error' %}auth-alert-error{% else %}auth-alert-success{% endif %}">
+        {{ message }}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if dev_otp %}
+    <div style="margin-bottom: 1.25rem; padding: 12px 14px; background: #fffbeb; border: 1px dashed #d97706; border-radius: 10px; text-align: center;">
+      <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: #92400e; margin-bottom: 4px;">
+        Local Dev Mode (Configure Gmail SMTP in .env to send real emails)
+      </div>
+      <div style="font-size: 14px; color: #78350f;">
+        Verification Code: <strong style="font-family: 'Courier New', monospace; font-size: 18px; letter-spacing: 4px; color: #1b241d;">{{ dev_otp }}</strong>
+      </div>
+    </div>
+    {% endif %}
+
+    <form method="POST" action="{% url 'register' %}" id="form-verify-otp">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="verify_otp" />
+      <input type="hidden" name="plan" value="{{ selected_plan|default:'free' }}" />
+      {% if next %}
+      <input type="hidden" name="next" value="{{ next }}" />
+      {% endif %}
+
+      <div class="auth-form-group" style="text-align: center; margin-bottom: 1.5rem;">
+        <label class="auth-label" for="reg-otp" style="text-align: center; display: block; margin-bottom: 10px; font-weight: 700; font-size: 13px;">
+          Enter 6-Digit Code (OTP)
+        </label>
+        <div style="max-width: 280px; margin: 0 auto;">
+          <input
+            type="text"
+            id="reg-otp"
+            name="otp"
+            class="auth-input"
+            placeholder="&bull; &bull; &bull; &bull; &bull; &bull;"
+            maxlength="6"
+            pattern="[0-9]{6}"
+            inputmode="numeric"
+            style="text-align: center; font-size: 26px; font-weight: 800; letter-spacing: 8px; font-family: 'Courier New', Courier, monospace; height: 54px; border-radius: 10px; border: 2px solid #1b241d;"
+            required
+            autofocus
+          />
+        </div>
+        <div style="font-size: 12px; color: #78857a; margin-top: 8px;">
+          Code expires in 15 minutes. Check spam folder if not received.
+        </div>
+      </div>
+
+      <button type="submit" class="auth-btn-primary" id="btn-submit-otp" style="width: 100%; height: 48px; font-size: 14px; font-weight: 700; margin-bottom: 1rem;">
+        <span>Verify &amp; Activate Account</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </button>
+    </form>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 1rem; border-top: 1px solid #e7e1d6; font-size: 12.5px;">
+      <form method="POST" action="{% url 'register' %}" style="margin: 0; display: inline;">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="resend_otp" />
+        <button type="submit" style="background: none; border: none; padding: 0; color: #1b241d; font-weight: 700; text-decoration: underline; cursor: pointer; font-size: 12.5px; font-family: inherit;">
+          Resend Code
+        </button>
+      </form>
+
+      <a href="{% url 'register' %}?step=form" style="color: #64748b; font-weight: 600; text-decoration: none;">
+        &larr; Change Details
+      </a>
+    </div>
+  </div>
+
+  {% else %}
+  <!-- Step 1: Initial Registration Form -->
+  <div class="auth-card wide">
+    <div class="auth-header">
+      <h1 class="auth-title">Create your account</h1>
+      <p class="auth-subtitle">
+        Join thousands of sneaker collectors and verified boutique shoe merchants.
+      </p>
+    </div>
+
+    <!-- Django Messages Display -->
+    {% if messages %}
+    <div style="margin-bottom: 1.25rem;">
+      {% for message in messages %}
+      <div class="auth-alert {% if message.tags == 'error' %}auth-alert-error{% else %}auth-alert-success{% endif %}">
+        {{ message }}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Main Registration Form -->
+    <form id="register-form" method="POST" action="{% url 'register' %}">
+      {% csrf_token %}
+      <input type="hidden" name="plan" value="{{ selected_plan|default:'free' }}" />
+      {% if next %}
+      <input type="hidden" name="next" value="{{ next }}" />
+      {% endif %}
+      {% if selected_plan and selected_plan != 'free' %}
+      <div
+        style="margin-bottom:1.25rem; padding:10px 14px; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; font-size:12.5px; color:#166534; font-weight:600; text-align:center;">
+        Selected Plan: <strong style="text-transform:uppercase;">{{ selected_plan }}</strong> — Start free with your
+        first 10 shoes!
+      </div>
+      {% endif %}
+
+      <!-- Interactive Account Purpose Selector (Buyer & Seller Centered) -->
+      <div class="auth-form-group" style="margin-bottom:0.75rem; text-align:center;">
+        <label class="auth-label"
+          style="text-align:center; margin-bottom:0.45rem; font-size:12.5px; font-weight:600; display:block;">Select
+          Account Type</label>
+        <div class="auth-role-grid auth-role-grid-centered">
+          <div class="auth-role-card centered {% if form_data.role != 'seller' %}active{% endif %}" id="role-card-buyer">
+            <input type="radio" name="role" id="role-radio-buyer" value="buyer" {% if form_data.role != 'seller' %}checked{% endif %}
+              style="position:absolute; top:12px; right:12px;" />
+            <div class="auth-role-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1b241d" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+              <span>Buyer</span>
+            </div>
+            <span class="auth-role-desc">Vault &amp; buy direct</span>
+          </div>
+
+          <div class="auth-role-card centered {% if form_data.role == 'seller' %}active{% endif %}" id="role-card-seller">
+            <input type="radio" name="role" id="role-radio-seller" value="seller" {% if form_data.role == 'seller' %}checked{% endif %}
+              style="position:absolute; top:12px; right:12px;" />
+            <div class="auth-role-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1b241d" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+              </svg>
+              <span>Seller</span>
+            </div>
+            <span class="auth-role-desc">Boutique &amp; 0% comm</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.85rem;" class="form-row-2col">
+        <div class="auth-form-group">
+          <label class="auth-label" for="reg-name">Full Name *</label>
+          <div class="auth-input-wrap">
+            <input type="text" id="reg-name" name="name" class="auth-input" placeholder="Enter your Full Name" value="{{ form_data.name|default:'' }}" required
+              autocomplete="name" maxlength="60" pattern="[A-Za-z\s]+" title="Only alphabets and spaces allowed" />
+          </div>
+          <div class="auth-field-error" id="name-error-hint" style="display:none; color:#dc2626; font-size:11px; margin-top:4px; font-weight:500;">Only letters and spaces are allowed.</div>
+        </div>
+
+        <div class="auth-form-group">
+          <label class="auth-label" for="reg-email">Email Address *</label>
+          <div class="auth-input-wrap">
+            <input type="email" id="reg-email" name="email" class="auth-input" placeholder="Enter your Email Address" value="{{ form_data.email|default:'' }}" required
+              autocomplete="email" />
+          </div>
+          <div class="auth-field-error" id="email-error-hint" style="display:none; color:#dc2626; font-size:11px; margin-top:4px; font-weight:500;">Please enter a valid email address.</div>
+        </div>
+
+        <div class="auth-form-group">
+          <label class="auth-label" for="reg-phone">Mobile No *</label>
+          <div class="auth-input-wrap">
+            <input type="tel" id="reg-phone" name="phone" class="auth-input" placeholder="10-digit Mobile No" value="{{ form_data.phone|default:'' }}" required
+              maxlength="10" inputmode="numeric" pattern="[0-9]{10}" title="Must be exactly 10 digits" />
+          </div>
+          <div class="auth-field-error" id="phone-error-hint" style="display:none; color:#dc2626; font-size:11px; margin-top:4px; font-weight:500;">Must be exactly 10 digits (numbers only).</div>
+        </div>
+
+        <div class="auth-form-group">
+          <label class="auth-label" for="reg-address">City / Address</label>
+          <div class="auth-input-wrap">
+            <input type="text" id="reg-address" name="address" class="auth-input"
+              placeholder="Enter your City / Address" value="{{ form_data.address|default:'' }}" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Conditional Boutique Name Field (For Sellers) -->
+      <div class="auth-form-group" id="seller-shop-group"
+        style="{% if form_data.role != 'seller' %}display:none;{% endif %} background:#faf8f5; border:1px solid #ded8cc; border-radius:10px; padding:1rem; margin-bottom:1.25rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+          <label class="auth-label" for="reg-shop-name" style="margin-bottom:0; color:#1b241d;">Store / Boutique
+            Name</label>
+          <span
+            style="font-size:11px; background:#1b241d; color:#ffffff; padding:2px 8px; border-radius:4px; font-weight:600;">0%
+            SELLER COMMISSION</span>
+        </div>
+        <div class="auth-input-wrap" style="margin-top:6px;">
+          <input type="text" id="reg-shop-name" name="shop_name" class="auth-input" placeholder="Enter your Store / Boutique Name" value="{{ form_data.shop_name|default:'' }}" />
+        </div>
+        <div class="auth-hint" style="color:#4e6052; font-size:11.5px; margin-top:5px;">
+          Your storefront will be accessible at: <strong id="shop-url-preview"
+            style="color:#1b241d;">listedshoes.com/shops/rare-sneaker-vault</strong>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.85rem;" class="form-row-2col">
+        <div class="auth-form-group">
+          <label class="auth-label" for="reg-password">Password *</label>
+          <div class="auth-input-wrap">
+            <input type="password" id="reg-password" name="password" class="auth-input" placeholder="Min. 6 characters"
+              required autocomplete="new-password" />
+            <button type="button" class="auth-input-icon-btn" id="reg-toggle-pwd"
+              aria-label="Toggle password visibility">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+          <!-- Live Password Strength Meter -->
+          <div class="pwd-strength-bar">
+            <div class="pwd-strength-progress" id="pwd-meter"></div>
+          </div>
+          <div class="pwd-strength-text" id="pwd-strength-label">Password strength: Empty</div>
+        </div>
+
+        <div class="auth-form-group">
+          <label class="auth-label" for="reg-confirm-password">Confirm Password *</label>
+          <div class="auth-input-wrap">
+            <input type="password" id="reg-confirm-password" name="confirm_password" class="auth-input"
+              placeholder="Re-enter password" required autocomplete="new-password" />
+          </div>
+          <div class="auth-hint" id="pwd-match-hint" style="font-size:11px; margin-top:5px;">Must match password above
+          </div>
+        </div>
+      </div>
+
+      <div style="margin: 0.4rem 0 0.75rem;">
+        <label class="form-checkbox-label"
+          style="display:flex; align-items:flex-start; gap:8px; cursor:pointer; margin-bottom:0.35rem;">
+          <input type="checkbox" class="form-checkbox" required checked style="margin-top:3px;" />
+          <span style="font-size:12.5px; color:#49564c; line-height:1.45;">
+            I agree to the Listed Shoes <a href="{% url 'terms' %}" target="_blank"
+              style="color:#1b241d; font-weight:600; text-decoration:underline;">Terms of Service</a> and <a href="{% url 'privacy_policy' %}" target="_blank"
+              style="color:#1b241d; font-weight:600; text-decoration:underline;">Privacy Policy</a>.
+          </span>
+        </label>
+        <label class="form-checkbox-label" style="display:flex; align-items:flex-start; gap:8px; cursor:pointer;">
+          <input type="checkbox" class="form-checkbox" checked style="margin-top:3px;" />
+          <span style="font-size:12px; color:#6b786d; line-height:1.4;">
+            Send me weekly digests of newly verified footwear drops and price index alerts.
+          </span>
+        </label>
+      </div>
+
+      <button type="submit" class="auth-btn-primary" id="reg-submit-btn">
+        <span>Send Verification Code</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </button>
+
+      <div class="auth-switch-link">
+        Already have an account? <a href="{% url 'login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Sign In
+          &rarr;</a>
+      </div>
+
+      <div class="auth-trust-badge" style="text-align:center; margin-top:0.85rem; padding-bottom:0.5rem;">
+        <a href="{% url 'home' %}">&larr; Back to Home</a>
+      </div>
+    </form>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('register-form');
+    const nameInput = document.getElementById('reg-name');
+    const emailInput = document.getElementById('reg-email');
+    const phoneInput = document.getElementById('reg-phone');
+    const nameHint = document.getElementById('name-error-hint');
+    const emailHint = document.getElementById('email-error-hint');
+    const phoneHint = document.getElementById('phone-error-hint');
+    const buyerCard = document.getElementById('role-card-buyer');
+    const sellerCard = document.getElementById('role-card-seller');
+    const buyerRadio = document.getElementById('role-radio-buyer');
+    const sellerRadio = document.getElementById('role-radio-seller');
+    const shopGroup = document.getElementById('seller-shop-group');
+    const shopInput = document.getElementById('reg-shop-name');
+    const shopUrlPreview = document.getElementById('shop-url-preview');
+    const pwdInput = document.getElementById('reg-password');
+    const confirmPwdInput = document.getElementById('reg-confirm-password');
+    const togglePwdBtn = document.getElementById('reg-toggle-pwd');
+    const pwdMeter = document.getElementById('pwd-meter');
+    const pwdLabel = document.getElementById('pwd-strength-label');
+    const pwdMatchHint = document.getElementById('pwd-match-hint');
+    const submitBtn = document.getElementById('reg-submit-btn');
+
+    // 1. Full Name: Real-time filtering (ONLY letters and spaces, block numbers and symbols)
+    if (nameInput) {
+      nameInput.addEventListener('input', function () {
+        const cleaned = this.value.replace(/[^A-Za-z\s]/g, '');
+        if (this.value !== cleaned) {
+          this.value = cleaned;
+          if (nameHint) {
+            nameHint.style.display = 'block';
+            nameHint.textContent = 'Numbers and special symbols are not allowed.';
+          }
+        } else if (nameHint) {
+          nameHint.style.display = 'none';
+        }
+      });
+      nameInput.addEventListener('blur', function () {
+        const val = this.value.trim();
+        if (val && !/^[A-Za-z\s]{2,60}$/.test(val)) {
+          if (nameHint) {
+            nameHint.style.display = 'block';
+            nameHint.textContent = 'Full Name must contain at least 2 letters (only alphabets).';
+          }
+        } else if (nameHint) {
+          nameHint.style.display = 'none';
+        }
+      });
+    }
+
+    // 2. Email Address: Validation on blur & input
+    if (emailInput) {
+      emailInput.addEventListener('blur', function () {
+        const val = this.value.trim();
+        const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+        if (val && !emailRegex.test(val)) {
+          if (emailHint) {
+            emailHint.style.display = 'block';
+            emailHint.textContent = 'Please enter a valid email address (e.g. name@domain.com).';
+          }
+        } else if (emailHint) {
+          emailHint.style.display = 'none';
+        }
+      });
+      emailInput.addEventListener('input', function () {
+        if (emailHint && emailHint.style.display === 'block') {
+          const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+          if (emailRegex.test(this.value.trim())) {
+            emailHint.style.display = 'none';
+          }
+        }
+      });
+    }
+
+    // 3. Mobile No: Real-time filtering (ONLY numbers, max 10 digits)
+    if (phoneInput) {
+      phoneInput.addEventListener('input', function () {
+        const cleaned = this.value.replace(/[^0-9]/g, '').slice(0, 10);
+        if (this.value !== cleaned) {
+          this.value = cleaned;
+          if (phoneHint) {
+            phoneHint.style.display = 'block';
+            phoneHint.textContent = 'Only numbers are allowed (no letters).';
+          }
+        } else if (this.value.length === 10 && phoneHint) {
+          phoneHint.style.display = 'none';
+        }
+      });
+      phoneInput.addEventListener('blur', function () {
+        const val = this.value.trim();
+        if (val && val.length !== 10) {
+          if (phoneHint) {
+            phoneHint.style.display = 'block';
+            phoneHint.textContent = 'Mobile number must be exactly 10 digits.';
+          }
+        } else if (phoneHint) {
+          phoneHint.style.display = 'none';
+        }
+      });
+    }
+
+    function setRole(role) {
+      if (role === 'seller') {
+        if (sellerRadio) sellerRadio.checked = true;
+        if (buyerRadio) buyerRadio.checked = false;
+        if (sellerCard) sellerCard.classList.add('active');
+        if (buyerCard) buyerCard.classList.remove('active');
+        if (shopGroup) shopGroup.style.display = 'block';
+        if (shopInput) shopInput.required = true;
+      } else {
+        if (buyerRadio) buyerRadio.checked = true;
+        if (sellerRadio) sellerRadio.checked = false;
+        if (buyerCard) buyerCard.classList.add('active');
+        if (sellerCard) sellerCard.classList.remove('active');
+        if (shopGroup) shopGroup.style.display = 'none';
+        if (shopInput) shopInput.required = false;
+      }
+    }
+
+    if (buyerCard) buyerCard.addEventListener('click', () => setRole('buyer'));
+    if (sellerCard) sellerCard.addEventListener('click', () => setRole('seller'));
+
+    // Check URL parameters (e.g. ?role=seller)
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('role') === 'seller' || params.get('plan')) {
+      setRole('seller');
+    } else {
+      setRole('buyer');
+    }
+
+    // Live Shop Slug Preview
+    if (shopInput && shopUrlPreview) {
+      shopInput.addEventListener('input', () => {
+        const val = shopInput.value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        shopUrlPreview.textContent = val ? `listedshoes.com/shops/${val}` : 'listedshoes.com/shops/your-shop';
+      });
+    }
+
+    // Toggle Password Visibility
+    if (togglePwdBtn && pwdInput) {
+      togglePwdBtn.addEventListener('click', () => {
+        const isPass = pwdInput.type === 'password';
+        pwdInput.type = isPass ? 'text' : 'password';
+        confirmPwdInput.type = isPass ? 'text' : 'password';
+        togglePwdBtn.innerHTML = isPass
+          ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>'
+          : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+      });
+    }
+
+    // Password Strength Meter
+    if (pwdInput && pwdMeter && pwdLabel) {
+      pwdInput.addEventListener('input', () => {
+        const val = pwdInput.value;
+        let score = 0;
+        if (val.length >= 8) score++;
+        if (/[A-Z]/.test(val)) score++;
+        if (/[0-9]/.test(val)) score++;
+        if (/[^A-Za-z0-9]/.test(val)) score++;
+
+        if (val.length === 0) {
+          pwdMeter.style.width = '0%';
+          pwdLabel.textContent = 'Password strength: Empty';
+          pwdLabel.style.color = '#79877b';
+        } else if (score <= 1) {
+          pwdMeter.style.width = '25%';
+          pwdMeter.style.backgroundColor = '#d32f2f';
+          pwdLabel.textContent = 'Password strength: Weak';
+          pwdLabel.style.color = '#d32f2f';
+        } else if (score === 2) {
+          pwdMeter.style.width = '55%';
+          pwdMeter.style.backgroundColor = '#f57c00';
+          pwdLabel.textContent = 'Password strength: Fair';
+          pwdLabel.style.color = '#f57c00';
+        } else if (score === 3) {
+          pwdMeter.style.width = '80%';
+          pwdMeter.style.backgroundColor = '#2b3a33';
+          pwdLabel.textContent = 'Password strength: Good';
+          pwdLabel.style.color = '#2b3a33';
+        } else {
+          pwdMeter.style.width = '100%';
+          pwdMeter.style.backgroundColor = '#1b241d';
+          pwdLabel.textContent = 'Password strength: Strong';
+          pwdLabel.style.color = '#1b241d';
+        }
+
+        checkMatch();
+      });
+    }
+
+    function checkMatch() {
+      if (!confirmPwdInput.value) {
+        pwdMatchHint.textContent = 'Must match password above';
+        pwdMatchHint.style.color = '#79877b';
+        return;
+      }
+      if (pwdInput.value === confirmPwdInput.value) {
+        pwdMatchHint.textContent = 'Passwords match';
+        pwdMatchHint.style.color = '#1b241d';
+      } else {
+        pwdMatchHint.textContent = 'Passwords do not match';
+        pwdMatchHint.style.color = '#d32f2f';
+      }
+    }
+
+    if (confirmPwdInput) {
+      confirmPwdInput.addEventListener('input', checkMatch);
+    }
+
+    // Submit Validation & UI feedback
+    if (form && submitBtn) {
+      form.addEventListener('submit', (e) => {
+        // 1. Validate Full Name
+        if (nameInput) {
+          const nameVal = nameInput.value.trim();
+          if (!/^[A-Za-z\s]{2,60}$/.test(nameVal)) {
+            e.preventDefault();
+            if (nameHint) {
+              nameHint.style.display = 'block';
+              nameHint.textContent = 'Full Name must contain only letters and spaces (min. 2 characters).';
+            }
+            nameInput.focus();
+            return;
+          }
+        }
+
+        // 2. Validate Email Address
+        if (emailInput) {
+          const emailVal = emailInput.value.trim();
+          const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+          if (!emailRegex.test(emailVal)) {
+            e.preventDefault();
+            if (emailHint) {
+              emailHint.style.display = 'block';
+              emailHint.textContent = 'Please enter a valid email address (e.g. name@domain.com).';
+            }
+            emailInput.focus();
+            return;
+          }
+        }
+
+        // 3. Validate Mobile Number (Exactly 10 digits)
+        if (phoneInput) {
+          const phoneVal = phoneInput.value.trim();
+          if (!/^[0-9]{10}$/.test(phoneVal)) {
+            e.preventDefault();
+            if (phoneHint) {
+              phoneHint.style.display = 'block';
+              phoneHint.textContent = 'Mobile number must be exactly 10 digits (numbers only).';
+            }
+            phoneInput.focus();
+            return;
+          }
+        }
+
+        const pass = pwdInput ? pwdInput.value : '';
+        const confirm = confirmPwdInput ? confirmPwdInput.value : '';
+
+        if (pass && confirm && pass !== confirm) {
+          e.preventDefault();
+          alert('Passwords do not match. Please verify.');
+          if (confirmPwdInput) confirmPwdInput.focus();
+          return;
+        }
+
+        if (form.dataset.submitting === '1') {
+          e.preventDefault();
+          return;
+        }
+        form.dataset.submitting = '1';
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span>Sending Verification Code...</span>';
+        submitBtn.style.opacity = '0.85';
+      });
+    }
+
+    // OTP Verification Form Handling
+    const otpInput = document.getElementById('reg-otp');
+    const otpForm = document.getElementById('form-verify-otp');
+    const otpSubmitBtn = document.getElementById('btn-submit-otp');
+
+    if (otpInput) {
+      otpInput.addEventListener('input', function() {
+        this.value = this.value.replace(/[^0-9]/g, '');
+      });
+    }
+
+    if (otpForm && otpSubmitBtn) {
+      otpForm.addEventListener('submit', function(e) {
+        if (otpForm.dataset.submitting === '1') {
+          e.preventDefault();
+          return;
+        }
+        otpForm.dataset.submitting = '1';
+        otpSubmitBtn.disabled = true;
+        otpSubmitBtn.innerHTML = '<span>Verifying &amp; Activating...</span>';
+        otpSubmitBtn.style.opacity = '0.85';
+      });
+    }
+  });
+</script>
+{% endblock %}
+
+{% block footer %}{% endblock %}

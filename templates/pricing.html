@@ -1,0 +1,401 @@
+{% extends "base.html" %}
+
+{% block title %}
+Pricing | Listed Shoes
+{% endblock %}
+
+{% block content %}
+  <!-- Main Container -->
+  <main class="container" style="max-width: 1140px; padding-left: 1.5rem; padding-right: 1.5rem;">
+
+    <!-- Breadcrumb Navigation -->
+    <div class="hiw-breadcrumbs">
+      <a href="{% url 'home' %}">Home</a>
+      <span>&rsaquo;</span>
+      <strong>Pricing</strong>
+    </div>
+
+    <!-- Page Header Section -->
+    <section class="pricing-header-wrap">
+      <h1 class="pricing-main-title">Simple pricing, no surprises</h1>
+      <p class="pricing-main-subtitle">
+        Start free with your first 10 shoes. Upgrade to Premium when your collection grows.
+      </p>
+
+      <!-- Billing Period Segmented Toggle -->
+      <div class="pricing-billing-toggle-wrap">
+        <span class="pricing-billing-label">Billing</span>
+        <div class="pricing-pill-toggle">
+          <button class="pricing-pill-btn active" id="billing-monthly-btn">Monthly</button>
+          <button class="pricing-pill-btn" id="billing-yearly-btn">Yearly</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: FOR COLLECTORS -->
+    <section>
+      <div class="pricing-eyebrow">FOR COLLECTORS</div>
+
+      <div class="pricing-grid-2">
+        
+        <!-- Collector Card 1: Free -->
+        <div class="pricing-card">
+          <h3 class="pricing-card-title">Free</h3>
+          <div class="pricing-price-wrap">
+            <span class="pricing-price-symbol">₹</span>
+            <span class="pricing-price-num">0</span>
+            <span class="pricing-price-tenure">forever</span>
+          </div>
+          <p class="pricing-card-desc">
+            Perfect for discovering and sharing your collection.
+          </p>
+
+          <ul class="pricing-feature-list">
+            <li class="pricing-feature-item">
+              <span class="pricing-feature-icon icon-check">✓</span>
+              <span>Shoes in your collection: up to 10</span>
+            </li>
+            <li class="pricing-feature-item">
+              <span class="pricing-feature-icon icon-check">✓</span>
+              <span>AI photo recognition & analysis</span>
+            </li>
+            <li class="pricing-feature-item">
+              <span class="pricing-feature-icon icon-check">✓</span>
+              <span>Your own shop with catalog</span>
+            </li>
+            <li class="pricing-feature-item">
+              <span class="pricing-feature-icon icon-check">✓</span>
+              <span>Subdomain on listedshoes.com</span>
+            </li>
+            <li class="pricing-feature-item item-disabled">
+              <span class="pricing-feature-icon icon-cross">✕</span>
+              <span>Custom domain: not included</span>
+            </li>
+            <li class="pricing-feature-item">
+              <span class="pricing-feature-icon icon-check">✓</span>
+              <span>Marketplace for rare grails</span>
+            </li>
+            <li class="pricing-feature-item">
+              <span class="pricing-feature-icon icon-check">✓</span>
+              <span>Support: community</span>
+            </li>
+          </ul>
+
+          <a href="{% url 'register' %}?plan=free" class="pricing-btn pricing-btn-outline">Start free</a>
+        </div>
+
+        <!-- Collector Card 2: Premium -->
+        <div class="pricing-card card-featured">
+          <div class="pricing-card-badge badge-dark">Premium</div>
+          <h3 class="pricing-card-title">Premium</h3>
+          <div class="pricing-price-wrap">
+            <span class="pricing-price-symbol">₹</span>
+            <span class="pricing-price-num price-collector-val" data-monthly="799" data-yearly="7990">799</span>
+            <span class="pricing-price-tenure price-collector-tenure">/ month</span>
+          </div>
+          <p class="pricing-card-desc">
+            For enthusiasts who want to catalogue and share their full collection.
+          </p>
+
+          <ul class="pricing-feature-list">
+            <li class="pricing-feature-item">
+              <span class="pricing-feature-icon icon-check">✓</span>
+              <span>Shoes in your collection: unlimited</span>
+            </li>
+            <li class="pricing-feature-item">
+              <span class="pricing-feature-icon icon-check">✓</span>
+              <span>AI photo recognition & analysis</span>
+            </li>
+            <li class="pricing-feature-item">
+              <span class="pricing-feature-icon icon-check">✓</span>
+              <span>Your own shop with catalog</span>
+            </li>
+            <li class="pricing-feature-item">
+              <span class="pricing-feature-icon icon-check">✓</span>
+              <span>Subdomain on listedshoes.com</span>
+            </li>
+            <li class="pricing-feature-item">
+              <span class="pricing-feature-icon icon-check">✓</span>
+              <span>Custom domain: included</span>
+            </li>
+            <li class="pricing-feature-item">
+              <span class="pricing-feature-icon icon-check">✓</span>
+              <span>Marketplace for rare grails</span>
+            </li>
+            <li class="pricing-feature-item">
+              <span class="pricing-feature-icon icon-check">✓</span>
+              <span>Support: priority email</span>
+            </li>
+          </ul>
+
+          <a href="{% url 'register' %}?plan=premium" class="pricing-btn pricing-btn-dark">Sign up and upgrade</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 2: FOR INDEPENDENT SELLERS -->
+    <section>
+      <div class="pricing-eyebrow">FOR INDEPENDENT SELLERS</div>
+
+      <div class="pricing-grid-2">
+        
+        <!-- Seller Card 1: Growth Pro -->
+        <div class="pricing-card card-copper-tint">
+          <div class="pricing-card-badge badge-copper">Most Popular · Scaling Boutique</div>
+          <h3 class="pricing-card-title">Growth Pro</h3>
+          <div class="pricing-price-wrap">
+            <span class="pricing-price-symbol">₹</span>
+            <span class="pricing-price-num price-shopping-val" data-monthly="1499" data-yearly="14990">1,499</span>
+            <span class="pricing-price-tenure price-shopping-tenure">/ month</span>
+          </div>
+          <p class="pricing-card-desc">
+            Scale your footwear boutique with 150 shoe listings, 4% platform commission, and full sales & payout analytics.
+          </p>
+
+          <ul class="pricing-feature-list">
+            <li class="pricing-feature-item">
+              <span class="pricing-feature-icon icon-check">✓</span>
+              <span><strong>150 Shoe Listings</strong> maximum quota</span>
+            </li>
+            <li class="pricing-feature-item">
+              <span class="pricing-feature-icon icon-check">✓</span>
+              <span><strong>4% Low Commission</strong> (50% fee discount)</span>
+            </li>
+            <li class="pricing-feature-item">
+              <span class="pricing-feature-icon icon-check">✓</span>
+              <span><strong>Verified Boutique Badge</strong> in Marketplace</span>
+            </li>
+            <li class="pricing-feature-item">
+              <span class="pricing-feature-icon icon-check">✓</span>
+              <span>Full sales, orders & payout analytics</span>
+            </li>
+            <li class="pricing-feature-item">
+              <span class="pricing-feature-icon icon-check">✓</span>
+              <span>Direct buyer price negotiation & flash deals</span>
+            </li>
+            <li class="pricing-feature-item">
+              <span class="pricing-feature-icon icon-check">✓</span>
+              <span>Priority courier label generation</span>
+            </li>
+          </ul>
+
+          {% if request.session.user_id %}
+            <button type="button" class="pricing-btn pricing-btn-copper saas-upgrade-btn" data-plan="pro" data-name="Growth Pro">Upgrade to Growth Pro</button>
+          {% else %}
+            <a href="{% url 'register' %}?plan=pro" class="pricing-btn pricing-btn-copper">Create seller account</a>
+          {% endif %}
+        </div>
+
+        <!-- Seller Card 2: Enterprise Elite -->
+        <div class="pricing-card card-featured">
+          <div class="pricing-card-badge badge-dark">Enterprise · Everything</div>
+          <h3 class="pricing-card-title">Enterprise Elite</h3>
+          <div class="pricing-price-wrap">
+            <span class="pricing-price-symbol">₹</span>
+            <span class="pricing-price-num price-pro-val" data-monthly="4999" data-yearly="49990">4,999</span>
+            <span class="pricing-price-tenure price-pro-tenure">/ month</span>
+          </div>
+          <p class="pricing-card-desc">
+            Uncapped shoe inventory, custom domain connection, automated bank payouts, and 1.5% lowest platform commission.
+          </p>
+
+          <ul class="pricing-feature-list">
+            <li class="pricing-feature-item">
+              <span class="pricing-feature-icon icon-check">✓</span>
+              <span><strong>Unlimited shoe listings</strong> (No limits)</span>
+            </li>
+            <li class="pricing-feature-item">
+              <span class="pricing-feature-icon icon-check">✓</span>
+              <span><strong>1.5% lowest platform commission</strong></span>
+            </li>
+            <li class="pricing-feature-item">
+              <span class="pricing-feature-icon icon-check">✓</span>
+              <span>Connect your own Custom Domain (<code>brand.com</code>)</span>
+            </li>
+            <li class="pricing-feature-item">
+              <span class="pricing-feature-icon icon-check">✓</span>
+              <span>Real-time automated bank & UPI payouts</span>
+            </li>
+            <li class="pricing-feature-item">
+              <span class="pricing-feature-icon icon-check">✓</span>
+              <span>Dedicated 24/7 Account Concierge</span>
+            </li>
+            <li class="pricing-feature-item">
+              <span class="pricing-feature-icon icon-check">✓</span>
+              <span>REST API access & bulk CSV auto-sync</span>
+            </li>
+          </ul>
+
+          {% if request.session.user_id %}
+            <button type="button" class="pricing-btn pricing-btn-dark saas-upgrade-btn" data-plan="enterprise" data-name="Enterprise Elite">Upgrade to Enterprise</button>
+          {% else %}
+            <a href="{% url 'register' %}?plan=enterprise" class="pricing-btn pricing-btn-dark">Sign up and upgrade</a>
+          {% endif %}
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 3: FREQUENTLY ASKED QUESTIONS -->
+    <section class="pricing-faq-wrap">
+      <h2 class="pricing-faq-title">Frequently asked questions</h2>
+
+      <!-- FAQ 1 -->
+      <div class="pricing-faq-item active">
+        <button class="pricing-faq-trigger" type="button">
+          <span>What happens when I reach my 10th shoe?</span>
+          <span class="pricing-faq-icon">▲</span>
+        </button>
+        <div class="pricing-faq-body" style="display: block;">
+          Your existing shoes stay accessible. To add more, upgrade to Premium or remove existing shoes.
+        </div>
+      </div>
+
+      <!-- FAQ 2 -->
+      <div class="pricing-faq-item">
+        <button class="pricing-faq-trigger" type="button">
+          <span>Can I cancel my subscription?</span>
+          <span class="pricing-faq-icon">▼</span>
+        </button>
+        <div class="pricing-faq-body" style="display: none;">
+          Yes, anytime from your account settings. You keep Premium access until the end of the paid period.
+        </div>
+      </div>
+
+      <!-- FAQ 3 -->
+      <div class="pricing-faq-item">
+        <button class="pricing-faq-trigger" type="button">
+          <span>What if I already connected a custom domain and then downgrade?</span>
+          <span class="pricing-faq-icon">▼</span>
+        </button>
+        <div class="pricing-faq-body" style="display: none;">
+          Already-connected domains keep working. You won't be able to add a new domain or change the existing one until you upgrade again.
+        </div>
+      </div>
+
+      <!-- FAQ 4 -->
+      <div class="pricing-faq-item">
+        <button class="pricing-faq-trigger" type="button">
+          <span>What is the difference between Growth Pro and Enterprise Elite?</span>
+          <span class="pricing-faq-icon">▼</span>
+        </button>
+        <div class="pricing-faq-body" style="display: none;">
+          Growth Pro (₹1,499/month or ₹14,990/year) allows up to 150 shoe listings with 4% platform commission and full sales & payout analytics. Enterprise Elite (₹4,999/month or ₹49,990/year) gives you unlimited shoe inventory, custom domain connection, automated bank payouts, and our lowest 1.5% commission rate.
+        </div>
+      </div>
+    </section>
+
+  </main>
+{% endblock %}
+
+{% block extra_js %}
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const btnMonthly = document.getElementById('billing-monthly-btn');
+      const btnYearly = document.getElementById('billing-yearly-btn');
+
+      const colVal = document.querySelector('.price-collector-val');
+      const colTenure = document.querySelector('.price-collector-tenure');
+
+      const shopVal = document.querySelector('.price-shopping-val');
+      const shopTenure = document.querySelector('.price-shopping-tenure');
+
+      const proVal = document.querySelector('.price-pro-val');
+      const proTenure = document.querySelector('.price-pro-tenure');
+
+      function setBilling(isYearly) {
+        if (isYearly) {
+          btnYearly.classList.add('active');
+          btnMonthly.classList.remove('active');
+
+          if (colVal) colVal.textContent = '7,990';
+          if (colTenure) colTenure.textContent = '/ year';
+
+          if (shopVal) shopVal.textContent = '14,990';
+          if (shopTenure) shopTenure.textContent = '/ year';
+
+          if (proVal) proVal.textContent = '49,990';
+          if (proTenure) proTenure.textContent = '/ year';
+        } else {
+          btnMonthly.classList.add('active');
+          btnYearly.classList.remove('active');
+
+          if (colVal) colVal.textContent = '799';
+          if (colTenure) colTenure.textContent = '/ month';
+
+          if (shopVal) shopVal.textContent = '1,499';
+          if (shopTenure) shopTenure.textContent = '/ month';
+
+          if (proVal) proVal.textContent = '4,999';
+          if (proTenure) proTenure.textContent = '/ month';
+        }
+      }
+
+      if (btnMonthly && btnYearly) {
+        btnMonthly.addEventListener('click', () => setBilling(false));
+        btnYearly.addEventListener('click', () => setBilling(true));
+      }
+
+      // FAQ Accordions
+      const faqItems = document.querySelectorAll('.pricing-faq-item');
+      faqItems.forEach(item => {
+        const trigger = item.querySelector('.pricing-faq-trigger');
+        const body = item.querySelector('.pricing-faq-body');
+        const icon = item.querySelector('.pricing-faq-icon');
+
+        trigger.addEventListener('click', () => {
+          const isActive = item.classList.contains('active');
+
+          // Close other items
+          faqItems.forEach(other => {
+            other.classList.remove('active');
+            other.querySelector('.pricing-faq-body').style.display = 'none';
+            other.querySelector('.pricing-faq-icon').textContent = '▼';
+          });
+
+          if (!isActive) {
+            item.classList.add('active');
+            body.style.display = 'block';
+            icon.textContent = '▲';
+          }
+        });
+      });
+
+      // 1-Click SaaS Plan Upgrade Handler
+      document.querySelectorAll('.saas-upgrade-btn').forEach(btn => {
+        btn.addEventListener('click', async function() {
+          const planCode = this.getAttribute('data-plan');
+          const planName = this.getAttribute('data-name');
+          const isYearly = btnYearly && btnYearly.classList.contains('active');
+          const cycle = isYearly ? 'yearly' : 'monthly';
+          if (!confirm(`Confirm upgrade of your boutique storefront to ${planName} (${cycle.toUpperCase()})?`)) return;
+
+          this.disabled = true;
+          const origText = this.textContent;
+          this.textContent = 'Activating Plan...';
+          try {
+            const resp = await fetch('/api/saas/subscribe/', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'X-CSRFToken': '{{ csrf_token }}' },
+              body: JSON.stringify({ plan_code: planCode, billing_cycle: cycle })
+            });
+            const data = await resp.json();
+            if (data.status === 'success') {
+              alert('✓ ' + data.message);
+              window.location.href = '/en/seller-dashboard/';
+            } else {
+              alert(data.message || 'Error upgrading subscription plan.');
+              this.disabled = false;
+              this.textContent = origText;
+            }
+          } catch(err) {
+            alert('Failed to connect to subscription server. Please try again.');
+            this.disabled = false;
+            this.textContent = origText;
+          }
+        });
+      });
+    });
+  </script>
+{% endblock %}

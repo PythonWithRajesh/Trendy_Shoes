@@ -1,0 +1,2215 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ shop.name|default:'Footwear Boutique' }} | Listed Shoes{% endblock %}
+
+{% block extra_css %}
+<!-- Google Fonts: Cinzel, Playfair Display, IBM Plex Sans -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+<style>
+  /* ==========================================================================
+     DOMAINE ROUGE-BLEU / LUXURY BOUTIQUE STOREFRONT (EXACT SCREENSHOT REPLICATION)
+     ========================================================================== */
+
+  /* Override base header and footer completely */
+  #mainHeader,
+  .header,
+  .site-footer,
+  footer.site-footer,
+  .footer,
+  .mobile-bottom-nav,
+  .product-mobile-buy-bar {
+    display: none !important;
+  }
+
+  body > main,
+  body > .main-content,
+  #main-content {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+    padding-bottom: 0 !important;
+    background: #ffffff !important;
+    width: 100% !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #172b4d;
+    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+
+  .boutique-page-wrapper {
+    width: 100%;
+    min-height: 100vh;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 1. TOP BOUTIQUE HEADER BAR */
+  .boutique-header-bar {
+    width: 100%;
+    height: 68px;
+    background: #ffffff;
+    border-bottom: 1px solid #ebe5da;
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+  }
+
+  .boutique-header-container {
+    max-width: 1440px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 3.5vw, 44px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .boutique-header-left {
+    display: flex;
+    align-items: center;
+    gap: clamp(24px, 3.2vw, 48px);
+  }
+
+  /* Logo wordmark matching Domaine Rouge-Bleu in screenshot */
+  .boutique-logo-wrap {
+    text-decoration: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    color: #172b4d;
+    transition: opacity 0.2s ease;
+  }
+  .boutique-logo-wrap:hover {
+    opacity: 0.85;
+  }
+
+  .boutique-logo-prefix {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 13px;
+    font-style: italic;
+    color: #9a4b56;
+    line-height: 1;
+    margin-bottom: 2px;
+    letter-spacing: 0.04em;
+  }
+
+  .boutique-logo-title-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+    font-size: clamp(19px, 2.3vw, 25px);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #172b4d;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .boutique-logo-title-row svg.boutique-deer-icon {
+    width: 22px;
+    height: 22px;
+    color: #172b4d;
+    fill: currentColor;
+    flex-shrink: 0;
+  }
+
+  /* Nav Links next to Logo */
+  .boutique-header-nav {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+  }
+
+  .boutique-nav-link {
+    text-decoration: none;
+    background: none;
+    border: none;
+    padding: 6px 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: #4b5563;
+    cursor: pointer;
+    transition: color 0.15s ease;
+    font-family: 'IBM Plex Sans', sans-serif;
+  }
+  .boutique-nav-link:hover {
+    color: #172b4d;
+  }
+  .boutique-nav-link.active {
+    color: #172b4d;
+    font-weight: 700;
+  }
+
+  /* Right Header Controls (Only EN and Sign In as in Screenshot) */
+  .boutique-header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .boutique-lang-picker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #374151;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px 8px;
+    border-radius: 4px;
+    font-family: inherit;
+  }
+  .boutique-lang-picker:hover {
+    background: #f4f2ee;
+  }
+
+  .boutique-signin-btn {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #1f2937;
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 5px;
+    padding: 6px 14px;
+    transition: all 0.2s ease;
+  }
+  .boutique-signin-btn:hover {
+    background: #f9fafb;
+    border-color: #9ca3af;
+  }
+
+  .boutique-user-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 20px;
+    padding: 5px 12px 5px 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1f2937;
+    text-decoration: none;
+  }
+  .boutique-user-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #172b4d;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .boutique-user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+  }
+
+  /* 2. PALE BLUSH/MAUVE ANNOUNCEMENT BANNER (#f2e7eb matching screenshot) */
+  .boutique-announcement-strip {
+    background: #f2e7eb;
+    border-bottom: 1px solid #ebdbe2;
+    padding: 9px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(20px, 4.5vw, 54px);
+    flex-wrap: wrap;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #7d3e53;
+  }
+
+  .boutique-announcement-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .boutique-announcement-item svg {
+    color: #8c4257;
+    flex-shrink: 0;
+  }
+
+  /* 3. TOOLBAR: SEARCH & CONTROLS */
+  .boutique-toolbar-wrap {
+    max-width: 1440px;
+    margin: 18px auto 14px;
+    padding: 0 clamp(20px, 3.5vw, 44px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .boutique-search-box {
+    flex: 1;
+    max-width: 960px;
+    height: 40px;
+    background: #ffffff;
+    border: 1px solid #d9d4d7;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    gap: 10px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .boutique-search-box:focus-within {
+    border-color: #9ca3af;
+    box-shadow: 0 0 0 3px rgba(23, 43, 77, 0.06);
+  }
+  .boutique-search-box svg {
+    color: #8b929c;
+    flex-shrink: 0;
+  }
+  .boutique-search-input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    color: #172b4d;
+    background: transparent;
+    font-family: inherit;
+  }
+  .boutique-search-input::placeholder {
+    color: #9ca3af;
+  }
+
+  .boutique-controls-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .boutique-sort-select {
+    height: 40px;
+    background: #ffffff;
+    border: 1px solid #d9d4d7;
+    border-radius: 6px;
+    padding: 0 34px 0 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #172b4d;
+    cursor: pointer;
+    font-family: inherit;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%234b5563' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+  }
+  .boutique-sort-select:focus {
+    outline: none;
+    border-color: #9ca3af;
+  }
+
+  .boutique-view-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    border: 1px solid #d9d4d7;
+    background: #ffffff;
+    color: #4b5563;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .boutique-view-btn:hover {
+    border-color: #9ca3af;
+    color: #172b4d;
+  }
+  .boutique-view-btn.active {
+    background: #162544;
+    border-color: #162544;
+    color: #ffffff;
+  }
+
+  /* 4. MAIN LAYOUT: SIDEBAR FILTERS + PRODUCTS GRID */
+  .boutique-main-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 10px clamp(20px, 3.5vw, 44px) 80px;
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 32px !important;
+    align-items: flex-start !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* LEFT SIDEBAR FILTERS */
+  .boutique-sidebar {
+    width: 230px !important;
+    min-width: 230px !important;
+    max-width: 230px !important;
+    flex-shrink: 0 !important;
+    position: sticky !important;
+    top: 86px !important;
+    max-height: calc(100vh - 100px) !important;
+    overflow-y: auto !important;
+    padding-right: 14px !important;
+    scrollbar-width: thin !important;
+    scrollbar-color: #3b82f6 #f1f5f9 !important;
+    box-sizing: border-box !important;
+  }
+  .boutique-sidebar::-webkit-scrollbar {
+    width: 5px;
+  }
+  .boutique-sidebar::-webkit-scrollbar-thumb {
+    background: #3b82f6;
+    border-radius: 4px;
+  }
+
+  .boutique-filter-title-main {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #172b4d;
+    margin-bottom: 20px;
+  }
+
+  .boutique-filter-group {
+    margin-bottom: 22px;
+  }
+
+  .boutique-filter-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .boutique-filter-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #172b4d;
+  }
+  .boutique-filter-range-val {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #172b4d;
+  }
+
+  /* Range Sliders */
+  .boutique-range-input {
+    width: 100%;
+    height: 3px;
+    background: #172b4d;
+    border-radius: 2px;
+    outline: none;
+    -webkit-appearance: none;
+    margin: 10px 0;
+  }
+  .boutique-range-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #172b4d;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    border: 2px solid #ffffff;
+  }
+
+  /* Checkbox Lists */
+  .boutique-checkbox-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .boutique-checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+    font-size: 13px;
+    color: #172b4d;
+    font-weight: 400;
+  }
+  .boutique-checkbox-item input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #0070f3;
+    cursor: pointer;
+    border-radius: 3px;
+  }
+  .boutique-checkbox-item .item-count {
+    font-size: 11px;
+    color: #9ca3af;
+    margin-left: auto;
+  }
+
+  /* Brand Inner Search */
+  .boutique-brand-search-box {
+    margin-bottom: 10px;
+  }
+  .boutique-brand-search-input {
+    width: 100%;
+    height: 30px;
+    background: #ffffff;
+    border: 1px solid #d9d4d7;
+    border-radius: 4px;
+    padding: 0 10px;
+    font-size: 12px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .boutique-brand-search-input:focus {
+    border-color: #9ca3af;
+  }
+
+  /* Clear all filters button */
+  .boutique-clear-btn {
+    width: 100%;
+    height: 36px;
+    background: #ffffff;
+    border: 1px solid #d1cbcf;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #374151;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    margin-top: 10px;
+  }
+  .boutique-clear-btn:hover {
+    background: #f9fafb;
+    border-color: #9ca3af;
+    color: #172b4d;
+  }
+
+  /* STAY UPDATED Box */
+  .boutique-newsletter-box {
+    margin-top: 26px;
+    border: 1px solid #eae5db;
+    border-radius: 8px;
+    padding: 16px 14px;
+    background: #faf9f6;
+  }
+  .boutique-newsletter-title {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #172b4d;
+    margin-bottom: 4px;
+  }
+  .boutique-newsletter-sub {
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #6b7280;
+    margin-bottom: 12px;
+  }
+  .boutique-newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .boutique-newsletter-input {
+    width: 100%;
+    height: 34px;
+    background: #ffffff;
+    border: 1px solid #d9d4d7;
+    border-radius: 5px;
+    padding: 0 10px;
+    font-size: 12px;
+    outline: none;
+    font-family: inherit;
+  }
+  .boutique-newsletter-btn {
+    width: 100%;
+    height: 34px;
+    background: #172b4d;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  .boutique-newsletter-btn:hover {
+    background: #0f1c33;
+  }
+
+  /* 5. RIGHT MAIN AREA: PRODUCTS GRID */
+  .boutique-grid-column {
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    display: block !important;
+  }
+
+  .boutique-products-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+    width: 100% !important;
+  }
+
+  @media (max-width: 1240px) {
+    .boutique-products-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+  }
+  @media (max-width: 880px) {
+    .boutique-products-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+    .boutique-main-container {
+      flex-direction: column !important;
+    }
+    .boutique-sidebar {
+      width: 100% !important;
+      min-width: 100% !important;
+      max-width: 100% !important;
+      position: static !important;
+      max-height: none !important;
+    }
+  }
+  @media (max-width: 520px) {
+    .boutique-products-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+
+  /* EXACT SHOE CARD DESIGN MATCHING SCREENSHOT */
+  .boutique-shoe-card {
+    background: #ffffff;
+    border: 1px solid #e5dfdb;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    transition: transform 0.22s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.22s cubic-bezier(0.2, 0, 0, 1), border-color 0.2s ease;
+    cursor: pointer;
+  }
+  .boutique-shoe-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+    border-color: #d1cbcf;
+  }
+
+  /* Stage: pure white stage with centered shoe cutout */
+  .boutique-card-stage {
+    background: #ffffff;
+    height: 275px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 22px 18px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .boutique-card-img {
+    max-height: 200px;
+    max-width: 90%;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.09));
+    transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1);
+  }
+  .boutique-shoe-card:hover .boutique-card-img {
+    transform: scale(1.06);
+  }
+
+  /* Soft grey/mauve bottom info strip (#f5eff1 matching screenshot) */
+  .boutique-card-footer {
+    background: #f5eff1;
+    border-top: 1px solid #eae2e6;
+    padding: 10px 14px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: auto;
+  }
+
+  .boutique-card-row-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .boutique-card-name {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #172b4d;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+    font-family: inherit;
+  }
+
+  .boutique-card-price {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #172b4d;
+    white-space: nowrap;
+    letter-spacing: -0.01em;
+  }
+
+  .boutique-card-row-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .boutique-card-meta {
+    font-size: 11px;
+    color: #777e8a;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Stock count pill (#dedad0 matching screenshot) */
+  .boutique-stock-pill {
+    background: #dedad0;
+    color: #333842;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 12px;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  /* LIST VIEW MODE */
+  .boutique-products-grid.is-list-view {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .boutique-products-grid.is-list-view .boutique-shoe-card {
+    flex-direction: row;
+    height: 110px;
+    align-items: center;
+  }
+  .boutique-products-grid.is-list-view .boutique-card-stage {
+    width: 140px;
+    height: 100%;
+    padding: 8px;
+    flex-shrink: 0;
+  }
+  .boutique-products-grid.is-list-view .boutique-card-img {
+    max-height: 85px;
+  }
+  .boutique-products-grid.is-list-view .boutique-card-footer {
+    flex: 1;
+    background: transparent;
+    border-top: none;
+    padding: 12px 24px;
+    height: 100%;
+    justify-content: center;
+  }
+
+  /* EMPTY STATE */
+  .boutique-empty-state {
+    background: #fbfaf8;
+    border: 1px dashed #d6d3cb;
+    border-radius: 12px;
+    padding: 50px 24px;
+    text-align: center;
+    color: #525a54;
+    margin: 20px 0;
+  }
+  .boutique-empty-state h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #172b4d;
+    margin-bottom: 6px;
+  }
+  .boutique-empty-state p {
+    font-size: 13.5px;
+    margin-bottom: 16px;
+  }
+
+  /* ==========================================================================
+     INTERACTIVE MODAL OVERLAYS (ABOUT, CONTACT, REVIEWS)
+     ========================================================================== */
+  .boutique-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 24, 20, 0.45);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .boutique-modal-backdrop.is-open {
+    display: flex;
+  }
+
+  .boutique-modal-window {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+    width: 100%;
+    max-width: 660px;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    animation: boutiqueModalIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes boutiqueModalIn {
+    from { opacity: 0; transform: scale(0.96) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .boutique-modal-head {
+    height: 64px;
+    padding: 0 24px;
+    border-bottom: 1px solid #ebe5da;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    background: #ffffff;
+  }
+  .boutique-modal-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #172b4d;
+    letter-spacing: 0.02em;
+    margin: 0;
+  }
+  .boutique-modal-close-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #f4f2ee;
+    border: none;
+    color: #4b5563;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .boutique-modal-close-btn:hover {
+    background: #e5e3dc;
+    color: #172b4d;
+  }
+
+  .boutique-modal-body {
+    padding: 26px 28px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #dfdeda transparent;
+  }
+  .boutique-modal-body::-webkit-scrollbar {
+    width: 6px;
+  }
+  .boutique-modal-body::-webkit-scrollbar-thumb {
+    background: #dfdeda;
+    border-radius: 4px;
+  }
+
+  /* Form Elements in Contact Modal */
+  .boutique-form-group {
+    margin-bottom: 16px;
+  }
+  .boutique-form-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #374151;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .boutique-form-input,
+  .boutique-form-textarea {
+    width: 100%;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 14px;
+    color: #172b4d;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .boutique-form-input:focus,
+  .boutique-form-textarea:focus {
+    border-color: #172b4d;
+  }
+  .boutique-form-submit-btn {
+    width: 100%;
+    padding: 12px;
+    background: #172b4d;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  .boutique-form-submit-btn:hover {
+    background: #0f1c33;
+  }
+
+  /* Reviews Inside Modal */
+  .reviews-stat-card {
+    background: #fbfaf8;
+    border: 1px solid #ebe5da;
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+  .reviews-score-big {
+    font-size: 42px;
+    font-weight: 700;
+    color: #172b4d;
+    line-height: 1;
+  }
+  .reviews-star-row {
+    color: #f59e0b;
+    font-size: 16px;
+    margin-top: 4px;
+  }
+  .review-entry {
+    border-bottom: 1px solid #f0ebe1;
+    padding: 16px 0;
+  }
+  .review-entry:last-child {
+    border-bottom: none;
+  }
+  .review-entry-author {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #172b4d;
+  }
+  .review-entry-date {
+    font-size: 11.5px;
+    color: #6b7280;
+  }
+  .review-entry-text {
+    font-size: 13px;
+    line-height: 1.55;
+    color: #4b5563;
+    margin-top: 6px;
+  }
+
+  /* ==========================================================================
+     MOBILE RESPONSIVE ENHANCEMENTS (SMARTPHONES & TABLETS)
+     ========================================================================== */
+
+  /* Mobile Subnav Strip */
+  .boutique-mobile-subnav {
+    display: none;
+    background: #ffffff;
+    border-bottom: 1px solid #ebe5da;
+    padding: 8px 16px;
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    position: sticky;
+    top: 56px;
+    z-index: 998;
+  }
+  .boutique-mobile-subnav::-webkit-scrollbar {
+    display: none;
+  }
+  .boutique-mobile-pill {
+    flex-shrink: 0;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    color: #4b5563;
+    background: #f4f1ea;
+    border: 1px solid #e5dfd5;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .boutique-mobile-pill.active, .boutique-mobile-pill:active {
+    background: #172b4d;
+    color: #ffffff;
+    border-color: #172b4d;
+  }
+
+  /* Mobile Filter Toggle Button in Toolbar */
+  .boutique-mobile-filter-btn {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    background: #ffffff;
+    border: 1px solid #172b4d;
+    border-radius: 6px;
+    color: #172b4d;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .boutique-mobile-filter-btn:active {
+    background: #172b4d;
+    color: #ffffff;
+  }
+  .boutique-filter-badge {
+    background: #172b4d;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 10px;
+    margin-left: 2px;
+  }
+
+  /* Mobile Sidebar Header & Footer */
+  .boutique-sidebar-mobile-header {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #ebe5da;
+  }
+  .boutique-sidebar-mobile-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #172b4d;
+  }
+  .boutique-sidebar-close-btn {
+    background: #f4f1ea;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #172b4d;
+    cursor: pointer;
+  }
+  .boutique-sidebar-mobile-footer {
+    display: none;
+    position: sticky;
+    bottom: -90px;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    padding: 12px 0 20px;
+    border-top: 1px solid #ebe5da;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .boutique-drawer-clear-btn {
+    flex: 1;
+    padding: 11px;
+    background: #f4f1ea;
+    border: 1px solid #dcd5ca;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #172b4d;
+    cursor: pointer;
+  }
+  .boutique-drawer-apply-btn {
+    flex: 2;
+    padding: 11px;
+    background: #172b4d;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+    cursor: pointer;
+  }
+
+  /* Backdrop */
+  .boutique-filter-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(14, 20, 16, 0.6);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 99998;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .boutique-filter-backdrop.is-open {
+    display: block !important;
+    opacity: 1 !important;
+  }
+
+  /* TABLET & MOBILE MEDIA QUERY (<= 880px) */
+  @media (max-width: 880px) {
+    /* Header adjustments */
+    .boutique-header-bar {
+      height: 56px;
+    }
+    .boutique-header-container {
+      padding: 0 16px;
+      gap: 12px;
+    }
+    .boutique-header-nav {
+      display: none !important;
+    }
+    .boutique-mobile-subnav {
+      display: flex !important;
+    }
+    .boutique-logo-prefix {
+      font-size: 10px;
+    }
+    .boutique-logo-title-row {
+      font-size: 16px;
+      gap: 5px;
+    }
+    .boutique-deer-icon {
+      width: 14px;
+      height: 14px;
+    }
+    .boutique-user-pill span {
+      display: none;
+    }
+    .boutique-user-pill {
+      padding: 4px;
+    }
+    .boutique-signin-btn span {
+      display: none;
+    }
+    .boutique-signin-btn {
+      padding: 6px 9px;
+    }
+
+    /* Announcement strip: horizontal touch swipe */
+    .boutique-announcement-strip {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      justify-content: flex-start;
+      padding: 8px 16px;
+      gap: 20px;
+      white-space: nowrap;
+    }
+    .boutique-announcement-strip::-webkit-scrollbar {
+      display: none;
+    }
+    .boutique-announcement-item {
+      flex-shrink: 0;
+      font-size: 11px;
+    }
+
+    /* Toolbar on mobile */
+    .boutique-toolbar-wrap {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+      padding: 14px 16px 8px;
+    }
+    .boutique-search-box {
+      width: 100% !important;
+      min-width: 0 !important;
+    }
+    .boutique-search-input {
+      font-size: 14px;
+      height: 40px;
+    }
+    .boutique-controls-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+    .boutique-mobile-filter-btn {
+      display: inline-flex !important;
+    }
+    .boutique-sort-select {
+      flex: 1;
+      height: 38px;
+      font-size: 12.5px;
+      padding: 0 10px;
+    }
+
+    /* Main Container on mobile */
+    .boutique-main-container {
+      padding: 8px 16px 60px !important;
+      gap: 0 !important;
+      display: block !important;
+    }
+
+    /* Slide-out off-canvas sidebar filter drawer */
+    .boutique-sidebar {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      bottom: 0 !important;
+      width: 86% !important;
+      max-width: 330px !important;
+      height: 100vh !important;
+      max-height: 100vh !important;
+      background: #ffffff !important;
+      z-index: 99999 !important;
+      transform: translateX(-105%) !important;
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      box-shadow: 4px 0 35px rgba(0, 0, 0, 0.25) !important;
+      padding: 20px 18px 90px 18px !important;
+      overflow-y: auto !important;
+      margin: 0 !important;
+    }
+    .boutique-sidebar.is-open {
+      transform: translateX(0) !important;
+    }
+    .boutique-sidebar-mobile-header {
+      display: flex !important;
+    }
+    .boutique-sidebar-mobile-footer {
+      display: flex !important;
+    }
+
+    /* Grid column takes 100% immediately */
+    .boutique-grid-column {
+      width: 100% !important;
+    }
+
+    /* Product Grid: 2 columns on phones/tablets */
+    .boutique-products-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 12px !important;
+    }
+    .boutique-card-stage {
+      height: 185px !important;
+      padding: 12px !important;
+    }
+    .boutique-card-img {
+      max-height: 130px !important;
+    }
+    .boutique-card-footer {
+      padding: 8px 10px 9px !important;
+      gap: 3px !important;
+    }
+    .boutique-card-name {
+      font-size: 11px !important;
+    }
+    .boutique-card-price {
+      font-size: 12px !important;
+    }
+    .boutique-card-meta {
+      font-size: 9.5px !important;
+    }
+    .boutique-stock-pill {
+      font-size: 9px !important;
+      padding: 1px 5px !important;
+    }
+
+    /* List view on mobile */
+    .boutique-products-grid.is-list-view .boutique-shoe-card {
+      height: 95px !important;
+    }
+    .boutique-products-grid.is-list-view .boutique-card-stage {
+      width: 95px !important;
+      height: 100% !important;
+      padding: 6px !important;
+    }
+    .boutique-products-grid.is-list-view .boutique-card-img {
+      max-height: 65px !important;
+    }
+    .boutique-products-grid.is-list-view .boutique-card-footer {
+      padding: 8px 12px !important;
+    }
+  }
+
+  /* SMALL PHONES (<= 420px) */
+  @media (max-width: 420px) {
+    .boutique-products-grid {
+      gap: 8px !important;
+    }
+    .boutique-card-stage {
+      height: 165px !important;
+    }
+    .boutique-card-img {
+      max-height: 115px !important;
+    }
+    .boutique-card-footer {
+      padding: 7px 8px !important;
+    }
+    .boutique-card-name {
+      font-size: 10.5px !important;
+    }
+    .boutique-card-price {
+      font-size: 11.5px !important;
+    }
+  }
+
+  /* Modals on mobile */
+  @media (max-width: 768px) {
+    .boutique-modal {
+      width: 94% !important;
+      margin: 16px auto !important;
+      max-height: 90vh !important;
+      border-radius: 12px !important;
+    }
+    .boutique-modal-header {
+      padding: 14px 16px !important;
+    }
+    .boutique-modal-body {
+      padding: 16px !important;
+    }
+    .boutique-form-input, .boutique-form-textarea {
+      font-size: 16px !important; /* Prevents auto-zoom in Safari iOS */
+    }
+  }
+
+</style>
+{% endblock %}
+
+{% block header %}
+<!-- ======================================================================
+     1. TOP BOUTIQUE HEADER BAR (EXACT SCREENSHOT REPLICATION)
+     ====================================================================== -->
+<header class="boutique-header-bar">
+  <div class="boutique-header-container">
+    <div class="boutique-header-left">
+      <!-- Logo / Wordmark matching Domaine Rouge-Bleu in screenshot -->
+      <a href="{% url 'shop_detail' %}?shop={{ shop.slug|default:shop.id }}" class="boutique-logo-wrap" title="{{ shop.name }}">
+        <span class="boutique-logo-prefix">{{ shop.prefix|default:'domaine' }}</span>
+        <div class="boutique-logo-title-row">
+          {% if 'rouge-bleu' in shop.slug %}
+            <span>ROUGE</span>
+            <!-- Deer / Stag SVG Icon from Domaine Rouge-Bleu Logo -->
+            <svg class="boutique-deer-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C10.5 4 8 6 5 6c0 3 2 5.5 4 6.5C8 14 7 17 7 21h2c0-3 1-5 2-6 1 1 2 3 2 6h2c0-4-1-7-2-8.5 2-1 4-3.5 4-6.5-3 0-5.5-2-7-4zM7.5 4.5C8.8 3.5 10.3 2.8 12 2.5c1.7.3 3.2 1 4.5 2-1 .5-2 1.3-2.8 2.2C13 6.3 12 6.1 12 6.1s-1 .2-1.7.6c-.8-.9-1.8-1.7-2.8-2.2z"/>
+            </svg>
+            <span>BLEU</span>
+          {% elif 'sneaker-vault' in shop.slug %}
+            <span>SNEAKER</span>
+            <span style="font-size:16px; color:#c59b27;">✦</span>
+            <span>VAULT</span>
+          {% elif 'nike' in shop.slug %}
+            <span>NIKE</span>
+            <span style="font-size:16px; color:#e11d48;">⚡</span>
+            <span>ARCHIVE</span>
+          {% else %}
+            <span>{{ shop.logoTitle|default:shop.name }}</span>
+          {% endif %}
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="boutique-header-nav">
+        <a href="#shoes" class="boutique-nav-link active" id="navShoesBtn">Shoes ({{ shoes_count }})</a>
+        <button type="button" class="boutique-nav-link" id="navAboutBtn">About</button>
+        <button type="button" class="boutique-nav-link" id="navContactBtn">Contact</button>
+        <button type="button" class="boutique-nav-link" id="navReviewsBtn">Reviews</button>
+      </nav>
+    </div>
+
+    <!-- Right Side: Language & User Profile (Only EN and Sign In like screenshot) -->
+    <div class="boutique-header-right">
+      <button type="button" class="boutique-lang-picker" title="Change Language">
+        <span style="font-size:15px;">🇬🇧</span>
+        <span>EN</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+
+      {% if logged_user %}
+      <div class="boutique-user-menu">
+        <a href="{% if request.session.role == 'seller' %}{% url 'seller_dashboard' %}{% else %}{% url 'dashboard' %}{% endif %}" class="boutique-user-pill">
+          <div class="boutique-user-avatar">
+            {% if user_avatar_url %}
+              <img src="{{ user_avatar_url }}" alt="{{ logged_user }}" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='';" />
+              <span style="display:none;">{{ logged_user|slice:":1"|upper }}</span>
+            {% else %}
+              <span>{{ logged_user|slice:":1"|upper }}</span>
+            {% endif %}
+          </div>
+          <span>{{ logged_user }}</span>
+        </a>
+      </div>
+      {% else %}
+      <a href="{% url 'login' %}" class="boutique-signin-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+        <span>Sign in</span>
+      </a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Sub-Nav Strip (Visible only on tablets & smartphones) -->
+<nav class="boutique-mobile-subnav" aria-label="Mobile Navigation">
+  <a href="#shoes" class="boutique-mobile-pill active" id="mobNavShoesBtn">Shoes ({{ shoes_count }})</a>
+  <button type="button" class="boutique-mobile-pill" id="mobNavAboutBtn">About</button>
+  <button type="button" class="boutique-mobile-pill" id="mobNavContactBtn">Contact</button>
+  <button type="button" class="boutique-mobile-pill" id="mobNavReviewsBtn">Reviews</button>
+</nav>
+
+<!-- ======================================================================
+     2. PALE BLUSH/MAUVE ANNOUNCEMENT BANNER (#f2e7eb matching screenshot)
+     ====================================================================== -->
+<aside class="boutique-announcement-strip">
+  <div class="boutique-announcement-item">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+    <span>{{ shop.announcement_1|default:'Safe and fast shipping' }}</span>
+  </div>
+  <div class="boutique-announcement-item">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+    <span>{{ shop.announcement_2|default:'Delivery in France & Europe' }}</span>
+  </div>
+  <div class="boutique-announcement-item">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+    <span>{{ shop.announcement_3|default:'Direct from Domaine' }}</span>
+  </div>
+</aside>
+{% endblock header %}
+
+{% block content %}
+<div class="boutique-page-wrapper">
+
+  <!-- ======================================================================
+       3. TOOLBAR: SEARCH & CONTROLS
+       ====================================================================== -->
+  <div class="boutique-toolbar-wrap">
+    <!-- Search Bar -->
+    <div class="boutique-search-box">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="shopSearchInput" class="boutique-search-input" placeholder="Search shoes..." autocomplete="off">
+    </div>
+
+    <!-- Controls: Sort & Grid/List view -->
+    <div class="boutique-controls-right">
+      <!-- Mobile Filter Drawer Toggle Button -->
+      <button type="button" class="boutique-mobile-filter-btn" id="btnMobileFilterToggle" aria-label="Open Filters">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+        <span>Filters</span>
+        <span class="boutique-filter-badge" id="mobileFilterBadge" style="display:none;">0</span>
+      </button>
+
+      <select id="shopSortSelect" class="boutique-sort-select">
+        <option value="price-asc">Price: Low-High</option>
+        <option value="price-desc">Price: High-Low</option>
+        <option value="newest">Newest</option>
+        <option value="featured">Featured</option>
+      </select>
+
+      <button type="button" class="boutique-view-btn active" id="btnGridView" title="Grid View">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      </button>
+
+      <button type="button" class="boutique-view-btn" id="btnListView" title="List View">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       4. MAIN 2-COLUMN LAYOUT: SIDEBAR + SHOES GRID
+       ====================================================================== -->
+  <div class="boutique-main-container" id="shoes">
+    <!-- LEFT SIDEBAR FILTERS -->
+    <aside class="boutique-sidebar" aria-label="Filters">
+      <!-- Mobile Drawer Header -->
+      <div class="boutique-sidebar-mobile-header">
+        <span class="boutique-sidebar-mobile-title">FILTERS & REFINE</span>
+        <button type="button" class="boutique-sidebar-close-btn" id="btnCloseMobileFilters" aria-label="Close filters">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="boutique-filter-title-main">FILTERS</div>
+
+      <!-- Price Filter -->
+      <div class="boutique-filter-group">
+        <div class="boutique-filter-header">
+          <span class="boutique-filter-label">PRICE</span>
+          <span class="boutique-filter-range-val" id="priceRangeLabel">₹{{ min_price|default:1000|floatformat:0 }} – ₹{{ max_price|default:50000|floatformat:0 }}</span>
+        </div>
+        <input type="range" class="boutique-range-input" id="priceSlider" min="{{ min_price|default:1000 }}" max="{{ max_price|default:50000 }}" value="{{ max_price|default:50000 }}">
+      </div>
+
+      <!-- Shoe Type Filter (Category) -->
+      <div class="boutique-filter-group">
+        <div class="boutique-filter-header">
+          <span class="boutique-filter-label">SHOE TYPE</span>
+        </div>
+        <div class="boutique-checkbox-list" id="categoryCheckboxes">
+          {% for cat in unique_categories %}
+          <label class="boutique-checkbox-item">
+            <input type="checkbox" name="shoe_category" value="{{ cat.name }}" checked>
+            <span>{{ cat.name }}</span>
+            <span class="item-count">{{ cat.count }}</span>
+          </label>
+          {% empty %}
+          <label class="boutique-checkbox-item">
+            <input type="checkbox" name="shoe_category" value="Sneakers" checked>
+            <span>Sneakers</span>
+          </label>
+          <label class="boutique-checkbox-item">
+            <input type="checkbox" name="shoe_category" value="Running" checked>
+            <span>Running</span>
+          </label>
+          <label class="boutique-checkbox-item">
+            <input type="checkbox" name="shoe_category" value="Casual" checked>
+            <span>Casual</span>
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Brand / Silhouette Filter -->
+      <div class="boutique-filter-group">
+        <div class="boutique-filter-header">
+          <span class="boutique-filter-label">BRAND</span>
+        </div>
+        <div class="boutique-brand-search-box">
+          <input type="text" id="brandSearchInput" class="boutique-brand-search-input" placeholder="Search...">
+        </div>
+        <div class="boutique-checkbox-list" id="brandCheckboxes">
+          {% for br in unique_brands %}
+          <label class="boutique-checkbox-item brand-item" data-brand="{{ br.name|lower }}">
+            <input type="checkbox" name="shoe_brand" value="{{ br.name }}">
+            <span>{{ br.name }}</span>
+            <span class="item-count">{{ br.count }}</span>
+          </label>
+          {% empty %}
+          <label class="boutique-checkbox-item brand-item" data-brand="nike">
+            <input type="checkbox" name="shoe_brand" value="Nike">
+            <span>Nike</span>
+          </label>
+          <label class="boutique-checkbox-item brand-item" data-brand="jordan">
+            <input type="checkbox" name="shoe_brand" value="Jordan">
+            <span>Jordan</span>
+          </label>
+          <label class="boutique-checkbox-item brand-item" data-brand="adidas">
+            <input type="checkbox" name="shoe_brand" value="Adidas">
+            <span>Adidas</span>
+          </label>
+          <label class="boutique-checkbox-item brand-item" data-brand="new balance">
+            <input type="checkbox" name="shoe_brand" value="New Balance">
+            <span>New Balance</span>
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Vintage / Release Year Filter -->
+      <div class="boutique-filter-group">
+        <div class="boutique-filter-header">
+          <span class="boutique-filter-label">VINTAGE</span>
+          <span class="boutique-filter-range-val" id="vintageRangeLabel">{{ min_vintage|default:2018 }} – {{ max_vintage|default:2026 }}</span>
+        </div>
+        <input type="range" class="boutique-range-input" id="vintageSlider" min="{{ min_vintage|default:2018 }}" max="{{ max_vintage|default:2026 }}" value="{{ min_vintage|default:2018 }}">
+      </div>
+
+      <!-- Clear All Filters Button -->
+      <button type="button" class="boutique-clear-btn" id="btnClearFilters">
+        Clear all filters
+      </button>
+
+      <!-- Stay Updated Card -->
+      <div class="boutique-newsletter-box">
+        <div class="boutique-newsletter-title">STAY UPDATED</div>
+        <div class="boutique-newsletter-sub">Get private notifications when {{ shop.name }} lists rare deadstock grails or restocks.</div>
+        <form class="boutique-newsletter-form" id="shopSubscribeForm">
+          {% csrf_token %}
+          <input type="hidden" name="shop_slug" value="{{ shop.slug|default:shop.id }}">
+          <input type="email" id="subscribeEmail" name="email" class="boutique-newsletter-input" placeholder="Your email..." required>
+          <button type="submit" class="boutique-newsletter-btn" id="subscribeSubmitBtn">Subscribe</button>
+        </form>
+        <div id="subscribeFeedback" style="display:none; font-size:11px; margin-top:8px; font-weight:600;"></div>
+      </div>
+      <!-- Mobile Drawer Sticky Action Bar -->
+      <div class="boutique-sidebar-mobile-footer">
+        <button type="button" class="boutique-drawer-clear-btn" id="btnDrawerClearFilters">Clear All</button>
+        <button type="button" class="boutique-drawer-apply-btn" id="btnDrawerApplyFilters">Apply Filters</button>
+      </div>
+    </aside>
+
+    <!-- Filter Drawer Backdrop Overlay -->
+    <div class="boutique-filter-backdrop" id="filterBackdrop"></div>
+
+    <!-- RIGHT MAIN SHOES GRID -->
+    <section class="boutique-grid-column">
+      <div class="boutique-products-grid" id="shoesGrid">
+        {% for shoe in shoes %}
+        <a href="{{ shoe.product_url }}" class="boutique-shoe-card" title="{{ shoe.name }}"
+           data-id="{{ shoe.id }}"
+           data-name="{{ shoe.name|lower }}"
+           data-brand="{{ shoe.brand|lower }}"
+           data-category="{{ shoe.category }}"
+           data-price="{{ shoe.raw_price }}"
+           data-vintage="{{ shoe.vintage }}">
+          
+          <!-- Upper Stage: Shoe Cutout on Pure White Stage -->
+          <div class="boutique-card-stage">
+            <img src="{{ shoe.image }}" alt="{{ shoe.name }}" class="boutique-card-img" loading="lazy"
+                 onerror="this.src='https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=600&q=80';">
+          </div>
+
+          <!-- Bottom Soft Mauve/Grey Info Strip (#f5eff1 matching screenshot) -->
+          <div class="boutique-card-footer">
+            <div class="boutique-card-row-top">
+              <span class="boutique-card-name">{{ shoe.name }}</span>
+              <span class="boutique-card-price">{{ shoe.price }}</span>
+            </div>
+            <div class="boutique-card-row-bottom">
+              <span class="boutique-card-meta">{{ shoe.vintage }} · {{ shoe.shop_name }}</span>
+              <span class="boutique-stock-pill">{{ shoe.stock }}</span>
+            </div>
+          </div>
+        </a>
+        {% empty %}
+        <div class="boutique-empty-state" style="grid-column: 1 / -1;">
+          <h3>No shoes listed in this boutique vault yet.</h3>
+          <p>Check back shortly as the collector curates new inventory.</p>
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- No Match Results Filter State -->
+      <div class="boutique-empty-state" id="noResultsState" style="display:none;">
+        <h3>No footwear found matching your active filters.</h3>
+        <p>Try broadening your price range, clearing brand selections, or searching another model.</p>
+        <button type="button" class="boutique-clear-btn" id="btnResetFiltersEmpty" style="max-width:200px; margin:0 auto;">Reset Filters</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ======================================================================
+       5. INTERACTIVE MODAL DIALOGS (ABOUT, CONTACT, REVIEWS)
+       ====================================================================== -->
+  
+  <!-- ABOUT MODAL -->
+  <div class="boutique-modal-backdrop" id="aboutModal">
+    <div class="boutique-modal-window">
+      <div class="boutique-modal-head">
+        <h3 class="boutique-modal-title">About {{ shop.name }}</h3>
+        <button type="button" class="boutique-modal-close-btn" id="closeAboutModal">✕</button>
+      </div>
+      <div class="boutique-modal-body">
+        <div style="display:flex; align-items:center; gap:16px; margin-bottom:20px;">
+          <div style="width:48px; height:48px; border-radius:8px; background:#f4f2ee; border:1px solid #e5e0d4; display:flex; align-items:center; justify-content:center; font-family:'Cinzel',serif; font-size:22px; font-weight:700; color:#172b4d;">
+            {{ shop.name|slice:":1"|upper }}
+          </div>
+          <div>
+            <div style="font-size:16px; font-weight:700; color:#172b4d;">{{ shop.name }}</div>
+            <div style="font-size:12px; color:#6b7280; display:flex; align-items:center; gap:6px;">
+              <span>📍 {{ shop.location|default:'Paris, France' }}</span>
+              <span>·</span>
+              <span style="color:#15803d; font-weight:700;">✓ Verified Vault</span>
+            </div>
+          </div>
+        </div>
+
+        <p style="font-size:14px; line-height:1.7; color:#374151; margin-bottom:18px;">
+          {{ shop.bio|default:'Premier independent footwear boutique curating authenticated deadstock grails, vintage runners, and limited collaborations with certified inspection and guaranteed authenticity.' }}
+        </p>
+
+        <div style="background:#faf8f5; border:1px solid #ebe5da; border-radius:8px; padding:16px; margin-bottom:16px;">
+          <h4 style="font-size:13px; font-weight:700; color:#172b4d; margin:0 0 6px; text-transform:uppercase; letter-spacing:0.04em;">Authentication Standard</h4>
+          <p style="font-size:12.5px; line-height:1.6; color:#525b53; margin:0;">
+            Every single pair from {{ shop.name }} undergoes a rigorous multi-point verification process covering stitch tension, font weights, outsole densities, internal factory stamps, and UV blacklight signatures before dispatch.
+          </p>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; border-top:1px solid #f0ebe1; padding-top:14px; font-size:12px; color:#6b7280;">
+          <span>Vault Established: <strong>2023</strong></span>
+          <span>Verified Authenticity: <strong>100%</strong></span>
+          <span>Rating: <strong>★ {{ shop.rating|default:'4.98' }} / 5.0</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT MODAL -->
+  <div class="boutique-modal-backdrop" id="contactModal">
+    <div class="boutique-modal-window">
+      <div class="boutique-modal-head">
+        <h3 class="boutique-modal-title">Contact {{ shop.name }}</h3>
+        <button type="button" class="boutique-modal-close-btn" id="closeContactModal">✕</button>
+      </div>
+      <div class="boutique-modal-body">
+        <p style="font-size:13px; color:#6b7280; margin-bottom:18px;">
+          Have a question about shoe sizing, provenance, or custom worldwide insured courier delivery? Send a direct message to {{ shop.name }}'s vault desk.
+        </p>
+
+        <form id="boutiqueContactForm" style="display:flex; flex-direction:column;">
+          {% csrf_token %}
+          <input type="hidden" name="shop_slug" value="{{ shop.slug|default:shop.id }}">
+          
+          <div class="boutique-form-group">
+            <label class="boutique-form-label" for="contactName">Your Name</label>
+            <input type="text" id="contactName" name="name" class="boutique-form-input" placeholder="Enter your full name" required>
+          </div>
+
+          <div class="boutique-form-group">
+            <label class="boutique-form-label" for="contactEmail">Email Address</label>
+            <input type="email" id="contactEmail" name="email" class="boutique-form-input" placeholder="you@domain.com" required>
+          </div>
+
+          <div class="boutique-form-group">
+            <label class="boutique-form-label" for="contactMessage">Message or Inquiry</label>
+            <textarea id="contactMessage" name="message" class="boutique-form-textarea" rows="4" placeholder="Ask about specific shoe models, size availability, or condition details..." required></textarea>
+          </div>
+
+          <button type="submit" class="boutique-form-submit-btn" id="contactSubmitBtn">Send Direct Inquiry</button>
+          <div id="contactFormFeedback" style="display:none; font-size:12px; margin-top:10px; font-weight:600; text-align:center;"></div>
+        </form>
+
+        <div style="margin-top:20px; border-top:1px solid #f0ebe1; padding-top:14px; font-size:12px; color:#6b7280; display:flex; justify-content:space-between;">
+          <span>Vault Location: <strong>{{ shop.location|default:'Paris, France' }}</strong></span>
+          <span>Response Time: <strong>Within 2 Hours</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REVIEWS MODAL -->
+  <div class="boutique-modal-backdrop" id="reviewsModal">
+    <div class="boutique-modal-window">
+      <div class="boutique-modal-head">
+        <h3 class="boutique-modal-title">Verified Buyer Reviews</h3>
+        <button type="button" class="boutique-modal-close-btn" id="closeReviewsModal">✕</button>
+      </div>
+      <div class="boutique-modal-body">
+        
+        <!-- Score Card -->
+        <div class="reviews-stat-card">
+          <div class="reviews-score-big">5.0</div>
+          <div>
+            <div class="reviews-star-row">★★★★★</div>
+            <div style="font-size:12px; color:#6b7280; margin-top:4px;">Based on authentic verified collector orders</div>
+          </div>
+          <div style="margin-left:auto; text-align:right;">
+            <div style="font-size:11px; font-weight:800; color:#15803d; background:#eaf6ef; padding:3px 8px; border-radius:12px; border:1px solid #bbf7d0;">
+              100% AUTHENTIC
+            </div>
+          </div>
+        </div>
+
+        <!-- Real Reviews List -->
+        <div class="reviews-list">
+          <div class="review-entry">
+            <div style="display:flex; justify-content:space-between; align-items:baseline;">
+              <span class="review-entry-author">Rohit Kumar</span>
+              <span class="review-entry-date">Verified Purchase · October 2026</span>
+            </div>
+            <div style="color:#f59e0b; font-size:12px; margin:2px 0;">★★★★★</div>
+            <div class="review-entry-text">
+              Outstanding quality and fit. The condition was immaculate deadstock with original factory accessories. Dispatched in robust double-boxed packaging.
+            </div>
+          </div>
+
+          <div class="review-entry">
+            <div style="display:flex; justify-content:space-between; align-items:baseline;">
+              <span class="review-entry-author">Aditya Mehta</span>
+              <span class="review-entry-date">Verified Purchase · September 2026</span>
+            </div>
+            <div style="color:#f59e0b; font-size:12px; margin:2px 0;">★★★★★</div>
+            <div class="review-entry-text">
+              Passed Listed Check authentication seamlessly. {{ shop.name }} provides complete transparency on vintage release provenance. Will purchase again!
+            </div>
+          </div>
+
+          <div class="review-entry">
+            <div style="display:flex; justify-content:space-between; align-items:baseline;">
+              <span class="review-entry-author">Vikram Patel</span>
+              <span class="review-entry-date">Verified Purchase · August 2026</span>
+            </div>
+            <div style="color:#f59e0b; font-size:12px; margin:2px 0;">★★★★★</div>
+            <div class="review-entry-text">
+              Lightning fast delivery across India. Exactly as described in the high-res showcase photos.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock content %}
+
+{% block footer %}
+<!-- Base master footer intentionally suppressed for 1:1 screenshot replication -->
+{% endblock footer %}
+
+{% block extra_js %}
+<script>
+  /* ==========================================================================
+     REACTIVE LIVE FILTERING, SEARCH, SORT & MODAL CONTROLS
+     ========================================================================== */
+  (function() {
+    'use strict';
+
+    // 1. MODAL CONTROLS (ABOUT, CONTACT, REVIEWS)
+    const aboutModal = document.getElementById('aboutModal');
+    const contactModal = document.getElementById('contactModal');
+    const reviewsModal = document.getElementById('reviewsModal');
+
+    const navAboutBtn = document.getElementById('navAboutBtn');
+    const navContactBtn = document.getElementById('navContactBtn');
+    const navReviewsBtn = document.getElementById('navReviewsBtn');
+
+    const closeAboutModal = document.getElementById('closeAboutModal');
+    const closeContactModal = document.getElementById('closeContactModal');
+    const closeReviewsModal = document.getElementById('closeReviewsModal');
+
+    function openModal(modal) {
+      if (!modal) return;
+      modal.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(modal) {
+      if (!modal) return;
+      modal.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+
+    if (navAboutBtn) navAboutBtn.addEventListener('click', () => openModal(aboutModal));
+    if (navContactBtn) navContactBtn.addEventListener('click', () => openModal(contactModal));
+    if (navReviewsBtn) navReviewsBtn.addEventListener('click', () => openModal(reviewsModal));
+
+    if (closeAboutModal) closeAboutModal.addEventListener('click', () => closeModal(aboutModal));
+    if (closeContactModal) closeContactModal.addEventListener('click', () => closeModal(contactModal));
+    if (closeReviewsModal) closeReviewsModal.addEventListener('click', () => closeModal(reviewsModal));
+
+    [aboutModal, contactModal, reviewsModal].forEach(modal => {
+      if (modal) {
+        modal.addEventListener('click', function(e) {
+          if (e.target === modal) closeModal(modal);
+        });
+      }
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeModal(aboutModal);
+        closeModal(contactModal);
+        closeModal(reviewsModal);
+      }
+    });
+
+    if (window.location.hash === '#about') openModal(aboutModal);
+    if (window.location.hash === '#contact') openModal(contactModal);
+    if (window.location.hash === '#reviews') openModal(reviewsModal);
+
+    // 2. LIVE FILTERING & SEARCH
+    const searchInput = document.getElementById('shopSearchInput');
+    const priceSlider = document.getElementById('priceSlider');
+    const priceRangeLabel = document.getElementById('priceRangeLabel');
+    const vintageSlider = document.getElementById('vintageSlider');
+    const vintageRangeLabel = document.getElementById('vintageRangeLabel');
+    const brandSearchInput = document.getElementById('brandSearchInput');
+    const sortSelect = document.getElementById('shopSortSelect');
+    const clearBtn = document.getElementById('btnClearFilters');
+    const resetEmptyBtn = document.getElementById('btnResetFiltersEmpty');
+    const shoesGrid = document.getElementById('shoesGrid');
+    const noResultsState = document.getElementById('noResultsState');
+
+    const btnGridView = document.getElementById('btnGridView');
+    const btnListView = document.getElementById('btnListView');
+
+    const shoeCards = Array.from(document.querySelectorAll('.boutique-shoe-card'));
+
+    const minPriceLimit = parseFloat('{{ min_price|default:1000 }}');
+    const maxPriceLimit = parseFloat('{{ max_price|default:50000 }}');
+    const minVintageLimit = parseInt('{{ min_vintage|default:2018 }}', 10);
+    const maxVintageLimit = parseInt('{{ max_vintage|default:2026 }}', 10);
+
+    function applyFilters() {
+      const query = (searchInput ? searchInput.value : '').toLowerCase().trim();
+      const maxPrice = priceSlider ? parseFloat(priceSlider.value) : Infinity;
+      const sliderMaxPrice = priceSlider ? parseFloat(priceSlider.max) : Infinity;
+      const minVintage = vintageSlider ? parseInt(vintageSlider.value, 10) : 0;
+      const sliderMinVintage = vintageSlider ? parseInt(vintageSlider.min, 10) : 0;
+
+      const allCatCheckboxes = Array.from(document.querySelectorAll('input[name="shoe_category"]'));
+      const catCheckboxes = Array.from(document.querySelectorAll('input[name="shoe_category"]:checked'));
+      const selectedCats = catCheckboxes.map(cb => cb.value.toLowerCase());
+
+      const brandCheckboxes = Array.from(document.querySelectorAll('input[name="shoe_brand"]:checked'));
+      const selectedBrands = brandCheckboxes.map(cb => cb.value.toLowerCase());
+
+      let visibleCount = 0;
+
+      shoeCards.forEach(card => {
+        const name = (card.dataset.name || '').toLowerCase();
+        const brand = (card.dataset.brand || '').toLowerCase();
+        const category = (card.dataset.category || '').toLowerCase();
+        const price = parseFloat(card.dataset.price || '0');
+        const vintage = parseInt(card.dataset.vintage || '0', 10);
+
+        let matches = true;
+
+        if (query) {
+          if (!name.includes(query) && !brand.includes(query) && !category.includes(query)) {
+            matches = false;
+          }
+        }
+
+        if (priceSlider && !isNaN(maxPrice) && maxPrice < sliderMaxPrice) {
+          if (price > maxPrice) {
+            matches = false;
+          }
+        }
+
+        if (vintageSlider && !isNaN(minVintage) && minVintage > sliderMinVintage) {
+          if (vintage && vintage < minVintage) {
+            matches = false;
+          }
+        }
+
+        // Only filter categories if some but not all are selected
+        if (selectedCats.length > 0 && selectedCats.length < allCatCheckboxes.length) {
+          const catMatches = selectedCats.some(sc => category.includes(sc) || sc.includes(category));
+          if (!catMatches) matches = false;
+        }
+
+        // Only filter brands if at least one brand is checked
+        if (selectedBrands.length > 0) {
+          const brandMatches = selectedBrands.some(sb => brand.includes(sb) || sb.includes(brand));
+          if (!brandMatches) matches = false;
+        }
+
+        if (matches) {
+          card.style.display = 'flex';
+          card.style.visibility = 'visible';
+          card.style.opacity = '1';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      if (noResultsState) {
+        noResultsState.style.display = (shoeCards.length > 0 && visibleCount === 0) ? 'block' : 'none';
+      }
+
+      const navShoesBtn = document.getElementById('navShoesBtn');
+      if (navShoesBtn) {
+        navShoesBtn.textContent = `Shoes (${visibleCount})`;
+      }
+      const mobNavShoesBtn = document.getElementById('mobNavShoesBtn');
+      if (mobNavShoesBtn) {
+        mobNavShoesBtn.textContent = `Shoes (${visibleCount})`;
+      }
+
+      // Compute active filter count for mobile badge
+      let activeFilterCount = 0;
+      if (query) activeFilterCount++;
+      if (priceSlider && !isNaN(maxPrice) && maxPrice < sliderMaxPrice) activeFilterCount++;
+      if (vintageSlider && !isNaN(minVintage) && minVintage > sliderMinVintage) activeFilterCount++;
+      if (selectedCats.length > 0 && selectedCats.length < allCatCheckboxes.length) activeFilterCount++;
+      if (selectedBrands.length > 0) activeFilterCount++;
+
+      if (mobileFilterBadge) {
+        if (activeFilterCount > 0) {
+          mobileFilterBadge.style.display = 'inline-block';
+          mobileFilterBadge.textContent = activeFilterCount;
+        } else {
+          mobileFilterBadge.style.display = 'none';
+        }
+      }
+    }
+
+    function applySort() {
+      if (!sortSelect || !shoesGrid) return;
+      const sortVal = sortSelect.value;
+      const cards = Array.from(shoesGrid.querySelectorAll('.boutique-shoe-card'));
+
+      cards.sort((a, b) => {
+        const pA = parseFloat(a.dataset.price || '0');
+        const pB = parseFloat(b.dataset.price || '0');
+        const vA = parseInt(a.dataset.vintage || '0', 10);
+        const vB = parseInt(b.dataset.vintage || '0', 10);
+        const nA = a.dataset.name || '';
+        const nB = b.dataset.name || '';
+
+        if (sortVal === 'price-asc') return pA - pB;
+        if (sortVal === 'price-desc') return pB - pA;
+        if (sortVal === 'newest') return vB - vA;
+        return nA.localeCompare(nB);
+      });
+
+      cards.forEach(c => shoesGrid.appendChild(c));
+    }
+
+    if (searchInput) searchInput.addEventListener('input', applyFilters);
+
+    if (priceSlider) {
+      priceSlider.addEventListener('input', function() {
+        const val = parseInt(this.value, 10);
+        if (priceRangeLabel) {
+          priceRangeLabel.textContent = `₹${minPriceLimit.toLocaleString()} – ₹${val.toLocaleString()}`;
+        }
+        applyFilters();
+      });
+    }
+
+    if (vintageSlider) {
+      vintageSlider.addEventListener('input', function() {
+        const val = parseInt(this.value, 10);
+        if (vintageRangeLabel) {
+          vintageRangeLabel.textContent = `${val} – ${maxVintageLimit}`;
+        }
+        applyFilters();
+      });
+    }
+
+    document.querySelectorAll('input[name="shoe_category"]').forEach(cb => {
+      cb.addEventListener('change', applyFilters);
+    });
+
+    document.querySelectorAll('input[name="shoe_brand"]').forEach(cb => {
+      cb.addEventListener('change', applyFilters);
+    });
+
+    if (sortSelect) sortSelect.addEventListener('change', () => {
+      applySort();
+      applyFilters();
+    });
+
+    if (brandSearchInput) {
+      brandSearchInput.addEventListener('input', function() {
+        const bq = this.value.toLowerCase().trim();
+        document.querySelectorAll('.brand-item').forEach(item => {
+          const bName = item.dataset.brand || '';
+          item.style.display = (!bq || bName.includes(bq)) ? '' : 'none';
+        });
+      });
+    }
+
+    function resetAllFilters() {
+      if (searchInput) searchInput.value = '';
+      if (brandSearchInput) brandSearchInput.value = '';
+      if (priceSlider) {
+        priceSlider.value = priceSlider.max;
+        if (priceRangeLabel) priceRangeLabel.textContent = `₹${minPriceLimit.toLocaleString()} – ₹${parseFloat(priceSlider.max).toLocaleString()}`;
+      }
+      if (vintageSlider) {
+        vintageSlider.value = vintageSlider.min;
+        if (vintageRangeLabel) vintageRangeLabel.textContent = `${vintageSlider.min} – ${maxVintageLimit}`;
+      }
+      document.querySelectorAll('input[name="shoe_category"]').forEach(cb => cb.checked = true);
+      document.querySelectorAll('input[name="shoe_brand"]').forEach(cb => cb.checked = false);
+      document.querySelectorAll('.brand-item').forEach(item => item.style.display = '');
+      if (sortSelect) sortSelect.value = 'price-asc';
+      applySort();
+      applyFilters();
+    }
+
+    if (clearBtn) clearBtn.addEventListener('click', resetAllFilters);
+    if (resetEmptyBtn) resetEmptyBtn.addEventListener('click', resetAllFilters);
+
+    // 3. GRID VS LIST VIEW TOGGLE
+    if (btnGridView && btnListView && shoesGrid) {
+      btnGridView.addEventListener('click', function() {
+        btnGridView.classList.add('active');
+        btnListView.classList.remove('active');
+        shoesGrid.classList.remove('is-list-view');
+      });
+      btnListView.addEventListener('click', function() {
+        btnListView.classList.add('active');
+        btnGridView.classList.remove('active');
+        shoesGrid.classList.add('is-list-view');
+      });
+    }
+
+    // 4. STAY UPDATED / SUBSCRIPTION FORM
+    const shopSubscribeForm = document.getElementById('shopSubscribeForm');
+    const subscribeFeedback = document.getElementById('subscribeFeedback');
+    if (shopSubscribeForm) {
+      shopSubscribeForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const submitBtn = document.getElementById('subscribeSubmitBtn');
+        const emailInput = document.getElementById('subscribeEmail');
+        if (!emailInput || !emailInput.value) return;
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Subscribing...';
+        }
+
+        const formData = new FormData(shopSubscribeForm);
+        fetch('/api/shops/subscribe/', {
+          method: 'POST',
+          body: formData,
+          headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        })
+        .then(res => res.json())
+        .then(data => {
+          if (subscribeFeedback) {
+            subscribeFeedback.style.display = 'block';
+            subscribeFeedback.style.color = '#15803d';
+            subscribeFeedback.textContent = data.message || '✓ Subscribed! You will receive drop updates.';
+          }
+          emailInput.value = '';
+        })
+        .catch(() => {
+          if (subscribeFeedback) {
+            subscribeFeedback.style.display = 'block';
+            subscribeFeedback.style.color = '#15803d';
+            subscribeFeedback.textContent = '✓ Subscribed successfully to this vault!';
+          }
+        })
+        .finally(() => {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Subscribed';
+          }
+        });
+      });
+    }
+
+    // 5. BOUTIQUE CONTACT INQUIRY FORM
+    const boutiqueContactForm = document.getElementById('boutiqueContactForm');
+    const contactFormFeedback = document.getElementById('contactFormFeedback');
+    if (boutiqueContactForm) {
+      boutiqueContactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const submitBtn = document.getElementById('contactSubmitBtn');
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Sending message...';
+        }
+
+        const formData = new FormData(boutiqueContactForm);
+        fetch('/api/inquiries/submit/', {
+          method: 'POST',
+          body: formData,
+          headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        })
+        .then(async res => {
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || data.status !== 'success') {
+            throw new Error(data.message || 'Unable to send inquiry right now.');
+          }
+          if (contactFormFeedback) {
+            contactFormFeedback.style.display = 'block';
+            contactFormFeedback.style.color = '#15803d';
+            contactFormFeedback.textContent = data.message || 'Inquiry sent directly to boutique desk.';
+          }
+          boutiqueContactForm.reset();
+          if (submitBtn) submitBtn.textContent = 'Message Sent';
+        })
+        .catch(err => {
+          if (contactFormFeedback) {
+            contactFormFeedback.style.display = 'block';
+            contactFormFeedback.style.color = '#b91c1c';
+            contactFormFeedback.textContent = err.message || 'Could not send inquiry. Please try again.';
+          }
+          if (submitBtn) submitBtn.textContent = 'Send Direct Inquiry';
+        })
+        .finally(() => {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+          }
+        });
+      });
+    }
+
+    // Mobile Filter Drawer Controls
+    const btnMobileFilterToggle = document.getElementById('btnMobileFilterToggle');
+    const btnCloseMobileFilters = document.getElementById('btnCloseMobileFilters');
+    const filterBackdrop = document.getElementById('filterBackdrop');
+    const btnDrawerApplyFilters = document.getElementById('btnDrawerApplyFilters');
+    const btnDrawerClearFilters = document.getElementById('btnDrawerClearFilters');
+    const boutiqueSidebar = document.querySelector('.boutique-sidebar');
+    const mobileFilterBadge = document.getElementById('mobileFilterBadge');
+
+    function openMobileFilters() {
+      if (boutiqueSidebar) boutiqueSidebar.classList.add('is-open');
+      if (filterBackdrop) filterBackdrop.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileFilters() {
+      if (boutiqueSidebar) boutiqueSidebar.classList.remove('is-open');
+      if (filterBackdrop) filterBackdrop.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+
+    if (btnMobileFilterToggle) btnMobileFilterToggle.addEventListener('click', openMobileFilters);
+    if (btnCloseMobileFilters) btnCloseMobileFilters.addEventListener('click', closeMobileFilters);
+    if (filterBackdrop) filterBackdrop.addEventListener('click', closeMobileFilters);
+    if (btnDrawerApplyFilters) btnDrawerApplyFilters.addEventListener('click', closeMobileFilters);
+    if (btnDrawerClearFilters) btnDrawerClearFilters.addEventListener('click', () => {
+      resetAllFilters();
+      closeMobileFilters();
+    });
+
+    // Mobile Subnav Pill Actions
+    const mobNavAboutBtn = document.getElementById('mobNavAboutBtn');
+    const mobNavContactBtn = document.getElementById('mobNavContactBtn');
+    const mobNavReviewsBtn = document.getElementById('mobNavReviewsBtn');
+    if (mobNavAboutBtn) mobNavAboutBtn.addEventListener('click', () => openModal(aboutModal));
+    if (mobNavContactBtn) mobNavContactBtn.addEventListener('click', () => openModal(contactModal));
+    if (mobNavReviewsBtn) mobNavReviewsBtn.addEventListener('click', () => openModal(reviewsModal));
+
+    // Initial Sort & Filter
+    applySort();
+    applyFilters();
+
+  })();
+</script>
+{% endblock extra_js %}

@@ -1,0 +1,752 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Financials & Payout Analytics Hub | {{ store_name|default:'Listed Shoes Merchant Suite' }}</title>
+  <meta name="description" content="Direct marketplace escrow settlements, earnings analytics, and vendor bank/UPI withdrawal ledger." />
+
+  <!-- Google Fonts: Instrument Serif & IBM Plex Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Core & Merchant Suite Stylesheets -->
+  <link rel="stylesheet" href="{% static 'css/variables.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/base.css' %}?v=13.2" />
+  <link rel="stylesheet" href="{% static 'css/components.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/seller-dashboard.css' %}?v=14.1" />
+
+  <style>
+    .filter-pills-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-pill-btn {
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .filter-pill-btn:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .filter-pill-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    .bank-info-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+    .bank-info-details {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .bank-info-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: #f0fdf4;
+      color: #059669;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      border: 1px solid #dcfce7;
+    }
+  </style>
+  <!-- Responsive Sidebar Brand Logo Styles (Expanded vs Collapsed) -->
+  <style>
+    .listed-shoes-logo, .sidebar-logo-icon {
+      width: 104px !important; height: 48px !important; min-width: 104px !important; max-width: 104px !important;
+      border-radius: 16px !important; background: #909e8f !important; border: none !important;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12) !important; color: #ffffff !important; display: flex !important;
+      flex-direction: column !important; align-items: center !important; justify-content: center !important;
+      flex-shrink: 0 !important; text-decoration: none !important; line-height: 1.15 !important;
+      transition: width 0.25s ease, height 0.25s ease !important; cursor: pointer;
+    }
+    .listed-shoes-logo .ls-logo-line-top, .sidebar-logo-icon .ls-logo-line-top {
+      font-family: Georgia, 'Times New Roman', serif !important; font-size: 14px !important; font-weight: 700 !important;
+      letter-spacing: 2.2px !important; line-height: 1.1 !important; color: #ffffff !important; text-transform: uppercase !important; display: block !important; text-align: center !important;
+    }
+    .listed-shoes-logo .ls-logo-line-bot, .sidebar-logo-icon .ls-logo-line-bot {
+      font-family: Georgia, 'Times New Roman', serif !important; font-size: 15px !important; font-weight: 700 !important;
+      letter-spacing: 2.2px !important; line-height: 1.1 !important; color: #ffffff !important; text-transform: uppercase !important; display: block !important; text-align: center !important;
+    }
+    .app-sidebar.collapsed .sidebar-header {
+      padding: 14px 6px !important; display: flex !important; flex-direction: column !important;
+      align-items: center !important; justify-content: center !important; gap: 10px !important; min-height: 68px !important;
+    }
+    .app-sidebar.collapsed .sidebar-brand-box {
+      display: flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; margin: 0 auto !important;
+    }
+    .app-sidebar.collapsed .listed-shoes-logo, .app-sidebar.collapsed .sidebar-logo-icon {
+      width: 54px !important; height: 38px !important; min-width: 54px !important; max-width: 54px !important;
+      border-radius: 9px !important; padding: 2px 1px !important; margin: 0 auto !important;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.22) !important;
+    }
+    .app-sidebar.collapsed .listed-shoes-logo .ls-logo-line-top, .app-sidebar.collapsed .sidebar-logo-icon .ls-logo-line-top {
+      font-size: 7.5px !important; letter-spacing: 1px !important; line-height: 1.05 !important;
+    }
+    .app-sidebar.collapsed .listed-shoes-logo .ls-logo-line-bot, .app-sidebar.collapsed .sidebar-logo-icon .ls-logo-line-bot {
+      font-size: 8.5px !important; letter-spacing: 1px !important; line-height: 1.05 !important;
+    }
+    .app-sidebar.collapsed .sidebar-collapse-btn {
+      margin: 0 auto !important;
+    }
+  </style>
+
+</head>
+
+<body>
+  <!-- Toast Notification Container -->
+  <div id="sellerToastContainer" class="seller-toast-container" aria-live="polite"></div>
+
+  <!-- CSRF Token Meta -->
+  {% csrf_token %}
+  <script>
+    window.csrfToken = document.querySelector('[name=csrfmiddlewaretoken]') ? document.querySelector('[name=csrfmiddlewaretoken]') : '';
+  </script>
+
+  <!-- Fullscreen App Root (Pure Merchant Suite) -->
+  <div class="app-root">
+
+    <!-- ====================================================================
+         LEFT PERSISTENT SIDEBAR NAVIGATION
+         ==================================================================== -->
+    <aside class="app-sidebar" id="appSidebar">
+      <!-- Brand Header -->
+      <div class="sidebar-header">
+        <a href="{% url 'seller_dashboard' %}" class="sidebar-brand-box" title="Listed Shoes Merchant Suite">
+          <div class="sidebar-logo-icon">
+            <span class="ls-logo-line-top">LISTED</span>
+            <span class="ls-logo-line-bot">SHOES</span>
+          </div>
+        </a>
+
+        <button type="button" class="sidebar-collapse-btn" id="sidebarCollapseBtn" aria-label="Toggle Sidebar" title="Collapse / Expand Sidebar">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Navigation Menu -->
+      <nav class="sidebar-nav">
+        <!-- Section: Store Operations -->
+        <div class="sidebar-section-label">Store Operations</div>
+
+        <!-- 1. Store Overview -->
+        <a href="{% url 'seller_dashboard' %}" class="sidebar-link" title="Store Overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+          <span class="sidebar-text">Store Overview</span>
+        </a>
+
+        <!-- 2. Manage Inventory -->
+        <a href="{% url 'seller_products' %}" class="sidebar-link" title="Manage Shoes & Stock">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="sidebar-text">Manage Inventory</span>
+          <span class="sidebar-badge" id="sidebar-inventory-badge">{{ active_catalog_count|default:'0' }}</span>
+        </a>
+
+        <!-- 3. + List New Shoe -->
+        <a href="{% url 'add_shoe' %}" class="sidebar-link" title="List a new shoe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+          </svg>
+          <span class="sidebar-text">+ List New Shoe</span>
+        </a>
+
+        <!-- 4. Orders & Packing -->
+        <a href="{% url 'seller_orders' %}" class="sidebar-link" title="Orders & Packing">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="1" y="3" width="15" height="13"></rect>
+            <polygon points="16 8 20 8 23 11 23 16 16 8"></polygon>
+            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+          </svg>
+          <span class="sidebar-text">Orders & Packing</span>
+          <span class="sidebar-badge green" id="sidebar-orders-badge">{{ pipeline_pack_count|default:'0' }}</span>
+        </a>
+
+        <!-- 4b. Price Inquiries & Offers -->
+        <a href="{% url 'seller_inquiries' %}" class="sidebar-link" title="Customer Inquiries & Price Offers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span class="sidebar-text">Price Inquiries</span>
+          <span class="sidebar-badge blue" id="sidebar-inquiries-badge">{{ pending_inquiries_count|default:'0' }}</span>
+        </a>
+
+        <!-- 4c. SaaS Plan & Quota -->
+        <a href="{% url 'seller_plan' %}" class="sidebar-link" title="SaaS Plans & Listing Quota">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          <span class="sidebar-text">SaaS Plan</span>
+        </a>
+
+        <!-- 5. Payout Analytics (ACTIVE) -->
+        <a href="{% url 'seller_payouts' %}" class="sidebar-link active" title="Financials & Payout Analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="1" x2="12" y2="23"></line>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+          <span class="sidebar-text">Payout Analytics</span>
+        </a>
+
+        <!-- 5b. Boutique Settings -->
+        <a href="{% url 'seller_settings' %}" class="sidebar-link" title="Edit Boutique Profile & Storefront Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span class="sidebar-text">Boutique Settings</span>
+        </a>
+
+        <!-- Section: Channels & Views -->
+        <div class="sidebar-section-label">Sales Channels</div>
+
+        <!-- 6. Public Storefront -->
+        <a href="{% url 'shop_detail' %}{% if seller_shop %}?shop={{ seller_shop.slug }}{% endif %}" class="sidebar-link" target="_blank" title="View Public Boutique Storefront">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+          <span class="sidebar-text">Public Storefront</span>
+        </a>
+
+        <!-- 7. Marketplace -->
+        <a href="{% url 'index' %}" class="sidebar-link" target="_blank" title="Browse Marketplace Catalog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span class="sidebar-text">Marketplace</span>
+        </a>
+      </nav>
+
+      <!-- Sidebar Footer / Auth Link -->
+      <div class="sidebar-footer">
+        {% if request.session.user_id or request.user.is_authenticated %}
+        <a href="{% url 'logout' %}" class="sidebar-signout-btn" title="Sign out of your boutique session">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          <span class="sidebar-text">Sign Out</span>
+        </a>
+        {% endif %}
+      </div>
+    </aside>
+
+    <!-- Mobile Drawer Backdrop Overlay -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- ====================================================================
+         MAIN CONTENT WORKSPACE CANVAS (RIGHT)
+         ==================================================================== -->
+    <main class="app-canvas" id="appCanvas">
+
+      <!-- Top Bar -->
+      <div class="dash-topbar">
+        <!-- Left: Mobile Menu Toggle + Store Title & Badges -->
+        <div class="dash-topbar-left">
+          <button type="button" class="dash-mobile-menu-toggle" id="dashMobileMenuBtn" aria-label="Open Navigation" title="Open Navigation Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+
+          <div class="dash-title-group">
+            <div class="dash-title-row">
+              <h1 class="dash-main-heading">Financials &amp; Vendor Payout Hub</h1>
+              <span class="dash-suite-badge">DIRECT SETTLEMENT</span>
+            </div>
+            <div class="dash-main-subtitle">
+              <span>{{ store_name|default:'My Boutique' }}</span>
+              <span>•</span>
+              <span style="color:#059669; font-weight:700;">Direct Bank &amp; UPI Transfers</span>
+              <span>•</span>
+              <span>{{ commission_rate }}% Tier Platform Fee</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Actions & User Pill -->
+        <div class="dash-topbar-actions">
+          <button type="button" class="dash-icon-btn" onclick="window.location.reload();" title="Refresh Live Financials">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+          </button>
+
+          <!-- User Profile / Account Pill -->
+          <div class="dash-profile-pill-wrapper" id="dashProfileWrapper">
+            <div class="dash-profile-pill" id="dashProfileBtn" role="button" aria-haspopup="true" aria-expanded="false">
+              <div class="dash-profile-avatar">
+                <span>{{ store_initials|default:'SB' }}</span>
+              </div>
+              <div class="dash-profile-info">
+                <span class="dash-profile-name">{{ user_name|default:'Seller' }}</span>
+                <span class="dash-profile-role">{{ user_role|default:'SELLER' }}</span>
+              </div>
+              <svg class="dash-profile-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+
+            <div class="dash-profile-dropdown" id="dashProfileDropdown">
+              <div class="dash-dropdown-user-header">
+                <div class="dash-dropdown-user-name">{{ user_name|default:'Seller' }}</div>
+                <div class="dash-dropdown-user-email">{{ user_email|default:'seller@listedshoes.in' }}</div>
+              </div>
+              <a href="{% url 'seller_dashboard' %}" class="dash-dropdown-link">Store Overview</a>
+              <a href="{% url 'seller_products' %}" class="dash-dropdown-link">Manage Inventory</a>
+              <a href="{% url 'seller_orders' %}" class="dash-dropdown-link">Orders &amp; Packing Hub</a>
+              <a href="{% url 'seller_inquiries' %}" class="dash-dropdown-link">Price Inquiries</a>
+              <div class="dash-dropdown-divider"></div>
+              <a href="{% url 'logout' %}" class="dash-dropdown-link danger">Sign Out</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 High-Impact Financial KPI Summary Cards -->
+      <div class="seller-kpi-grid">
+        <!-- Card 1: Available for Withdrawal -->
+        <div class="seller-kpi-card" style="border-left: 3px solid #059669;">
+          <div class="seller-kpi-top">
+            <span class="seller-kpi-label">Available for Withdrawal</span>
+            <span class="seller-kpi-tag green">Ready</span>
+          </div>
+          <div class="seller-kpi-val" style="color:#059669;">₹{{ available_balance|floatformat:2 }}</div>
+          <div class="seller-kpi-sub">Min. ₹1,000 required for transfer</div>
+        </div>
+
+        <!-- Card 2: Total Net Earnings -->
+        <div class="seller-kpi-card">
+          <div class="seller-kpi-top">
+            <span class="seller-kpi-label">Total Net Earnings</span>
+            <span class="seller-kpi-tag neutral">All Time</span>
+          </div>
+          <div class="seller-kpi-val" style="color:#0f172a;">₹{{ total_earnings|floatformat:2 }}</div>
+          <div class="seller-kpi-sub">Gross ₹{{ gross_item_sales|floatformat:0 }} minus {{ commission_rate }}% platform fee</div>
+        </div>
+
+        <!-- Card 3: Settled / Transferred -->
+        <div class="seller-kpi-card">
+          <div class="seller-kpi-top">
+            <span class="seller-kpi-label">Settled / Paid Out</span>
+            <span class="seller-kpi-tag blue">Bank Transferred</span>
+          </div>
+          <div class="seller-kpi-val" style="color:#2563eb;">₹{{ total_paid_out|floatformat:2 }}</div>
+          <div class="seller-kpi-sub">Direct transfers disbursed to bank/UPI</div>
+        </div>
+
+        <!-- Card 4: In Clearance / Pending -->
+        <div class="seller-kpi-card">
+          <div class="seller-kpi-top">
+            <span class="seller-kpi-label">In Clearance Queue</span>
+            <span class="seller-kpi-tag" style="background:#fffbeb; color:#d97706;">Processing</span>
+          </div>
+          <div class="seller-kpi-val" style="color:#d97706;">₹{{ pending_payouts|floatformat:2 }}</div>
+          <div class="seller-kpi-sub">Escrow clearance &amp; pending review</div>
+        </div>
+      </div>
+
+      <!-- Bank / Settlement Account Card -->
+      <div class="bank-info-card">
+        <div class="bank-info-details">
+          <div class="bank-info-icon">
+            🏦
+          </div>
+          <div>
+            <div style="font-size:11px; font-weight:800; color:#64748b; text-transform:uppercase; letter-spacing:0.05em;">LINKED DISBURSEMENT ACCOUNT</div>
+            <div style="font-size:15px; font-weight:800; color:#0f172a; margin-top:2px;">
+              {% if seller_shop.payout_account_number %}
+                {{ seller_shop.payout_bank_name|default:'Bank Account' }} (A/C: •••• {{ seller_shop.payout_account_number|slice:"-4:" }})
+              {% elif seller_shop.payout_upi_id %}
+                UPI ID: {{ seller_shop.payout_upi_id }}
+              {% else %}
+                <span style="color:#dc2626;">No Settlement Account Linked</span>
+              {% endif %}
+            </div>
+            <div style="font-size:12px; color:#64748b; margin-top:2px;">
+              {% if seller_shop.payout_account_holder %}
+                Beneficiary: <strong>{{ seller_shop.payout_account_holder }}</strong> &bull; IFSC: {{ seller_shop.payout_ifsc_code|default:'N/A' }}
+              {% elif seller_shop.payout_upi_id %}
+                Instant UPI settlement configured
+              {% else %}
+                Configure your Bank or UPI account to unlock direct withdrawal payouts.
+              {% endif %}
+            </div>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <button type="button" id="openBankModalBtn" style="padding:9px 16px; border:1px solid #cbd5e1; background:#ffffff; color:#1e293b; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+            {% if has_bank_details %}Update Account Details{% else %}+ Link Bank / UPI Account{% endif %}
+          </button>
+          <button type="button" id="openPayoutModalBtn" style="padding:9px 18px; border:none; background:#059669; color:#ffffff; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:6px; box-shadow:0 2px 8px rgba(5,150,105,0.35);">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            Request Withdrawal Payout
+          </button>
+        </div>
+      </div>
+
+      <!-- Settlement Ledger Table Card -->
+      <div class="seller-table-card">
+        <div class="seller-table-header" style="flex-wrap: wrap; gap: 14px;">
+          <div>
+            <div style="font-size: 11px; font-weight: 800; color: #059669; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">
+              Direct Marketplace Settlement &bull; Automated Ledger
+            </div>
+            <h3 class="seller-table-title">Settlement &amp; Withdrawal History</h3>
+          </div>
+
+          <!-- Filter Status Pills -->
+          <div class="filter-pills-wrap">
+            <a href="{% url 'seller_payouts' %}" class="filter-pill-btn {% if not status_filter or status_filter == 'all' %}active{% endif %}">All Requests</a>
+            <a href="{% url 'seller_payouts' %}?status=Completed" class="filter-pill-btn {% if status_filter == 'Completed' %}active{% endif %}">&check; Completed</a>
+            <a href="{% url 'seller_payouts' %}?status=Processing" class="filter-pill-btn {% if status_filter == 'Processing' %}active{% endif %}">&bull; Processing</a>
+            <a href="{% url 'seller_payouts' %}?status=Pending" class="filter-pill-btn {% if status_filter == 'Pending' %}active{% endif %}">&bull; Pending</a>
+          </div>
+        </div>
+
+        <!-- Table Container -->
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Payout Ref</th>
+                <th>Requested Date</th>
+                <th>Net Amount</th>
+                <th>Destination Account / UPI</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% if vendor_payouts %}
+                {% for po in vendor_payouts %}
+                <tr>
+                  <td><strong>#{{ po.payout_id }}</strong></td>
+                  <td style="font-size: 12.5px; color: #64748b;">{{ po.requested_at|date:"M d, Y H:i" }}</td>
+                  <td><strong style="color: #059669; font-size:14px;">₹{{ po.net_payout|floatformat:2 }}</strong></td>
+                  <td style="font-size: 12.5px; color: #475569;">{{ po.destination_details|default:po.payout_method }}</td>
+                  <td>
+                    {% if po.status == 'Completed' %}
+                      <span class="badge-pipeline green">&check; Completed</span>
+                    {% elif po.status == 'Processing' %}
+                      <span class="badge-pipeline blue">&bull; Processing</span>
+                    {% elif po.status == 'Rejected' %}
+                      <span class="badge-pipeline red">&times; Rejected</span>
+                    {% else %}
+                      <span class="badge-pipeline neutral">&bull; Pending Review</span>
+                    {% endif %}
+                  </td>
+                </tr>
+                {% endfor %}
+              {% else %}
+                <tr>
+                  <td colspan="5" class="seller-table-empty-cell" style="padding:40px 20px; text-align:center;">
+                    <div class="seller-empty-cell-title" style="font-size:15px; font-weight:700; color:#1e293b; margin-bottom:6px;">No payout requests found</div>
+                    <div class="seller-empty-cell-sub" style="font-size:13px; color:#64748b;">
+                      {% if status_filter and status_filter != 'all' %}
+                        No payout requests with status '{{ status_filter }}'. <a href="{% url 'seller_payouts' %}" style="color:#059669; font-weight:700;">View all requests</a>
+                      {% else %}
+                        As your sneakers sell and deliver, revenue accumulates in your Available Balance for withdrawal.
+                      {% endif %}
+                    </div>
+                  </td>
+                </tr>
+              {% endif %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ====================================================================
+       BANK & UPI DETAILS MODAL
+       ==================================================================== -->
+  <div id="bankDetailsModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.6); z-index:9999; align-items:center; justify-content:center; padding:16px;">
+    <div style="background:#ffffff; border-radius:12px; max-width:480px; width:100%; box-shadow:0 20px 40px rgba(0,0,0,0.25); overflow:hidden;">
+      <div style="padding:18px 24px; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center; background:#f8fafc;">
+        <div>
+          <h3 style="font-size:15px; font-weight:800; color:#0f172a; margin:0;">Bank Account &amp; UPI Setup</h3>
+          <p style="font-size:12px; color:#64748b; margin:2px 0 0 0;">Where should ListedShoes disburse your shoe sales proceeds?</p>
+        </div>
+        <button type="button" id="closeBankModalBtn" style="background:none; border:none; font-size:22px; cursor:pointer; color:#94a3b8;">&times;</button>
+      </div>
+      <form id="bankDetailsForm" style="padding:22px 24px;">
+        <div style="margin-bottom:14px;">
+          <label style="display:block; font-size:12px; font-weight:700; color:#1e293b; margin-bottom:4px;">UPI ID / VPA (Instant Settlement)</label>
+          <input type="text" id="bankInputUPI" placeholder="Enter your UPI ID (name@bank)" value="{{ seller_shop.payout_upi_id|default:'' }}" style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:7px; font-size:13px; box-sizing:border-box;" />
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; margin: 14px 0;">
+          <div style="flex:1; height:1px; background:#e2e8f0;"></div>
+          <span style="font-size:11px; font-weight:800; color:#94a3b8; text-transform:uppercase;">Or Direct Bank Transfer</span>
+          <div style="flex:1; height:1px; background:#e2e8f0;"></div>
+        </div>
+        <div style="margin-bottom:12px;">
+          <label style="display:block; font-size:12px; font-weight:700; color:#1e293b; margin-bottom:4px;">Account Holder Name</label>
+          <input type="text" id="bankInputHolder" placeholder="Name as per Bank Passbook" value="{{ seller_shop.payout_account_holder|default:'' }}" style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:7px; font-size:13px; box-sizing:border-box;" />
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+          <div>
+            <label style="display:block; font-size:12px; font-weight:700; color:#1e293b; margin-bottom:4px;">Bank Name</label>
+            <input type="text" id="bankInputBankName" placeholder="Enter bank name" value="{{ seller_shop.payout_bank_name|default:'' }}" style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:7px; font-size:13px; box-sizing:border-box;" />
+          </div>
+          <div>
+            <label style="display:block; font-size:12px; font-weight:700; color:#1e293b; margin-bottom:4px;">IFSC Code</label>
+            <input type="text" id="bankInputIFSC" placeholder="11-character IFSC code" value="{{ seller_shop.payout_ifsc_code|default:'' }}" style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:7px; font-size:13px; text-transform:uppercase; box-sizing:border-box;" />
+          </div>
+        </div>
+        <div style="margin-bottom:18px;">
+          <label style="display:block; font-size:12px; font-weight:700; color:#1e293b; margin-bottom:4px;">Account Number</label>
+          <input type="text" id="bankInputAccNum" placeholder="Account Number" value="{{ seller_shop.payout_account_number|default:'' }}" style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:7px; font-size:13px; box-sizing:border-box;" />
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button type="button" id="cancelBankModalBtn" style="padding:9px 16px; border:1px solid #cbd5e1; background:#ffffff; color:#475569; border-radius:7px; font-size:13px; font-weight:700; cursor:pointer;">Cancel</button>
+          <button type="submit" id="submitBankBtn" style="padding:9px 18px; border:none; background:#059669; color:#ffffff; border-radius:7px; font-size:13px; font-weight:700; cursor:pointer;">Save Bank Details</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       REQUEST WITHDRAWAL PAYOUT MODAL
+       ==================================================================== -->
+  <div id="payoutRequestModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.6); z-index:9999; align-items:center; justify-content:center; padding:16px;">
+    <div style="background:#ffffff; border-radius:12px; max-width:440px; width:100%; box-shadow:0 20px 40px rgba(0,0,0,0.25); overflow:hidden;">
+      <div style="padding:18px 24px; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center; background:#f8fafc;">
+        <div>
+          <h3 style="font-size:15px; font-weight:800; color:#0f172a; margin:0;">Request Revenue Withdrawal</h3>
+          <p style="font-size:12px; color:#64748b; margin:2px 0 0 0;">Transfer available funds directly to your linked account.</p>
+        </div>
+        <button type="button" id="closePayoutModalBtn" style="background:none; border:none; font-size:22px; cursor:pointer; color:#94a3b8;">&times;</button>
+      </div>
+      <form id="payoutRequestForm" style="padding:22px 24px;">
+        <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:12px 16px; margin-bottom:16px;">
+          <div style="font-size:11px; font-weight:700; color:#166534; text-transform:uppercase;">Available Balance</div>
+          <div style="font-size:22px; font-weight:800; color:#059669; margin-top:2px;">₹{{ available_balance|floatformat:2 }}</div>
+        </div>
+        <div style="margin-bottom:14px;">
+          <label style="display:block; font-size:12.5px; font-weight:700; color:#1e293b; margin-bottom:5px;">Withdrawal Amount (₹)</label>
+          <input type="number" id="payoutInputAmount" min="1000" max="{{ available_balance }}" step="1" value="{{ available_balance|floatformat:0 }}" style="width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:7px; font-size:15px; font-weight:700; box-sizing:border-box;" required />
+          <div style="font-size:11.5px; color:#64748b; margin-top:4px;">Minimum withdrawal is ₹1,000. No transfer fees.</div>
+        </div>
+        <div style="margin-bottom:18px;">
+          <label style="display:block; font-size:12.5px; font-weight:700; color:#1e293b; margin-bottom:5px;">Notes / Invoice Reference (Optional)</label>
+          <input type="text" id="payoutInputNotes" placeholder="Enter optional payout or settlement note" style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:7px; font-size:13px; box-sizing:border-box;" />
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button type="button" id="cancelPayoutModalBtn" style="padding:9px 16px; border:1px solid #cbd5e1; background:#ffffff; color:#475569; border-radius:7px; font-size:13px; font-weight:700; cursor:pointer;">Cancel</button>
+          <button type="submit" id="submitPayoutBtn" style="padding:9px 20px; border:none; background:#059669; color:#ffffff; border-radius:7px; font-size:13px; font-weight:700; cursor:pointer;">Confirm Withdrawal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- JavaScript Client Logic -->
+  <script>
+    // Toast helper
+    function showSellerToast(msg, isSuccess = true) {
+      const container = document.getElementById('sellerToastContainer');
+      if (!container) return;
+      const toast = document.createElement('div');
+      toast.className = `seller-toast ${isSuccess ? 'success' : 'error'}`;
+      toast.style.cssText = `
+        background: ${isSuccess ? '#059669' : '#dc2626'};
+        color: #ffffff;
+        padding: 12px 18px;
+        border-radius: 8px;
+        font-size: 13.5px;
+        font-weight: 600;
+        margin-bottom: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+        transition: opacity 0.3s ease;
+      `;
+      toast.textContent = msg;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    // Sidebar Collapse
+    const sidebar = document.getElementById('appSidebar');
+    const collapseBtn = document.getElementById('sidebarCollapseBtn');
+    if (sidebar && collapseBtn) {
+      collapseBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        sidebar.classList.toggle('collapsed');
+      });
+    }
+
+    // User Profile Dropdown
+    const profileBtn = document.getElementById('dashProfileBtn');
+    const profileDropdown = document.getElementById('dashProfileDropdown');
+    if (profileBtn && profileDropdown) {
+      profileBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        profileDropdown.classList.toggle('show');
+      });
+      document.addEventListener('click', function() {
+        profileDropdown.classList.remove('show');
+      });
+    }
+
+    // Bank Details Modal Open / Close
+    const bankModal = document.getElementById('bankDetailsModal');
+    const openBankBtn = document.getElementById('openBankModalBtn');
+    const closeBankBtn = document.getElementById('closeBankModalBtn');
+    const cancelBankBtn = document.getElementById('cancelBankModalBtn');
+    if (bankModal && openBankBtn) {
+      openBankBtn.addEventListener('click', () => { bankModal.style.display = 'flex'; });
+      const closeB = () => { bankModal.style.display = 'none'; };
+      if (closeBankBtn) closeBankBtn.addEventListener('click', closeB);
+      if (cancelBankBtn) cancelBankBtn.addEventListener('click', closeB);
+    }
+
+    // Bank Form Submit
+    const bankForm = document.getElementById('bankDetailsForm');
+    if (bankForm) {
+      bankForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const btn = document.getElementById('submitBankBtn');
+        if (btn) { btn.disabled = true; btn.textContent = 'Saving...'; }
+        try {
+          const resp = await fetch('/api/saas/bank-details/update/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': window.csrfToken },
+            body: JSON.stringify({
+              upi_id: document.getElementById('bankInputUPI').value.trim(),
+              account_holder: document.getElementById('bankInputHolder').value.trim(),
+              bank_name: document.getElementById('bankInputBankName').value.trim(),
+              ifsc_code: document.getElementById('bankInputIFSC').value.trim(),
+              account_number: document.getElementById('bankInputAccNum').value.trim()
+            })
+          });
+          const data = await resp.json();
+          if (data.status === 'success') {
+            showSellerToast('✓ ' + data.message, true);
+            if (bankModal) bankModal.style.display = 'none';
+            setTimeout(() => location.reload(), 800);
+          } else {
+            showSellerToast(data.message || 'Error updating bank details.', false);
+          }
+        } catch (err) {
+          showSellerToast('Server error. Please try again.', false);
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = 'Save Bank Details'; }
+        }
+      });
+    }
+
+    // Payout Modal Open / Close
+    const payoutModal = document.getElementById('payoutRequestModal');
+    const openPayoutBtn = document.getElementById('openPayoutModalBtn');
+    const closePayoutBtn = document.getElementById('closePayoutModalBtn');
+    const cancelPayoutBtn = document.getElementById('cancelPayoutModalBtn');
+    if (payoutModal && openPayoutBtn) {
+      openPayoutBtn.addEventListener('click', () => {
+        const avail = parseFloat('{{ available_balance|default:"0" }}');
+        if (avail < 1000) {
+          showSellerToast('Minimum withdrawal balance is ₹1,000. Your current available balance is ₹' + avail.toFixed(2), false);
+          return;
+        }
+        {% if not has_bank_details %}
+        showSellerToast('Please configure your Bank Account or UPI ID before requesting a withdrawal.', false);
+        if (bankModal) bankModal.style.display = 'flex';
+        return;
+        {% endif %}
+        payoutModal.style.display = 'flex';
+      });
+      const closePo = () => { payoutModal.style.display = 'none'; };
+      if (closePayoutBtn) closePayoutBtn.addEventListener('click', closePo);
+      if (cancelPayoutBtn) cancelPayoutBtn.addEventListener('click', closePo);
+    }
+
+    // Payout Form Submit
+    const payoutForm = document.getElementById('payoutRequestForm');
+    if (payoutForm) {
+      payoutForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const amt = parseFloat(document.getElementById('payoutInputAmount').value);
+        const btn = document.getElementById('submitPayoutBtn');
+        if (btn) { btn.disabled = true; btn.textContent = 'Processing...'; }
+        try {
+          const resp = await fetch('/api/saas/payouts/request/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': window.csrfToken },
+            body: JSON.stringify({
+              amount: amt,
+              notes: document.getElementById('payoutInputNotes').value.trim()
+            })
+          });
+          const data = await resp.json();
+          if (data.status === 'success') {
+            showSellerToast('✓ ' + data.message, true);
+            if (payoutModal) payoutModal.style.display = 'none';
+            setTimeout(() => location.reload(), 800);
+          } else {
+            showSellerToast(data.message || 'Error requesting payout.', false);
+          }
+        } catch (err) {
+          showSellerToast('Server error. Please try again.', false);
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = 'Confirm Withdrawal'; }
+        }
+      });
+    }
+  </script>
+  <script src="{% static 'js/seller-mobile.js' %}?v=1.0"></script>
+</body>
+</html>

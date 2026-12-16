@@ -1,0 +1,303 @@
+{% extends "base.html" %}
+
+{% block title %}
+Features | Listed Shoes
+{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 1140px; padding-left: 1.5rem; padding-right: 1.5rem;">
+
+    <!-- Breadcrumbs -->
+    <div class="hiw-breadcrumbs">
+      <a href="{% url 'home' %}">Home</a>
+      <span>&rsaquo;</span>
+      <strong>Features</strong>
+    </div>
+
+    <!-- Hero Header -->
+    <section class="feat-header-wrap">
+      <h1 class="feat-main-title">
+        Footwear collection tools for enthusiasts and professionals
+      </h1>
+      <p class="feat-main-subtitle">
+        Listed Shoes brings together AI-powered cataloging, beautiful public shops, and smart organisation—so you can manage, share, and sell from your collection with ease.
+      </p>
+    </section>
+
+    <!-- 2x2 Top Hero Feature Cards -->
+    <section class="feat-top-grid-2x2">
+      <!-- 1. AI-Powered Shoe Analysis -->
+      <div class="feat-top-card">
+        <div class="feat-icon-box feat-icon-purple">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+            <line x1="12" y1="22.08" x2="12" y2="12"/>
+          </svg>
+        </div>
+        <h3>AI-powered shoe analysis</h3>
+        <p>
+          Take a photo of any shoe—or a whole display wall—and our AI reads the box label and upper craft to extract brand, silhouette, colorway, release year, and sizing. No typing required. Works for single grails and deadstock bundles too.
+        </p>
+      </div>
+
+      <!-- 2. Public Shoe Shops & Secondary Market -->
+      <div class="feat-top-card">
+        <div class="feat-icon-box feat-icon-green">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </div>
+        <h3>Public shoe shops & the secondary footwear market</h3>
+        <p>
+          Turn your collection into a proper shop with its own subdomain. Perfect for the secondary shoe market: private collectors, resellers, and workshops can list pairs, set prices, and receive inquiries. Shops can be public, password-protected, or invite-only.
+        </p>
+      </div>
+
+      <!-- 3. Shoe Sharing and Discovery -->
+      <div class="feat-top-card">
+        <div class="feat-icon-box feat-icon-blue">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="18" cy="5" r="3"/>
+            <circle cx="6" cy="12" r="3"/>
+            <circle cx="18" cy="19" r="3"/>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+          </svg>
+        </div>
+        <h3>Shoe sharing and discovery</h3>
+        <p>
+          Shoe sharing is at the heart of Listed Shoes. Share a link to your shop, let subscribers get daily updates when you add new shoes, or invite specific people to a private list. Great for sharing with friends, clients, or your collector network.
+        </p>
+      </div>
+
+      <!-- 4. Organisation That Scales -->
+      <div class="feat-top-card">
+        <div class="feat-icon-box feat-icon-orange">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+          </svg>
+        </div>
+        <h3>Organisation that scales</h3>
+        <p>
+          Filter by brand, silhouette, colorway, release year, size, and condition. Use custom categories per shop. Track quantities, asking prices, and deadstock condition. Whether you have a dozen pairs or a whole studio, everything stays searchable and manageable.
+        </p>
+      </div>
+    </section>
+
+    <!-- Middle Section: Your shoe shop, your way -->
+    <section>
+      <h2 class="feat-sec-title">Your shoe shop, your way</h2>
+      <p class="feat-sec-subtitle">
+        Listed Shoes gives you a complete online shoe boutique with tools built specifically for footwear sellers. No tech skills required — just add your shoes and start selling.
+      </p>
+
+      <!-- 3x5 Grid for 15 Shop Feature Cards -->
+      <div class="feat-grid-15">
+        
+        <!-- 1. Instant Shop Setup -->
+        <div class="feat-mini-card">
+          <div class="feat-mini-icon" style="background:#fff3e0;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e65100" stroke-width="2">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+          </div>
+          <h4>Instant shop setup</h4>
+          <p>The moment you sign up, a shop is created for you. Set it public, pick a subdomain, upload your logo, and you're live. Add shoes by uploading photos — our AI fills in the details.</p>
+        </div>
+
+        <!-- 2. Custom Domains -->
+        <div class="feat-mini-card">
+          <div class="feat-mini-icon" style="background:#e3f2fd;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1565c0" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+          <h4>Custom domains</h4>
+          <p>Connect your own domain name and run your boutique on a URL that matches your brand. DNS setup is guided step-by-step, and SSL certificates are automatic.</p>
+        </div>
+
+        <!-- 3. Cart & Inquiry System -->
+        <div class="feat-mini-card">
+          <div class="feat-mini-icon" style="background:#e0f2f1;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00796b" stroke-width="2">
+              <circle cx="9" cy="21" r="1"/>
+              <circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+          </div>
+          <h4>Cart & inquiry system</h4>
+          <p>Customers browse your pairs, add items to a cart, suggest their own price if you allow counter-offers, and send an inquiry. Accept, reject, or let them pay instantly.</p>
+        </div>
+
+        <!-- 4. Online Payments -->
+        <div class="feat-mini-card">
+          <div class="feat-mini-icon" style="background:#ede7f6;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6a1b9a" stroke-width="2">
+              <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+              <line x1="1" y1="10" x2="23" y2="10"/>
+            </svg>
+          </div>
+          <h4>Online payments with UPI & cards</h4>
+          <p>Activate instant checkout on your shop through UPI, cards, or escrow. Customers pay directly on your shop — with 100% of funds landing in your account.</p>
+        </div>
+
+        <!-- 5. Automatic Invoicing -->
+        <div class="feat-mini-card">
+          <div class="feat-mini-icon" style="background:#fce4ec;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c2185b" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+          </div>
+          <h4>Automatic invoicing</h4>
+          <p>Every completed order generates a sequentially numbered PDF invoice and emails it to the customer. Supports standard tax summaries and boutique packing slips.</p>
+        </div>
+
+        <!-- 6. Sales & Revenue Tracking -->
+        <div class="feat-mini-card">
+          <div class="feat-mini-icon" style="background:#fce4ec;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d81b60" stroke-width="2">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+              <polyline points="17 6 23 6 23 12"/>
+            </svg>
+          </div>
+          <h4>Sales & revenue tracking</h4>
+          <p>Record sales manually or convert online inquiries. Track gross revenue, pairs dispatched, and conversion rates. See monthly trends and identify top silhouettes.</p>
+        </div>
+
+        <!-- 7. Shop Analytics -->
+        <div class="feat-mini-card">
+          <div class="feat-mini-icon" style="background:#e0f7fa;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00838f" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </div>
+          <h4>Shop analytics</h4>
+          <p>See how many visitors your boutique gets, which sneaker silhouettes are viewed most, and how many are favorited. Weekly summary emails keep you informed.</p>
+        </div>
+
+        <!-- 8. Subscriber Management -->
+        <div class="feat-mini-card">
+          <div class="feat-mini-icon" style="background:#fff3e0;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ef6c00" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+          </div>
+          <h4>Subscriber management</h4>
+          <p>Let collectors subscribe for weekly digests of newly added pairs. Control who can subscribe — open, invite-only, or via VIP referral links. Manage access easily.</p>
+        </div>
+
+        <!-- 9. Categories & Featured Shoes -->
+        <div class="feat-mini-card">
+          <div class="feat-mini-icon" style="background:#e8f5e9;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7"/>
+              <rect x="14" y="3" width="7" height="7"/>
+              <rect x="14" y="14" width="7" height="7"/>
+              <rect x="3" y="14" width="7" height="7"/>
+            </svg>
+          </div>
+          <h4>Categories & featured shoes</h4>
+          <p>Organise your inventory into custom collections (e.g. Retro Basketball, Heritage Runners, Rare Samples). Highlight specific grails as featured on your storefront.</p>
+        </div>
+
+        <!-- 10. Delivery Options -->
+        <div class="feat-mini-card">
+          <div class="feat-mini-icon" style="background:#e8eaf6;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#283593" stroke-width="2">
+              <rect x="1" y="3" width="15" height="13"/>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+              <circle cx="5.5" cy="18.5" r="2.5"/>
+              <circle cx="18.5" cy="18.5" r="2.5"/>
+            </svg>
+          </div>
+          <h4>Delivery options</h4>
+          <p>Configure local pickup, insured courier shipping, or express dispatch with custom rate tiers. Customers select their preferred delivery option at checkout.</p>
+        </div>
+
+        <!-- 11. Brand & Silhouette Pages -->
+        <div class="feat-mini-card">
+          <div class="feat-mini-icon" style="background:#ede7f6;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6a1b9a" stroke-width="2">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+              <line x1="7" y1="7" x2="7.01" y2="7"/>
+            </svg>
+          </div>
+          <h4>Brand & silhouette pages</h4>
+          <p>Create dedicated pages for the footwear labels you carry. Each brand gets its own profile with heritage description and a clean gallery of all available sizes.</p>
+        </div>
+
+        <!-- 12. Built-in Messaging -->
+        <div class="feat-mini-card">
+          <div class="feat-mini-icon" style="background:#e3f2fd;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1565c0" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <h4>Built-in messaging</h4>
+          <p>Communicate with collectors directly through the platform. Every shoe inquiry maintains a clean message thread with photos and history — no lost emails.</p>
+        </div>
+
+        <!-- 13. Flexible Visibility -->
+        <div class="feat-mini-card">
+          <div class="feat-mini-icon" style="background:#eceff1;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#37474f" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </div>
+          <h4>Flexible visibility</h4>
+          <p>Make your shop fully public, protect it with a PIN, or restrict it to verified VIP members. List shoes on the global marketplace or keep private vaults.</p>
+        </div>
+
+        <!-- 14. Branding & About Page -->
+        <div class="feat-mini-card">
+          <div class="feat-mini-icon" style="background:#fce4ec;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c2185b" stroke-width="2">
+              <circle cx="13.5" cy="6.5" r=".5"/>
+              <circle cx="17.5" cy="10.5" r=".5"/>
+              <circle cx="8.5" cy="7.5" r=".5"/>
+              <circle cx="6.5" cy="12.5" r=".5"/>
+              <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
+            </svg>
+          </div>
+          <h4>Branding & about page</h4>
+          <p>Upload your boutique logo, set custom theme accents, write an about story with workshop photos and store hours. Your shop looks and feels like your bespoke site.</p>
+        </div>
+
+        <!-- 15. Wholesale (B2B) -->
+        <div class="feat-mini-card">
+          <div class="feat-mini-icon" style="background:#fbe9e7;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b46a36" stroke-width="2">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h4>Wholesale (B2B)</h4>
+          <p>Add a separate price tier for invited trade buyers — boutique stores, consignment partners, and distributors. Set minimum order quantities and manage orders centrally.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Bottom CTA Card -->
+    <section class="feat-cta-card">
+      <div class="feat-cta-info">
+        <h3>Start selling in minutes</h3>
+        <p>Create your free account, add your first shoe, and open your shop to the world.</p>
+      </div>
+      <a href="{% url 'register' %}" class="feat-cta-btn">Get started for free</a>
+    </section>
+
+  </div>
+{% endblock %}

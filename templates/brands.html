@@ -1,0 +1,2045 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Footwear Brands & Silhouettes | Listed Shoes
+{% endblock %}
+
+{% block extra_css %}
+<style>
+  /* ==========================================================================
+     BRANDS DIRECTORY - EDITORIAL LUXURY DESIGN SYSTEM
+     ========================================================================== */
+  .brands-page-section {
+    background-color: #faf8f3;
+    min-height: calc(100vh - 86px);
+    padding: 2.5rem 0 5rem;
+    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #1a251b;
+  }
+
+  .brands-container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+  }
+
+  /* --------------------------------------------------------------------------
+     1. HERO HEADER & SEARCH BAR
+     -------------------------------------------------------------------------- */
+  .brands-header-box {
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+
+  .brands-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #4b6350;
+    background: rgba(43, 63, 47, 0.08);
+    border: 1px solid rgba(43, 63, 47, 0.14);
+    padding: 4px 12px;
+    border-radius: 9999px;
+    margin-bottom: 12px;
+  }
+
+  .brands-title {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: clamp(2.4rem, 4.2vw, 3.4rem);
+    font-weight: 400;
+    color: #182319;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+    margin: 0 0 10px 0;
+  }
+
+  .brands-subtitle {
+    font-size: 15px;
+    color: #647065;
+    max-width: 680px;
+    margin: 0 auto 1.75rem auto;
+    line-height: 1.6;
+  }
+
+  /* Search Bar with Real Clickable Button */
+  .brands-search-bar-wrap {
+    max-width: 680px;
+    margin: 0 auto 1.5rem auto;
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    background: #ffffff;
+    border: 1.5px solid #ded8cc;
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .brands-search-bar-wrap:focus-within {
+    border-color: #1b261d;
+    box-shadow: 0 6px 24px rgba(27, 38, 29, 0.1);
+  }
+
+  .brands-search-input-box {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 10px;
+    padding-left: 12px;
+    min-width: 0;
+  }
+
+  .brands-search-lens {
+    color: #7b887c;
+    flex-shrink: 0;
+  }
+
+  .brands-search-input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 15px;
+    color: #1a251b;
+    background: transparent;
+  }
+
+  .brands-search-input::placeholder {
+    color: #929d93;
+  }
+
+  .brands-search-clear-btn {
+    background: none;
+    border: none;
+    color: #8c978d;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .brands-search-clear-btn:hover {
+    color: #1a251b;
+    background-color: #f0eee6;
+  }
+
+  .brands-search-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #1b261d;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 22px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+  }
+
+  .brands-search-submit-btn:hover {
+    background-color: #2b3b2e;
+    transform: translateY(-1px);
+  }
+
+  .brands-search-submit-btn:active {
+    transform: translateY(0);
+  }
+
+  /* Quick Jump Brand Chips */
+  .brands-quick-chips {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+
+  .quick-chip-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #7b887c;
+    margin-right: 2px;
+  }
+
+  .quick-chip {
+    background: #ffffff;
+    border: 1px solid #e2ddd3;
+    color: #2b362c;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    text-decoration: none;
+  }
+
+  .quick-chip:hover {
+    background: #1b261d;
+    color: #ffffff;
+    border-color: #1b261d;
+    transform: translateY(-1px);
+  }
+
+  .quick-chip.active {
+    background: #1b261d;
+    color: #ffffff;
+    border-color: #1b261d;
+    box-shadow: 0 2px 6px rgba(27, 38, 29, 0.2);
+  }
+
+  /* Active tap feedback for mobile touch */
+  .quick-chip:active,
+  .brands-country-pill:active,
+  .brand-shoe-thumb-item:active,
+  .brands-search-submit-btn:active,
+  .brands-page-btn:active:not(:disabled),
+  .brands-bottom-cta-btn:active {
+    transform: scale(0.97);
+  }
+
+  /* Country Filter Pills */
+  .brands-country-pills-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 4px 2px 12px 2px;
+    margin-bottom: 1.25rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .brands-country-pills-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .brands-country-pill {
+    background: #ffffff;
+    border: 1px solid #e0dad0;
+    border-radius: 999px;
+    padding: 7px 15px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #4b574c;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.18s ease;
+    flex-shrink: 0;
+  }
+
+  .brands-country-pill:hover {
+    border-color: #28372a;
+    color: #1a251b;
+  }
+
+  .brands-country-pill.active {
+    background: #1b261d;
+    color: #ffffff;
+    border-color: #1b261d;
+  }
+
+  .brands-country-pill .pill-num {
+    font-size: 11px;
+    opacity: 0.75;
+  }
+
+  /* Results Info Bar */
+  .brands-results-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 4px;
+    border-bottom: 1px solid #e8e3d8;
+    margin-bottom: 1.75rem;
+    font-size: 14px;
+  }
+
+  .brands-results-text {
+    font-weight: 700;
+    color: #182319;
+  }
+
+  .brands-results-count {
+    color: #647065;
+    font-weight: 500;
+  }
+
+  .brands-reset-filter-btn {
+    background: none;
+    border: none;
+    color: #b91c1c;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  /* --------------------------------------------------------------------------
+     2. BRAND SHOWCASE CARDS (With Real Shoes)
+     -------------------------------------------------------------------------- */
+  .brands-showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-bottom: 3rem;
+  }
+
+  .brand-showcase-card {
+    background: #ffffff;
+    border: 1px solid #e5dfd4;
+    border-radius: 16px;
+    padding: 20px 22px 18px 22px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.035);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  }
+
+  .brand-showcase-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.07);
+    border-color: #cbd5cb;
+  }
+
+  /* Brand Top Row (Identity & Direct Link) */
+  .brand-card-top-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .brand-card-title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .brand-card-name {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: #1a251b;
+    margin: 0;
+    line-height: 1.15;
+  }
+
+  .brand-card-name a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .brand-card-name a:hover {
+    color: #2d5a37;
+  }
+
+  .brand-card-country-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #556256;
+  }
+
+  .brand-card-top-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .brand-avail-badge {
+    background: #edf5ef;
+    color: #1b632e;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid #d3e7d7;
+    white-space: nowrap;
+  }
+
+  .btn-visit-brand-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #1b261d;
+    text-decoration: none;
+    transition: gap 0.15s ease, color 0.15s ease;
+  }
+
+  .btn-visit-brand-arrow:hover {
+    gap: 7px;
+    color: #245730;
+  }
+
+  .brand-card-desc {
+    font-size: 13px;
+    color: #556056;
+    line-height: 1.5;
+    margin: 0 0 16px 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* --------------------------------------------------------------------------
+     3. SHOE THUMBNAIL SHOWCASE (Real Shoes on Card)
+     -------------------------------------------------------------------------- */
+  .brand-shoes-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .brand-empty-catalog-notice {
+    grid-column: 1 / -1;
+    background: #fbfbf9;
+    border: 1px dashed #d6d0c4;
+    border-radius: 12px;
+    padding: 22px 16px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .brand-empty-catalog-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .brand-empty-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    background: #eef3ef;
+    color: #245730;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid #d3e4d6;
+  }
+
+  .brand-empty-sub {
+    font-size: 12px;
+    color: #64748b;
+    margin: 3px 0 0 0;
+  }
+
+  .brand-shoe-thumb-item {
+    background: #fbfbf9;
+    border: 1px solid #e9e5db;
+    border-radius: 10px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.18s ease;
+  }
+
+  .brand-shoe-thumb-item:hover {
+    background: #ffffff;
+    border-color: #1b261d;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  }
+
+  .brand-shoe-thumb-img-box {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: #ffffff;
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 6px;
+  }
+
+  .brand-shoe-thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.25s ease;
+  }
+
+  .brand-shoe-thumb-item:hover .brand-shoe-thumb-img {
+    transform: scale(1.06);
+  }
+
+  .brand-shoe-thumb-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #1a251b;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 2px;
+  }
+
+  .brand-shoe-thumb-price {
+    font-size: 12px;
+    font-weight: 800;
+    color: #15803d;
+    margin-top: auto;
+  }
+
+  /* Card Bottom Footer Link */
+  .brand-card-bottom-link {
+    border-top: 1px solid #f0eee6;
+    padding-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brand-bottom-link-text {
+    font-size: 12px;
+    font-weight: 700;
+    color: #1b261d;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.15s ease, gap 0.15s ease;
+  }
+
+  .brand-bottom-link-text:hover {
+    color: #245730;
+    gap: 8px;
+  }
+
+  .brand-bottom-id {
+    font-size: 11px;
+    color: #8c978d;
+    font-family: monospace;
+  }
+
+  /* --------------------------------------------------------------------------
+     4. NO RESULTS STATE
+     -------------------------------------------------------------------------- */
+  .brands-empty-state {
+    grid-column: 1 / -1;
+    background: #ffffff;
+    border: 1.5px dashed #ded8cb;
+    border-radius: 16px;
+    padding: 3.5rem 1.5rem;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .brands-empty-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #f4f1ea;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #7b887c;
+    margin-bottom: 14px;
+  }
+
+  .brands-empty-title {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 26px;
+    color: #1a251b;
+    margin: 0 0 6px 0;
+  }
+
+  .brands-empty-desc {
+    font-size: 14px;
+    color: #647065;
+    margin: 0 auto 1.25rem auto;
+    max-width: 440px;
+  }
+
+  .btn-reset-search-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #1b261d;
+    color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: background 0.18s ease;
+  }
+
+  .btn-reset-search-cta:hover {
+    background: #2b3b2e;
+  }
+
+  /* --------------------------------------------------------------------------
+     5. PAGINATION BAR
+     -------------------------------------------------------------------------- */
+  .brands-pagination-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 3rem;
+  }
+
+  .brands-page-btn {
+    background: #ffffff;
+    border: 1px solid #dcd6ca;
+    color: #1a251b;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .brands-page-btn:hover:not(:disabled) {
+    background: #1b261d;
+    color: #ffffff;
+    border-color: #1b261d;
+  }
+
+  .brands-page-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .brands-page-info {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #556256;
+  }
+
+  /* --------------------------------------------------------------------------
+     6. BOTTOM CALLOUT CTA
+     -------------------------------------------------------------------------- */
+  .brands-bottom-cta {
+    background: #ffffff;
+    border: 1px solid #e5dfd4;
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  }
+
+  .brands-bottom-cta-title {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 28px;
+    color: #1a251b;
+    margin: 0 0 8px 0;
+  }
+
+  .brands-bottom-cta-sub {
+    font-size: 14px;
+    color: #5c685d;
+    max-width: 520px;
+    margin: 0 auto 1.5rem auto;
+  }
+
+  .brands-bottom-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #1b261d;
+    color: #ffffff;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+
+  .brands-bottom-cta-btn:hover {
+    background: #2c3c2f;
+    transform: translateY(-2px);
+  }
+
+  /* --------------------------------------------------------------------------
+     7. RESPONSIVE BREAKPOINTS (Mobile, Tablet, Desktop)
+     -------------------------------------------------------------------------- */
+  @media (max-width: 1024px) {
+    .brands-showcase-grid {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    /* Touch horizontal momentum scroll for Quick Jump Chips */
+    .brands-quick-chips {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      justify-content: flex-start;
+      gap: 8px;
+      padding: 4px 14px 12px 14px;
+      margin: 0 -14px 1.25rem -14px;
+    }
+
+    .brands-quick-chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .quick-chip-label {
+      white-space: nowrap;
+      flex-shrink: 0;
+      align-self: center;
+      font-size: 11.5px;
+      margin-right: 4px;
+    }
+
+    .quick-chip {
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 6px 14px;
+      font-size: 12.5px;
+    }
+
+    /* Touch horizontal momentum scroll for Country Pills */
+    .brands-country-pills-row {
+      padding: 4px 14px 12px 14px;
+      margin: 0 -14px 1.25rem -14px;
+    }
+
+    .brands-country-pill {
+      min-height: 38px;
+      padding: 7px 15px;
+      font-size: 13px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .brands-page-section {
+      padding: 1.25rem 0 calc(5.5rem + env(safe-area-inset-bottom, 16px));
+      overflow-x: hidden;
+    }
+
+    .brands-container {
+      padding: 0 14px;
+      overflow-x: hidden;
+    }
+
+    .brands-eyebrow {
+      font-size: 10.5px;
+      padding: 3px 10px;
+      margin-bottom: 8px;
+    }
+
+    .brands-title {
+      font-size: 2.1rem;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .brands-subtitle {
+      font-size: 13.5px;
+      line-height: 1.45;
+      margin-bottom: 1.25rem;
+      padding: 0 4px;
+    }
+
+    /* Mobile Search Bar - Prevents iOS zoom with 16px font */
+    .brands-search-bar-wrap {
+      flex-direction: column;
+      gap: 8px;
+      padding: 6px;
+      border-radius: 14px;
+      margin-bottom: 1.25rem;
+    }
+
+    .brands-search-input-box {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px 12px;
+      background: #faf9f6;
+      border-radius: 10px;
+      min-height: 46px;
+    }
+
+    .brands-search-input {
+      font-size: 16px !important; /* CRITICAL: Disables automatic browser zoom */
+    }
+
+    .brands-search-clear-btn {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      min-height: 36px;
+    }
+
+    .brands-search-submit-btn {
+      width: 100%;
+      min-height: 46px;
+      font-size: 14.5px;
+      border-radius: 10px;
+      justify-content: center;
+    }
+
+    /* Status Bar on Mobile */
+    .brands-results-bar {
+      padding: 8px 2px;
+      margin-bottom: 1.25rem;
+      font-size: 13px;
+    }
+
+    .brands-results-text {
+      font-size: 13.5px;
+    }
+
+    .brands-results-count {
+      font-size: 12px;
+    }
+
+    /* Brand Card Layout */
+    .brand-showcase-card {
+      padding: 14px 12px;
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.035);
+    }
+
+    .brand-card-top-header {
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .brand-card-name {
+      font-size: 22px;
+      line-height: 1.15;
+    }
+
+    .brand-card-country-tag {
+      font-size: 11.5px;
+    }
+
+    .brand-card-top-cta {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding-top: 4px;
+    }
+
+    .brand-avail-badge {
+      font-size: 11px;
+      padding: 2.5px 8px;
+    }
+
+    .btn-visit-brand-arrow {
+      font-size: 12px;
+      padding: 3px 8px;
+      background: #f2efe9;
+      border-radius: 6px;
+    }
+
+    .brand-card-desc {
+      font-size: 12.5px;
+      line-height: 1.45;
+      margin: 4px 0 12px 0;
+      -webkit-line-clamp: 2;
+    }
+
+    /* 3 Shoes preview grid on phone */
+    .brand-shoes-row {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .brand-shoe-thumb-item {
+      padding: 5px;
+      border-radius: 8px;
+    }
+
+    .brand-shoe-thumb-img-box {
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+
+    .brand-shoe-thumb-title {
+      font-size: 10.5px;
+      margin-bottom: 2px;
+    }
+
+    .brand-shoe-thumb-price {
+      font-size: 11.5px;
+    }
+
+    .brand-card-bottom-link {
+      padding-top: 8px;
+    }
+
+    .brand-bottom-link-text {
+      font-size: 11.5px;
+    }
+
+    .brand-bottom-id {
+      font-size: 10px;
+    }
+
+    /* Pagination Touch Targets */
+    .brands-pagination-wrap {
+      gap: 8px;
+      margin-bottom: 2rem;
+    }
+
+    .brands-page-btn {
+      min-height: 44px;
+      padding: 10px 16px;
+      font-size: 13px;
+    }
+
+    .brands-page-info {
+      font-size: 12.5px;
+    }
+
+    /* Bottom CTA Callout Banner */
+    .brands-bottom-cta {
+      padding: 1.75rem 1.25rem;
+      border-radius: 14px;
+    }
+
+    .brands-bottom-cta-title {
+      font-size: 22px;
+    }
+
+    .brands-bottom-cta-sub {
+      font-size: 13px;
+      margin-bottom: 1.25rem;
+    }
+
+    .brands-bottom-cta-btn {
+      width: 100%;
+      min-height: 46px;
+      justify-content: center;
+      font-size: 14px;
+      padding: 12px 16px;
+      box-sizing: border-box;
+    }
+  }
+
+  /* Ultra-compact phones (e.g., iPhone SE, Galaxy A-series <= 380px) */
+  @media (max-width: 380px) {
+    .brands-title {
+      font-size: 1.85rem;
+    }
+
+    .brand-card-name {
+      font-size: 20px;
+    }
+
+    .brand-shoes-row {
+      gap: 4px;
+    }
+
+    .brand-shoe-thumb-item {
+      padding: 4px;
+    }
+
+    .brand-shoe-thumb-title {
+      font-size: 9.5px;
+    }
+
+    .brand-shoe-thumb-price {
+      font-size: 10.5px;
+    }
+
+    .brand-card-top-cta {
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="brands-page-section">
+  <div class="brands-container">
+    
+    <!-- Hero Header -->
+    <div class="brands-header-box">
+      <div class="brands-eyebrow">
+        <span>Authentic Footwear Catalog</span>
+      </div>
+      <h1 class="brands-title">Shoe Brands & Silhouettes</h1>
+      <p class="brands-subtitle">
+        Explore genuine sneaker & footwear brands from around the world — browse flagship silhouettes, current market values, and verified releases.
+      </p>
+
+      <!-- Search Bar with REAL Working Button -->
+      <form id="brands-search-form" class="brands-search-bar-wrap" onsubmit="return false;">
+        <div class="brands-search-input-box">
+          <svg class="brands-search-lens" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="text"
+            id="brands-search-input"
+            class="brands-search-input"
+            placeholder="Search brands or sneakers (Nike, Jordan, Samba, Dunk, ASICS, Salomon)..."
+            autocomplete="off"
+            aria-label="Search footwear brands"
+          />
+          <button type="button" id="brands-search-clear-btn" class="brands-search-clear-btn" aria-label="Clear search input" style="display:none;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <button type="button" id="brands-search-btn" class="brands-search-submit-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search</span>
+        </button>
+      </form>
+
+      <!-- Quick Brand Jump Chips -->
+      <div class="brands-quick-chips">
+        <span class="quick-chip-label">Quick Jump:</span>
+        <button type="button" class="quick-chip active" data-quick="all">All Brands</button>
+        <button type="button" class="quick-chip" data-quick="nike">Nike</button>
+        <button type="button" class="quick-chip" data-quick="jordan">Air Jordan</button>
+        <button type="button" class="quick-chip" data-quick="adidas">Adidas</button>
+        <button type="button" class="quick-chip" data-quick="new balance">New Balance</button>
+        <button type="button" class="quick-chip" data-quick="asics">ASICS</button>
+        <button type="button" class="quick-chip" data-quick="salomon">Salomon</button>
+        <button type="button" class="quick-chip" data-quick="puma">Puma</button>
+        <button type="button" class="quick-chip" data-quick="vans">Vans</button>
+        <button type="button" class="quick-chip" data-quick="converse">Converse</button>
+        <button type="button" class="quick-chip" data-quick="luxury">Luxury</button>
+        <button type="button" class="quick-chip" data-quick="india">India</button>
+      </div>
+
+      <!-- Country Filter Pills -->
+      <div class="brands-country-pills-row" id="brands-country-pills">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </div>
+
+    <!-- Results Status Bar -->
+    <div class="brands-results-bar">
+      <div>
+        <span class="brands-results-text" id="brands-results-status">All Brands</span>
+        <span class="brands-results-count" id="brands-results-total">(32 brands)</span>
+      </div>
+      <button type="button" id="brands-reset-filter-btn" class="brands-reset-filter-btn" style="display:none;">
+        Reset filters
+      </button>
+    </div>
+
+    <!-- 2-Column Brand Showcase Cards Grid -->
+    <div class="brands-showcase-grid" id="brands-showcase-grid">
+      <!-- Populated dynamically by JS -->
+    </div>
+
+    <!-- Pagination Controls -->
+    <div class="brands-pagination-wrap" id="brands-pagination">
+      <button type="button" class="brands-page-btn" id="brands-prev-btn" disabled>
+        ‹ Previous
+      </button>
+      <span class="brands-page-info" id="brands-page-indicator">
+        Page 1 of 1
+      </span>
+      <button type="button" class="brands-page-btn" id="brands-next-btn">
+        Next ›
+      </button>
+    </div>
+
+    <!-- Bottom Marketplace Callout Banner -->
+    <div class="brands-bottom-cta">
+      <h2 class="brands-bottom-cta-title">Looking for a specific sneaker?</h2>
+      <p class="brands-bottom-cta-sub">
+        Explore our curated marketplace with thousands of verified sneakers from independent collectors and certified shoe shops.
+      </p>
+      <a href="{% url 'marketplace' %}" class="brands-bottom-cta-btn">
+        <span>Browse All Shoes in Marketplace</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<!-- Embedded Server Brands JSON Data -->
+<script id="server-brands-data" type="application/json">{{ server_brands_json|safe }}</script>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  'use strict';
+
+  // 1. Data Sources
+  let rawServerBrands = [];
+  try {
+    const rawData = document.getElementById('server-brands-data');
+    if (rawData && rawData.textContent) {
+      rawServerBrands = JSON.parse(rawData.textContent);
+    }
+  } catch (err) {
+    console.warn("Could not parse server brands JSON:", err);
+    rawServerBrands = [];
+  }
+
+  // Get client-side demo catalog fallback if needed
+  const storeProducts = (window.Store && window.Store.getProducts) ? window.Store.getProducts() : (window.DEMO_PRODUCTS || []);
+  const demoBrands = window.DEMO_BRANDS || [];
+
+  // 2. Comprehensive Master Brands Registry
+  const MASTER_BRANDS = [
+    {
+      id: 'brand-nike',
+      slug: 'nike',
+      name: 'Nike',
+      country: 'United States',
+      flag: '🇺🇸',
+      category: 'sneakers',
+      description: 'Pioneering athletic innovation, timeless silhouettes, and cultural milestones including Air Jordan, Dunk, and Air Max collections.',
+      image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80',
+      flagshipShoes: [
+        { id: 'ls-001', name: 'Air Jordan 1 High OG', price: 28999, image: 'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-004', name: 'Nike Dunk Low Retro', price: 10499, image: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-007', name: "Air Max 1 '86 Big Bubble", price: 14999, image: 'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=400&q=80' }
+      ]
+    },
+    {
+      id: 'brand-jordan',
+      slug: 'jordan',
+      name: 'Air Jordan',
+      country: 'United States',
+      flag: '🇺🇸',
+      category: 'sneakers',
+      description: 'The definitive basketball legacy lineage, originating with the revolutionary Air Jordan 1 and continuing through iconic retros.',
+      image: 'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=600&q=80',
+      flagshipShoes: [
+        { id: 'ls-006', name: "Travis Scott AJ1 Reverse Mocha", price: 89999, image: 'https://images.unsplash.com/photo-1581605405669-fcdf81165afa?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-001', name: 'Air Jordan 1 Lost & Found', price: 28999, image: 'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-010', name: 'Air Jordan 4 Military Black', price: 34999, image: 'https://images.unsplash.com/photo-1597045566677-8cf032ed6634?auto=format&fit=crop&w=400&q=80' }
+      ]
+    },
+    {
+      id: 'brand-adidas',
+      slug: 'adidas',
+      name: 'Adidas Originals',
+      country: 'Germany',
+      flag: '🇩🇪',
+      category: 'sneakers',
+      description: 'The 3-Stripes heritage company, spanning legendary terrace icons like the Samba and Gazelle to modern skate Campus 00s.',
+      image: 'https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?auto=format&fit=crop&w=600&q=80',
+      flagshipShoes: [
+        { id: 'ls-002', name: 'Adidas Samba OG White', price: 9499, image: 'https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-008', name: 'Adidas Gazelle Indoor', price: 10999, image: 'https://images.unsplash.com/photo-1518002171953-a080ee817e1f?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-016', name: 'Adidas Campus 00s Core Black', price: 10999, image: 'https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=400&q=80' }
+      ]
+    },
+    {
+      id: 'brand-newbalance',
+      slug: 'new-balance',
+      name: 'New Balance',
+      country: 'United States',
+      flag: '🇺🇸',
+      category: 'running',
+      description: 'Renowned for peerless comfort, domestic craftsmanship in Boston & Flimby, and the venerable 990 running series.',
+      image: 'https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=600&q=80',
+      flagshipShoes: [
+        { id: 'ls-003', name: 'New Balance 990v6 Castlerock', price: 21999, image: 'https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-017', name: 'New Balance 2002R Rain Cloud', price: 18499, image: 'https://images.unsplash.com/photo-1575537302964-96cd47c06b1b?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-020', name: 'New Balance 550 White Green', price: 11999, image: 'https://images.unsplash.com/photo-1605348532760-6753d2c43329?auto=format&fit=crop&w=400&q=80' }
+      ]
+    },
+    {
+      id: 'brand-asics',
+      slug: 'asics',
+      name: 'ASICS',
+      country: 'Japan',
+      flag: '🇯🇵',
+      category: 'running',
+      description: 'Anima Sana In Corpore Sano. Precision Japanese running engineering renowned for GEL-Kayano and GEL-NYC silhouettes.',
+      image: 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=600&q=80',
+      flagshipShoes: [
+        { id: 'ls-007', name: 'ASICS GEL-Kayano 14 Silver', price: 15999, image: 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-021', name: 'ASICS GEL-NYC Graphite Grey', price: 13999, image: 'https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-022', name: 'ASICS GT-2160 Pure Silver', price: 12499, image: 'https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=400&q=80' }
+      ]
+    },
+    {
+      id: 'brand-salomon',
+      slug: 'salomon',
+      name: 'Salomon',
+      country: 'France',
+      flag: '🇫🇷',
+      category: 'outdoor',
+      description: 'Born in the French Alps, Salomon unites technical mountain dominance with contemporary streetwear adoption in the XT-6.',
+      image: 'https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=600&q=80',
+      flagshipShoes: [
+        { id: 'ls-005', name: 'Salomon XT-6 Black Phantom', price: 18999, image: 'https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-023', name: 'Salomon ACS Pro Vanilla Ice', price: 17499, image: 'https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-024', name: 'Salomon XT-4 OG Primrose', price: 19499, image: 'https://images.unsplash.com/photo-1582588678413-dbf45f4823e9?auto=format&fit=crop&w=400&q=80' }
+      ]
+    },
+    {
+      id: 'brand-puma',
+      slug: 'puma',
+      name: 'Puma',
+      country: 'Germany',
+      flag: '🇩🇪',
+      category: 'sneakers',
+      description: 'Speed, culture, and track legacy epitomized by the eternal Puma Suede, Palermo, and motorsport partnerships.',
+      image: 'https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=600&q=80',
+      flagshipShoes: [
+        { id: 'ls-025', name: 'Puma Suede Classic XXI', price: 6999, image: 'https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-026', name: 'Puma Palermo Archive Green', price: 7999, image: 'https://images.unsplash.com/photo-1603808033192-082d6919d3e1?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-027', name: 'Puma Speedcat OG Red', price: 8499, image: 'https://images.unsplash.com/photo-1588117305388-c2631a279f82?auto=format&fit=crop&w=400&q=80' }
+      ]
+    },
+    {
+      id: 'brand-vans',
+      slug: 'vans',
+      name: 'Vans',
+      country: 'United States',
+      flag: '🇺🇸',
+      category: 'skate',
+      description: 'Southern California skate foundation defined by the waffle sole, checkerboard canvas, Authentic, and Old Skool sidestripe.',
+      image: 'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=600&q=80',
+      flagshipShoes: [
+        { id: 'ls-009', name: 'Vans Old Skool Classic', price: 4499, image: 'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-028', name: 'Vans Knu Skool Puffy', price: 6499, image: 'https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-029', name: 'Vans Authentic Checkerboard', price: 3999, image: 'https://images.unsplash.com/photo-1512374382149-233c42b6a83b?auto=format&fit=crop&w=400&q=80' }
+      ]
+    },
+    {
+      id: 'brand-converse',
+      slug: 'converse',
+      name: 'Converse',
+      country: 'United States',
+      flag: '🇺🇸',
+      category: 'sneakers',
+      description: 'The undisputed canvas high top that defined music, basketball, and counter-culture across ten decades via the Chuck 70.',
+      image: 'https://images.unsplash.com/photo-1607522370275-f14206abe5d3?auto=format&fit=crop&w=600&q=80',
+      flagshipShoes: [
+        { id: 'ls-030', name: 'Converse Chuck 70 High Black', price: 5999, image: 'https://images.unsplash.com/photo-1607522370275-f14206abe5d3?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-031', name: 'Converse Weapon Retro Court', price: 8499, image: 'https://images.unsplash.com/photo-1595341888016-a392ef81b7de?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-032', name: 'Converse One Star Pro Suede', price: 6499, image: 'https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=400&q=80' }
+      ]
+    },
+    {
+      id: 'brand-balenciaga',
+      slug: 'balenciaga',
+      name: 'Balenciaga',
+      country: 'Spain',
+      flag: '🇪🇸',
+      category: 'luxury',
+      description: 'Historic couture house that catalyzed the chunky sneaker revolution with the Triple S, Track, and sock-knit Speed Trainer.',
+      image: 'https://images.unsplash.com/photo-1512374382149-233c42b6a83b?auto=format&fit=crop&w=600&q=80',
+      flagshipShoes: [
+        { id: 'ls-033', name: 'Balenciaga Triple S Clear Sole', price: 85000, image: 'https://images.unsplash.com/photo-1512374382149-233c42b6a83b?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-034', name: 'Balenciaga Track 2.0 Runner', price: 78000, image: 'https://images.unsplash.com/photo-1600269452121-4f2416e55c28?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-035', name: 'Balenciaga Speed Trainer Knit', price: 64000, image: 'https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=400&q=80' }
+      ]
+    },
+    {
+      id: 'brand-margiela',
+      slug: 'maison-margiela',
+      name: 'Maison Margiela',
+      country: 'France',
+      flag: '🇫🇷',
+      category: 'luxury',
+      description: 'Avant-garde Parisian fashion house celebrated for the iconic split-toe Tabi boot and the Replica German Army Trainer.',
+      image: 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=600&q=80',
+      flagshipShoes: [
+        { id: 'ls-036', name: 'Margiela Replica GAT White', price: 48000, image: 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-037', name: 'Margiela Tabi Ankle Boot', price: 72000, image: 'https://images.unsplash.com/photo-1543508282-6319a3e2621f?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-038', name: 'Margiela Replica Paint Drop', price: 56000, image: 'https://images.unsplash.com/photo-1516478177764-9fe5bd7e9717?auto=format&fit=crop&w=400&q=80' }
+      ]
+    },
+    {
+      id: 'brand-goldengoose',
+      slug: 'golden-goose',
+      name: 'Golden Goose',
+      country: 'Italy',
+      flag: '🇮🇹',
+      category: 'luxury',
+      description: 'Venetian luxury craftsmanship known for hand-distressed detailing and vintage skate aesthetics on the Super-Star silhouette.',
+      image: 'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=600&q=80',
+      flagshipShoes: [
+        { id: 'ls-039', name: 'Golden Goose Super-Star Classic', price: 46000, image: 'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-040', name: 'Golden Goose Ball Star Silver', price: 49000, image: 'https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-041', name: 'Golden Goose Mid Star Glitter', price: 52000, image: 'https://images.unsplash.com/photo-1562183241-b937e95585b6?auto=format&fit=crop&w=400&q=80' }
+      ]
+    },
+    {
+      id: 'brand-rickowens',
+      slug: 'rick-owens',
+      name: 'Rick Owens',
+      country: 'United States',
+      flag: '🇺🇸',
+      category: 'luxury',
+      description: 'Dark glamour and dramatic architectural proportions, celebrated for the Geobasket, Ramones sneakers, and sculptural boots.',
+      image: 'https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=600&q=80',
+      flagshipShoes: [
+        { id: 'ls-042', name: 'Rick Owens Geobasket High', price: 92000, image: 'https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-043', name: 'Rick Owens DRKSHDW Ramones', price: 68000, image: 'https://images.unsplash.com/photo-1514327605112-b887c0e61c0a?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-044', name: 'Rick Owens Vintage Sneaker', price: 74000, image: 'https://images.unsplash.com/photo-1528701800487-ba01fea498c0?auto=format&fit=crop&w=400&q=80' }
+      ]
+    },
+    {
+      id: 'brand-onrunning',
+      slug: 'on-running',
+      name: 'On Running',
+      country: 'Switzerland',
+      flag: '🇨🇭',
+      category: 'running',
+      description: 'Swiss precision engineering powered by patented CloudTec cushioning, revolutionizing contemporary road running and lifestyle.',
+      image: 'https://images.unsplash.com/photo-1607522370275-f14206abe5d3?auto=format&fit=crop&w=600&q=80',
+      flagshipShoes: [
+        { id: 'ls-045', name: 'On Running Cloudtilt All White', price: 16999, image: 'https://images.unsplash.com/photo-1607522370275-f14206abe5d3?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-046', name: 'On Running Cloudmonster Black', price: 17999, image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-047', name: 'On Running Cloud 5 Waterproof', price: 14499, image: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=400&q=80' }
+      ]
+    },
+    {
+      id: 'brand-hoka',
+      slug: 'hoka',
+      name: 'Hoka One One',
+      country: 'France',
+      flag: '🇫🇷',
+      category: 'running',
+      description: 'Maximalist cushioning pioneers born in Annecy, offering responsive glide across ultramarathon trails and city pavement.',
+      image: 'https://images.unsplash.com/photo-1575537302964-96cd47c06b1b?auto=format&fit=crop&w=600&q=80',
+      flagshipShoes: [
+        { id: 'ls-048', name: 'Hoka Clifton 9 Triple Black', price: 14999, image: 'https://images.unsplash.com/photo-1575537302964-96cd47c06b1b?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-049', name: 'Hoka Bondi 8 Wide Cushion', price: 16499, image: 'https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-050', name: 'Hoka Tor Ultra Low Gore-Tex', price: 22999, image: 'https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=400&q=80' }
+      ]
+    },
+    {
+      id: 'brand-birkenstock',
+      slug: 'birkenstock',
+      name: 'Birkenstock',
+      country: 'Germany',
+      flag: '🇩🇪',
+      category: 'comfort',
+      description: 'Over 250 years of anatomical cork footbed heritage from Germany, celebrated for the Boston clog and Arizona sandal.',
+      image: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=600&q=80',
+      flagshipShoes: [
+        { id: 'ls-051', name: 'Birkenstock Boston Suede Clog', price: 13999, image: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-052', name: 'Birkenstock Arizona Leather', price: 8999, image: 'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-053', name: 'Birkenstock Kyoto Taupe Suede', price: 14999, image: 'https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?auto=format&fit=crop&w=400&q=80' }
+      ]
+    },
+    {
+      id: 'brand-timberland',
+      slug: 'timberland',
+      name: 'Timberland',
+      country: 'United States',
+      flag: '🇺🇸',
+      category: 'boots',
+      description: 'Iconic waterproof nubuck craftsmanship from New England, immortalized by the 6-Inch Yellow Boot across hip-hop and workwear.',
+      image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=80',
+      flagshipShoes: [
+        { id: 'ls-054', name: 'Timberland 6-Inch Premium Boot', price: 18999, image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-055', name: 'Timberland 3-Eye Lug Handsewn', price: 16999, image: 'https://images.unsplash.com/photo-1605348532760-6753d2c43329?auto=format&fit=crop&w=400&q=80' }
+      ]
+    },
+    {
+      id: 'brand-clarks',
+      slug: 'clarks',
+      name: 'Clarks Originals',
+      country: 'United Kingdom',
+      flag: '🇬🇧',
+      category: 'heritage',
+      description: 'Two centuries of British shoe mastery, creating timeless crepe-soled legends: the Desert Boot, Wallabee, and Desert Trek.',
+      image: 'https://images.unsplash.com/photo-1605348532760-6753d2c43329?auto=format&fit=crop&w=600&q=80',
+      flagshipShoes: [
+        { id: 'ls-056', name: 'Clarks Wallabee Suede Maple', price: 14999, image: 'https://images.unsplash.com/photo-1605348532760-6753d2c43329?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-057', name: 'Clarks Desert Boot Beeswax', price: 12999, image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=400&q=80' }
+      ]
+    },
+    {
+      id: 'brand-reebok',
+      slug: 'reebok',
+      name: 'Reebok',
+      country: 'United Kingdom',
+      flag: '🇬🇧',
+      category: 'sneakers',
+      description: 'Classic tennis courts and fitness history, best represented by the pristine Club C 85, Classic Leather, and Beatnik.',
+      image: 'https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?auto=format&fit=crop&w=600&q=80',
+      flagshipShoes: [
+        { id: 'ls-058', name: 'Reebok Club C 85 Vintage', price: 7499, image: 'https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-059', name: 'Reebok Classic Leather White', price: 6999, image: 'https://images.unsplash.com/photo-1579338559194-a162d19bf842?auto=format&fit=crop&w=400&q=80' }
+      ]
+    },
+    {
+      id: 'brand-bape',
+      slug: 'bape',
+      name: 'BAPE',
+      country: 'Japan',
+      flag: '🇯🇵',
+      category: 'streetwear',
+      description: 'A Bathing Ape. Harajuku streetwear crown jewel famous for the shooting-star BAPE STA and bold camo patterns.',
+      image: 'https://images.unsplash.com/photo-1607522370275-f14206abe5d3?auto=format&fit=crop&w=600&q=80',
+      flagshipShoes: [
+        { id: 'ls-060', name: 'BAPE BAPE STA Triple White', price: 24999, image: 'https://images.unsplash.com/photo-1607522370275-f14206abe5d3?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-061', name: 'BAPE SK8 STA Urban Fall', price: 26999, image: 'https://images.unsplash.com/photo-1595341888016-a392ef81b7de?auto=format&fit=crop&w=400&q=80' }
+      ]
+    },
+    {
+      id: 'brand-offwhite',
+      slug: 'off-white',
+      name: 'Off-White',
+      country: 'Italy',
+      flag: '🇮🇹',
+      category: 'luxury',
+      description: 'Virgil Abloh’s defining bridge between luxury and streetwear, characterized by industrial zip-ties, quotation marks, and the Out Of Office.',
+      image: 'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=600&q=80',
+      flagshipShoes: [
+        { id: 'ls-062', name: 'Off-White Out Of Office White', price: 52000, image: 'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-063', name: 'Off-White 3.0 Off Court High', price: 58000, image: 'https://images.unsplash.com/photo-1581605405669-fcdf81165afa?auto=format&fit=crop&w=400&q=80' }
+      ]
+    },
+    {
+      id: 'brand-gucci',
+      slug: 'gucci',
+      name: 'Gucci',
+      country: 'Italy',
+      flag: '🇮🇹',
+      category: 'luxury',
+      description: 'Florentine luxury powerhouse celebrated for the Ace embroidered sneaker, Screener retro trainer, and Horsebit loafers.',
+      image: 'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=600&q=80',
+      flagshipShoes: [
+        { id: 'ls-064', name: 'Gucci Ace Embroidered Sneaker', price: 62000, image: 'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-065', name: 'Gucci Screener Vintage Court', price: 74000, image: 'https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&w=400&q=80' }
+      ]
+    },
+    {
+      id: 'brand-prada',
+      slug: 'prada',
+      name: 'Prada',
+      country: 'Italy',
+      flag: '🇮🇹',
+      category: 'luxury',
+      description: 'Milanese luxury innovation renowned for the Linea Rossa America’s Cup sneaker, Monolith combat boots, and brushed leather derbies.',
+      image: 'https://images.unsplash.com/photo-1512374382149-233c42b6a83b?auto=format&fit=crop&w=600&q=80',
+      flagshipShoes: [
+        { id: 'ls-066', name: "Prada Linea Rossa America's Cup", price: 68000, image: 'https://images.unsplash.com/photo-1512374382149-233c42b6a83b?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-067', name: 'Prada Downtown Leather Low', price: 72000, image: 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=400&q=80' }
+      ]
+    },
+    {
+      id: 'brand-mizuno',
+      slug: 'mizuno',
+      name: 'Mizuno',
+      country: 'Japan',
+      flag: '🇯🇵',
+      category: 'running',
+      description: 'Century-old Osaka sports engineering renowned for the Wave Rider series and technical heritage running collaborations.',
+      image: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=600&q=80',
+      flagshipShoes: [
+        { id: 'ls-013', name: 'Mizuno Wave Rider 27', price: 13999, image: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-068', name: 'Mizuno Contender OG', price: 11499, image: 'https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=400&q=80' }
+      ]
+    },
+    {
+      id: 'brand-brooks',
+      slug: 'brooks',
+      name: 'Brooks Running',
+      country: 'United States',
+      flag: '🇺🇸',
+      category: 'running',
+      description: 'Performance biomechanical running shoes crafted in Seattle, celebrated worldwide for the Ghost and Adrenaline series.',
+      image: 'https://images.unsplash.com/photo-1512374382149-233c42b6a83b?auto=format&fit=crop&w=600&q=80',
+      flagshipShoes: [
+        { id: 'ls-012', name: 'Brooks Ghost 15 Running Shoes', price: 11999, image: 'https://images.unsplash.com/photo-1512374382149-233c42b6a83b?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-069', name: 'Brooks Adrenaline GTS 23', price: 13499, image: 'https://images.unsplash.com/photo-1575537302964-96cd47c06b1b?auto=format&fit=crop&w=400&q=80' }
+      ]
+    },
+    {
+      id: 'brand-fila',
+      slug: 'fila',
+      name: 'Fila',
+      country: 'Italy',
+      flag: '🇮🇹',
+      category: 'sneakers',
+      description: 'Biella Italian sportswear heritage spanning iconic retro tennis champions and chunk-soled streetwear favorites.',
+      image: 'https://images.unsplash.com/photo-1582588678413-dbf45f4823e9?auto=format&fit=crop&w=600&q=80',
+      flagshipShoes: [
+        { id: 'ls-011', name: 'Fila Disruptor 2 Premium', price: 6999, image: 'https://images.unsplash.com/photo-1582588678413-dbf45f4823e9?auto=format&fit=crop&w=400&q=80' }
+      ]
+    },
+    {
+      id: 'brand-commonprojects',
+      slug: 'common-projects',
+      name: 'Common Projects',
+      country: 'United States',
+      flag: '🇺🇸',
+      category: 'luxury',
+      description: 'The pinnacle of minimalist luxury footwear, handcrafted in Italy with gold foil serial numbers on the iconic Achilles Low.',
+      image: 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=600&q=80',
+      flagshipShoes: [
+        { id: 'ls-070', name: 'Common Projects Original Achilles', price: 38000, image: 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-071', name: 'Common Projects Chelsea Boot', price: 44000, image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=400&q=80' }
+      ]
+    },
+    {
+      id: 'brand-veja',
+      slug: 'veja',
+      name: 'Veja',
+      country: 'France',
+      flag: '🇫🇷',
+      category: 'sneakers',
+      description: 'French eco-conscious footwear crafted in Brazil using organic cotton, Amazonian wild rubber, and recycled materials.',
+      image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=80',
+      flagshipShoes: [
+        { id: 'ls-072', name: 'Veja Campo White Natural', price: 13999, image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-073', name: 'Veja V-10 B-Mesh Pierre', price: 14999, image: 'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=400&q=80' }
+      ]
+    },
+    {
+      id: 'brand-bata',
+      slug: 'bata',
+      name: 'Bata Heritage',
+      country: 'India',
+      flag: '🇮🇳',
+      category: 'heritage',
+      description: 'Century of trusted everyday comfort and timeless retro canvas trainers under the North Star banner.',
+      image: 'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=600&q=80',
+      flagshipShoes: [
+        { id: 'ls-014', name: 'Bata North Star Sneaker', price: 2289, image: 'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=400&q=80' }
+      ]
+    },
+    {
+      id: 'brand-redtape',
+      slug: 'red-tape',
+      name: 'Red Tape',
+      country: 'India',
+      flag: '🇮🇳',
+      category: 'sneakers',
+      description: 'Contemporary lifestyle sneakers, athleisure trainers, and classic leather casual footwear with durable build quality.',
+      image: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=600&q=80',
+      flagshipShoes: [
+        { id: 'ls-015', name: 'Red Tape Classic Retro Court', price: 2899, image: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=400&q=80' }
+      ]
+    },
+    {
+      id: 'brand-campus',
+      slug: 'campus',
+      name: 'Campus',
+      country: 'India',
+      flag: '🇮🇳',
+      category: 'sneakers',
+      description: 'India’s prominent youth activewear footwear brand delivering high-rebound cushioning and dynamic street styles.',
+      image: 'https://images.unsplash.com/photo-1588117305388-c2631a279f82?auto=format&fit=crop&w=600&q=80',
+      flagshipShoes: [
+        { id: 'ls-016', name: 'Campus 00s Core Black Gum', price: 3789, image: 'https://images.unsplash.com/photo-1588117305388-c2631a279f82?auto=format&fit=crop&w=400&q=80' }
+      ]
+    },
+    {
+      id: 'brand-arcteryx',
+      slug: 'arcteryx',
+      name: "Arc'teryx",
+      country: 'Canada',
+      flag: '🇨🇦',
+      category: 'outdoor',
+      description: 'Coast Mountain alpine technical performance footwear engineered for extreme terrain and foul weather durability.',
+      image: 'https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?auto=format&fit=crop&w=600&q=80',
+      flagshipShoes: [
+        { id: 'ls-074', name: "Arc'teryx Aerios FL 2 GTX", price: 19999, image: 'https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?auto=format&fit=crop&w=400&q=80' },
+        { id: 'ls-075', name: "Arc'teryx Norvan Nivalis GTX", price: 22499, image: 'https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=400&q=80' }
+      ]
+    }
+  ];
+
+  const langMatch = window.location.pathname.match(/^\/([a-z]{2})\//i);
+  const currentLang = langMatch ? langMatch[1] : 'en';
+  const hasServerBrands = Array.isArray(rawServerBrands) && rawServerBrands.length > 0;
+
+  // Merge server brands from DB with MASTER_BRANDS so every displayed shoe & photo matches the product page 1:1
+  const brandsList = MASTER_BRANDS.map(mb => {
+    const serverMatch = rawServerBrands.find(sb =>
+      sb.slug === mb.slug ||
+      sb.name.toLowerCase() === mb.name.toLowerCase()
+    );
+
+    let shoes = hasServerBrands ? [] : [...mb.flagshipShoes];
+    let shoeCount = hasServerBrands ? 0 : shoes.length;
+
+    if (serverMatch && serverMatch.shoes && serverMatch.shoes.length > 0) {
+      shoes = serverMatch.shoes.map(s => ({
+        id: s.id,
+        name: s.name,
+        model: s.model || s.name,
+        price: s.price,
+        image: s.image || mb.image,
+        url: s.url || `/${currentLang}/product/?id=${encodeURIComponent(s.id)}`
+      }));
+      shoeCount = serverMatch.shoeCount || shoes.length;
+    }
+
+    return {
+      id: mb.id,
+      slug: (serverMatch && serverMatch.slug) ? serverMatch.slug : mb.slug,
+      name: (serverMatch && serverMatch.name) ? serverMatch.name : mb.name,
+      country: mb.country,
+      flag: mb.flag,
+      category: mb.category,
+      description: (serverMatch && serverMatch.description) ? serverMatch.description : mb.description,
+      image: (serverMatch && serverMatch.image) ? serverMatch.image : mb.image,
+      shoeCount: shoeCount,
+      shoes: shoes.slice(0, 3) // Top 3 flagship models on preview
+    };
+  });
+
+  // Also include any brands from database that weren't in MASTER_BRANDS
+  rawServerBrands.forEach(sb => {
+    const exists = brandsList.some(b => b.slug === sb.slug || b.name.toLowerCase() === sb.name.toLowerCase());
+    if (!exists) {
+      brandsList.push({
+        id: `brand-${sb.slug}`,
+        slug: sb.slug,
+        name: sb.name,
+        country: sb.country || 'International',
+        flag: '🌐',
+        category: 'sneakers',
+        description: sb.description || `${sb.name} footwear collection and certified drops.`,
+        image: sb.image || 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80',
+        shoeCount: sb.shoeCount || (sb.shoes ? sb.shoes.length : 1),
+        shoes: (sb.shoes || []).slice(0, 3)
+      });
+    }
+  });
+
+  // Prioritize brands that have active inventory available, then sort alphabetically A-Z
+  brandsList.sort((a, b) => {
+    const aHas = (a.shoeCount > 0) ? 1 : 0;
+    const bHas = (b.shoeCount > 0) ? 1 : 0;
+    if (aHas !== bHas) return bHas - aHas;
+    return a.name.localeCompare(b.name);
+  });
+
+  // 3. Elements
+  const searchInput = document.getElementById('brands-search-input');
+  const searchBtn = document.getElementById('brands-search-btn');
+  const clearBtn = document.getElementById('brands-search-clear-btn');
+  const countryPillsContainer = document.getElementById('brands-country-pills');
+  const showcaseGrid = document.getElementById('brands-showcase-grid');
+  const resultsStatus = document.getElementById('brands-results-status');
+  const resultsTotal = document.getElementById('brands-results-total');
+  const resetFilterBtn = document.getElementById('brands-reset-filter-btn');
+  const prevBtn = document.getElementById('brands-prev-btn');
+  const nextBtn = document.getElementById('brands-next-btn');
+  const pageIndicator = document.getElementById('brands-page-indicator');
+  const paginationWrap = document.getElementById('brands-pagination');
+
+  // State
+  let activeCountry = 'all';
+  let activeSearch = '';
+  let currentPage = 1;
+  const ITEMS_PER_PAGE = 8; // 8 luxury dual-cards per page (4 rows of 2)
+
+  // Format currency
+  function formatINR(amount) {
+    if (!amount) return '₹0';
+    return '₹' + Number(amount).toLocaleString('en-IN');
+  }
+
+  // 4. Render Country Filter Pills
+  function renderCountryPills() {
+    const countryCounts = {};
+    brandsList.forEach(b => {
+      const c = b.country || 'International';
+      countryCounts[c] = (countryCounts[c] || 0) + 1;
+    });
+
+    const sortedCountries = Object.keys(countryCounts).sort();
+
+    let pillsHTML = `
+      <button type="button" class="brands-country-pill ${activeCountry === 'all' ? 'active' : ''}" data-country="all">
+        <span>All Countries</span>
+        <span class="pill-num">(${brandsList.length})</span>
+      </button>
+    `;
+
+    sortedCountries.forEach(country => {
+      const isSelected = activeCountry === country;
+      pillsHTML += `
+        <button type="button" class="brands-country-pill ${isSelected ? 'active' : ''}" data-country="${country}">
+          <span>${country}</span>
+          <span class="pill-num">(${countryCounts[country]})</span>
+        </button>
+      `;
+    });
+
+    countryPillsContainer.innerHTML = pillsHTML;
+
+    // Attach pill click events
+    countryPillsContainer.querySelectorAll('.brands-country-pill').forEach(btn => {
+      btn.addEventListener('click', function () {
+        activeCountry = this.getAttribute('data-country');
+        currentPage = 1;
+        renderCountryPills();
+        executeFilter();
+      });
+    });
+  }
+
+  // 5. Filter Logic (Search by brand name, country, description, or shoe model names!)
+  function getFilteredBrands() {
+    const query = activeSearch.toLowerCase().trim();
+
+    return brandsList.filter(b => {
+      // Country match
+      const matchCountry = (activeCountry === 'all') || (b.country.toLowerCase() === activeCountry.toLowerCase());
+
+      // Search match
+      let matchSearch = true;
+      if (query) {
+        const inName = b.name.toLowerCase().includes(query);
+        const inCountry = b.country.toLowerCase().includes(query);
+        const inDesc = (b.description || '').toLowerCase().includes(query);
+        const inCategory = (b.category || '').toLowerCase().includes(query);
+        // Check if any shoe in this brand matches search query
+        const inShoes = (b.shoes || []).some(s => 
+          (s.name && s.name.toLowerCase().includes(query)) || 
+          (s.model && s.model.toLowerCase().includes(query))
+        );
+
+        matchSearch = inName || inCountry || inDesc || inCategory || inShoes;
+      }
+
+      return matchCountry && matchSearch;
+    });
+  }
+
+  // 6. Render Brand Showcase Cards
+  function executeFilter() {
+    const filtered = getFilteredBrands();
+    const totalItems = filtered.length;
+    const totalPages = Math.ceil(totalItems / ITEMS_PER_PAGE) || 1;
+
+    if (currentPage > totalPages) currentPage = totalPages;
+    if (currentPage < 1) currentPage = 1;
+
+    // Update Status Bar
+    if (activeSearch.trim()) {
+      resultsStatus.textContent = `Search results for "${activeSearch}"`;
+      resultsTotal.textContent = `(${totalItems} brands found)`;
+      resetFilterBtn.style.display = 'inline-block';
+      clearBtn.style.display = 'flex';
+    } else if (activeCountry !== 'all') {
+      resultsStatus.textContent = `Brands from ${activeCountry}`;
+      resultsTotal.textContent = `(${totalItems} brands)`;
+      resetFilterBtn.style.display = 'inline-block';
+      clearBtn.style.display = 'none';
+    } else {
+      resultsStatus.textContent = 'All Authentic Brands';
+      resultsTotal.textContent = `(${totalItems} brands total)`;
+      resetFilterBtn.style.display = 'none';
+      clearBtn.style.display = 'none';
+    }
+
+    // Empty State
+    if (totalItems === 0) {
+      showcaseGrid.innerHTML = `
+        <div class="brands-empty-state">
+          <div class="brands-empty-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </div>
+          <h2 class="brands-empty-title">No Brands or Shoes Found</h2>
+          <p class="brands-empty-desc">
+            We couldn't find any footwear brands matching <strong>"${activeSearch}"</strong>${activeCountry !== 'all' ? ` in ${activeCountry}` : ''}.
+          </p>
+          <button type="button" class="btn-reset-search-cta" id="empty-state-reset-btn">
+            <span>Clear Search & View All Brands</span>
+          </button>
+        </div>
+      `;
+
+      const emptyReset = document.getElementById('empty-state-reset-btn');
+      if (emptyReset) {
+        emptyReset.addEventListener('click', resetAllFilters);
+      }
+
+      paginationWrap.style.display = 'none';
+      return;
+    }
+
+    // Slice for pagination
+    const startIdx = (currentPage - 1) * ITEMS_PER_PAGE;
+    const pageItems = filtered.slice(startIdx, startIdx + ITEMS_PER_PAGE);
+
+    // Build Cards HTML
+    showcaseGrid.innerHTML = pageItems.map(b => {
+      const brandDetailUrl = `/${currentLang}/brand-detail/?brand=${encodeURIComponent(b.slug)}&img=${encodeURIComponent(b.image)}`;
+      const shoesList = b.shoes || [];
+
+      // Render 3 shoes preview on the card (or elegant placeholder if 0 models available)
+      let shoesHTML = '';
+      if (shoesList && shoesList.length > 0) {
+        shoesHTML = shoesList.map(shoe => {
+          const shoeUrl = shoe.url || `/${currentLang}/product/?id=${encodeURIComponent(shoe.id)}`;
+          return `
+            <a href="${shoeUrl}" class="brand-shoe-thumb-item" title="${shoe.name}">
+              <div class="brand-shoe-thumb-img-box">
+                <img 
+                  src="${shoe.image}" 
+                  alt="${shoe.name}" 
+                  class="brand-shoe-thumb-img" 
+                  loading="lazy" 
+                  onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=80';"
+                />
+              </div>
+              <div class="brand-shoe-thumb-title">${shoe.name}</div>
+              <div class="brand-shoe-thumb-price">${formatINR(shoe.price)}</div>
+            </a>
+          `;
+        }).join('');
+      } else {
+        shoesHTML = `
+          <div class="brand-empty-catalog-notice">
+            <div class="brand-empty-catalog-inner">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+              </svg>
+              <div>
+                <span class="brand-empty-badge">Catalog Drops Pending</span>
+                <p class="brand-empty-sub">0 live pairs currently &middot; Verified boutique releases arriving soon</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <article class="brand-showcase-card" data-brand="${b.slug}">
+          <div>
+            <!-- Top Row: Name, Flag, Country & Action -->
+            <div class="brand-card-top-header">
+              <div class="brand-card-title-group">
+                <h2 class="brand-card-name">
+                  <a href="${brandDetailUrl}">${b.name}</a>
+                </h2>
+                <div class="brand-card-country-tag">
+                  <span>${b.flag || '🌐'}</span>
+                  <span>${b.country}</span>
+                </div>
+              </div>
+              <div class="brand-card-top-cta">
+                <span class="brand-avail-badge">${b.shoeCount} Models Available</span>
+                <a href="${brandDetailUrl}" class="btn-visit-brand-arrow">
+                  <span>View Brand</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Description -->
+            <p class="brand-card-desc">${b.description}</p>
+
+            <!-- Real Shoes Showcase Grid -->
+            <div class="brand-shoes-row">
+              ${shoesHTML}
+            </div>
+          </div>
+
+          <!-- Bottom Footer Link -->
+          <div class="brand-card-bottom-link">
+            <a href="${brandDetailUrl}" class="brand-bottom-link-text">
+              <span>Explore all ${b.name} releases on marketplace</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+            <span class="brand-bottom-id">#${b.slug}</span>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    // Update Pagination Bar
+    pageIndicator.textContent = `Page ${currentPage} of ${totalPages}`;
+    prevBtn.disabled = (currentPage <= 1);
+    nextBtn.disabled = (currentPage >= totalPages);
+
+    if (totalPages <= 1) {
+      paginationWrap.style.display = 'none';
+    } else {
+      paginationWrap.style.display = 'flex';
+    }
+  }
+
+  // 7. Reset All Filters Function
+  function resetAllFilters() {
+    activeSearch = '';
+    activeCountry = 'all';
+    currentPage = 1;
+    searchInput.value = '';
+    clearBtn.style.display = 'none';
+    document.querySelectorAll('.quick-chip').forEach(c => {
+      c.classList.toggle('active', c.getAttribute('data-quick') === 'all');
+    });
+    renderCountryPills();
+    executeFilter();
+  }
+
+  // 8. Event Listeners for REAL Working Search
+
+  // A. Search Submit Button Click
+  searchBtn.addEventListener('click', function (e) {
+    e.preventDefault();
+    activeSearch = searchInput.value.trim();
+    currentPage = 1;
+    executeFilter();
+  });
+
+  // B. Search Input Enter Key
+  searchInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      activeSearch = this.value.trim();
+      currentPage = 1;
+      executeFilter();
+    }
+  });
+
+  // C. Live Instant Search as User Types
+  let searchTimer = null;
+  searchInput.addEventListener('input', function () {
+    const val = this.value;
+    clearBtn.style.display = val ? 'flex' : 'none';
+    document.querySelectorAll('.quick-chip').forEach(c => {
+      c.classList.toggle('active', !val.trim() && c.getAttribute('data-quick') === 'all');
+    });
+
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      activeSearch = val.trim();
+      currentPage = 1;
+      executeFilter();
+    }, 180);
+  });
+
+  // D. Clear Search Button Click
+  clearBtn.addEventListener('click', function () {
+    searchInput.value = '';
+    searchInput.focus();
+    activeSearch = '';
+    currentPage = 1;
+    clearBtn.style.display = 'none';
+    document.querySelectorAll('.quick-chip').forEach(c => {
+      c.classList.toggle('active', c.getAttribute('data-quick') === 'all');
+    });
+    executeFilter();
+  });
+
+  // E. Reset Filter Link
+  resetFilterBtn.addEventListener('click', resetAllFilters);
+
+  // F. Quick Jump Chips
+  document.querySelectorAll('.quick-chip').forEach(chip => {
+    chip.addEventListener('click', function () {
+      const target = this.getAttribute('data-quick');
+      document.querySelectorAll('.quick-chip').forEach(c => c.classList.remove('active'));
+      this.classList.add('active');
+      if (target === 'all') {
+        resetAllFilters();
+      } else if (target === 'india') {
+        activeCountry = 'India';
+        activeSearch = '';
+        searchInput.value = '';
+        renderCountryPills();
+        executeFilter();
+      } else if (target === 'luxury') {
+        activeSearch = 'luxury';
+        activeCountry = 'all';
+        searchInput.value = 'luxury';
+        renderCountryPills();
+        executeFilter();
+      } else {
+        activeSearch = target;
+        activeCountry = 'all';
+        searchInput.value = target;
+        renderCountryPills();
+        executeFilter();
+      }
+      window.scrollTo({ top: 120, behavior: 'smooth' });
+    });
+  });
+
+  // G. Pagination Buttons
+  prevBtn.addEventListener('click', function () {
+    if (currentPage > 1) {
+      currentPage--;
+      executeFilter();
+      window.scrollTo({ top: 160, behavior: 'smooth' });
+    }
+  });
+
+  nextBtn.addEventListener('click', function () {
+    const filtered = getFilteredBrands();
+    const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE) || 1;
+    if (currentPage < totalPages) {
+      currentPage++;
+      executeFilter();
+      window.scrollTo({ top: 160, behavior: 'smooth' });
+    }
+  });
+
+  // 9. Initial Launch
+  renderCountryPills();
+  executeFilter();
+});
+</script>
+{% endblock %}

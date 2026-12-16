@@ -1,0 +1,1097 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Resources | Listed Shoes{% endblock %}
+
+{% block extra_css %}
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       LISTED SHOES - RESOURCES PAGE (EXACT REFERENCE DESIGN)
+       ========================================================================== */
+    .resources-page-wrapper {
+      background-color: #f4f1ea;
+      min-height: calc(100vh - 86px);
+      padding: 2.25rem 0 5rem;
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #1e293b;
+    }
+
+    .resources-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* 1. Breadcrumbs */
+    .res-breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 1.5rem;
+    }
+
+    .res-breadcrumbs a {
+      color: #475569;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .res-breadcrumbs a:hover {
+      color: #059669;
+    }
+
+    .res-breadcrumbs span.sep {
+      color: #94a3b8;
+    }
+
+    /* 2. Page Title & Subtitle */
+    .res-page-title {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(2.8rem, 5.5vw, 3.8rem);
+      font-weight: 400;
+      color: #111827;
+      margin: 0 0 0.4rem 0;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+
+    .res-page-sub {
+      font-size: 15px;
+      color: #64748b;
+      margin: 0 0 2.25rem 0;
+      font-weight: 400;
+    }
+
+    /* 3. Section Titles */
+    .res-section-title {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(1.85rem, 3.2vw, 2.3rem);
+      font-weight: 400;
+      color: #111827;
+      margin: 3.5rem 0 1.25rem 0;
+      line-height: 1.2;
+    }
+
+    /* 4. Top Feature Hero Cards Grid */
+    .res-hero-row-1 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .res-hero-row-2 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 2.5rem;
+    }
+
+    .res-hero-card {
+      background: #ffffff;
+      border: 1px solid #e5e0d4;
+      border-radius: 14px;
+      overflow: hidden;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .res-hero-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      border-color: #cbd5e1;
+    }
+
+    .res-hero-banner {
+      background: #233026;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 120px;
+      color: #ffffff;
+      border-radius: 14px 14px 0 0;
+    }
+
+    .res-hero-row-2 .res-hero-banner {
+      height: 95px;
+    }
+
+    .res-hero-banner svg {
+      width: 34px;
+      height: 34px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+    }
+
+    .res-hero-body {
+      padding: 22px 24px;
+      background: #ffffff;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .res-hero-card-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #111827;
+      margin: 0 0 8px 0;
+      line-height: 1.35;
+    }
+
+    .res-hero-card-desc {
+      font-size: 13px;
+      color: #4b5563;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* 5. Vintage Charts & Guides 4-Column Grid */
+    .res-cards-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .res-box-card {
+      background: #ffffff;
+      border: 1px solid #e5e0d4;
+      border-radius: 12px;
+      padding: 20px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .res-box-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+      border-color: #cbd5e1;
+    }
+
+    .res-box-icon-pill {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      background: #eef2eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #435e4e;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+    }
+
+    .res-box-icon-pill svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .res-box-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #111827;
+      margin: 0 0 8px 0;
+      line-height: 1.35;
+    }
+
+    .res-box-desc {
+      font-size: 12.5px;
+      color: #4b5563;
+      line-height: 1.52;
+      margin: 0;
+    }
+
+    /* 6. Regions / Footwear Hubs Grid */
+    .res-regions-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .res-region-item {
+      background: #ffffff;
+      border: 1px solid #e5e0d4;
+      border-radius: 10px;
+      padding: 14px 18px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      display: block;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+    }
+
+    .res-region-item:hover {
+      background: #fbfaf6;
+      border-color: #cbd5e1;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .res-region-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #111827;
+      display: block;
+    }
+
+    .res-region-country {
+      font-size: 11.5px;
+      color: #64748b;
+      display: block;
+      margin-top: 3px;
+    }
+
+    /* 7. Bottom Tags Box ("More about shoes") */
+    .res-more-tags-card {
+      background: #ffffff;
+      border: 1px solid #e5e0d4;
+      border-radius: 12px;
+      padding: 22px 24px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    }
+
+    .res-tags-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .res-tag-btn {
+      display: inline-block;
+      padding: 7px 15px;
+      border: 1px solid #e5e0d4;
+      border-radius: 20px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #374151;
+      text-decoration: none;
+      background: #faf9f6;
+      transition: all 0.15s ease;
+    }
+
+    .res-tag-btn:hover {
+      background: #2b3a33;
+      color: #ffffff;
+      border-color: #2b3a33;
+      transform: translateY(-1px);
+    }
+
+    /* 8. Interactive Modal / Reader Backdrop */
+    .res-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(6px);
+      z-index: 10005;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: modalFadeIn 0.2s ease;
+    }
+
+    .res-modal-backdrop.active {
+      display: flex;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .res-modal-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 680px;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.22);
+      border: 1px solid #e5e7eb;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .res-modal-close {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 20px;
+      color: #64748b;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+
+    .res-modal-close:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .res-modal-pill {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #059669;
+      background: #ecfdf5;
+      padding: 3px 9px;
+      border-radius: 9999px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .res-modal-title {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 28px;
+      color: #111827;
+      margin: 0 0 10px 0;
+      line-height: 1.2;
+    }
+
+    .res-modal-meta {
+      font-size: 12.5px;
+      color: #64748b;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 10px;
+    }
+
+    .res-modal-content {
+      font-size: 14.5px;
+      color: #334155;
+      line-height: 1.7;
+    }
+
+    .res-modal-content p {
+      margin-bottom: 1rem;
+    }
+
+    .res-modal-content ul {
+      margin: 0 0 1rem 1.25rem;
+    }
+
+    .res-modal-content li {
+      margin-bottom: 0.4rem;
+    }
+
+    /* 9. Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .res-hero-row-1,
+      .res-hero-row-2 {
+        grid-template-columns: 1fr;
+      }
+      .res-cards-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .res-regions-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .res-cards-grid-4 {
+        grid-template-columns: 1fr;
+      }
+      .res-regions-grid {
+        grid-template-columns: 1fr;
+      }
+      .res-modal-card {
+        padding: 24px;
+      }
+    }
+
+    /* 10. Editorial Footer (Exact Match to Reference Screenshot) */
+    .res-footer {
+      background: #233026;
+      color: #f7f5ed;
+      padding: 4.5rem 0 2.5rem;
+      font-size: 13.5px;
+      margin-top: 5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .res-footer-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .res-footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1fr 0.9fr;
+      gap: 32px;
+      margin-bottom: 3.5rem;
+    }
+
+    .res-footer-brand-title {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #839685;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-family: Georgia, serif;
+      font-size: 15px;
+      letter-spacing: 2.5px;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      text-decoration: none;
+    }
+
+    .res-footer-tagline {
+      font-size: 13px;
+      color: #c4d0c1;
+      line-height: 1.6;
+      max-width: 250px;
+      margin: 0 0 1.25rem 0;
+    }
+
+    .res-footer-socials {
+      display: flex;
+      gap: 10px;
+    }
+
+    .res-footer-social-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .res-footer-social-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .res-footer-col-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin: 0 0 1.1rem 0;
+    }
+
+    .res-footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .res-footer-links a {
+      color: #c4d0c1 !important;
+      text-decoration: none !important;
+      font-size: 13px;
+      transition: color 0.15s ease, transform 0.15s ease;
+      display: inline-block;
+    }
+
+    .res-footer-links a:hover,
+    .res-footer-links a:focus,
+    .res-footer-links a:active {
+      color: #ffffff !important;
+      transform: translateX(3px);
+      text-decoration: none !important;
+    }
+
+    .res-footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 1.75rem;
+      font-size: 12px;
+      color: #8c978f;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .res-footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 550px) {
+      .res-footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+{% endblock %}
+
+{% block content %}
+<div class="resources-page-wrapper">
+  <div class="resources-container">
+
+    <!-- 1. Breadcrumbs -->
+    <div class="res-breadcrumbs">
+      <a href="{% url 'home' %}">Home</a>
+      <span class="sep">&rsaquo;</span>
+      <span style="color:#0f172a; font-weight:600;">Resources</span>
+    </div>
+
+    <!-- 2. Header Title & Subtitle -->
+    <h1 class="res-page-title">Resources</h1>
+    <p class="res-page-sub">Guides, vintage charts and shoe encyclopedia</p>
+
+    <!-- 3. Top Feature Hero Cards - Row 1 (2 Large Cards) -->
+    <div class="res-hero-row-1">
+
+      <!-- Card 1: Sneaker Encyclopedia -->
+      <div class="res-hero-card" onclick="window.openResourceArticle('res-hero-1')">
+        <div class="res-hero-banner">
+          <!-- Footwear Silhouette Icon -->
+          <svg viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+          </svg>
+        </div>
+        <div class="res-hero-body">
+          <h2 class="res-hero-card-title">Sneaker Encyclopedia</h2>
+          <p class="res-hero-card-desc">
+            Every major footwear silhouette and release in one place. From Air Jordan 1 to New Balance 990v6 — explore origins, design heritage, and iconic colorways.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 2: Global Boutique & Store Map -->
+      <div class="res-hero-card" onclick="window.openResourceArticle('res-hero-2')">
+        <div class="res-hero-banner">
+          <!-- Map & Pin Icon -->
+          <svg viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </div>
+        <div class="res-hero-body">
+          <h2 class="res-hero-card-title">Footwear Atlas: The Complete Map</h2>
+          <p class="res-hero-card-desc">
+            Navigate independent shoe boutiques, premier consignment shops, and footwear galleries across Tokyo, London, New York, and Paris. The most comprehensive global footwear reference online.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 4. Top Feature Hero Cards - Row 2 (3 Cards) -->
+    <div class="res-hero-row-2">
+
+      <!-- Card 3: Shoe Grading & Authentication -->
+      <div class="res-hero-card" onclick="window.openResourceArticle('res-hero-3')">
+        <div class="res-hero-banner">
+          <!-- Layers / Stack Icon -->
+          <svg viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+          </svg>
+        </div>
+        <div class="res-hero-body">
+          <h2 class="res-hero-card-title">Shoe Classifications & Grading</h2>
+          <p class="res-hero-card-desc">
+            Every condition tier and deadstock verification decoded. OG all, VNDS, DS, replacement box... understand the hierarchy behind the box tag.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 4: Sizing & Fit Conversion -->
+      <div class="res-hero-card" id="size-calculator" style="scroll-margin-top: 90px;" onclick="window.openResourceArticle('res-hero-4')">
+        <div class="res-hero-banner">
+          <!-- Sizing & Scale Icon -->
+          <svg viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 18h12l3-18H3z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M5 15h14" />
+          </svg>
+        </div>
+        <div class="res-hero-body">
+          <h2 class="res-hero-card-title">Sizing & Silhouette Fit Guide</h2>
+          <p class="res-hero-card-desc">
+            The definitive shoe fit guide. From narrow toe boxes to wide lasts — find true-to-size comparisons for Nike, Adidas, Salomon, and Asics.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 5: Sneaker Glossary A–Z -->
+      <div class="res-hero-card" onclick="window.openResourceArticle('res-hero-5')">
+        <div class="res-hero-banner">
+          <!-- Dictionary / Book Icon -->
+          <svg viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div class="res-hero-body">
+          <h2 class="res-hero-card-title">Shoe Glossary A–Z</h2>
+          <p class="res-hero-card-desc">
+            100+ footwear terms clearly explained. From vulcanization to stitch tension, colorway nicknames, and secondary market slang.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 5. Vintage Charts Section -->
+    <h2 class="res-section-title">Vintage Charts</h2>
+
+    <div class="res-cards-grid-4">
+
+      <!-- Chart 1: Air Jordan 1 -->
+      <div class="res-box-card" onclick="window.openResourceArticle('chart-aj1')">
+        <div class="res-box-icon-pill">
+          <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        </div>
+        <h3 class="res-box-title">Vintage Chart Air Jordan 1</h3>
+        <p class="res-box-desc">
+          Scores for every major retro release from 1985 to today. Know which years produced legends, original leather cuts, and archival colorways.
+        </p>
+      </div>
+
+      <!-- Chart 2: Nike Dunk & SB -->
+      <div class="res-box-card" onclick="window.openResourceArticle('chart-dunk')">
+        <div class="res-box-icon-pill">
+          <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        </div>
+        <h3 class="res-box-title">Vintage Chart Nike Dunk & SB</h3>
+        <p class="res-box-desc">
+          Skateboarding and basketball's most iconic silhouette rated year by year. From the monumental 1999 Co.JP era to modern SB drops — know exactly what you're buying.
+        </p>
+      </div>
+
+      <!-- Chart 3: Adidas Originals -->
+      <div class="res-box-card" onclick="window.openResourceArticle('chart-samba')">
+        <div class="res-box-icon-pill">
+          <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        </div>
+        <h3 class="res-box-title">Vintage Chart Adidas Originals</h3>
+        <p class="res-box-desc">
+          Separate charts for terrace and classic court lines. Track the evolution of Samba, Gazelle, and Superstar across decades, with quality leather and collector rankings.
+        </p>
+      </div>
+
+      <!-- Chart 4: New Balance 99X -->
+      <div class="res-box-card" onclick="window.openResourceArticle('chart-nb')">
+        <div class="res-box-icon-pill">
+          <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        </div>
+        <h3 class="res-box-title">Vintage Chart New Balance 99X</h3>
+        <p class="res-box-desc">
+          The world's premier domestic runner series, traced from 1982's 990v1 to today. Know which iterations age with grace and historic resale strength.
+        </p>
+      </div>
+
+      <!-- Chart 5: Salomon XT-6 & Trail -->
+      <div class="res-box-card" onclick="window.openResourceArticle('chart-salomon')">
+        <div class="res-box-icon-pill">
+          <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        </div>
+        <h3 class="res-box-title">Vintage Chart Salomon Trail</h3>
+        <p class="res-box-desc">
+          From alpine races to Paris runways. Track which Salomon iterations, ACS Pro models, and early LAB colorways hold grail-tier status.
+        </p>
+      </div>
+
+      <!-- Chart 6: ASICS GEL Heritage -->
+      <div class="res-box-card" onclick="window.openResourceArticle('chart-asics')">
+        <div class="res-box-icon-pill">
+          <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        </div>
+        <h3 class="res-box-title">Vintage Chart ASICS GEL</h3>
+        <p class="res-box-desc">
+          Precision Japanese cushioning from the 1986 GT-II to the Gel-Kayano 14 and GT-2160. See which years produced the greatest mesh iterations.
+        </p>
+      </div>
+
+      <!-- Chart 7: Converse Chuck 70 -->
+      <div class="res-box-card" onclick="window.openResourceArticle('chart-chuck')">
+        <div class="res-box-icon-pill">
+          <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        </div>
+        <h3 class="res-box-title">Vintage Chart Converse Chuck 70</h3>
+        <p class="res-box-desc">
+          Over 100 years of vulcanized canvas heritage. Japanese Addict lines, vintage heel tags, and premium stitched uppers across eras.
+        </p>
+      </div>
+
+      <!-- Chart 8: Designer & Archival Grails -->
+      <div class="res-box-card" onclick="window.openResourceArticle('chart-luxury')">
+        <div class="res-box-icon-pill">
+          <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        </div>
+        <h3 class="res-box-title">Vintage Chart Designer Grails</h3>
+        <p class="res-box-desc">
+          Which years the great designer trainers were created. From Margiela Tabi to Rick Owens and Raf Simons — know what vintage is legendary.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 6. Guides Section -->
+    <h2 class="res-section-title">Guides</h2>
+
+    <div class="res-cards-grid-4">
+
+      <!-- Guide 1: Shoe Storage Guide -->
+      <div class="res-box-card" onclick="window.openResourceArticle('guide-storage')">
+        <div class="res-box-icon-pill">
+          <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+        </div>
+        <h3 class="res-box-title">Shoe Storage Guide</h3>
+        <p class="res-box-desc">
+          Know when to unbox and wear. Providing solutions for many single room types, from UV-proof display cases to moisture-controlled shoe vaults.
+        </p>
+      </div>
+
+      <!-- Guide 2: Birth-Year Sneakers -->
+      <div class="res-box-card" onclick="window.openResourceArticle('guide-birthday')">
+        <div class="res-box-icon-pill">
+          <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V6a2 2 0 10-2 2h2zm-7 8h14a2 2 0 002-2v-5a2 2 0 00-2-2H5a2 2 0 00-2 2v5a2 2 0 002 2z"/></svg>
+        </div>
+        <h3 class="res-box-title">Birthday & Milestone Kicks</h3>
+        <p class="res-box-desc">
+          Find a sneaker from a special year — birth year, wedding year, or milestone title season to anchor your personal shoe collection.
+        </p>
+      </div>
+
+      <!-- Guide 3: Buy Vintage Shoes -->
+      <div class="res-box-card" onclick="window.openResourceArticle('guide-buy')">
+        <div class="res-box-icon-pill">
+          <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        </div>
+        <h3 class="res-box-title">Buy Vintage Sneakers</h3>
+        <p class="res-box-desc">
+          Tips for buying older releases from collectors and small boutiques. Inspecting foam flexibility and avoiding dry rot.
+        </p>
+      </div>
+
+      <!-- Guide 4: Sell Vintage Shoes -->
+      <div class="res-box-card" onclick="window.openResourceArticle('guide-sell')">
+        <div class="res-box-icon-pill">
+          <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+        </div>
+        <h3 class="res-box-title">Sell Vintage Shoes</h3>
+        <p class="res-box-desc">
+          How to catalogue and sell your personal shoe archive through your own independent storefront with zero commission fees.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 7. Footwear Regions & Hubs Section -->
+    <h2 class="res-section-title">Footwear Hubs & Regions</h2>
+
+    <div class="res-regions-grid">
+      <!-- Row 1 -->
+      <a href="{% url 'brands' %}" class="res-region-item">
+        <span class="res-region-name">Portland</span>
+        <span class="res-region-country">United States</span>
+      </a>
+      <a href="{% url 'brands' %}" class="res-region-item">
+        <span class="res-region-name">Herzogenaurach</span>
+        <span class="res-region-country">Germany</span>
+      </a>
+      <a href="{% url 'brands' %}" class="res-region-item">
+        <span class="res-region-name">Tokyo</span>
+        <span class="res-region-country">Japan</span>
+      </a>
+      <a href="{% url 'brands' %}" class="res-region-item">
+        <span class="res-region-name">London</span>
+        <span class="res-region-country">United Kingdom</span>
+      </a>
+
+      <!-- Row 2 -->
+      <a href="{% url 'brands' %}" class="res-region-item">
+        <span class="res-region-name">Beaverton</span>
+        <span class="res-region-country">United States</span>
+      </a>
+      <a href="{% url 'brands' %}" class="res-region-item">
+        <span class="res-region-name">Boston</span>
+        <span class="res-region-country">United States</span>
+      </a>
+      <a href="{% url 'brands' %}" class="res-region-item">
+        <span class="res-region-name">Montebelluna</span>
+        <span class="res-region-country">Italy</span>
+      </a>
+      <a href="{% url 'brands' %}" class="res-region-item">
+        <span class="res-region-name">Paris</span>
+        <span class="res-region-country">France</span>
+      </a>
+
+      <!-- Row 3 -->
+      <a href="{% url 'brands' %}" class="res-region-item">
+        <span class="res-region-name">Kobe</span>
+        <span class="res-region-country">Japan</span>
+      </a>
+      <a href="{% url 'brands' %}" class="res-region-item">
+        <span class="res-region-name">Annecy</span>
+        <span class="res-region-country">France</span>
+      </a>
+      <a href="{% url 'brands' %}" class="res-region-item">
+        <span class="res-region-name">Northampton</span>
+        <span class="res-region-country">United Kingdom</span>
+      </a>
+      <a href="{% url 'brands' %}" class="res-region-item">
+        <span class="res-region-name">New York City</span>
+        <span class="res-region-country">United States</span>
+      </a>
+
+      <!-- Row 4 -->
+      <a href="{% url 'brands' %}" class="res-region-item">
+        <span class="res-region-name">Civitanova Marche</span>
+        <span class="res-region-country">Italy</span>
+      </a>
+      <a href="{% url 'brands' %}" class="res-region-item">
+        <span class="res-region-name">Los Angeles</span>
+        <span class="res-region-country">United States</span>
+      </a>
+      <a href="{% url 'brands' %}" class="res-region-item">
+        <span class="res-region-name">Seoul</span>
+        <span class="res-region-country">South Korea</span>
+      </a>
+      <a href="{% url 'brands' %}" class="res-region-item">
+        <span class="res-region-name">Melbourne</span>
+        <span class="res-region-country">Australia</span>
+      </a>
+    </div>
+
+    <!-- 8. More About Footwear Section -->
+    <h2 class="res-section-title">More about shoes</h2>
+
+    <div class="res-more-tags-card">
+      <div class="res-tags-list">
+        <a href="{% url 'marketplace' %}" class="res-tag-btn">Buy Vintage Sneakers</a>
+        <a href="{% url 'marketplace' %}" class="res-tag-btn">Buy Rare Dunks</a>
+        <a href="{% url 'marketplace' %}" class="res-tag-btn">Deadstock Shoes</a>
+        <a href="{% url 'marketplace' %}" class="res-tag-btn">Buy Air Jordan 1</a>
+        <a href="{% url 'prices' %}" class="res-tag-btn">Shoe Price Index</a>
+        <a href="{% url 'prices' %}" class="res-tag-btn">Sneaker Auction History</a>
+        <a href="{% url 'prices' %}" class="res-tag-btn">Sneaker Investing</a>
+        <a href="{% url 'marketplace' %}" class="res-tag-btn">Best Retro Releases</a>
+        <a href="{% url 'resources' %}" class="res-tag-btn" onclick="window.openResourceArticle('guide-storage'); return false;">How Long Do Midsoles Last</a>
+        <a href="{% url 'resources' %}" class="res-tag-btn" onclick="window.openResourceArticle('res-hero-3'); return false;">What Is Deadstock (DS)</a>
+        <a href="{% url 'marketplace' %}" class="res-tag-btn">Buy Exclusive Collabs</a>
+        <a href="{% url 'brands' %}" class="res-tag-btn">Made in USA Heritage</a>
+        <a href="{% url 'marketplace' %}" class="res-tag-btn">Order Shoes Online</a>
+        <a href="{% url 'resources' %}" class="res-tag-btn" onclick="window.openResourceArticle('res-hero-4'); return false;">Shoe Sizing Explained</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- 10. Interactive Article Modal Reader -->
+<div class="res-modal-backdrop" id="resArticleBackdrop" role="dialog" aria-modal="true">
+  <div class="res-modal-card">
+    <button type="button" class="res-modal-close" id="resModalCloseBtn" aria-label="Close modal">&times;</button>
+    <div class="res-modal-pill" id="resModalPill">Editorial Guide</div>
+    <h3 class="res-modal-title" id="resModalTitle">Article Title</h3>
+    <div class="res-modal-meta" id="resModalMeta">Listed Shoes Editorial Team · 6 min read</div>
+    <div class="res-modal-content" id="resModalBody">
+      <!-- Populated dynamically -->
+    </div>
+    <div style="margin-top: 24px; display: flex; justify-content: flex-end;">
+      <a href="{% url 'marketplace' %}" class="btn-profile-dash" style="background:#2b3a33; color:#fff; padding:10px 20px; border-radius:8px; text-decoration:none; font-weight:600; font-size:13.5px;">Explore Marketplace &rarr;</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  (function () {
+    "use strict";
+
+    const backdrop = document.getElementById("resArticleBackdrop");
+    const closeBtn = document.getElementById("resModalCloseBtn");
+    const modalPill = document.getElementById("resModalPill");
+    const modalTitle = document.getElementById("resModalTitle");
+    const modalMeta = document.getElementById("resModalMeta");
+    const modalBody = document.getElementById("resModalBody");
+
+    const articlesData = {
+      'res-hero-1': {
+        pill: 'Encyclopedia',
+        title: 'Sneaker Encyclopedia: Complete Silhouettes & Design History',
+        meta: 'Archive Curators · 8 min read',
+        body: `
+          <p>The Sneaker Encyclopedia is our comprehensive master catalog documenting every groundbreaking silhouette, midsole compound, and archival release across nine decades of athletic footwear.</p>
+          <p><strong>Key Design Eras:</strong></p>
+          <ul>
+            <li><strong>1970s Waffle & Vulcanization:</strong> The birth of modern running shoes, featuring waffle outsoles invented by Bill Bowerman, suction cups, and lightweight nylon uppers.</li>
+            <li><strong>1980s Basketball Boom:</strong> The introduction of encapsulated Nike Air in 1982 (Air Force 1), Michael Jordan's 1985 rookie signature (Air Jordan 1), and the explosion of high-top padded ankle collars.</li>
+            <li><strong>1990s Technological Arms Race:</strong> Visible Air Max bubbles, Reebok Pump chambers, Puma Disc closures, and Adidas Feet You Wear engineering.</li>
+            <li><strong>2000s & Modern Gorpcore:</strong> Nike SB golden era, Japanese collaborations (Co.JP), Flyknit weaving, boost pellets, and alpine technical runners (Salomon, Arc'teryx).</li>
+          </ul>
+        `
+      },
+      'res-hero-2': {
+        pill: 'Global Atlas',
+        title: 'Footwear Atlas: The Complete Boutique & Consignment Map',
+        meta: 'Global Retail Directory · 5 min read',
+        body: `
+          <p>Explore verified brick-and-mortar boutiques, independent shoe curators, and archival consignment galleries across the world's most influential footwear capitals.</p>
+          <ul>
+            <li><strong>Tokyo (Harajuku & Daikanyama):</strong> Home to Atmos flagship stores, KITH Tokyo, mature vintage archives, and limited Japan-exclusive regional releases.</li>
+            <li><strong>London (Soho & Shoreditch):</strong> Curated boutique culture spanning Footpatrol, Dover Street Market, and classic British terrace specialists.</li>
+            <li><strong>New York City (SoHo & Lower East Side):</strong> The epicenter of global sneaker culture, hosting legendary sneaker institutions and premier secondary market lounges.</li>
+            <li><strong>Paris (Le Marais & Rue Saint-Honoré):</strong> Where high fashion seamlessly merges with runway sneakers and limited collector gallery retros.</li>
+          </ul>
+        `
+      },
+      'res-hero-3': {
+        pill: 'Authentication',
+        title: 'Shoe Classifications & Deadstock Condition Grading',
+        meta: 'Authentication Lab · 6 min read',
+        body: `
+          <p>Transparent condition grading protects buyers and sellers alike. Here is how Listed Shoes classifies shoe conditions:</p>
+          <ul>
+            <li><strong>DS (Deadstock):</strong> Brand new, unworn, unlaced, in original manufacturer condition with authentic factory box, tags, and extra laces.</li>
+            <li><strong>VNDS (Very Near Deadstock):</strong> Tried on indoors for fitting or worn once casually. Zero star loss on outsoles, pristine uppers, and no creasing.</li>
+            <li><strong>PADS (Pass As Deadstock):</strong> Pristine pair with factory tags removed but absolutely zero signs of wear or floor dirt.</li>
+            <li><strong>OG All:</strong> Includes every original accessory — original box, tissue paper, hangtags, and alternate lace sets.</li>
+            <li><strong>Replacement Box:</strong> Authentic footwear supplied with an aftermarket or replacement box, factored into pricing.</li>
+          </ul>
+        `
+      },
+      'res-hero-4': {
+        pill: 'Fit & Sizing',
+        title: 'Sizing & Silhouette Fit Guide: True-to-Size Comparisons',
+        meta: 'Fit Specialists · 7 min read',
+        body: `
+          <p>Finding your exact size across different brands and models is crucial to comfort and preventing heel slippage:</p>
+          <ul>
+            <li><strong>Nike Air Jordan 1 / Dunk:</strong> Fits true to size (TTS) for standard feet. If you have wide feet, consider half size up (+0.5) on Air Jordan 1 High.</li>
+            <li><strong>Adidas Samba / Gazelle:</strong> Slightly narrow toe box. Most wearers prefer staying true to size, but wide-footers should go up half a size.</li>
+            <li><strong>New Balance 990 Series (Made in USA):</strong> Roomy toe box and generous width. Many collectors go half size down (-0.5) for a snug 1:1 locked-in fit.</li>
+            <li><strong>Salomon XT-6:</strong> Narrow technical trail fit. Strongly recommended to go half a size up (+0.5) for everyday all-day walking comfort.</li>
+          </ul>
+        `
+      },
+      'res-hero-5': {
+        pill: 'Glossary',
+        title: 'Shoe Glossary A–Z: Essential Terminology Decoded',
+        meta: '100+ Footwear Terms · 4 min read',
+        body: `
+          <p>Key terms every modern shoe enthusiast should know:</p>
+          <ul>
+            <li><strong>Collab:</strong> A limited creative partnership between a footwear brand and a designer, artist, or boutique (e.g. Travis Scott, Salehe Bembury).</li>
+            <li><strong>Colorway:</strong> The specific combination of colors and materials applied to a shoe model (e.g., "Chicago", "Bred", "UNC").</li>
+            <li><strong>Foxing:</strong> The rubber strip vulcanized around the perimeter of canvas shoes bonding upper and outsole.</li>
+            <li><strong>Grail:</strong> A highly coveted, rare sneaker that a collector considers the pinnacle of their personal wishlist.</li>
+            <li><strong>Midsole:</strong> The shock-absorbing layer between the upper and the outsole, typically molded from EVA, PU, or Pebax foam.</li>
+            <li><strong>Retro:</strong> A modern re-release of an iconic archival model originally released in a previous decade.</li>
+          </ul>
+        `
+      },
+      'chart-aj1': {
+        pill: 'Vintage Chart',
+        title: 'Vintage Chart: Air Jordan 1 (1985 to Present)',
+        meta: 'Retro Historical Index · 6 min read',
+        body: `
+          <p>The Air Jordan 1 debuted in 1985 designed by Peter Moore. This vintage chart tracks leather cuts, ankle height accuracy, and production eras:</p>
+          <ul>
+            <li><strong>1985 OG:</strong> High collar height, premium thick cowhide leather, raw unfinished tongue edges, and thin rubber cupsole.</li>
+            <li><strong>1994 Retro:</strong> First retro era released in Japan and US with Jordan wings shoe box and commemorative card.</li>
+            <li><strong>2001 Japan Edition:</strong> First numbered metal briefcase editions with metallic finishes and jeweled Wings logos.</li>
+            <li><strong>2015 "Remastered" Era:</strong> Nike returned to original "Nike Air" tongue labels, higher cuts, and softer tumbled leathers (Shattered Backboard).</li>
+            <li><strong>2022 "Lost & Found":</strong> Recreated vintage cracked collar leather, aged midsoles, and nostalgic 1980s receipt packaging.</li>
+          </ul>
+        `
+      },
+      'guide-storage': {
+        pill: 'Preservation',
+        title: 'Shoe Storage & Midsole Preservation Guide',
+        meta: 'Restoration Lab · 5 min read',
+        body: `
+          <p>Protecting collectible sneakers from oxidation and dry rot requires proactive storage conditions:</p>
+          <ul>
+            <li><strong>Humidity Control:</strong> Polyurethane (PU) midsoles require airflow and 40-50% relative humidity. Never vacuum-seal vintage sneakers completely, as lack of ambient moisture accelerates hydrolysis and sole crumbling!</li>
+            <li><strong>UV Protection:</strong> Direct sunlight yellows icy translucent outsoles and hardens delicate leather uppers. Store in UV-shielded acrylic cases or original dark boxes.</li>
+            <li><strong>Silica Gel:</strong> Use small food-grade silica packets inside shoe boxes, but avoid placing them directly touching colored suede or nubuck.</li>
+            <li><strong>Wear Your Pairs:</strong> Gently wearing older collectible pairs flexes the foam cells, expelling trapped moisture and significantly extending midsole lifespan.</li>
+          </ul>
+        `
+      }
+    };
+
+    // Generic fallback for any other clicked card
+    function getFallbackArticle(id) {
+      return {
+        pill: 'Editorial Guide',
+        title: 'Footwear Archive & Collector Intelligence: ' + id.replace(/[-_]/g, ' ').toUpperCase(),
+        meta: 'Listed Shoes Editorial · 5 min read',
+        body: `
+          <p>Comprehensive historical documentation, authentication protocols, and valuation metrics compiled by the Listed Shoes research team.</p>
+          <p>Every featured silhouette and guide is vetted against secondary market transaction data, manufacturer manufacturing archives, and condition standards.</p>
+          <p>To browse available pairs or list your personal collection, visit our zero-commission marketplace.</p>
+        `
+      };
+    }
+
+    window.openResourceArticle = function (id) {
+      const art = articlesData[id] || getFallbackArticle(id);
+      modalPill.textContent = art.pill;
+      modalTitle.textContent = art.title;
+      modalMeta.textContent = art.meta;
+      modalBody.innerHTML = art.body;
+      backdrop.classList.add("active");
+    };
+
+    if (closeBtn && backdrop) {
+      closeBtn.addEventListener("click", function () {
+        backdrop.classList.remove("active");
+      });
+
+      backdrop.addEventListener("click", function (e) {
+        if (e.target === backdrop) {
+          backdrop.classList.remove("active");
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && backdrop.classList.contains("active")) {
+          backdrop.classList.remove("active");
+        }
+      });
+    }
+
+    // Auto-open Sizing & Fit Guide if user navigated to /resources/#size-calculator
+    if (window.location.hash === "#size-calculator") {
+      window.openResourceArticle("res-hero-4");
+    }
+  })();
+</script>
+{% endblock %}

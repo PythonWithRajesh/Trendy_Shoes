@@ -1,0 +1,21 @@
+# ============================================================
+# ListedShoes - Python Dependencies
+# ============================================================
+
+# Core Django Framework
+Django>=5.0,<7.0
+asgiref>=3.8.0
+sqlparse>=0.5.0
+tzdata>=2024.1
+
+# Image Handling (Footwear uploads, boutique banners & logos)
+Pillow>=10.0.0
+
+# HTTP Client & Payment Gateway Integration (Cashfree API)
+requests>=2.31.0
+
+# PDF Generation (Order Invoices & Receipts)
+reportlab>=4.0.0
+
+# Environment Variable Management (.env configuration)
+python-dotenv>=1.0.0

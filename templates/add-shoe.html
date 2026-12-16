@@ -1,0 +1,1821 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% if is_edit %}Edit {{ shoe.name }}{% else %}List New Footwear{% endif %} | {{ store_name|default:'Listed Shoes Merchant Suite' }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/variables.css' %}">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}?v=13.2">
+  <link rel="stylesheet" href="{% static 'css/components.css' %}">
+  <link rel="stylesheet" href="{% static 'css/seller-dashboard.css' %}?v=14.1">
+  <style>
+    :root {
+      --studio-bg: #faf9f5;
+      --studio-card-bg: #ffffff;
+      --studio-border: #ded8cc;
+      --studio-border-subtle: #ece6dc;
+      --studio-text: #1a251c;
+      --studio-text-secondary: #576559;
+      --studio-text-muted: #79877b;
+      --studio-accent: #233527;
+      --studio-accent-hover: #16241a;
+      --studio-emerald: #15803d;
+      --studio-emerald-bg: #f0fdf4;
+      --studio-emerald-border: #bbf7d0;
+      --studio-radius-sm: 8px;
+      --studio-radius-md: 12px;
+      --studio-radius-lg: 16px;
+    }
+
+    body {
+      background-color: var(--studio-bg);
+      color: var(--studio-text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .add-shoe-page-wrapper {
+      background-color: var(--studio-bg);
+      min-height: calc(100vh - 86px);
+      padding: 2.25rem 0 5rem 0;
+    }
+
+    .studio-container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Top Studio Header */
+    .studio-header {
+      margin-bottom: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .studio-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 13px;
+      color: var(--studio-text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .studio-breadcrumb a {
+      color: var(--studio-text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .studio-breadcrumb a:hover {
+      color: var(--studio-accent);
+    }
+
+    .studio-title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .studio-title {
+      font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--studio-text);
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    .studio-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: var(--studio-emerald-bg);
+      color: var(--studio-emerald);
+      border: 1px solid var(--studio-emerald-border);
+    }
+
+    .studio-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--studio-emerald);
+    }
+
+    .studio-subtitle {
+      color: var(--studio-text-secondary);
+      font-size: 14.5px;
+      margin-top: 0.35rem;
+      max-width: 680px;
+      line-height: 1.5;
+    }
+
+    .studio-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .studio-btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border: 1px solid var(--studio-border);
+      background: #ffffff;
+      color: var(--studio-text);
+      border-radius: var(--studio-radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .studio-btn-outline:hover {
+      border-color: var(--studio-accent);
+      background: #faf8f3;
+      color: var(--studio-accent);
+    }
+
+    /* Grid Workspace */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 2.25rem;
+      align-items: start;
+    }
+
+    /* Form Card Container */
+    .studio-form-card {
+      background: var(--studio-card-bg);
+      border: 1px solid var(--studio-border);
+      border-radius: var(--studio-radius-lg);
+      padding: clamp(1.75rem, 3.5vw, 2.5rem);
+      box-shadow: 0 4px 20px rgba(27, 36, 29, 0.03);
+    }
+
+    /* Numbered Studio Step Sections */
+    .studio-section {
+      padding-bottom: 2rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--studio-border-subtle);
+    }
+
+    .studio-section:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .studio-section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 1.5rem;
+    }
+
+    .studio-step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--studio-accent);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .studio-step-title-wrap {
+      flex: 1;
+    }
+
+    .studio-step-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--studio-text);
+      letter-spacing: -0.01em;
+      margin: 0 0 2px 0;
+    }
+
+    .studio-step-sub {
+      font-size: 12.5px;
+      color: var(--studio-text-secondary);
+      margin: 0;
+    }
+
+    /* Form Fields Styling */
+    .studio-form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .studio-form-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--studio-text);
+      margin-bottom: 0.45rem;
+    }
+
+    .studio-label-hint {
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--studio-text-muted);
+    }
+
+    .studio-input,
+    .studio-select,
+    .studio-textarea {
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-family: inherit;
+      color: var(--studio-text);
+      background: #faf8f5;
+      border: 1px solid #ded8cc;
+      border-radius: var(--studio-radius-sm);
+      transition: all 0.15s ease;
+      outline: none;
+      box-sizing: border-box;
+    }
+
+    .studio-input:focus,
+    .studio-select:focus,
+    .studio-textarea:focus {
+      background: #ffffff;
+      border-color: var(--studio-accent);
+      box-shadow: 0 0 0 3px rgba(35, 53, 39, 0.12);
+    }
+
+    .studio-input::placeholder,
+    .studio-textarea::placeholder {
+      color: #9aa89d;
+    }
+
+    /* Input with prefix/suffix */
+    .studio-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .studio-input-prefix {
+      position: absolute;
+      left: 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--studio-text-muted);
+      pointer-events: none;
+    }
+
+    .studio-input-with-prefix {
+      padding-left: 32px;
+    }
+
+    /* Size Matrix Chips */
+    .size-matrix-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .size-matrix-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .size-helper-btn {
+      background: none;
+      border: 1px solid var(--studio-border-subtle);
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--studio-text-secondary);
+      padding: 3px 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .size-helper-btn:hover {
+      background: #f0ede6;
+      border-color: var(--studio-border);
+      color: var(--studio-accent);
+    }
+
+    .seller-size-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+      gap: 8px;
+    }
+
+    .seller-size-chip {
+      padding: 9px 4px;
+      background: #faf8f4;
+      border: 1px solid #dcd5c7;
+      border-radius: var(--studio-radius-sm);
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+      color: #3d4a3f;
+    }
+
+    .seller-size-chip:hover {
+      border-color: var(--studio-accent);
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .seller-size-chip.selected {
+      background: var(--studio-accent);
+      color: #ffffff;
+      border-color: var(--studio-accent);
+      box-shadow: 0 2px 6px rgba(35, 53, 39, 0.25);
+    }
+
+    /* Stock Stepper & SKU */
+    .stock-stepper-wrap {
+      display: flex;
+      align-items: center;
+      background: #faf8f5;
+      border: 1px solid #ded8cc;
+      border-radius: var(--studio-radius-sm);
+      overflow: hidden;
+    }
+
+    .stepper-btn {
+      background: none;
+      border: none;
+      width: 40px;
+      height: 42px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--studio-accent);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
+    }
+
+    .stepper-btn:hover {
+      background: #ede8dc;
+    }
+
+    .stock-stepper-wrap input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--studio-text);
+      outline: none;
+    }
+
+    /* Zero Commission Payout Box */
+    .seller-calc-box {
+      background: #f7faf7;
+      border: 1px solid #c2dec6;
+      border-radius: var(--studio-radius-md);
+      padding: 1.25rem 1.35rem;
+      margin-top: 1.25rem;
+    }
+
+    .seller-calc-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #1b532d;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .seller-calc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      padding: 5px 0;
+      color: #38463a;
+    }
+
+    .seller-calc-total {
+      font-weight: 800;
+      font-size: 15px;
+      color: #164e28;
+      border-top: 1px dashed #b2ceb7;
+      padding-top: 8px;
+      margin-top: 6px;
+    }
+
+    .calc-free-tag {
+      font-size: 11px;
+      font-weight: 700;
+      background: #e1f5e4;
+      color: #1b7340;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    /* Product Photography Dropzone */
+    .photo-dropzone {
+      border: 2px dashed #d5ccbd;
+      border-radius: var(--studio-radius-md);
+      background: #faf8f4;
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .photo-dropzone:hover,
+    .photo-dropzone.dragover {
+      border-color: var(--studio-accent);
+      background: #f4efe4;
+    }
+
+    .photo-dropzone.has-file {
+      border-style: solid;
+      border-color: #15803d;
+      background: #f0fdf4;
+    }
+
+    .dropzone-icon-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #ede6d8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px auto;
+      color: var(--studio-accent);
+    }
+
+    .dropzone-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--studio-text);
+      margin-bottom: 3px;
+    }
+
+    .dropzone-sub {
+      font-size: 12px;
+      color: var(--studio-text-secondary);
+    }
+
+    .file-upload-info {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #15803d;
+    }
+
+    .file-remove-btn {
+      background: none;
+      border: none;
+      color: #dc2626;
+      cursor: pointer;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+    }
+
+    /* Preset Silhouette Chips */
+    .preset-chip-list {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .preset-img-btn {
+      padding: 6px 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid var(--studio-border);
+      background: #ffffff;
+      border-radius: 6px;
+      color: var(--studio-text);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .preset-img-btn:hover {
+      border-color: var(--studio-accent);
+      background: #faf8f4;
+    }
+
+    .preset-img-btn.active {
+      background: var(--studio-accent);
+      color: #ffffff;
+      border-color: var(--studio-accent);
+    }
+
+    /* Authenticity Verification Checklist */
+    .checklist-box {
+      background: #faf8f2;
+      border: 1px solid #e7ded0;
+      border-radius: var(--studio-radius-md);
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .checklist-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--studio-text);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checklist-label input[type="checkbox"] {
+      margin-top: 2px;
+      accent-color: var(--studio-accent);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .checklist-text {
+      line-height: 1.4;
+    }
+
+    .checklist-text strong {
+      color: #1a251c;
+      font-weight: 700;
+    }
+
+    /* Action Form Bottom Bar */
+    .studio-form-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--studio-border-subtle);
+      margin-top: 1.5rem;
+      gap: 1rem;
+    }
+
+    .studio-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--studio-accent);
+      color: #ffffff;
+      padding: 13px 28px;
+      border-radius: var(--studio-radius-sm);
+      font-size: 14.5px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: 0 4px 12px rgba(35, 53, 39, 0.25);
+    }
+
+    .studio-btn-primary:hover {
+      background: var(--studio-accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(35, 53, 39, 0.3);
+    }
+
+    .studio-btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Sticky Live Card Preview (Right Side) */
+    .studio-preview-sticky {
+      position: sticky;
+      top: 106px;
+    }
+
+    .preview-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.85rem;
+      padding: 0 2px;
+    }
+
+    .preview-heading {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--studio-text-muted);
+    }
+
+    .live-pulse-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #15803d;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 rgba(34, 197, 94, 0.4);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
+      70% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+
+    /* Live Product Card */
+    .preview-product-card {
+      background: #ffffff;
+      border: 1px solid var(--studio-border);
+      border-radius: var(--studio-radius-md);
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(27, 36, 29, 0.08);
+      transition: all 0.2s ease;
+    }
+
+    .preview-card-image-box {
+      position: relative;
+      background: #f5f2eb;
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preview-card-image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .preview-badge-stack {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 2;
+    }
+
+    .preview-condition-badge {
+      background: rgba(26, 37, 28, 0.9);
+      backdrop-filter: blur(4px);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .preview-verified-shield {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #15803d;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .preview-card-body {
+      padding: 1.25rem 1.35rem;
+    }
+
+    .preview-card-brand {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--studio-text-muted);
+      margin-bottom: 4px;
+    }
+
+    .preview-card-title {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--studio-text);
+      margin: 0 0 4px 0;
+    }
+
+    .preview-card-colorway {
+      font-size: 13px;
+      color: var(--studio-text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .preview-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--studio-border-subtle);
+      margin-bottom: 12px;
+    }
+
+    .preview-card-price {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--studio-text);
+      letter-spacing: -0.02em;
+    }
+
+    .preview-card-retail {
+      font-size: 12.5px;
+      color: var(--studio-text-muted);
+      text-decoration: line-through;
+      margin-left: 6px;
+    }
+
+    .preview-saving-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #15803d;
+      background: #f0fdf4;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+    }
+
+    .preview-card-sizes {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--studio-text-secondary);
+      text-align: right;
+    }
+
+    .preview-seller-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--studio-text-secondary);
+    }
+
+    .preview-store-name {
+      font-weight: 700;
+      color: var(--studio-text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .preview-store-avatar {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #233527;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Reassurance Seller Card */
+    .preview-trust-card {
+      margin-top: 1rem;
+      background: #ffffff;
+      border: 1px solid var(--studio-border);
+      border-radius: var(--studio-radius-md);
+      padding: 1.15rem 1.25rem;
+      font-size: 12px;
+      color: var(--studio-text-secondary);
+    }
+
+    .preview-trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .preview-trust-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .preview-trust-icon {
+      color: #15803d;
+      flex-shrink: 0;
+    }
+
+    /* Responsive Queries */
+    @media (max-width: 1024px) {
+      .studio-grid {
+        grid-template-columns: 1fr !important;
+      }
+      .studio-preview-sticky {
+        position: static !important;
+        margin-top: 2rem;
+      }
+    }
+  </style>
+  <!-- Responsive Sidebar Brand Logo Styles (Expanded vs Collapsed) -->
+  <style>
+    .listed-shoes-logo, .sidebar-logo-icon {
+      width: 104px !important; height: 48px !important; min-width: 104px !important; max-width: 104px !important;
+      border-radius: 16px !important; background: #909e8f !important; border: none !important;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12) !important; color: #ffffff !important; display: flex !important;
+      flex-direction: column !important; align-items: center !important; justify-content: center !important;
+      flex-shrink: 0 !important; text-decoration: none !important; line-height: 1.15 !important;
+      transition: width 0.25s ease, height 0.25s ease !important; cursor: pointer;
+    }
+    .listed-shoes-logo .ls-logo-line-top, .sidebar-logo-icon .ls-logo-line-top {
+      font-family: Georgia, 'Times New Roman', serif !important; font-size: 14px !important; font-weight: 700 !important;
+      letter-spacing: 2.2px !important; line-height: 1.1 !important; color: #ffffff !important; text-transform: uppercase !important; display: block !important; text-align: center !important;
+    }
+    .listed-shoes-logo .ls-logo-line-bot, .sidebar-logo-icon .ls-logo-line-bot {
+      font-family: Georgia, 'Times New Roman', serif !important; font-size: 15px !important; font-weight: 700 !important;
+      letter-spacing: 2.2px !important; line-height: 1.1 !important; color: #ffffff !important; text-transform: uppercase !important; display: block !important; text-align: center !important;
+    }
+    .app-sidebar.collapsed .sidebar-header {
+      padding: 14px 6px !important; display: flex !important; flex-direction: column !important;
+      align-items: center !important; justify-content: center !important; gap: 10px !important; min-height: 68px !important;
+    }
+    .app-sidebar.collapsed .sidebar-brand-box {
+      display: flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; margin: 0 auto !important;
+    }
+    .app-sidebar.collapsed .listed-shoes-logo, .app-sidebar.collapsed .sidebar-logo-icon {
+      width: 54px !important; height: 38px !important; min-width: 54px !important; max-width: 54px !important;
+      border-radius: 9px !important; padding: 2px 1px !important; margin: 0 auto !important;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.22) !important;
+    }
+    .app-sidebar.collapsed .listed-shoes-logo .ls-logo-line-top, .app-sidebar.collapsed .sidebar-logo-icon .ls-logo-line-top {
+      font-size: 7.5px !important; letter-spacing: 1px !important; line-height: 1.05 !important;
+    }
+    .app-sidebar.collapsed .listed-shoes-logo .ls-logo-line-bot, .app-sidebar.collapsed .sidebar-logo-icon .ls-logo-line-bot {
+      font-size: 8.5px !important; letter-spacing: 1px !important; line-height: 1.05 !important;
+    }
+    .app-sidebar.collapsed .sidebar-collapse-btn {
+      margin: 0 auto !important;
+    }
+  </style>
+
+</head>
+<body>
+  <div class="app-root">
+
+    <!-- DARK NAVY SIDEBAR (LEFT) -->
+    <aside class="app-sidebar" id="appSidebar">
+      <div class="sidebar-header">
+        <a href="{% url 'seller_dashboard' %}" class="sidebar-brand-box" title="Listed Shoes Merchant Suite">
+          <div class="sidebar-logo-icon">
+            <span class="ls-logo-line-top">LISTED</span>
+            <span class="ls-logo-line-bot">SHOES</span>
+          </div>
+        </a>
+        <button type="button" class="sidebar-collapse-btn" id="sidebarCollapseBtn" aria-label="Toggle Sidebar" title="Collapse / Expand Sidebar">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">Store Operations</div>
+        <a href="{% url 'seller_dashboard' %}" class="sidebar-link" title="Store Overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+          <span class="sidebar-text">Store Overview</span>
+        </a>
+        <a href="{% url 'seller_products' %}" class="sidebar-link" title="Manage Shoes & Stock">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          <span class="sidebar-text">Manage Inventory</span>
+          <span class="sidebar-badge" id="sidebar-inventory-badge">{{ active_catalog_count|default:'0' }}</span>
+        </a>
+        <a href="{% url 'add_shoe' %}" class="sidebar-link active" title="List a new shoe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+          <span class="sidebar-text">+ List New Shoe</span>
+        </a>
+        <a href="{% url 'seller_orders' %}" class="sidebar-link" title="Orders & Packing">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+          <span class="sidebar-text">Orders &amp; Packing</span>
+          <span class="sidebar-badge green" id="sidebar-orders-badge">{{ pipeline_pack_count|default:'0' }}</span>
+        </a>
+        <a href="{% url 'seller_inquiries' %}" class="sidebar-link" title="Customer Inquiries & Price Offers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          <span class="sidebar-text">Price Inquiries</span>
+          <span class="sidebar-badge blue" id="sidebar-inquiries-badge">{{ pending_inquiries_count|default:'0' }}</span>
+        </a>
+        <a href="{% url 'seller_plan' %}" class="sidebar-link" title="SaaS Plans & Listing Quota">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          <span class="sidebar-text">SaaS Plan</span>
+        </a>
+        <a href="{% url 'seller_payouts' %}" class="sidebar-link" title="Financials & Payout Analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+          <span class="sidebar-text">Payout Analytics</span>
+        </a>
+        <a href="{% url 'seller_settings' %}" class="sidebar-link" title="Edit Boutique Profile & Storefront Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span class="sidebar-text">Boutique Settings</span>
+        </a>
+        <div class="sidebar-section-label">Sales Channels</div>
+        <a href="{% url 'shop_detail' %}{% if seller_shop %}?shop={{ seller_shop.slug }}{% endif %}" class="sidebar-link" target="_blank" title="View Public Boutique Storefront">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          <span class="sidebar-text">Public Storefront</span>
+        </a>
+        <a href="{% url 'index' %}" class="sidebar-link" target="_blank" title="Browse Marketplace Catalog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          <span class="sidebar-text">Marketplace</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        {% if request.session.user_id or request.user.is_authenticated %}
+        <a href="{% url 'logout' %}" class="sidebar-signout-btn" title="Sign out of your boutique session">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          <span class="sidebar-text">Sign Out</span>
+        </a>
+        {% endif %}
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- MAIN WORKSPACE CANVAS (RIGHT) -->
+    <main class="app-canvas" id="appCanvas">
+      <div class="dash-topbar" style="margin-bottom: 24px;">
+        <div class="dash-topbar-left">
+          <button type="button" class="dash-mobile-menu-toggle" id="dashMobileMenuBtn" aria-label="Open Navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+          <div class="dash-title-group">
+            <div class="dash-title-row">
+              <h1 class="dash-main-heading">{% if is_edit %}Edit Footwear Listing{% else %}List New Footwear{% endif %}</h1>
+              <span class="dash-suite-badge">CREATION STUDIO</span>
+            </div>
+            <div class="dash-main-subtitle">
+              <span>{{ store_name|default:'My Boutique' }}</span>
+              <span>•</span>
+              <span style="color:#059669; font-weight:700;">Catalog Studio</span>
+            </div>
+          </div>
+        </div>
+        <div class="dash-topbar-right">
+          <a href="{% url 'seller_products' %}" class="dash-btn-secondary" style="padding: 8px 14px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; color: #1e293b;">
+            &larr; Back to Inventory
+          </a>
+        </div>
+      </div>
+
+      <div class="add-shoe-page-wrapper" style="padding: 0 0 4rem 0; min-height: auto;">
+  <div class="studio-container">
+    
+    <!-- Top Studio Header -->
+    <div class="studio-header">
+      <div>
+        <nav class="studio-breadcrumb" aria-label="Breadcrumb">
+          <a href="{% url 'seller_dashboard' %}">Seller Portal</a>
+          <span>/</span>
+          <a href="{% url 'seller_products' %}">Footwear Inventory</a>
+          <span>/</span>
+          <span style="color:var(--studio-accent); font-weight:600;">{% if is_edit %}Edit Footwear{% else %}List New Footwear{% endif %}</span>
+        </nav>
+        <div class="studio-title-row">
+          <h1 class="studio-title">{% if is_edit %}Edit Footwear Listing{% else %}Footwear Listing Studio{% endif %}</h1>
+          <span class="studio-badge">
+            <span class="studio-badge-dot"></span>
+            0% Commission Active
+          </span>
+        </div>
+        <p class="studio-subtitle">
+          {% if is_edit %}
+            Update pricing, sizing stock, condition notes, and imagery for "{{ shoe.name }}". Changes sync live immediately.
+          {% else %}
+            Publish verified authentic sneakers and luxury footwear to the Listed Shoes marketplace with live real-time card preview.
+          {% endif %}
+        </p>
+      </div>
+
+      <div class="studio-header-actions">
+        <a href="{% url 'seller_products' %}" class="studio-btn-outline">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+          Back to Catalog
+        </a>
+      </div>
+    </div>
+
+    <!-- 2-Column Grid: Studio Form Workspace & Live Preview -->
+    <div class="studio-grid">
+      
+      <!-- Left Column: Form Workspace -->
+      <div class="studio-form-card">
+        <form id="add-shoe-form" method="POST" action="{% if is_edit %}{% url 'edit_shoe' shoe.id %}{% else %}{% url 'add_shoe' %}{% endif %}" enctype="multipart/form-data">
+          {% csrf_token %}
+
+          <!-- SECTION 1: Silhouette & Brand Information -->
+          <div class="studio-section">
+            <div class="studio-section-header">
+              <span class="studio-step-num">1</span>
+              <div class="studio-step-title-wrap">
+                <h2 class="studio-step-title">Silhouette & Brand Information</h2>
+                <p class="studio-step-sub">Define the exact silhouette model, manufacturing brand, and release edition.</p>
+              </div>
+            </div>
+
+            <div class="studio-form-group">
+              <label class="studio-form-label" for="shoe-name-input">
+                Product Title <span style="color:#dc2626;">*</span>
+                <span class="studio-label-hint">Official model name as recognized in the sneaker market</span>
+              </label>
+              <input type="text" id="shoe-name-input" name="name" class="studio-input" placeholder="Enter sneaker product title" value="{% if shoe %}{{ shoe.name }}{% else %}Air Jordan 1 Retro High OG{% endif %}" required />
+            </div>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1.25rem; margin-bottom:1.25rem;">
+              <div class="studio-form-group" style="margin-bottom:0;">
+                <label class="studio-form-label" for="shoe-brand-select">Brand Manufacturer <span style="color:#dc2626;">*</span></label>
+                <select id="shoe-brand-select" name="brand" class="studio-select" required>
+                  <option value="Nike" {% if shoe.brand == 'Nike' or not shoe %}selected{% endif %}>Nike</option>
+                  <option value="Air Jordan" {% if shoe.brand == 'Air Jordan' or shoe.brand == 'Nike / Jordan' %}selected{% endif %}>Air Jordan</option>
+                  <option value="Adidas" {% if shoe.brand == 'Adidas' %}selected{% endif %}>Adidas</option>
+                  <option value="New Balance" {% if shoe.brand == 'New Balance' %}selected{% endif %}>New Balance</option>
+                  <option value="ASICS" {% if shoe.brand == 'ASICS' %}selected{% endif %}>ASICS</option>
+                  <option value="Salomon" {% if shoe.brand == 'Salomon' %}selected{% endif %}>Salomon</option>
+                  <option value="Puma" {% if shoe.brand == 'Puma' %}selected{% endif %}>Puma</option>
+                  <option value="Yeezy" {% if shoe.brand == 'Yeezy' %}selected{% endif %}>Yeezy</option>
+                  <option value="Timberland" {% if shoe.brand == 'Timberland' %}selected{% endif %}>Timberland</option>
+                  <option value="Fear of God" {% if shoe.brand == 'Fear of God' %}selected{% endif %}>Fear of God</option>
+                  <option value="On Running" {% if shoe.brand == 'On Running' %}selected{% endif %}>On Running</option>
+                  <option value="Hoka" {% if shoe.brand == 'Hoka' %}selected{% endif %}>Hoka</option>
+                  <option value="Golden Goose" {% if shoe.brand == 'Golden Goose' %}selected{% endif %}>Golden Goose</option>
+                  <option value="Balenciaga" {% if shoe.brand == 'Balenciaga' %}selected{% endif %}>Balenciaga</option>
+                  <option value="Vans" {% if shoe.brand == 'Vans' %}selected{% endif %}>Vans</option>
+                  <option value="Fila" {% if shoe.brand == 'Fila' %}selected{% endif %}>Fila</option>
+                  <option value="BROOKS" {% if shoe.brand == 'BROOKS' %}selected{% endif %}>BROOKS</option>
+                  <option value="MIZUNOS" {% if shoe.brand == 'MIZUNOS' %}selected{% endif %}>MIZUNOS</option>
+                  <option value="BATA" {% if shoe.brand == 'BATA' %}selected{% endif %}>BATA</option>
+                  <option value="RED TAPE" {% if shoe.brand == 'RED TAPE' %}selected{% endif %}>RED TAPE</option>
+                  <option value="CAMPUS" {% if shoe.brand == 'CAMPUS' %}selected{% endif %}>CAMPUS</option>
+                  {% if shoe.brand and shoe.brand not in 'Nike Air Jordan Adidas New Balance ASICS Salomon Puma Yeezy Timberland Fear of God On Running Hoka Golden Goose Balenciaga Vans Fila' %}
+                    <option value="{{ shoe.brand }}" selected>{{ shoe.brand }}</option>
+                  {% endif %}
+                </select>
+              </div>
+
+              <div class="studio-form-group" style="margin-bottom:0;">
+                <label class="studio-form-label" for="shoe-model-input">Model Line / Silhouette</label>
+                <input type="text" id="shoe-model-input" name="model" class="studio-input" placeholder="Enter model line or silhouette" value="{% if shoe %}{{ shoe.model }}{% else %}Air Jordan 1{% endif %}" />
+              </div>
+            </div>
+
+            <div class="studio-form-group">
+              <label class="studio-form-label" for="shoe-colorway-input">
+                Colorway Edition <span style="color:#dc2626;">*</span>
+                <span class="studio-label-hint">Official colorway name on box label</span>
+              </label>
+              <input type="text" id="shoe-colorway-input" name="colorway" class="studio-input" placeholder="Enter colorway edition" value="{% if shoe %}{{ shoe.colorway }}{% else %}Chicago Lost & Found{% endif %}" required />
+            </div>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:1rem;">
+              <div class="studio-form-group" style="margin-bottom:0;">
+                <label class="studio-form-label" for="shoe-category-select">Category</label>
+                <select id="shoe-category-select" name="category" class="studio-select">
+                  <option value="Sneakers" {% if shoe.category == 'Sneakers' or not shoe %}selected{% endif %}>Sneakers</option>
+                  <option value="Running" {% if shoe.category == 'Running' %}selected{% endif %}>Running</option>
+                  <option value="Basketball" {% if shoe.category == 'Basketball' %}selected{% endif %}>Basketball</option>
+                  <option value="Casual" {% if shoe.category == 'Casual' %}selected{% endif %}>Casual</option>
+                  <option value="Boots" {% if shoe.category == 'Boots' %}selected{% endif %}>Boots</option>
+                  <option value="Luxury" {% if shoe.category == 'Luxury' %}selected{% endif %}>Luxury</option>
+                </select>
+              </div>
+
+              <div class="studio-form-group" style="margin-bottom:0;">
+                <label class="studio-form-label" for="shoe-audience-select">Target Audience</label>
+                <select id="shoe-audience-select" name="audience" class="studio-select">
+                  <option value="Unisex" selected>Unisex</option>
+                  <option value="Men">Men</option>
+                  <option value="Women">Women</option>
+                  <option value="Kids">Kids</option>
+                </select>
+              </div>
+
+              <div class="studio-form-group" style="margin-bottom:0;">
+                <label class="studio-form-label" for="shoe-condition-select">Shoe Condition</label>
+                <select id="shoe-condition-select" name="condition" class="studio-select">
+                  <option value="New" {% if shoe.condition == 'New' or not shoe %}selected{% endif %}>Deadstock (10/10 - Brand New)</option>
+                  <option value="Like New" {% if shoe.condition == 'Like New' %}selected{% endif %}>Like New (9.5/10 - VNDS)</option>
+                  <option value="Excellent" {% if shoe.condition == 'Excellent' %}selected{% endif %}>Excellent (9/10 - Worn Once)</option>
+                  <option value="Good" {% if shoe.condition == 'Good' %}selected{% endif %}>Good (8/10 - Light Wear)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 2: Available UK Sizes & Stock Matrix -->
+          <div class="studio-section">
+            <div class="studio-section-header">
+              <span class="studio-step-num">2</span>
+              <div class="studio-step-title-wrap">
+                <h2 class="studio-step-title">UK Size Matrix & Inventory Stock</h2>
+                <p class="studio-step-sub">Select all available UK sizes currently in stock for immediate order dispatch.</p>
+              </div>
+            </div>
+
+            <div class="studio-form-group">
+              <div class="size-matrix-toolbar">
+                <label class="studio-form-label" style="margin-bottom:0;">Available Sizes (UK Standard)</label>
+                <div class="size-matrix-actions">
+                  <button type="button" class="size-helper-btn" id="size-select-popular">Popular (UK 7-10)</button>
+                  <button type="button" class="size-helper-btn" id="size-select-all">Select All</button>
+                  <button type="button" class="size-helper-btn" id="size-clear-all">Clear</button>
+                </div>
+              </div>
+
+              <div class="seller-size-grid" id="seller-size-selector">
+                <button type="button" class="seller-size-chip" data-size="UK 5.5">UK 5.5</button>
+                <button type="button" class="seller-size-chip" data-size="UK 6">UK 6</button>
+                <button type="button" class="seller-size-chip" data-size="UK 6.5">UK 6.5</button>
+                <button type="button" class="seller-size-chip" data-size="UK 7">UK 7</button>
+                <button type="button" class="seller-size-chip" data-size="UK 7.5">UK 7.5</button>
+                <button type="button" class="seller-size-chip selected" data-size="UK 8">UK 8</button>
+                <button type="button" class="seller-size-chip selected" data-size="UK 8.5">UK 8.5</button>
+                <button type="button" class="seller-size-chip selected" data-size="UK 9">UK 9</button>
+                <button type="button" class="seller-size-chip selected" data-size="UK 9.5">UK 9.5</button>
+                <button type="button" class="seller-size-chip selected" data-size="UK 10">UK 10</button>
+                <button type="button" class="seller-size-chip" data-size="UK 10.5">UK 10.5</button>
+                <button type="button" class="seller-size-chip" data-size="UK 11">UK 11</button>
+                <button type="button" class="seller-size-chip" data-size="UK 11.5">UK 11.5</button>
+                <button type="button" class="seller-size-chip" data-size="UK 12">UK 12</button>
+              </div>
+              <input type="hidden" id="selected-sizes-input" name="sizes" value="{% if shoe %}{{ shoe.sizes }}{% else %}UK 8, UK 8.5, UK 9, UK 9.5, UK 10{% endif %}" />
+            </div>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1.25rem;">
+              <div class="studio-form-group" style="margin-bottom:0;">
+                <label class="studio-form-label" for="shoe-stock-input">Total Stock Quantity <span style="color:#dc2626;">*</span></label>
+                <div class="stock-stepper-wrap">
+                  <button type="button" class="stepper-btn" id="stock-dec-btn" aria-label="Decrease stock">−</button>
+                  <input type="number" id="shoe-stock-input" name="stock" value="{% if shoe %}{{ shoe.stock }}{% else %}4{% endif %}" min="0" max="999" required />
+                  <button type="button" class="stepper-btn" id="stock-inc-btn" aria-label="Increase stock">+</button>
+                </div>
+              </div>
+
+              <div class="studio-form-group" style="margin-bottom:0;">
+                <label class="studio-form-label" for="shoe-sku-input">
+                  Style Code / SKU
+                  <button type="button" id="generate-sku-btn" style="background:#f0ede6; border:1px solid #ded8cc; color:var(--studio-accent); font-size:11px; font-weight:700; cursor:pointer; padding:3px 8px; border-radius:4px; display:inline-flex; align-items:center; gap:4px;">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                    Auto Generate
+                  </button>
+                </label>
+                <input type="text" id="shoe-sku-input" name="sku" class="studio-input" placeholder="Enter style code / SKU" value="{% if shoe %}{{ shoe.sku }}{% else %}DZ5485-612{% endif %}" />
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 3: Pricing & Zero-Commission Calculator -->
+          <div class="studio-section">
+            <div class="studio-section-header">
+              <span class="studio-step-num">3</span>
+              <div class="studio-step-title-wrap">
+                <h2 class="studio-step-title">Pricing & Payout Valuation</h2>
+                <p class="studio-step-sub">Set your competitive selling price. Listed Shoes charges 0% seller commission.</p>
+              </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1.25rem; margin-bottom:0.75rem;">
+              <div class="studio-form-group" style="margin-bottom:0;">
+                <label class="studio-form-label" for="shoe-price-input">Your Selling Price <span style="color:#dc2626;">*</span></label>
+                <div class="studio-input-wrap">
+                  <span class="studio-input-prefix">₹</span>
+                  <input type="number" id="shoe-price-input" name="price" class="studio-input studio-input-with-prefix" placeholder="28999" value="{% if shoe %}{{ shoe.price }}{% else %}28999{% endif %}" step="1" min="1" required />
+                </div>
+              </div>
+
+              <div class="studio-form-group" style="margin-bottom:0;">
+                <label class="studio-form-label" for="shoe-retail-input">
+                  Original Retail MSRP
+                  <span class="studio-label-hint">Optional strike-through retail</span>
+                </label>
+                <div class="studio-input-wrap">
+                  <span class="studio-input-prefix">₹</span>
+                  <input type="number" id="shoe-retail-input" name="retail_price" class="studio-input studio-input-with-prefix" placeholder="16995" value="{% if shoe and shoe.retail_price %}{{ shoe.retail_price }}{% elif not shoe %}16995{% endif %}" step="1" min="0" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Zero-Commission Live Calculation Box -->
+            <div class="seller-calc-box">
+              <div class="seller-calc-title">
+                <span>0% Commission Payout Breakdown</span>
+                <span class="calc-free-tag">Verified Seller Perk</span>
+              </div>
+              <div class="seller-calc-row">
+                <span>Gross Selling Price:</span>
+                <span id="calc-sell-price" style="font-weight:700;">₹{% if shoe %}{{ shoe.price }}{% else %}28,999{% endif %}</span>
+              </div>
+              <div class="seller-calc-row">
+                <span>Platform Commission (0% Promo):</span>
+                <span style="color:#15803d; font-weight:700;">₹0 (Free)</span>
+              </div>
+              <div class="seller-calc-row">
+                <span>Escrow & Authentication Fee:</span>
+                <span style="color:#15803d; font-weight:700;">₹0 (Covered by Listed Shoes)</span>
+              </div>
+              <div class="seller-calc-row">
+                <span>Payment Gateway Processing:</span>
+                <span style="color:#15803d; font-weight:700;">₹0 (100% Absorbed)</span>
+              </div>
+              <div class="seller-calc-row seller-calc-total">
+                <span>Your Net Payout:</span>
+                <span id="calc-net-payout">₹{% if shoe %}{{ shoe.price }}{% else %}28,999{% endif %}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 4: Product Photography -->
+          <div class="studio-section">
+            <div class="studio-section-header">
+              <span class="studio-step-num">4</span>
+              <div class="studio-step-title-wrap">
+                <h2 class="studio-step-title">Product Photography & Visuals</h2>
+                <p class="studio-step-sub">Upload high-resolution authentic photos or link directly to high-quality CDN imagery.</p>
+              </div>
+            </div>
+
+            <!-- Drag & Drop Device File Upload Zone -->
+            <div class="studio-form-group">
+              <label class="studio-form-label">Upload High-Res Photo from Device</label>
+              <div class="photo-dropzone" id="shoe-file-dropzone" onclick="document.getElementById('shoe-image-file-input').click();">
+                <input type="file" id="shoe-image-file-input" name="image" accept="image/png,image/jpeg,image/webp,image/avif" style="display:none;" />
+                <div class="dropzone-icon-wrap">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                </div>
+                <div class="dropzone-title">Click to upload or drag & drop shoe image</div>
+                <div class="dropzone-sub">PNG, JPG, WEBP up to 10MB (Square 1:1 aspect ratio recommended)</div>
+              </div>
+
+              <!-- Uploaded File Badge -->
+              <div class="file-upload-info" id="file-upload-info">
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span id="file-upload-name">image.jpg</span>
+                </div>
+                <button type="button" class="file-remove-btn" id="clear-uploaded-file-btn">Remove</button>
+              </div>
+
+              {% if shoe and shoe.image %}
+              <div style="font-size:12px; color:#15803d; font-weight:600; margin-top:6px; display:flex; align-items:center; gap:6px;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Current Active Image: {{ shoe.image.name }}
+              </div>
+              {% endif %}
+            </div>
+
+            <!-- Preset Silhouette Options -->
+            <div class="studio-form-group" style="margin-top:1.25rem;">
+              <label class="studio-form-label">
+                Or Select Preset Silhouette / Paste External CDN URL
+              </label>
+              <div class="preset-chip-list">
+                <button type="button" class="preset-img-btn active" data-img="https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=80">AJ1 Chicago</button>
+                <button type="button" class="preset-img-btn" data-img="https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?auto=format&fit=crop&w=800&q=80">Adidas Samba</button>
+                <button type="button" class="preset-img-btn" data-img="https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=800&q=80">NB 990v6</button>
+                <button type="button" class="preset-img-btn" data-img="https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=800&q=80">Puma Suede</button>
+              </div>
+              <input type="url" id="shoe-image-url-input" name="image_url" class="studio-input" placeholder="https://images.unsplash.com/..." value="{% if shoe %}{{ shoe.get_image_url }}{% else %}https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=80{% endif %}" />
+            </div>
+          </div>
+
+          <!-- SECTION 5: Description & Authenticity Verification -->
+          <div class="studio-section">
+            <div class="studio-section-header">
+              <span class="studio-step-num">5</span>
+              <div class="studio-step-title-wrap">
+                <h2 class="studio-step-title">Condition Notes & Authenticity Verification</h2>
+                <p class="studio-step-sub">Provide detailed item provenance and acknowledge the Listed Shoes authenticity policy.</p>
+              </div>
+            </div>
+
+            <div class="studio-form-group">
+              <label class="studio-form-label" for="shoe-desc-input">Provenance & Detailed Notes</label>
+              <textarea id="shoe-desc-input" name="description" class="studio-textarea" rows="3" placeholder="Original shoebox included with extra laces. Verified deadstock authentic pair from official drop.">{% if shoe %}{{ shoe.description }}{% else %}Brand new in original shoebox with extra laces and intact tissue wrap. Verified authentic pair from authorized retailer release.{% endif %}</textarea>
+            </div>
+
+            <!-- Authenticity Guarantee Checklist -->
+            <div class="checklist-box">
+              <label class="checklist-label">
+                <input type="checkbox" checked required />
+                <span class="checklist-text"><strong>Original Packaging:</strong> Original shoe box included with intact factory barcode labels & undamaged corners.</span>
+              </label>
+              <label class="checklist-label">
+                <input type="checkbox" checked required />
+                <span class="checklist-text"><strong>Accessories Included:</strong> All standard extra laces, hangtags, and packaging accessories are enclosed.</span>
+              </label>
+              <label class="checklist-label">
+                <input type="checkbox" checked required />
+                <span class="checklist-text"><strong>100% Authentic Guarantee:</strong> I guarantee the absolute authenticity of this product under the Listed Shoes Seller Agreement.</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="studio-form-actions">
+            <a href="{% url 'seller_products' %}" class="studio-btn-outline">Discard & Exit</a>
+            <button type="submit" class="studio-btn-primary" id="publish-shoe-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              <span>{% if is_edit %}Save Changes to Listing{% else %}Publish Listing to Marketplace{% endif %}</span>
+            </button>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- Right Column: Sticky Live Marketplace Preview Card -->
+      <div class="studio-preview-sticky">
+        <div class="preview-header-bar">
+          <span class="preview-heading">Marketplace Live Preview</span>
+          <span class="live-pulse-badge">
+            <span class="pulse-dot"></span>
+            Studio Live Sync
+          </span>
+        </div>
+
+        <!-- Product Card Replica -->
+        <div class="preview-product-card">
+          <div class="preview-card-image-box">
+            <div class="preview-badge-stack">
+              <span class="preview-condition-badge" id="preview-condition-badge">
+                {% if shoe %}{{ shoe.condition }}{% else %}Brand New{% endif %}
+              </span>
+            </div>
+            <div class="preview-verified-shield">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              Verified
+            </div>
+            <img id="preview-card-image" src="{% if shoe %}{{ shoe.get_image_url }}{% else %}https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=80{% endif %}" alt="Preview footwear" />
+          </div>
+
+          <div class="preview-card-body">
+            <div class="preview-card-brand" id="preview-card-brand">
+              {% if shoe %}{{ shoe.brand|upper }}{% else %}AIR JORDAN{% endif %}
+            </div>
+            <h3 class="preview-card-title" id="preview-card-title">
+              {% if shoe %}{{ shoe.name }}{% else %}Air Jordan 1 Retro High OG{% endif %}
+            </h3>
+            <div class="preview-card-colorway" id="preview-card-colorway">
+              {% if shoe %}{{ shoe.colorway }}{% else %}Chicago Lost & Found{% endif %}
+            </div>
+
+            <div class="preview-price-row">
+              <div>
+                <span class="preview-card-price" id="preview-card-price">
+                  ₹{% if shoe %}{{ shoe.price }}{% else %}28,999{% endif %}
+                </span>
+                <span class="preview-card-retail" id="preview-card-retail" {% if not shoe.retail_price %}style="display:none;"{% endif %}>
+                  {% if shoe.retail_price %}₹{{ shoe.retail_price }}{% endif %}
+                </span>
+                <span class="preview-saving-tag" id="preview-card-saving" style="display:none;">Save</span>
+              </div>
+              <div class="preview-card-sizes" id="preview-card-sizes">
+                {% if shoe %}{{ shoe.sizes }}{% else %}UK 8, UK 8.5, UK 9+{% endif %}
+              </div>
+            </div>
+
+            <div class="preview-seller-row">
+              <div class="preview-store-name">
+                <div class="preview-store-avatar" id="preview-card-avatar">
+                  {{ store_name|slice:":2"|upper|default:'SV' }}
+                </div>
+                <span id="preview-card-store">{{ store_name|default:'Sneaker Vault' }}</span>
+              </div>
+              <span style="color:#15803d; font-weight:700; font-size:11.5px; display:inline-flex; align-items:center; gap:4px;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                Authenticated Seller
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reassurance Trust Card -->
+        <div class="preview-trust-card">
+          <div class="preview-trust-item">
+            <svg class="preview-trust-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span><strong>Multi-point Authentication:</strong> Inspected by shoe experts prior to final delivery.</span>
+          </div>
+          <div class="preview-trust-item">
+            <svg class="preview-trust-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+            <span><strong>0% Seller Commission:</strong> You keep 100% of your earnings. No hidden charges.</span>
+          </div>
+          <div class="preview-trust-item">
+            <svg class="preview-trust-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            <span><strong>Prompt Escrow Settlements:</strong> Payout sent straight to your bank upon delivery.</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="seller-toast" id="seller-toast">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+    <span id="seller-toast-msg">Listing published successfully!</span>
+  </div>
+</div>
+
+<script src="{% static 'js/seller.js' %}"></script>
+<script>
+  /**
+   * Listed Shoes - Add Shoe Studio Controller Fallback
+   * Guarantees 100% reliable interactive buttons & dynamic live preview
+   */
+  (function () {
+    'use strict';
+
+    function initStudioDirectly() {
+      const form = document.getElementById('add-shoe-form');
+      if (!form) return;
+
+      const nameInput = document.getElementById('shoe-name-input');
+      const brandInput = document.getElementById('shoe-brand-select');
+      const modelInput = document.getElementById('shoe-model-input');
+      const colorwayInput = document.getElementById('shoe-colorway-input');
+      const categoryInput = document.getElementById('shoe-category-select');
+      const audienceInput = document.getElementById('shoe-audience-select');
+      const conditionInput = document.getElementById('shoe-condition-select');
+      const priceInput = document.getElementById('shoe-price-input');
+      const retailInput = document.getElementById('shoe-retail-input');
+      const stockInput = document.getElementById('shoe-stock-input');
+      const skuInput = document.getElementById('shoe-sku-input');
+      const descInput = document.getElementById('shoe-desc-input');
+      const imgUrlInput = document.getElementById('shoe-image-url-input');
+      const fileInput = document.getElementById('shoe-image-file-input');
+      const dropzone = document.getElementById('shoe-file-dropzone');
+      const fileInfo = document.getElementById('file-upload-info');
+      const fileNameDisplay = document.getElementById('file-upload-name');
+      const clearFileBtn = document.getElementById('clear-uploaded-file-btn');
+      const presetButtons = document.querySelectorAll('.preset-img-btn');
+      const sizeChips = document.querySelectorAll('#seller-size-selector .seller-size-chip');
+      const selectedSizesHidden = document.getElementById('selected-sizes-input');
+
+      // Quick Size Actions
+      const selectPopularBtn = document.getElementById('size-select-popular');
+      const selectAllBtn = document.getElementById('size-select-all');
+      const clearAllBtn = document.getElementById('size-clear-all');
+
+      // SKU & Stock Steppers
+      const generateSkuBtn = document.getElementById('generate-sku-btn');
+      const stockDecBtn = document.getElementById('stock-dec-btn');
+      const stockIncBtn = document.getElementById('stock-inc-btn');
+
+      // Live Calc Elements
+      const calcSellPrice = document.getElementById('calc-sell-price');
+      const calcNetPayout = document.getElementById('calc-net-payout');
+
+      // Preview Elements
+      const prevImg = document.getElementById('preview-card-image');
+      const prevBrand = document.getElementById('preview-card-brand');
+      const prevTitle = document.getElementById('preview-card-title');
+      const prevColor = document.getElementById('preview-card-colorway');
+      const prevPrice = document.getElementById('preview-card-price');
+      const prevRetail = document.getElementById('preview-card-retail');
+      const prevSaving = document.getElementById('preview-card-saving');
+      const prevSizes = document.getElementById('preview-card-sizes');
+      const prevCondBadge = document.getElementById('preview-condition-badge');
+
+      let localImgData = null;
+
+      function fmtINR(val) {
+        if (isNaN(val) || val === null || val === undefined) return '₹0';
+        return '₹' + Number(val).toLocaleString('en-IN');
+      }
+
+      function updateLivePreview() {
+        // Brand
+        if (prevBrand) {
+          const bVal = brandInput ? brandInput.value : '';
+          prevBrand.textContent = (bVal || 'AIR JORDAN').toUpperCase();
+        }
+
+        // Title
+        if (prevTitle) {
+          prevTitle.textContent = (nameInput && nameInput.value.trim()) || 'Air Jordan 1 Retro High OG';
+        }
+
+        // Colorway
+        if (prevColor) {
+          prevColor.textContent = (colorwayInput && colorwayInput.value.trim()) || 'Chicago Lost & Found';
+        }
+
+        // Selling Price
+        const rawPrice = priceInput ? priceInput.value : '';
+        const pVal = rawPrice !== '' && !isNaN(rawPrice) ? Number(rawPrice) : 28999;
+        if (prevPrice) prevPrice.textContent = fmtINR(pVal);
+
+        // Strike-through Retail & Savings
+        const rawRet = retailInput ? retailInput.value : '';
+        const rVal = rawRet !== '' && !isNaN(rawRet) ? Number(rawRet) : 0;
+        if (prevRetail) {
+          if (rVal > pVal && pVal > 0) {
+            prevRetail.textContent = fmtINR(rVal);
+            prevRetail.style.display = 'inline';
+            if (prevSaving) {
+              prevSaving.textContent = 'Save ' + fmtINR(rVal - pVal);
+              prevSaving.style.display = 'inline-block';
+            }
+          } else {
+            prevRetail.style.display = 'none';
+            if (prevSaving) prevSaving.style.display = 'none';
+          }
+        }
+
+        // 0% Commission Net Payout Breakdown
+        if (calcSellPrice) calcSellPrice.textContent = fmtINR(pVal);
+        if (calcNetPayout) calcNetPayout.textContent = fmtINR(pVal);
+
+        // Condition Badge
+        if (prevCondBadge && conditionInput) {
+          const c = conditionInput.value;
+          if (c === 'New') prevCondBadge.textContent = 'Deadstock (10/10)';
+          else if (c === 'Like New') prevCondBadge.textContent = 'Like New (9.5/10)';
+          else if (c === 'Excellent') prevCondBadge.textContent = 'Excellent (9/10)';
+          else if (c === 'Good') prevCondBadge.textContent = 'Good (8/10)';
+          else prevCondBadge.textContent = c || 'Deadstock';
+        }
+
+        // Image Preview
+        if (prevImg) {
+          if (localImgData) {
+            prevImg.src = localImgData;
+          } else if (imgUrlInput && imgUrlInput.value.trim()) {
+            prevImg.src = imgUrlInput.value.trim();
+          } else {
+            prevImg.src = 'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=80';
+          }
+        }
+
+        // Sizes Preview
+        const activeChips = Array.from(document.querySelectorAll('#seller-size-selector .seller-size-chip.selected'));
+        const activeSizes = activeChips.map(ch => (ch.dataset.size || ch.textContent).trim());
+        if (prevSizes) {
+          if (activeSizes.length === 0) prevSizes.textContent = 'No size selected';
+          else if (activeSizes.length <= 3) prevSizes.textContent = activeSizes.join(', ');
+          else prevSizes.textContent = activeSizes.slice(0, 3).join(', ') + ' (+' + (activeSizes.length - 3) + ')';
+        }
+        if (selectedSizesHidden) {
+          selectedSizesHidden.value = activeSizes.join(', ');
+        }
+      }
+
+      // Initialize selected sizes from hidden input
+      if (selectedSizesHidden && selectedSizesHidden.value) {
+        const initList = selectedSizesHidden.value.split(',').map(s => s.trim().toUpperCase());
+        sizeChips.forEach(ch => {
+          const sz = (ch.dataset.size || ch.textContent).trim().toUpperCase();
+          if (sz && initList.some(e => e === sz || e.replace('UK ', '') === sz.replace('UK ', ''))) {
+            ch.classList.add('selected');
+          }
+        });
+      }
+
+      // Size Chip Clicks
+      sizeChips.forEach(chip => {
+        chip.onclick = function (e) {
+          e.preventDefault();
+          chip.classList.toggle('selected');
+          updateLivePreview();
+        };
+      });
+
+      // Quick Size Buttons
+      const popularSizes = ['UK 7', 'UK 7.5', 'UK 8', 'UK 8.5', 'UK 9', 'UK 9.5', 'UK 10'];
+      if (selectPopularBtn) {
+        selectPopularBtn.onclick = function (e) {
+          e.preventDefault();
+          sizeChips.forEach(c => {
+            const sz = (c.dataset.size || c.textContent).trim();
+            c.classList.toggle('selected', popularSizes.includes(sz));
+          });
+          updateLivePreview();
+        };
+      }
+
+      if (selectAllBtn) {
+        selectAllBtn.onclick = function (e) {
+          e.preventDefault();
+          sizeChips.forEach(c => c.classList.add('selected'));
+          updateLivePreview();
+        };
+      }
+
+      if (clearAllBtn) {
+        clearAllBtn.onclick = function (e) {
+          e.preventDefault();
+          sizeChips.forEach(c => c.classList.remove('selected'));
+          updateLivePreview();
+        };
+      }
+
+      // Stock Decrement & Increment Buttons
+      if (stockDecBtn && stockInput) {
+        stockDecBtn.onclick = function (e) {
+          e.preventDefault();
+          const cur = parseInt(stockInput.value, 10) || 1;
+          stockInput.value = Math.max(0, cur - 1);
+          updateLivePreview();
+        };
+      }
+
+      if (stockIncBtn && stockInput) {
+        stockIncBtn.onclick = function (e) {
+          e.preventDefault();
+          const cur = parseInt(stockInput.value, 10) || 0;
+          stockInput.value = cur + 1;
+          updateLivePreview();
+        };
+      }
+
+      // SKU Auto-Generator
+      if (generateSkuBtn && skuInput) {
+        generateSkuBtn.onclick = function (e) {
+          e.preventDefault();
+          const bVal = (brandInput ? brandInput.value : 'SNK').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3) || 'LS';
+          const r = Math.floor(10000 + Math.random() * 90000);
+          const yr = new Date().getFullYear().toString().slice(-2);
+          skuInput.value = bVal + '-' + yr + r;
+          const toast = document.getElementById('seller-toast');
+          const toastMsg = document.getElementById('seller-toast-msg');
+          if (toast && toastMsg) {
+            toastMsg.textContent = 'Generated SKU: ' + skuInput.value;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2400);
+          }
+        };
+      }
+
+      // Preset Images
+      presetButtons.forEach(btn => {
+        btn.onclick = function (e) {
+          e.preventDefault();
+          presetButtons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          localImgData = null;
+          if (fileInput) fileInput.value = '';
+          if (fileInfo) fileInfo.style.display = 'none';
+          if (dropzone) dropzone.classList.remove('has-file');
+          if (imgUrlInput) imgUrlInput.value = btn.dataset.img;
+          updateLivePreview();
+        };
+      });
+
+      // Dropzone & File Upload
+      if (dropzone && fileInput) {
+        dropzone.onclick = function (e) {
+          if (e.target !== fileInput && (!clearFileBtn || !clearFileBtn.contains(e.target))) {
+            fileInput.click();
+          }
+        };
+
+        fileInput.onchange = function () {
+          const file = fileInput.files && fileInput.files[0];
+          if (file) {
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+              localImgData = ev.target.result;
+              updateLivePreview();
+            };
+            reader.readAsDataURL(file);
+            if (fileInfo && fileNameDisplay) {
+              fileNameDisplay.textContent = file.name + ' (' + (file.size / 1024).toFixed(1) + ' KB)';
+              fileInfo.style.display = 'flex';
+            }
+            dropzone.classList.add('has-file');
+            presetButtons.forEach(b => b.classList.remove('active'));
+          }
+        };
+      }
+
+      if (clearFileBtn) {
+        clearFileBtn.onclick = function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          if (fileInput) fileInput.value = '';
+          localImgData = null;
+          if (fileInfo) fileInfo.style.display = 'none';
+          if (dropzone) dropzone.classList.remove('has-file');
+          updateLivePreview();
+        };
+      }
+
+      // Realtime Listeners on All Inputs
+      const inputs = [
+        nameInput, brandInput, modelInput,
+        colorwayInput, priceInput, retailInput, conditionInput,
+        categoryInput, audienceInput,
+        stockInput, imgUrlInput, descInput
+      ];
+      inputs.forEach(inp => {
+        if (inp) {
+          inp.addEventListener('input', updateLivePreview);
+          inp.addEventListener('change', updateLivePreview);
+          inp.addEventListener('keyup', updateLivePreview);
+        }
+      });
+
+      // Image Error Fallback
+      if (prevImg) {
+        prevImg.onerror = function () {
+          prevImg.src = 'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=80';
+        };
+      }
+
+      // Initial Sync
+      updateLivePreview();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initStudioDirectly);
+    } else {
+      initStudioDirectly();
+    }
+  })();
+</script>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Sidebar collapse & mobile menu behavior for Studio
+    (function() {
+      const sidebar = document.getElementById('appSidebar');
+      const collapseBtn = document.getElementById('sidebarCollapseBtn');
+      if (sidebar && collapseBtn) {
+        collapseBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          sidebar.classList.toggle('collapsed');
+          window.dispatchEvent(new Event('resize'));
+        });
+      }
+    })();
+  </script>
+  <script src="{% static 'js/seller-mobile.js' %}?v=1.0"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Shoe Database & Price History | Listed Shoes
+{% endblock %}
+
+{% block content %}
+  <!-- Main Database Section -->
+  <div class="db-page-section" style="background-color: #f4f1ea; min-height: calc(100vh - 86px);">
+    <div class="container">
+
+      <!-- Header Title & Subtitle -->
+      <div class="db-header">
+        <h1 class="db-title">Shoe database</h1>
+        <p class="db-subtitle">
+          8,478 shoes with real market &amp; auction price history — low, median and high, in INR (₹).
+        </p>
+      </div>
+
+      <!-- Database Filters Bar -->
+      <div class="db-filters-bar">
+        
+        <!-- Search Input -->
+        <div class="db-filter-group db-search-input-wrap">
+          <label class="db-filter-label" for="db-search-input">Search shoe or brand...</label>
+          <div style="position:relative;">
+            <svg class="db-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="text"
+              id="db-search-input"
+              class="db-filter-input"
+              placeholder="Search shoe or brand..."
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <!-- Region Dropdown -->
+        <div class="db-filter-group">
+          <label class="db-filter-label" for="db-region-select">Origin</label>
+          <select id="db-region-select" class="db-filter-select">
+            <option value="all">All regions</option>
+          </select>
+        </div>
+
+        <!-- Colour Dropdown -->
+        <div class="db-filter-group">
+          <label class="db-filter-label" for="db-colour-select">Colourway</label>
+          <select id="db-colour-select" class="db-filter-select">
+            <option value="all">All colours</option>
+            <option value="Red">Red</option>
+            <option value="White">White</option>
+            <option value="Black">Black</option>
+            <option value="Grey">Grey</option>
+            <option value="Gum">Gum</option>
+            <option value="Olive">Olive</option>
+            <option value="Blue">Blue</option>
+            <option value="Sail">Sail</option>
+          </select>
+        </div>
+
+        <!-- Min Price -->
+        <div class="db-filter-group">
+          <label class="db-filter-label" for="db-min-price">Min ₹</label>
+          <input type="number" id="db-min-price" class="db-filter-input db-filter-num" value="0" />
+        </div>
+
+        <!-- Max Price -->
+        <div class="db-filter-group">
+          <label class="db-filter-label" for="db-max-price">Max ₹</label>
+          <input type="number" id="db-max-price" class="db-filter-input db-filter-num" placeholder="" />
+        </div>
+
+        <!-- Sort Dropdown -->
+        <div class="db-filter-group">
+          <label class="db-filter-label" for="db-sort-select">Sort</label>
+          <select id="db-sort-select" class="db-filter-select">
+            <option value="recent">Recently traded</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name-asc">Name (A–Z)</option>
+            <option value="editions-desc">Releases</option>
+          </select>
+        </div>
+
+        <!-- Apply Button -->
+        <div class="db-filter-group">
+          <label class="db-filter-label" style="visibility:hidden;">Apply</label>
+          <button class="db-apply-btn" id="db-apply-btn">Apply</button>
+        </div>
+
+      </div>
+
+      <!-- Live Results Count -->
+      <div class="db-results-meta" id="db-results-count">
+        8,478 results
+      </div>
+
+      <!-- Main Database Table -->
+      <div class="db-table-wrap">
+        <div class="db-table-scroll">
+          <table class="db-table">
+            <thead>
+              <tr>
+                <th style="min-width: 280px;">SHOE</th>
+                <th style="min-width: 170px;">BRAND</th>
+                <th style="min-width: 130px;">ORIGIN</th>
+                <th style="min-width: 90px;">COLOUR</th>
+                <th class="text-right" style="min-width: 80px;">EDITIONS</th>
+                <th class="text-right" style="min-width: 155px;">PRICE RANGE (₹)</th>
+                <th class="text-right" style="min-width: 100px;">LAST TRADED</th>
+              </tr>
+            </thead>
+            <tbody id="db-table-body">
+              {% for i in "123456" %}
+              <tr class="db-table-row db-skel-row">
+                <td><div class="lw-skeleton-block" style="height: 16px; width: 85%;"></div></td>
+                <td><div class="lw-skeleton-block" style="height: 14px; width: 70%;"></div></td>
+                <td><div class="lw-skeleton-block" style="height: 14px; width: 60%;"></div></td>
+                <td><div class="lw-skeleton-block" style="height: 14px; width: 50%;"></div></td>
+                <td class="text-right"><div class="lw-skeleton-block" style="height: 14px; width: 40px; margin-left:auto;"></div></td>
+                <td class="text-right"><div class="lw-skeleton-block" style="height: 16px; width: 100px; margin-left:auto;"></div></td>
+                <td class="text-right"><div class="lw-skeleton-block" style="height: 14px; width: 70px; margin-left:auto;"></div></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div class="db-pagination" id="db-pagination">
+        <button class="db-page-btn" id="db-prev-btn" disabled>
+          ← Previous
+        </button>
+        <span class="db-page-info" id="db-page-info">
+          Page 1 of 170
+        </span>
+        <button class="db-page-btn" id="db-next-btn">
+          Next →
+        </button>
+      </div>
+
+    </div>
+  </div>
+{% endblock %}
+
+{% block extra_js %}
+  <script id="server-shoes-price-data" type="application/json">{{ server_shoes_json|default:'[]'|safe }}</script>
+  <script>
+    try {
+      window.serverShoes = JSON.parse(document.getElementById('server-shoes-price-data').textContent || '[]');
+    } catch (e) {
+      window.serverShoes = [];
+    }
+  </script>
+  <script src="{% static 'js/prices.js' %}?v=3.0"></script>
+{% endblock %}

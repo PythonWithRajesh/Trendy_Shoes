@@ -1,0 +1,462 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shipping Label & Packing Slip | Order #{{ order.order_id }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #f1f5f9;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #000000;
+      padding: 30px 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    /* Print Screen Toolbar */
+    .label-toolbar {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      gap: 12px;
+    }
+
+    .btn-print {
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+      transition: background 0.15s ease;
+    }
+
+    .btn-print:hover {
+      background: #1e293b;
+    }
+
+    .btn-back {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    /* Physical 4" x 6" / A6 Courier Label Container */
+    .shipping-label-card {
+      width: 100%;
+      max-width: 500px;
+      background: #ffffff;
+      border: 2px solid #000000;
+      border-radius: 4px;
+      padding: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      position: relative;
+    }
+
+    /* Cut Guideline */
+    .cut-guideline {
+      border-top: 1.5px dashed #94a3b8;
+      margin: 18px 0;
+      position: relative;
+      text-align: center;
+    }
+
+    .cut-guideline span {
+      background: #ffffff;
+      padding: 0 10px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #64748b;
+      position: relative;
+      top: -8px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* Header Strip */
+    .label-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid #000000;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+    }
+
+    .carrier-title {
+      font-size: 18px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+    }
+
+    .service-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      background: #000000;
+      color: #ffffff;
+      padding: 2px 6px;
+      border-radius: 3px;
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+
+    .routing-code {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      text-align: right;
+      letter-spacing: 0.05em;
+    }
+
+    /* Barcode Section */
+    .barcode-section {
+      text-align: center;
+      padding: 10px 0;
+      border-bottom: 2px solid #000000;
+      margin-bottom: 12px;
+    }
+
+    .barcode-lines {
+      height: 52px;
+      width: 100%;
+      background: repeating-linear-gradient(90deg,
+          #000 0px,
+          #000 2px,
+          #fff 2px,
+          #fff 4px,
+          #000 4px,
+          #000 7px,
+          #fff 7px,
+          #fff 9px,
+          #000 9px,
+          #000 12px,
+          #fff 12px,
+          #fff 14px,
+          #000 14px,
+          #000 18px,
+          #fff 18px,
+          #fff 20px);
+      margin-bottom: 4px;
+    }
+
+    .barcode-text {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+    }
+
+    /* Address Grid */
+    .address-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      border-bottom: 2px solid #000000;
+      padding-bottom: 14px;
+      margin-bottom: 12px;
+    }
+
+    .address-box {
+      border: 1.5px solid #000000;
+      padding: 10px 12px;
+      border-radius: 4px;
+    }
+
+    .address-box.destination {
+      background: #fafafa;
+    }
+
+    .address-lbl {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #475569;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .dest-name {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .dest-street {
+      font-size: 13px;
+      line-height: 1.4;
+      margin-bottom: 4px;
+    }
+
+    .dest-pin-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-top: 6px;
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 5px;
+    }
+
+    .dest-pin {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .dest-phone {
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    /* Payment & Order Mode Strip */
+    .payment-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #000000;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .pay-type {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .pay-amount {
+      font-size: 16px;
+      font-weight: 800;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    /* Items Table */
+    .items-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      margin-bottom: 12px;
+      border-bottom: 2px solid #000000;
+    }
+
+    .items-table th {
+      text-align: left;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 4px 0;
+      border-bottom: 1px solid #000000;
+    }
+
+    .items-table td {
+      padding: 6px 0;
+      vertical-align: top;
+    }
+
+    /* Handling & Authentication Stamp */
+    .caution-stamp {
+      border: 1.5px dashed #000000;
+      padding: 8px 10px;
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .label-footer-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 9.5px;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    /* Print Optimization Rules */
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+
+      .label-toolbar {
+        display: none !important;
+      }
+
+      .shipping-label-card {
+        box-shadow: none !important;
+        border: 2px solid #000000 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Screen Toolbar -->
+  <div class="label-toolbar">
+    <a href="{% url 'seller_orders' %}" class="btn-back">← Back to Orders</a>
+    <button type="button" class="btn-print" onclick="window.print()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <rect x="6" y="14" width="12" height="8"></rect>
+      </svg>
+      <span>Print Shipping Label</span>
+    </button>
+  </div>
+
+  <!-- Physical Shipping Label -->
+  <div class="shipping-label-card">
+
+    <!-- Top Carrier Routing Header -->
+    <div class="label-header">
+      <div>
+        <div class="carrier-title">{{ order.courier_partner|default:'DELHIVERY EXPRESS AIR' }}</div>
+        <div class="service-badge">DOMESTIC PRIORITY AIR CARGO</div>
+      </div>
+      <div class="routing-code">
+        {{ order.city|slice:":3"|upper }} / {{ order.pincode|slice:":3" }}
+      </div>
+    </div>
+
+    <!-- Primary AWB Tracking Barcode -->
+    <div class="barcode-section">
+      <div class="barcode-lines"></div>
+      <div class="barcode-text">AWB: {{ order.tracking_number|default:order.order_id }}</div>
+    </div>
+
+    <!-- Address Blocks -->
+    <div class="address-grid">
+
+      <!-- SHIP TO (Customer Destination) -->
+      <div class="address-box destination">
+        <div class="address-lbl">
+          <span>SHIP TO (DELIVERY ADDRESS):</span>
+          <span>ORDER #{{ order.order_id }}</span>
+        </div>
+        <div class="dest-name">{{ order.full_name }}</div>
+        <div class="dest-street">{{ order.address_line }}</div>
+        <div class="dest-street">{{ order.city }}, {{ order.state }}</div>
+        <div class="dest-pin-row">
+          <div>
+            <span style="font-size:10px; font-weight:700; color:#64748b;">PIN CODE:</span>
+            <span class="dest-pin">{{ order.pincode }}</span>
+          </div>
+          <div class="dest-phone">TEL: {{ order.phone }}</div>
+        </div>
+      </div>
+
+      <!-- RETURN / SHIP FROM (Seller Boutique) -->
+      <div class="address-box">
+        <div class="address-lbl">
+          <span>RETURN / SHIPPED BY (MERCHANT BOUTIQUE):</span>
+          <span>VERIFIED SNEAKER VAULT</span>
+        </div>
+        <div style="font-size: 13px; font-weight: 700;">{{ boutique_name }}</div>
+        <div style="font-size: 11.5px; color: #334155;">{{ boutique_address }}</div>
+        <div style="font-size: 11px; color: #475569; margin-top: 3px;">TEL: {{ boutique_phone }} &bull;
+          support@listedshoes.in</div>
+      </div>
+
+    </div>
+
+    <!-- Payment & COD Mode -->
+    <div class="payment-strip">
+      <div class="pay-type">
+        {% if order.payment_method == 'cod' %}
+        <span style="color:#b91c1c;">COLLECT CASH ON DELIVERY (COD)</span>
+        {% else %}
+        <span style="color:#059669;">PREPAID &bull; DO NOT COLLECT CASH</span>
+        {% endif %}
+      </div>
+      <div class="pay-amount">
+        ₹{{ order.total|floatformat:2 }}
+      </div>
+    </div>
+
+    <!-- Package Sneaker Contents Summary -->
+    <table class="items-table">
+      <thead>
+        <tr>
+          <th>SNEAKER DESCRIPTION</th>
+          <th>SIZE</th>
+          <th style="text-align:right;">QTY</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for it in order.items.all %}
+        <tr>
+          <td><strong>{{ it.brand }}</strong> {{ it.name }}</td>
+          <td>{{ it.size|default:'Standard' }}</td>
+          <td style="text-align:right;">{{ it.quantity }} Pair</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="3">Footwear Package Item</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <!-- Caution Fragile Box -->
+    <div class="caution-stamp">
+      ⚡ AUTHENTIC DEADSTOCK FOOTWEAR &bull; FRAGILE &bull; HANDLE WITH CARE ⚡
+    </div>
+
+    <!-- Cut Line / Footprint -->
+    <div class="cut-guideline">
+      <span>Cut or Fold along line &bull; Paste securely on shoe box</span>
+    </div>
+
+    <div class="label-footer-info">
+      <span>Printed: {{ print_date }}</span>
+      <span>Listed Shoes Merchant Logistics Network</span>
+      <span>Ref: LS-{{ order.id }}</span>
+    </div>
+
+  </div>
+
+</body>
+
+</html>

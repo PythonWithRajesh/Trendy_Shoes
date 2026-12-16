@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Privacy Policy | Listed Shoes{% endblock %}
+
+{% block extra_css %}
+<style>
+  .legal-page {
+    background: #faf8f6;
+    padding: 48px 0 80px;
+    min-height: 75vh;
+  }
+  .legal-card {
+    max-width: 860px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #e4dfd4;
+    border-radius: 16px;
+    padding: 40px 44px;
+    box-shadow: 0 4px 20px rgba(18, 19, 22, 0.04);
+  }
+  .legal-badge {
+    display: inline-block;
+    background: #eaf6ef;
+    color: #1b7a48;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .legal-title {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 42px;
+    font-weight: 400;
+    color: #121316;
+    margin: 0 0 8px;
+    line-height: 1.1;
+  }
+  .legal-updated {
+    font-size: 13px;
+    color: #6d746e;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f0ebe4;
+  }
+  .legal-section {
+    margin-bottom: 26px;
+  }
+  .legal-section h2 {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1b241d;
+    margin: 0 0 8px;
+  }
+  .legal-section p,
+  .legal-section li {
+    font-size: 14.5px;
+    color: #334155;
+    line-height: 1.7;
+  }
+  .legal-section ul {
+    padding-left: 20px;
+    margin-top: 6px;
+  }
+  .legal-footer-links {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid #f0ebe4;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 13.5px;
+  }
+  .legal-footer-links a {
+    color: #1b7a48;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+  @media (max-width: 640px) {
+    .legal-card { padding: 26px 20px; }
+    .legal-title { font-size: 32px; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="legal-page">
+  <div class="container">
+    <div class="legal-card">
+      <span class="legal-badge">Data &amp; Privacy</span>
+      <h1 class="legal-title">Privacy Policy</h1>
+      <p class="legal-updated">Last updated: November 2026 &middot; Listed Shoes Marketplace Pvt. Ltd., Ahmedabad, Gujarat</p>
+
+      <div class="legal-section">
+        <h2>1. Information We Collect</h2>
+        <ul>
+          <li><strong>Account Details:</strong> Name, email address, phone number, shipping addresses, and role (Buyer or Boutique Seller).</li>
+          <li><strong>Order &amp; Transaction Data:</strong> Purchased items, delivery updates, GST invoice records, and payment reference IDs.</li>
+          <li><strong>Boutique Seller Details:</strong> Storefront profile, business location, and bank/UPI payout details required for settlements.</li>
+        </ul>
+      </div>
+
+      <div class="legal-section">
+        <h2>2. How We Use Your Data</h2>
+        <ul>
+          <li>To verify registrations and password resets using 6-digit email OTP codes.</li>
+          <li>To process orders, generate GST-compliant PDF invoices, and share live courier tracking updates.</li>
+          <li>To prevent fraud, enforce role-based account security, and protect buyer/seller data isolation.</li>
+        </ul>
+      </div>
+
+      <div class="legal-section">
+        <h2>3. Password &amp; Payment Security</h2>
+        <p>
+          All account passwords are stored using secure cryptographic hashing (PBKDF2) — we never store plain-text
+          passwords. Online payment card and UPI details are handled directly by Razorpay Payment Gateway and are never
+          saved on Listed Shoes servers.
+        </p>
+      </div>
+
+      <div class="legal-section">
+        <h2>4. Your Rights &amp; Account Controls</h2>
+        <p>
+          You can view, update, or delete your personal profile information and saved addresses anytime from your
+          <a href="{% url 'profile' %}" style="color:#1b7a48; font-weight:600;">Account Profile</a> page.
+        </p>
+      </div>
+
+      <div class="legal-section">
+        <h2>5. Contact Us</h2>
+        <p>
+          For privacy requests or data questions, email <strong>support@listedshoes.com</strong> or submit a message via
+          our <a href="{% url 'contact' %}" style="color:#1b7a48; font-weight:600;">Contact page</a>.
+        </p>
+      </div>
+
+      <div class="legal-footer-links">
+        <a href="{% url 'terms' %}">Read Terms &amp; Conditions &rarr;</a>
+        <a href="{% url 'contact' %}">Contact Concierge &rarr;</a>
+        <a href="{% url 'marketplace' %}">Browse Marketplace &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

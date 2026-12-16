@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Terms &amp; Conditions | Listed Shoes{% endblock %}
+
+{% block extra_css %}
+<style>
+  .legal-page {
+    background: #faf8f6;
+    padding: 48px 0 80px;
+    min-height: 75vh;
+  }
+  .legal-card {
+    max-width: 860px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #e4dfd4;
+    border-radius: 16px;
+    padding: 40px 44px;
+    box-shadow: 0 4px 20px rgba(18, 19, 22, 0.04);
+  }
+  .legal-badge {
+    display: inline-block;
+    background: #eaf6ef;
+    color: #1b7a48;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .legal-title {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 42px;
+    font-weight: 400;
+    color: #121316;
+    margin: 0 0 8px;
+    line-height: 1.1;
+  }
+  .legal-updated {
+    font-size: 13px;
+    color: #6d746e;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f0ebe4;
+  }
+  .legal-section {
+    margin-bottom: 26px;
+  }
+  .legal-section h2 {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1b241d;
+    margin: 0 0 8px;
+  }
+  .legal-section p,
+  .legal-section li {
+    font-size: 14.5px;
+    color: #334155;
+    line-height: 1.7;
+  }
+  .legal-section ul {
+    padding-left: 20px;
+    margin-top: 6px;
+  }
+  .legal-footer-links {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid #f0ebe4;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 13.5px;
+  }
+  .legal-footer-links a {
+    color: #1b7a48;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+  @media (max-width: 640px) {
+    .legal-card { padding: 26px 20px; }
+    .legal-title { font-size: 32px; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="legal-page">
+  <div class="container">
+    <div class="legal-card">
+      <span class="legal-badge">Legal &amp; Platform Policy</span>
+      <h1 class="legal-title">Terms &amp; Conditions</h1>
+      <p class="legal-updated">Last updated: November 2026 &middot; Listed Shoes Marketplace Pvt. Ltd., Ahmedabad, Gujarat</p>
+
+      <div class="legal-section">
+        <h2>1. Acceptance of Terms</h2>
+        <p>
+          By registering an account, browsing listings, placing an order, or operating a boutique storefront on Listed Shoes,
+          you agree to comply with these Terms &amp; Conditions. Please read them carefully before using the platform.
+        </p>
+      </div>
+
+      <div class="legal-section">
+        <h2>2. Authenticity &amp; Quality Verification</h2>
+        <p>
+          Every pair sold through Listed Shoes is subject to our multi-point physical legitimacy inspection (box label,
+          stitching, materials, UV check, and condition grading). Counterfeit or misrepresented footwear is strictly
+          prohibited and results in immediate seller suspension.
+        </p>
+      </div>
+
+      <div class="legal-section">
+        <h2>3. Orders, Pricing &amp; Payments</h2>
+        <ul>
+          <li>All prices displayed on Listed Shoes are in Indian Rupees (INR / &#8377;) and include applicable GST.</li>
+          <li>Online payments are securely processed via Razorpay Payment Gateway (UPI, Cards, NetBanking); Cash on Delivery (COD) is available on eligible orders.</li>
+          <li>Final order totals, coupon discounts, and stock availability are verified on our server before order confirmation.</li>
+        </ul>
+      </div>
+
+      <div class="legal-section">
+        <h2>4. Cancellations, Returns &amp; Refunds</h2>
+        <ul>
+          <li>Orders may be cancelled before dispatch directly from your Orders dashboard for a full refund.</li>
+          <li>Buyers have a 48-hour inspection window after delivery to request a return if an item is damaged, wrong size, or fails verification.</li>
+          <li>Returned items must remain unworn with original box and authentication tags intact.</li>
+        </ul>
+      </div>
+
+      <div class="legal-section">
+        <h2>5. Boutique Sellers &amp; Payouts</h2>
+        <p>
+          Verified boutique sellers are responsible for accurate stock quantities, condition descriptions, and timely dispatch.
+          Seller earnings become eligible for withdrawal after order payment/delivery completion, minus applicable SaaS plan
+          commission rates.
+        </p>
+      </div>
+
+      <div class="legal-section">
+        <h2>6. Contact Support</h2>
+        <p>
+          For any questions regarding these terms, reach our support team at
+          <strong>support@listedshoes.com</strong> or visit our <a href="{% url 'contact' %}" style="color:#1b7a48; font-weight:600;">Contact page</a>.
+        </p>
+      </div>
+
+      <div class="legal-footer-links">
+        <a href="{% url 'privacy_policy' %}">Read Privacy Policy &rarr;</a>
+        <a href="{% url 'how_it_works' %}">How Authentication Works &rarr;</a>
+        <a href="{% url 'marketplace' %}">Browse Marketplace &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,908 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}My Profile | Listed Shoes{% endblock %}
+
+{% block extra_css %}
+<style>
+  /* ==========================================================================
+     PERFECTLY CENTERED UNIFIED PROFILE PAGE
+     Editorial luxury design matching Listed Shoes aesthetic.
+     All settings consolidated into a single centered form.
+     Zero emojis, pure SVG icons, IBM Plex Sans typography.
+     ========================================================================== */
+  .profile-page-wrapper {
+    background-color: #faf8f6;
+    min-height: calc(100vh - 86px);
+    padding: 36px 16px 72px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .profile-center-container {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  /* Breadcrumbs */
+  .profile-breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 20px;
+  }
+
+  .profile-breadcrumbs a {
+    color: #475569;
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .profile-breadcrumbs a:hover {
+    color: #1b7a48;
+  }
+
+  /* Flash Alerts */
+  .profile-alerts {
+    margin-bottom: 20px;
+  }
+
+  .profile-alert {
+    padding: 13px 18px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .profile-alert.success {
+    background: #edf8ef;
+    color: #1b7a48;
+    border: 1px solid #b7dfca;
+  }
+
+  .profile-alert.error {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+  }
+
+  /* Unified Form Card */
+  .profile-unified-card {
+    background: #ffffff;
+    border: 1px solid #e4dfd4;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(18, 19, 22, 0.04);
+    padding: 36px 36px 40px;
+    margin-bottom: 24px;
+    box-sizing: border-box;
+  }
+
+  /* Profile Avatar & Identity Header */
+  .profile-hero-header {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding-bottom: 26px;
+    margin-bottom: 26px;
+    border-bottom: 1px solid #f0ebe4;
+  }
+
+  .profile-avatar-wrap {
+    position: relative;
+    width: 86px;
+    height: 86px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2b3a33 0%, #1e2823 100%);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 14px rgba(43, 58, 51, 0.2);
+    border: 3px solid #ffffff;
+    overflow: hidden;
+  }
+
+  .profile-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .profile-avatar-initial {
+    font-size: 34px;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-family: inherit;
+    line-height: 1;
+  }
+
+  .profile-avatar-upload-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(27, 36, 29, 0.75);
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    cursor: pointer;
+    transition: background 0.18s ease;
+  }
+
+  .profile-avatar-upload-overlay:hover {
+    background: rgba(27, 36, 29, 0.95);
+  }
+
+  .profile-identity-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .profile-identity-name {
+    font-size: 22px;
+    font-weight: 800;
+    color: #121316;
+    letter-spacing: -0.3px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    line-height: 1.25;
+  }
+
+  .profile-role-pill {
+    background: #eaf6ef;
+    color: #1b7a48;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border: 1px solid #d4e5d8;
+  }
+
+  .profile-role-pill.seller {
+    background: #ebf8ff;
+    color: #2b6cb0;
+    border-color: #bee3f8;
+  }
+
+  .profile-identity-email {
+    font-size: 13.5px;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+  }
+
+  .profile-avatar-change-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fbf9f6;
+    border: 1px solid #d8d3c8;
+    color: #121316;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 6px;
+    width: fit-content;
+    transition: all 0.15s ease;
+  }
+
+  .profile-avatar-change-btn:hover {
+    background: #f1ede6;
+    border-color: #2b3a33;
+  }
+
+  /* Form Section Dividers */
+  .profile-form-section {
+    margin-bottom: 26px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #f0ebe4;
+  }
+
+  .profile-form-section:last-of-type {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .profile-section-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #121316;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 0 0 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .profile-section-sub {
+    font-size: 12.5px;
+    color: #64748b;
+    margin: 0 0 16px;
+  }
+
+  /* Form Controls */
+  .form-row-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .form-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #121316;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .form-label-tag {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #888d95;
+    text-transform: none;
+  }
+
+  .form-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .form-input-icon {
+    position: absolute;
+    left: 13px;
+    color: #888d95;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 11px 14px 11px 38px;
+    border: 1px solid #d8d3c8;
+    border-radius: 8px;
+    font-size: 13.5px;
+    color: #121316;
+    font-family: inherit;
+    background: #ffffff;
+    box-sizing: border-box;
+    outline: none;
+    transition: all 0.18s ease;
+  }
+
+  .form-input.no-icon {
+    padding-left: 14px;
+  }
+
+  .form-input:focus {
+    border-color: #2b3a33;
+    box-shadow: 0 0 0 3px rgba(43, 58, 51, 0.1);
+  }
+
+  .form-input:disabled,
+  .form-input[readonly] {
+    background: #faf8f5;
+    color: #64748b;
+    border-color: #e4dfd4;
+    cursor: not-allowed;
+  }
+
+  .form-textarea {
+    width: 100%;
+    min-height: 84px;
+    padding: 12px 14px;
+    border: 1px solid #d8d3c8;
+    border-radius: 8px;
+    font-size: 13.5px;
+    color: #121316;
+    font-family: inherit;
+    background: #ffffff;
+    box-sizing: border-box;
+    outline: none;
+    resize: vertical;
+    line-height: 1.5;
+    transition: all 0.18s ease;
+  }
+
+  .form-textarea:focus {
+    border-color: #2b3a33;
+    box-shadow: 0 0 0 3px rgba(43, 58, 51, 0.1);
+  }
+
+  /* Submit Button & Actions */
+  .profile-btn-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #f0ebe4;
+  }
+
+  .btn-save-all {
+    background: #2b3a33;
+    color: #ffffff;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.18s ease;
+    box-shadow: 0 2px 8px rgba(43, 58, 51, 0.2);
+  }
+
+  .btn-save-all:hover {
+    background: #1e2823;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(43, 58, 51, 0.25);
+  }
+
+  .profile-shortcuts-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn-profile-link {
+    background: #ffffff;
+    border: 1px solid #d8d3c8;
+    color: #121316;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+
+  .btn-profile-link:hover {
+    background: #f1ede6;
+    border-color: #2b3a33;
+  }
+
+  /* Danger Zone inside Form */
+  .profile-danger-zone {
+    margin-top: 28px;
+    padding: 18px 20px;
+    border-radius: 10px;
+    background: #fff8f8;
+    border: 1px dashed #f6c8c8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .danger-zone-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #991b1b;
+    margin-bottom: 2px;
+  }
+
+  .danger-zone-desc {
+    font-size: 12px;
+    color: #7f1d1d;
+  }
+
+  .btn-delete-account-red {
+    background: #ffffff;
+    border: 1px solid #f87171;
+    color: #dc2626;
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.15s ease;
+  }
+
+  .btn-delete-account-red:hover {
+    background: #dc2626;
+    color: #ffffff;
+    border-color: #dc2626;
+  }
+
+  @media (max-width: 640px) {
+    .profile-page-wrapper {
+      padding: 20px 12px 104px;
+    }
+
+    .profile-unified-card {
+      padding: 24px 18px;
+    }
+
+    .form-row-grid {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .profile-hero-header {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .profile-identity-name {
+      justify-content: center;
+    }
+
+    .profile-identity-email {
+      justify-content: center;
+    }
+
+    .profile-hero-actions {
+      justify-content: center;
+    }
+
+    .profile-shortcuts-row {
+      justify-content: center;
+    }
+
+    .profile-avatar-change-btn {
+      margin: 6px auto 0;
+    }
+
+    .profile-btn-row {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .btn-save-all {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .btn-delete-account-red {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="profile-page-wrapper">
+  <div class="profile-center-container">
+
+    <!-- Breadcrumbs Navigation -->
+    <nav class="profile-breadcrumbs" aria-label="Breadcrumb">
+      <a href="{% url 'home' %}">Home</a>
+      <span>&rsaquo;</span>
+      {% if profile_user.role == 'seller' %}
+        <a href="{% url 'seller_dashboard' %}">Seller Dashboard</a>
+      {% else %}
+        <a href="{% url 'dashboard' %}">Buyer Dashboard</a>
+      {% endif %}
+      <span>&rsaquo;</span>
+      <strong style="color:#121316;">My Profile</strong>
+    </nav>
+
+    <!-- Django Flash Messages -->
+    {% if messages %}
+      <div class="profile-alerts" role="alert">
+        {% for message in messages %}
+          <div class="profile-alert {% if message.tags %}{{ message.tags }}{% else %}success{% endif %}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              {% if 'error' in message.tags %}
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              {% else %}
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              {% endif %}
+            </svg>
+            <span>{{ message }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <!-- ====================================================================
+         UNIFIED CENTERED PROFILE FORM
+         All fields (Personal Details, Address, Avatar & Password) consolidated
+         into one single form, perfectly centered.
+         ==================================================================== -->
+    <div class="profile-unified-card">
+
+      <form method="POST" action="{% url 'profile' %}" enctype="multipart/form-data" id="profileUnifiedForm">
+        {% csrf_token %}
+        <input type="hidden" name="action" id="profileFormAction" value="update_profile" />
+
+        <!-- 1. Hero Identity & Avatar Header -->
+        <div class="profile-hero-header">
+          <div class="profile-avatar-wrap">
+            <span class="profile-avatar-initial" id="avatarInitialText" {% if profile_user.profile %}style="display:none;"{% endif %}>{{ profile_user.name|slice:":1"|upper|default:"B" }}</span>
+            <img src="{% if profile_user.profile %}{{ profile_user.profile.url }}{% endif %}" alt="{{ profile_user.name }}" class="profile-avatar-img" id="avatarPreviewImg" {% if not profile_user.profile %}style="display:none;"{% endif %} onerror="this.style.display='none'; var i=document.getElementById('avatarInitialText'); if(i) i.style.display='';" />
+            <label for="profile_image_input" class="profile-avatar-upload-overlay" title="Upload new avatar">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+            </label>
+          </div>
+
+          <div class="profile-identity-info">
+            <div class="profile-identity-name">
+              <span>{{ profile_user.name|default:"Collector" }}</span>
+              <span class="profile-role-pill {% if profile_user.role == 'seller' %}seller{% endif %}">
+                {% if profile_user.role == 'seller' %}Verified Seller{% else %}Buyer &amp; Collector{% endif %}
+              </span>
+            </div>
+            <div class="profile-identity-email">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22 6 12 13 2 6"></polyline>
+              </svg>
+              <span>{{ profile_user.email }}</span>
+              <span style="color:#1b7a48; font-weight:700; font-size:11px; margin-left:4px;">(Verified)</span>
+            </div>
+
+            <!-- Avatar Change & Remove trigger buttons -->
+            <div class="profile-hero-actions" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <label for="profile_image_input" class="profile-avatar-change-btn">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                  <circle cx="12" cy="13" r="4"></circle>
+                </svg>
+                <span>Choose Photo</span>
+              </label>
+              <button type="button" id="profileRemovePhotoBtn" class="profile-avatar-change-btn" onclick="removeProfileAvatar();" style="{% if not profile_user.profile %}display:none;{% endif %} color:#b91c1c; border-color:#f3d2d2; background:#fff7f7;">
+                <span>Remove</span>
+              </button>
+            </div>
+            <input type="file" id="profile_image_input" name="profile_image" accept="image/jpeg,image/png,image/webp,image/gif" style="display:none;" onchange="previewAvatar(this);" />
+          </div>
+        </div>
+
+        <!-- Quick Account Navigation Shortcuts -->
+        <div class="profile-shortcuts-row" style="margin-bottom: 24px;">
+          {% if profile_user.role == 'seller' %}
+            <a href="{% url 'seller_dashboard' %}" class="btn-profile-link">Seller Store</a>
+          {% else %}
+            <a href="{% url 'dashboard' %}" class="btn-profile-link">My Dashboard</a>
+          {% endif %}
+          <a href="{% url 'orders' %}" class="btn-profile-link">My Orders</a>
+          <a href="{% url 'wishlist' %}" class="btn-profile-link">Wishlist</a>
+          <a href="{% url 'logout' %}" class="btn-profile-link" style="color:#991b1b; border-color:#f3d2d2;">Sign Out</a>
+        </div>
+
+        <!-- 2. Section: Personal Details -->
+        <section class="profile-form-section">
+          <h2 class="profile-section-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1b7a48" stroke-width="2.5">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            Personal Information
+          </h2>
+          <p class="profile-section-sub">Update your contact identity used for escrow receipts and orders.</p>
+
+          <div class="form-row-grid">
+            <!-- Full Name -->
+            <div class="form-group">
+              <label class="form-label" for="profile_name">Full Name <span style="color:#c53030;">*</span></label>
+              <div class="form-input-wrap">
+                <div class="form-input-icon">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                </div>
+                <input type="text" id="profile_name" name="name" class="form-input" value="{{ profile_user.name }}" required placeholder="Your Full Name" maxlength="60" pattern="[A-Za-z\s]+" title="Only letters and spaces allowed" />
+              </div>
+            </div>
+
+            <!-- Phone Number -->
+            <div class="form-group">
+              <label class="form-label" for="profile_phone">Phone / Mobile</label>
+              <div class="form-input-wrap">
+                <div class="form-input-icon">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </div>
+                <input type="tel" id="profile_phone" name="phone" class="form-input" value="{{ profile_user.phone|default:'' }}" placeholder="10-digit mobile number" maxlength="10" inputmode="numeric" pattern="[0-9]{10}" title="Must be exactly 10 digits" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Registered Email (Read-Only) -->
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="profile_email">
+              <span>Registered Email Address</span>
+              <span class="form-label-tag">Locked for account security</span>
+            </label>
+            <div class="form-input-wrap">
+              <div class="form-input-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22 6 12 13 2 6"></polyline>
+                </svg>
+              </div>
+              <input type="email" id="profile_email" class="form-input" value="{{ profile_user.email }}" readonly disabled />
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Section: Delivery Address -->
+        <section class="profile-form-section">
+          <h2 class="profile-section-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1b7a48" stroke-width="2.5">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Primary Delivery Address
+          </h2>
+          <p class="profile-section-sub">Default address used for insured express footwear shipments and receipts.</p>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="profile_address">Shipping Address</label>
+            <textarea id="profile_address" name="address" class="form-textarea" placeholder="Flat / House No., Apartment, Landmark, Street, City, State, PIN Code">{{ profile_user.address|default:'' }}</textarea>
+          </div>
+        </section>
+
+        <!-- 4. Section: Security & Password (Optional in Same Form) -->
+        <section class="profile-form-section">
+          <h2 class="profile-section-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1b7a48" stroke-width="2.5">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            Security &amp; Password
+          </h2>
+          <p class="profile-section-sub">Leave password fields blank if you do not wish to change your password.</p>
+
+          <div class="form-group">
+            <label class="form-label" for="old_password">Current Password</label>
+            <div class="form-input-wrap">
+              <div class="form-input-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </div>
+              <input type="password" id="old_password" name="old_password" class="form-input" placeholder="Enter current password to change" autocomplete="current-password" />
+            </div>
+          </div>
+
+          <div class="form-row-grid">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="new_password">New Password</label>
+              <div class="form-input-wrap">
+                <div class="form-input-icon">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 6v6l4 2"></path>
+                  </svg>
+                </div>
+                <input type="password" id="new_password" name="new_password" class="form-input" minlength="6" placeholder="Min. 6 characters" autocomplete="new-password" />
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="confirm_password">Confirm New Password</label>
+              <div class="form-input-wrap">
+                <div class="form-input-icon">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </div>
+                <input type="password" id="confirm_password" name="confirm_password" class="form-input" minlength="6" placeholder="Repeat new password" autocomplete="new-password" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Form Actions: Save Profile & Delete Account -->
+        <div class="profile-btn-row">
+          <button type="submit" class="btn-save-all">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>Save Profile Changes</span>
+          </button>
+
+          <button type="button" class="btn-delete-account-red" onclick="handleAccountDeletion();" title="Permanently delete account">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            </svg>
+            <span>Delete Account</span>
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+</main>
+
+<script>
+  // Live Avatar Preview + Instant Save to Account
+  async function previewAvatar(input) {
+    if (!input.files || !input.files[0]) return;
+    const file = input.files[0];
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      if (e.target && e.target.result) {
+        if (typeof window.updateHeaderUserAvatar === 'function') {
+          window.updateHeaderUserAvatar(e.target.result);
+        } else {
+          const previewImg = document.getElementById('avatarPreviewImg');
+          const initialText = document.getElementById('avatarInitialText');
+          if (previewImg) {
+            previewImg.src = e.target.result;
+            previewImg.style.display = 'block';
+          }
+          if (initialText) initialText.style.display = 'none';
+        }
+      }
+    };
+    reader.readAsDataURL(file);
+
+    const formData = new FormData();
+    formData.append('profile_image', file);
+    const csrfInput = document.querySelector('#profileUnifiedForm input[name="csrfmiddlewaretoken"]');
+    const csrfToken = csrfInput ? csrfInput.value : (window.csrfToken || '');
+
+    try {
+      const res = await fetch('/api/user/avatar/', {
+        method: 'POST',
+        body: formData,
+        headers: { 'X-CSRFToken': csrfToken },
+        credentials: 'same-origin'
+      });
+      const data = await res.json();
+      if (res.ok && data.status === 'success') {
+        if (typeof window.updateHeaderUserAvatar === 'function') {
+          window.updateHeaderUserAvatar(data.avatarUrl);
+        }
+        input.value = '';
+      } else if (data && data.message) {
+        alert(data.message);
+      }
+    } catch (err) {
+      // Keep file selected so normal form submission still saves it
+    }
+  }
+
+  async function removeProfileAvatar() {
+    const csrfInput = document.querySelector('#profileUnifiedForm input[name="csrfmiddlewaretoken"]');
+    const csrfToken = csrfInput ? csrfInput.value : (window.csrfToken || '');
+    const formData = new FormData();
+    formData.append('action', 'remove');
+    try {
+      const res = await fetch('/api/user/avatar/', {
+        method: 'POST',
+        body: formData,
+        headers: { 'X-CSRFToken': csrfToken },
+        credentials: 'same-origin'
+      });
+      const data = await res.json();
+      if (res.ok && data.status === 'success') {
+        if (typeof window.updateHeaderUserAvatar === 'function') {
+          window.updateHeaderUserAvatar('');
+        }
+      }
+    } catch (err) {
+      alert('Could not remove photo. Please try again.');
+    }
+  }
+
+  // Account Deletion Handler
+  function handleAccountDeletion() {
+    if (confirm("Are you sure you want to permanently delete your account? This action cannot be undone.")) {
+      const actionInput = document.getElementById('profileFormAction');
+      const form = document.getElementById('profileUnifiedForm');
+      if (actionInput && form) {
+        actionInput.value = 'delete_account';
+        // Remove 'required' constraint on name if deleting
+        const nameInput = document.getElementById('profile_name');
+        if (nameInput) nameInput.removeAttribute('required');
+        form.submit();
+      }
+    }
+  }
+
+  // Form validation on submission
+  document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('profileUnifiedForm');
+    const nameInput = document.getElementById('profile_name');
+    const phoneInput = document.getElementById('profile_phone');
+
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        const actionInput = document.getElementById('profileFormAction');
+        if (actionInput && actionInput.value === 'delete_account') return;
+
+        // 1. Full name validation: only letters and spaces, min 2 chars
+        if (nameInput) {
+          const nameVal = nameInput.value.trim();
+          if (!/^[A-Za-z\s]{2,60}$/.test(nameVal)) {
+            e.preventDefault();
+            alert('Full Name must contain only letters and spaces (min. 2 characters).');
+            nameInput.focus();
+            return;
+          }
+        }
+
+        // 2. Phone validation: exactly 10 digits if provided
+        if (phoneInput && phoneInput.value.trim()) {
+          const phoneVal = phoneInput.value.trim();
+          if (!/^[0-9]{10}$/.test(phoneVal)) {
+            e.preventDefault();
+            alert('Phone / Mobile number must be exactly 10 digits (numbers only).');
+            phoneInput.focus();
+            return;
+          }
+        }
+      });
+    }
+
+    if (nameInput) {
+      nameInput.addEventListener('input', function () {
+        const val = this.value.trim();
+        if (val && typeof window.updateHeaderUserName === 'function') {
+          window.updateHeaderUserName(val);
+        }
+      });
+    }
+  });
+</script>
+{% endblock %}

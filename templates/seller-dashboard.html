@@ -1,0 +1,1827 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ store_name|default:'Seller Dashboard' }} | Listed Shoes Merchant Suite</title>
+  <meta name="description" content="Manage your shoe boutique revenue, active orders, and product catalog on Listed Shoes." />
+
+  <!-- Google Fonts: Instrument Serif & IBM Plex Sans (Luxury Footwear Typography) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Core & Merchant Suite Stylesheets -->
+  <link rel="stylesheet" href="{% static 'css/variables.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/base.css' %}?v=13.2" />
+  <link rel="stylesheet" href="{% static 'css/components.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/seller-dashboard.css' %}?v=14.1" />
+  <!-- Responsive Sidebar Brand Logo Styles (Expanded vs Collapsed) -->
+  <style>
+    .listed-shoes-logo, .sidebar-logo-icon {
+      width: 104px !important; height: 48px !important; min-width: 104px !important; max-width: 104px !important;
+      border-radius: 16px !important; background: #909e8f !important; border: none !important;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12) !important; color: #ffffff !important; display: flex !important;
+      flex-direction: column !important; align-items: center !important; justify-content: center !important;
+      flex-shrink: 0 !important; text-decoration: none !important; line-height: 1.15 !important;
+      transition: width 0.25s ease, height 0.25s ease !important; cursor: pointer;
+    }
+    .listed-shoes-logo .ls-logo-line-top, .sidebar-logo-icon .ls-logo-line-top {
+      font-family: Georgia, 'Times New Roman', serif !important; font-size: 14px !important; font-weight: 700 !important;
+      letter-spacing: 2.2px !important; line-height: 1.1 !important; color: #ffffff !important; text-transform: uppercase !important; display: block !important; text-align: center !important;
+    }
+    .listed-shoes-logo .ls-logo-line-bot, .sidebar-logo-icon .ls-logo-line-bot {
+      font-family: Georgia, 'Times New Roman', serif !important; font-size: 15px !important; font-weight: 700 !important;
+      letter-spacing: 2.2px !important; line-height: 1.1 !important; color: #ffffff !important; text-transform: uppercase !important; display: block !important; text-align: center !important;
+    }
+    .app-sidebar.collapsed .sidebar-header {
+      padding: 14px 6px !important; display: flex !important; flex-direction: column !important;
+      align-items: center !important; justify-content: center !important; gap: 10px !important; min-height: 68px !important;
+    }
+    .app-sidebar.collapsed .sidebar-brand-box {
+      display: flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; margin: 0 auto !important;
+    }
+    .app-sidebar.collapsed .listed-shoes-logo, .app-sidebar.collapsed .sidebar-logo-icon {
+      width: 54px !important; height: 38px !important; min-width: 54px !important; max-width: 54px !important;
+      border-radius: 9px !important; padding: 2px 1px !important; margin: 0 auto !important;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.22) !important;
+    }
+    .app-sidebar.collapsed .listed-shoes-logo .ls-logo-line-top, .app-sidebar.collapsed .sidebar-logo-icon .ls-logo-line-top {
+      font-size: 7.5px !important; letter-spacing: 1px !important; line-height: 1.05 !important;
+    }
+    .app-sidebar.collapsed .listed-shoes-logo .ls-logo-line-bot, .app-sidebar.collapsed .sidebar-logo-icon .ls-logo-line-bot {
+      font-size: 8.5px !important; letter-spacing: 1px !important; line-height: 1.05 !important;
+    }
+    .app-sidebar.collapsed .sidebar-collapse-btn {
+      margin: 0 auto !important;
+    }
+    .dash-plan-badge-pill {
+      font-size: 11px !important;
+      font-weight: 800 !important;
+      padding: 4px 10px !important;
+      border-radius: 20px !important;
+      text-transform: uppercase !important;
+      letter-spacing: 0.05em !important;
+      display: inline-block !important;
+    }
+    .badge-plan-free {
+      background: #f1f5f9 !important;
+      color: #334155 !important;
+      border: 1px solid #cbd5e1 !important;
+    }
+    .badge-plan-pro {
+      background: #ecfdf5 !important;
+      color: #047857 !important;
+      border: 1px solid #a7f3d0 !important;
+    }
+    .quota-text-danger { color: #dc2626 !important; }
+    .quota-text-ok { color: #059669 !important; }
+    .quota-bg-danger { background: #dc2626 !important; }
+    .quota-bg-ok { background: #059669 !important; }
+  </style>
+
+</head>
+<body>
+
+  <!-- Fullscreen App Root (Pure Merchant Suite) -->
+  <div class="app-root">
+
+    <!-- ====================================================================
+         DARK NAVY SIDEBAR (LEFT)
+         ==================================================================== -->
+    <aside class="app-sidebar" id="appSidebar">
+      
+      <!-- Brand Header -->
+      <div class="sidebar-header">
+        <a href="{% url 'seller_dashboard' %}" class="sidebar-brand-box" title="Listed Shoes Merchant Suite">
+          <div class="sidebar-logo-icon">
+            <span class="ls-logo-line-top">LISTED</span>
+            <span class="ls-logo-line-bot">SHOES</span>
+          </div>
+        </a>
+
+        <button type="button" class="sidebar-collapse-btn" id="sidebarCollapseBtn" aria-label="Toggle Sidebar" title="Collapse / Expand Sidebar">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button type="button" class="mobile-sidebar-close-btn" id="mobileSidebarCloseBtn" aria-label="Close Menu" style="display:none;">&times;</button>
+      </div>
+
+      <!-- Navigation Menu -->
+      <nav class="sidebar-nav">
+        
+        <!-- Section: Store Operations -->
+        <div class="sidebar-section-label">Store Operations</div>
+
+        <!-- 1. Store Overview (Active) -->
+        <a href="{% url 'seller_dashboard' %}" class="sidebar-link active" title="Store Overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+          <span class="sidebar-text">Store Overview</span>
+        </a>
+
+        <!-- 2. Manage Inventory -->
+        <a href="{% url 'seller_products' %}" class="sidebar-link" title="Manage Shoes & Stock">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="sidebar-text">Manage Inventory</span>
+          <span class="sidebar-badge" id="sidebar-inventory-badge">{{ active_catalog_count|default:'0' }}</span>
+        </a>
+
+        <!-- 3. + List New Shoe -->
+        <a href="{% url 'add_shoe' %}" class="sidebar-link" title="List a new shoe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+          </svg>
+          <span class="sidebar-text">+ List New Shoe</span>
+        </a>
+
+        <!-- 4. Orders & Packing -->
+        <a href="{% url 'seller_orders' %}" class="sidebar-link" title="Orders & Packing">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="1" y="3" width="15" height="13"></rect>
+            <polygon points="16 8 20 8 23 11 23 16 16 8"></polygon>
+            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+          </svg>
+          <span class="sidebar-text">Orders & Packing</span>
+          <span class="sidebar-badge green" id="sidebar-orders-badge">{{ pipeline_pack_count|default:'0' }}</span>
+        </a>
+
+        <!-- 4b. Price Inquiries & Offers -->
+        <a href="{% url 'seller_inquiries' %}" class="sidebar-link" title="Customer Inquiries & Price Offers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span class="sidebar-text">Price Inquiries</span>
+          <span class="sidebar-badge blue" id="sidebar-inquiries-badge">{{ pending_inquiries_count|default:'0' }}</span>
+        </a>
+
+        <!-- 4c. SaaS Plan & Quota -->
+        <a href="{% url 'seller_plan' %}" class="sidebar-link" title="SaaS Plans & Listing Quota">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          <span class="sidebar-text">SaaS Plan</span>
+        </a>
+
+        <!-- 5. Payout Analytics -->
+        <a href="{% url 'seller_payouts' %}" class="sidebar-link" title="Financials & Payout Analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="1" x2="12" y2="23"></line>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+          <span class="sidebar-text">Payout Analytics</span>
+        </a>
+
+        <!-- 5b. Boutique Settings -->
+        <a href="{% url 'seller_settings' %}" class="sidebar-link" title="Edit Boutique Profile & Storefront Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span class="sidebar-text">Boutique Settings</span>
+        </a>
+
+        <!-- Section: Channels & Views -->
+        <div class="sidebar-section-label">Sales Channels</div>
+
+        <!-- 6. Public Storefront -->
+        <a href="{% url 'shop_detail' %}{% if seller_shop %}?shop={{ seller_shop.slug }}{% endif %}" class="sidebar-link" target="_blank" title="View Public Boutique Storefront">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+          <span class="sidebar-text">Public Storefront</span>
+        </a>
+
+        <!-- 7. Marketplace -->
+        <a href="{% url 'index' %}" class="sidebar-link" target="_blank" title="Browse Marketplace Catalog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span class="sidebar-text">Marketplace</span>
+        </a>
+
+      </nav>
+
+      <!-- Sidebar Footer / Auth Link -->
+      <div class="sidebar-footer">
+        {% if request.session.user_id or request.user.is_authenticated %}
+          <a href="{% url 'logout' %}" class="sidebar-signout-btn" title="Sign out of your boutique session">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            <span class="sidebar-text">Sign Out</span>
+          </a>
+        {% else %}
+          <a href="{% url 'login' %}" class="sidebar-signout-btn signin" title="Sign in to your account">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+              <polyline points="10 17 15 12 10 7"></polyline>
+              <line x1="15" y1="12" x2="3" y2="12"></line>
+            </svg>
+            <span class="sidebar-text">Sign In</span>
+          </a>
+        {% endif %}
+      </div>
+
+    </aside>
+
+    <!-- Mobile Drawer Backdrop Overlay -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- ====================================================================
+         MAIN CONTENT WORKSPACE CANVAS (RIGHT)
+         ==================================================================== -->
+    <main class="app-canvas" id="appCanvas">
+
+      <!-- Top Bar -->
+      <div class="dash-topbar">
+        
+        <!-- Left: Mobile Menu Toggle + Store Title & Badges -->
+        <div class="dash-topbar-left">
+          <button type="button" class="dash-mobile-menu-toggle" id="dashMobileMenuBtn" aria-label="Open Navigation" title="Open Navigation Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+
+          <div class="dash-title-group">
+            <div class="dash-title-row">
+              <h1 class="dash-main-heading">{{ store_name|default:'My ListedShoes Store' }}</h1>
+              {% if is_verified_seller %}
+                <span class="dash-suite-badge">VERIFIED BOUTIQUE</span>
+              {% else %}
+                <span class="dash-suite-badge">MERCHANT SUITE</span>
+              {% endif %}
+            </div>
+            <div class="dash-main-subtitle">
+              <span>Boutique Partner</span>
+              <span>•</span>
+              <span>Fast Dispatch</span>
+              <span>•</span>
+              <span style="color:#059669; font-weight:700;">Direct Bank Payouts</span>
+              <span>•</span>
+              <span style="color:#0284c7; font-weight:700;">0% Commission</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Action Controls -->
+        <div class="dash-topbar-actions">
+
+          <!-- Refresh Live Data Button -->
+          <button type="button" class="dash-icon-btn" id="dashRefreshBtn" aria-label="Refresh Data" title="Refresh Live Metrics">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+          </button>
+
+          <!-- User Profile / Account Pill -->
+          <div class="dash-profile-pill-wrapper" id="dashProfileWrapper">
+            <div class="dash-profile-pill" id="dashProfileBtn" role="button" aria-haspopup="true" aria-expanded="false">
+              <div class="dash-profile-avatar">
+                {% if user_avatar_url %}
+                  <img src="{{ user_avatar_url }}" alt="{{ user_name|default:'Seller' }}" id="dashProfileAvatarImg" onerror="this.style.display='none'; var l=document.getElementById('dashProfileAvatarLetter'); if(l) l.style.display='';" />
+                  <span id="dashProfileAvatarLetter" style="display:none;">{{ store_initials|default:'SV' }}</span>
+                {% else %}
+                  <span id="dashProfileAvatarLetter">{{ store_initials|default:'SV' }}</span>
+                {% endif %}
+              </div>
+              <div class="dash-profile-info">
+                <span class="dash-profile-name">
+                  {{ user_name|default:'Sneaker Vault' }}
+                </span>
+                <span class="dash-profile-role">{{ user_role|default:'SELLER' }}</span>
+              </div>
+              <svg class="dash-profile-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+
+            <!-- Profile Dropdown -->
+            <div class="dash-profile-dropdown" id="dashProfileDropdown">
+              {% if request.session.user_id or request.user.is_authenticated %}
+                <div class="dash-dropdown-user-header">
+                  <div class="dash-dropdown-user-name">
+                    {{ user_name|default:'Seller' }}
+                  </div>
+                  <div class="dash-dropdown-user-email">
+                    {{ user_email|default:'seller@listedshoes.in' }}
+                  </div>
+                </div>
+                <a href="{% url 'seller_products' %}" class="dash-dropdown-link">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path></svg>
+                  Manage Inventory
+                </a>
+                <a href="{% url 'seller_orders' %}" class="dash-dropdown-link">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect></svg>
+                  Orders & Packing Hub
+                </a>
+                <a href="{% url 'shop_detail' %}{% if seller_shop %}?shop={{ seller_shop.slug }}{% endif %}" class="dash-dropdown-link" target="_blank">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                  Public Storefront
+                </a>
+                <a href="{% url 'dashboard' %}" class="dash-dropdown-link">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect></svg>
+                  Buyer Dashboard View
+                </a>
+                <div class="dash-dropdown-divider"></div>
+                <a href="{% url 'logout' %}" class="dash-dropdown-link danger">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                  Sign Out
+                </a>
+              {% else %}
+                <div class="dash-dropdown-user-header">
+                  <div class="dash-dropdown-user-name">Guest Boutique</div>
+                  <div class="dash-dropdown-user-email">Sign in to sync your store</div>
+                </div>
+                <a href="{% url 'login' %}" class="dash-dropdown-link">Sign In</a>
+                <a href="{% url 'register' %}" class="dash-dropdown-link">Register Seller Account</a>
+              {% endif %}
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Mobile Quick Navigation Strip (visible <= 860px) -->
+      <nav class="seller-mobile-tabs" aria-label="Seller Quick Links">
+        <a href="{% url 'seller_dashboard' %}" class="seller-mobile-tab-link active">Overview</a>
+        <a href="{% url 'seller_products' %}" class="seller-mobile-tab-link">My Shoes</a>
+        <a href="{% url 'add_shoe' %}" class="seller-mobile-tab-link">+ Add Shoe</a>
+        <a href="{% url 'seller_orders' %}" class="seller-mobile-tab-link">Orders</a>
+        <a href="{% url 'seller_inquiries' %}" class="seller-mobile-tab-link">Inquiries</a>
+        <a href="{% url 'seller_plan' %}" class="seller-mobile-tab-link">Plan</a>
+        <a href="{% url 'seller_payouts' %}" class="seller-mobile-tab-link">Payouts</a>
+        <a href="{% url 'seller_settings' %}" class="seller-mobile-tab-link">Settings</a>
+      </nav>
+
+      <!-- ====================================================================
+           SUBSCRIPTION PLAN & 10-SHOE QUOTA BAR
+           ==================================================================== -->
+      <div class="seller-quota-hero">
+        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; flex:1 1 auto;">
+          <span class="dash-plan-badge-pill {% if subscription_plan == 'free' %}badge-plan-free{% else %}badge-plan-pro{% endif %}" id="dash-plan-badge">
+            Plan: {{ subscription_plan|default:'free'|upper }}
+          </span>
+          {% if subscription_plan == 'free' %}
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span style="font-size:12.5px; font-weight:700; color:#1e293b;">
+              Free Tier Quota: <strong class="{% if is_free_plan_limit_reached %}quota-text-danger{% else %}quota-text-ok{% endif %}">{{ free_plan_used }} / {{ free_plan_limit }}</strong> Shoes Used
+            </span>
+            <div class="seller-quota-track">
+              <div id="dash-free-quota-bar" class="{% if is_free_plan_limit_reached %}quota-bg-danger{% else %}quota-bg-ok{% endif %}" style="height:100%; border-radius:9999px;"></div>
+            </div>
+            <script>
+              (function() {
+                var bar = document.getElementById('dash-free-quota-bar');
+                if (bar) bar.style.width = '{{ free_plan_pct|default:0 }}%';
+              })();
+            </script>
+          </div>
+          {% else %}
+          <span style="font-size:12.5px; font-weight:700; color:#047857;">✓ Unlimited Shoe Listings Active</span>
+          {% endif %}
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span style="font-size:12px; color:#475569; font-weight:600;" id="dash-visibility-badge">
+              Access: <strong>{{ seller_shop.visibility|default:'public'|upper }}</strong>
+            </span>
+            <span style="color:#cbd5e1;">&middot;</span>
+            <span style="font-size:12px; color:#475569; font-weight:600;">
+              Subscribers: <strong>{{ shop_subscribers_count|default:'0' }}</strong>
+            </span>
+          </div>
+        </div>
+        <div class="seller-quota-actions">
+          <button type="button" onclick="document.getElementById('openBoutiqueSettingsSidebarBtn').click();" style="padding:8px 14px; border-radius:10px; border:1px solid #cbd5e1; background:#ffffff; color:#1e293b; font-size:12px; font-weight:700; cursor:pointer; box-shadow:2px 2px 6px rgba(0,0,0,0.04);">
+            Boutique &amp; Plan Settings
+          </button>
+          {% if subscription_plan == 'free' %}
+          <button type="button" id="openPlanUpgradeModalBtn" style="padding:8px 14px; border-radius:10px; border:none; background:#059669; color:#ffffff; font-size:12px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:6px; box-shadow:0 3px 10px rgba(5,150,105,0.28);">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            Upgrade Plan &rarr;
+          </button>
+          {% else %}
+          <button type="button" id="openPlanUpgradeModalBtn" style="padding:8px 14px; border-radius:10px; border:1px solid #10b981; background:#ecfdf5; color:#047857; font-size:12px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Manage Plan &rarr;
+          </button>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           5 CLEAN KPI SUMMARY CARDS (NO ICONS, HIGH-IMPACT TYPOGRAPHY)
+           ==================================================================== -->
+      <div class="seller-kpi-grid">
+        
+        <!-- Card 1: Gross Revenue -->
+        <div class="seller-kpi-card">
+          <div class="seller-kpi-top">
+            <span class="seller-kpi-label">Gross Revenue</span>
+            <span class="seller-kpi-tag green">Verified</span>
+          </div>
+          <div class="seller-kpi-val" id="seller-metric-revenue">₹{{ gross_revenue|floatformat:0|default:'0' }}</div>
+          <div class="seller-kpi-sub">Total sales from delivered orders</div>
+        </div>
+
+        <!-- Card 2: Dispatched Orders -->
+        <div class="seller-kpi-card">
+          <div class="seller-kpi-top">
+            <span class="seller-kpi-label">Dispatched Orders</span>
+            <span class="seller-kpi-tag blue">100% On-time</span>
+          </div>
+          <div class="seller-kpi-val" id="seller-metric-orders">{{ dispatched_orders|default:'0' }}</div>
+          <div class="seller-kpi-sub">Packages shipped to customers</div>
+        </div>
+
+        <!-- Card 3: Active Catalog -->
+        <div class="seller-kpi-card">
+          <div class="seller-kpi-top">
+            <span class="seller-kpi-label">In-Stock Catalog</span>
+            <span class="seller-kpi-tag neutral">Live</span>
+          </div>
+          <div class="seller-kpi-val" id="seller-metric-inventory">{{ active_catalog_count|default:'0' }} Pairs</div>
+          <div class="seller-kpi-sub">Footwear listings active in marketplace</div>
+        </div>
+
+        <!-- Card 4: Store Views -->
+        <div class="seller-kpi-card">
+          <div class="seller-kpi-top">
+            <span class="seller-kpi-label">Store Discovery</span>
+            <span class="seller-kpi-tag neutral">Organic</span>
+          </div>
+          <div class="seller-kpi-val" id="seller-metric-views">{{ views_status|default:'Active' }}</div>
+          <div class="seller-kpi-sub">Shoppers browsing your boutique</div>
+        </div>
+
+        <!-- Card 5: Zero Commission Savings -->
+        <div class="seller-kpi-card">
+          <div class="seller-kpi-top">
+            <span class="seller-kpi-label">Commission Saved</span>
+            <span class="seller-kpi-tag green">0% Fee</span>
+          </div>
+          <div class="seller-kpi-val" id="seller-metric-savings" style="color:#059669;">₹{{ commission_savings|default:'0' }}</div>
+          <div class="seller-kpi-sub">100% earnings kept with 0% platform fee</div>
+        </div>
+
+      </div>
+
+      <!-- ====================================================================
+           ORDER PIPELINE WORKFLOW (4 CLEAR STAGES)
+           ==================================================================== -->
+      <div class="order-pipeline-grid">
+        <div class="order-pipeline-card">
+          <div>
+            <div class="order-pipeline-lbl">To Pack & Label</div>
+            <div class="order-pipeline-num" id="pipe-pack-count">{{ pipeline_pack_count|default:'0' }} orders</div>
+          </div>
+          <a href="{% url 'seller_orders' %}" class="badge-pipeline blue">Pack Orders &rarr;</a>
+        </div>
+        <div class="order-pipeline-card">
+          <div>
+            <div class="order-pipeline-lbl">Awaiting Courier</div>
+            <div class="order-pipeline-num" id="pipe-wait-count">{{ pipeline_awaiting_count|default:'0' }} orders</div>
+          </div>
+          <a href="{% url 'seller_orders' %}" class="badge-pipeline green" style="text-decoration:none;">Pickup Scheduled</a>
+        </div>
+        <div class="order-pipeline-card">
+          <div>
+            <div class="order-pipeline-lbl">In Transit</div>
+            <div class="order-pipeline-num" id="pipe-transit-count">{{ pipeline_transit_count|default:'0' }} orders</div>
+          </div>
+          <a href="{% url 'seller_orders' %}" class="badge-pipeline neutral" style="text-decoration:none;">Courier Tracking</a>
+        </div>
+        <div class="order-pipeline-card">
+          <div>
+            <div class="order-pipeline-lbl">Delivered & Settled</div>
+            <div class="order-pipeline-num" id="pipe-delivered-count">{{ pipeline_delivered_count|default:'0' }} orders</div>
+          </div>
+          <span class="badge-pipeline green">Payment Settled</span>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           FINANCIAL SALES ANALYTICS CHART CARD
+           ==================================================================== -->
+      <div class="seller-chart-card" id="analytics">
+        <div class="seller-chart-header">
+          <div>
+            <div class="seller-chart-subtitle">REVENUE & VOLUME ANALYTICS</div>
+            <h2 class="seller-chart-title">Boutique Sales & Volume Overview (INR)</h2>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <div class="seller-period-selector" id="seller-chart-periods">
+              <button type="button" class="seller-period-btn" data-period="7d">Last 7 Days</button>
+              <button type="button" class="seller-period-btn active" data-period="30d">Last 30 Days</button>
+              <button type="button" class="seller-period-btn" data-period="90d">Last 90 Days</button>
+              <button type="button" class="seller-period-btn" data-period="1y">Past Year</button>
+            </div>
+            <span class="badge-pipeline green" style="padding:6px 14px;">Direct Bank Transfer (NEFT)</span>
+          </div>
+        </div>
+
+        <!-- 3-Metric Summary Strip for Seller Clarity -->
+        <div class="seller-chart-metrics-strip">
+          <div class="seller-chart-metric-col">
+            <span class="seller-chart-metric-lbl">SELECTED PERIOD SALES</span>
+            <span class="seller-chart-metric-num" id="strip-period-sales">₹0.00</span>
+          </div>
+          <div class="seller-chart-metric-col">
+            <span class="seller-chart-metric-lbl">AVERAGE ORDER VALUE</span>
+            <span class="seller-chart-metric-num cyan" id="strip-period-avg">₹0.00</span>
+          </div>
+          <div class="seller-chart-metric-col">
+            <span class="seller-chart-metric-lbl">ORDERS IN PERIOD</span>
+            <span class="seller-chart-metric-num green" id="strip-period-orders">0 orders</span>
+          </div>
+        </div>
+
+        <div class="seller-chart-canvas-wrap" id="seller-sales-chart-canvas">
+          <!-- Rendered dynamically by static/js/seller.js -->
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           SaaS VENDOR FINANCIALS & PAYOUT LEDGER
+           ==================================================================== -->
+      <div class="seller-table-card" id="payout-analytics" style="margin-bottom: 24px;">
+        <div class="seller-table-header" style="flex-wrap: wrap; gap: 14px;">
+          <div>
+            <div style="font-size: 11px; font-weight: 800; color: #059669; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">
+              Direct Marketplace Settlement &bull; Automated Ledger
+            </div>
+            <h3 class="seller-table-title" style="display:flex; align-items:center; gap:10px;">
+              Financials &amp; Vendor Payout Hub
+              <a href="{% url 'seller_payouts' %}" class="seller-table-action-link" style="font-size:12px; font-weight:700;">Full Payouts Hub &rarr;</a>
+            </h3>
+          </div>
+          <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+            <button type="button" id="openBankModalBtn" style="padding: 8px 14px; border: 1px solid #cbd5e1; background: #ffffff; color: #1e293b; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+              {% if has_bank_details %}Bank / UPI Setup &check;{% else %}+ Add Bank / UPI Details{% endif %}
+            </button>
+            <button type="button" id="openPayoutModalBtn" style="padding: 8px 16px; border: none; background: #059669; color: #ffffff; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 6px rgba(5,150,105,0.3);">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+              Request Withdrawal Payout
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Sub-KPIs for Vendor Balance -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; padding: 18px 22px; background: #f8fafc; border-bottom: 1px solid #e2e8f0;">
+          <div style="background: #ffffff; padding: 14px 16px; border-radius: 10px; border: 1px solid #e2e8f0;">
+            <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Available for Withdrawal</div>
+            <div style="font-size: 20px; font-weight: 800; color: #059669; margin-top: 4px;" id="vendor-available-val">₹{{ available_balance|floatformat:2 }}</div>
+            <div style="font-size: 11px; color: #94a3b8; margin-top: 2px;">Min. ₹1,000 required</div>
+          </div>
+          <div style="background: #ffffff; padding: 14px 16px; border-radius: 10px; border: 1px solid #e2e8f0;">
+            <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Total Net Earnings</div>
+            <div style="font-size: 20px; font-weight: 800; color: #1e293b; margin-top: 4px;">₹{{ total_earnings|floatformat:2 }}</div>
+            <div style="font-size: 11px; color: #94a3b8; margin-top: 2px;">Post-commission sales</div>
+          </div>
+          <div style="background: #ffffff; padding: 14px 16px; border-radius: 10px; border: 1px solid #e2e8f0;">
+            <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Settled / Transferred</div>
+            <div style="font-size: 20px; font-weight: 800; color: #2563eb; margin-top: 4px;">₹{{ total_paid_out|floatformat:2 }}</div>
+            <div style="font-size: 11px; color: #94a3b8; margin-top: 2px;">Paid directly to bank</div>
+          </div>
+          <div style="background: #ffffff; padding: 14px 16px; border-radius: 10px; border: 1px solid #e2e8f0;">
+            <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Pending Processing</div>
+            <div style="font-size: 20px; font-weight: 800; color: #d97706; margin-top: 4px;">₹{{ pending_payouts|floatformat:2 }}</div>
+            <div style="font-size: 11px; color: #94a3b8; margin-top: 2px;">In clearance queue</div>
+          </div>
+        </div>
+
+        <!-- Payout History Table -->
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Payout Ref</th>
+                <th>Requested Date</th>
+                <th>Amount</th>
+                <th>Destination</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% if vendor_payouts %}
+                {% for po in vendor_payouts %}
+                <tr>
+                  <td><strong>#{{ po.payout_id }}</strong></td>
+                  <td style="font-size: 12.5px; color: #64748b;">{{ po.requested_at|date:"M d, Y H:i" }}</td>
+                  <td><strong style="color: #059669;">₹{{ po.net_payout|floatformat:2 }}</strong></td>
+                  <td style="font-size: 12px; color: #475569;">{{ po.destination_details|default:po.payout_method }}</td>
+                  <td>
+                    {% if po.status == 'Completed' %}
+                      <span class="badge-pipeline green">&check; Completed</span>
+                    {% elif po.status == 'Processing' %}
+                      <span class="badge-pipeline blue">&bull; Processing</span>
+                    {% elif po.status == 'Rejected' %}
+                      <span class="badge-pipeline red">&times; Rejected</span>
+                    {% else %}
+                      <span class="badge-pipeline neutral">&bull; Pending Review</span>
+                    {% endif %}
+                  </td>
+                </tr>
+                {% endfor %}
+              {% else %}
+                <tr>
+                  <td colspan="5" class="seller-table-empty-cell">
+                    <div class="seller-empty-cell-title">No payout requests submitted yet</div>
+                    <div class="seller-empty-cell-sub">As your shoes sell and deliver, earnings will accumulate in your Available Balance for withdrawal.</div>
+                  </td>
+                </tr>
+              {% endif %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           CUSTOMER INQUIRIES & PRICE OFFERS DESK (COUNTER-OFFERS)
+           ==================================================================== -->
+      <div class="seller-table-card" id="customer-inquiries" style="margin-bottom: 24px;">
+        <div class="seller-table-header" style="flex-wrap: wrap; gap: 14px;">
+          <div>
+            <div style="font-size: 11px; font-weight: 800; color: #0284c7; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">
+              Real-Time Buyer Negotiation &bull; Direct Size Requests &bull; Offers
+            </div>
+            <h3 class="seller-table-title" style="display:flex; align-items:center; gap:8px;">
+              Customer Inquiries &amp; Price Offers Desk
+              <span class="badge-pipeline blue" style="font-size:11px; padding:3px 8px;" id="inquiries-desk-pending-badge">{{ pending_inquiries_count|default:'0' }} Pending</span>
+              <a href="{% url 'seller_inquiries' %}" class="seller-table-action-link" style="font-size:12px; font-weight:700; margin-left:6px;">Full Inquiries Desk &rarr;</a>
+            </h3>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <span style="font-size:12.5px; color:#64748b; font-weight:600;">Total Inquiries: <strong style="color:#0f172a;">{{ inquiries_count|default:'0' }}</strong></span>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Inquiry Ref &amp; Date</th>
+                <th>Buyer Contact</th>
+                <th>Sneaker &amp; Size</th>
+                <th>Listed vs Offer</th>
+                <th>Buyer Note / Message</th>
+                <th>Status</th>
+                <th style="text-align:right;">Merchant Actions</th>
+              </tr>
+            </thead>
+            <tbody id="seller-inquiries-table-body">
+              {% if recent_inquiries %}
+                {% for inq in recent_inquiries %}
+                <tr id="inquiry-row-{{ inq.inquiry_id }}" data-inquiry-id="{{ inq.inquiry_id }}">
+                  <td>
+                    <div style="font-weight:700; font-size:13px; color:#0f172a;">#{{ inq.inquiry_id }}</div>
+                    <div style="font-size:11px; color:#94a3b8;">{{ inq.created_at|date:"d M, H:i" }}</div>
+                  </td>
+                  <td>
+                    <div style="font-weight:700; color:#1e293b; font-size:13px;">{{ inq.buyer_name }}</div>
+                    <div style="font-size:11.5px; color:#64748b;">{{ inq.buyer_email }}</div>
+                    {% if inq.buyer_phone %}<div style="font-size:11px; color:#94a3b8;">{{ inq.buyer_phone }}</div>{% endif %}
+                  </td>
+                  <td>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                      {% if inq.shoe and inq.shoe.get_image_url %}
+                        <img src="{{ inq.shoe.get_image_url }}" alt="" style="width:36px; height:36px; object-fit:cover; border-radius:6px; border:1px solid #e2e8f0;" />
+                      {% endif %}
+                      <div>
+                        <div style="font-weight:700; font-size:12.5px; color:#0f172a;">{{ inq.shoe.name|default:'General Inquiry' }}</div>
+                        {% if inq.requested_size %}
+                          <span style="background:#f1f5f9; color:#475569; font-size:11px; font-weight:700; padding:2px 6px; border-radius:4px;">Size: {{ inq.requested_size }}</span>
+                        {% endif %}
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    {% if inq.offered_price %}
+                      <div style="font-size:14px; font-weight:800; color:#059669;">
+                        ₹{{ inq.offered_price|floatformat:0 }}
+                      </div>
+                      {% if inq.shoe and inq.shoe.price %}
+                        <div style="font-size:11px; color:#94a3b8; text-decoration:line-through;">
+                          Listed: ₹{{ inq.shoe.price|floatformat:0 }}
+                        </div>
+                      {% endif %}
+                    {% else %}
+                      <span style="font-size:12px; color:#64748b; font-style:italic;">General query</span>
+                    {% endif %}
+                  </td>
+                  <td>
+                    <div style="font-size:12.5px; color:#334155; max-width:240px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="{{ inq.message }}">
+                      {{ inq.message }}
+                    </div>
+                    {% if inq.subject %}
+                      <div style="font-size:11px; color:#94a3b8;">Subject: {{ inq.subject }}</div>
+                    {% endif %}
+                  </td>
+                  <td>
+                    <span class="badge-pipeline {% if inq.status == 'Pending' %}neutral{% elif inq.status == 'Accepted' %}green{% elif inq.status == 'Declined' %}red{% else %}blue{% endif %}" id="inquiry-status-{{ inq.inquiry_id }}">
+                      &bull; {{ inq.status }}
+                    </span>
+                  </td>
+                  <td style="text-align:right; white-space:nowrap;">
+                    {% if inq.status == 'Pending' %}
+                      <div style="display:inline-flex; gap:6px; align-items:center;">
+                        {% if inq.offered_price %}
+                          <button type="button" class="btn-inquiry-action accept" data-action="accept" data-id="{{ inq.inquiry_id }}" title="Accept Offer at ₹{{ inq.offered_price|floatformat:0 }}" style="padding:5px 9px; font-size:11.5px; font-weight:700; border-radius:6px; background:#059669; color:#fff; border:none; cursor:pointer;">
+                            &check; Accept
+                          </button>
+                        {% endif %}
+                        <button type="button" class="btn-inquiry-action counter" data-action="counter" data-id="{{ inq.inquiry_id }}" data-buyer="{{ inq.buyer_name }}" data-shoe="{{ inq.shoe.name|default:'' }}" data-listed="{% if inq.shoe %}{{ inq.shoe.price|floatformat:0 }}{% else %}0{% endif %}" data-offer="{% if inq.offered_price %}{{ inq.offered_price|floatformat:0 }}{% else %}0{% endif %}" title="Counter-Offer or Reply" style="padding:5px 9px; font-size:11.5px; font-weight:700; border-radius:6px; background:#0284c7; color:#fff; border:none; cursor:pointer;">
+                          &harr; Counter
+                        </button>
+                        <button type="button" class="btn-inquiry-action decline" data-action="decline" data-id="{{ inq.inquiry_id }}" title="Decline this inquiry" style="padding:5px 8px; font-size:11.5px; font-weight:700; border-radius:6px; background:#f1f5f9; color:#dc2626; border:1px solid #fecaca; cursor:pointer;">
+                          &times;
+                        </button>
+                      </div>
+                    {% else %}
+                      <span style="font-size:12px; color:#94a3b8; font-weight:600;">Resolved</span>
+                    {% endif %}
+                  </td>
+                </tr>
+                {% endfor %}
+              {% else %}
+                <tr>
+                  <td colspan="7" class="seller-table-empty-cell">
+                    <div class="seller-empty-cell-title">No customer inquiries or price offers yet</div>
+                    <div class="seller-empty-cell-sub">When shoppers negotiate prices or ask questions on your sneakers, they will appear here in real time.</div>
+                  </td>
+                </tr>
+              {% endif %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           2 COLUMNS: TOP PERFORMING PRODUCTS & RECENT ORDERS
+           ==================================================================== -->
+      <div class="seller-tables-grid">
+        
+        <!-- Left: Top Performing Footwear -->
+        <div class="seller-table-card">
+          <div class="seller-table-header">
+            <h3 class="seller-table-title">Top Performing Silhouettes</h3>
+            <a href="{% url 'seller_products' %}" class="seller-table-action-link">Full Inventory &rarr;</a>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Shoe Model</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="seller-top-shoes-body">
+                {% if recent_shoes %}
+                  {% for s in recent_shoes %}
+                    <tr>
+                      <td>
+                        <div style="display:flex; align-items:center; gap:10px;">
+                          <img src="{{ s.get_image_url }}" alt="{{ s.name }}" style="width:38px; height:38px; border-radius:8px; object-fit:cover; border:1px solid #e2e8f0; background:#f8fafc;" />
+                          <div>
+                            <div style="font-weight:700; font-size:13px; color:#0f172a; max-width:170px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ s.name }}</div>
+                            <div style="font-size:11px; color:#64748b;">{{ s.brand|default:'Shoe' }}</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td style="font-weight:700; font-size:13px; color:#0f172a;">₹{{ s.price|floatformat:0 }}</td>
+                      <td>
+                        <span class="badge-pipeline {% if s.stock <= 3 %}amber{% else %}green{% endif %}" style="font-size:11px;">{{ s.stock }} left</span>
+                      </td>
+                      <td>
+                        <a href="{% url 'edit_shoe' s.id %}" style="color:#059669; font-weight:700; font-size:12.5px; text-decoration:none;">Edit &rarr;</a>
+                      </td>
+                    </tr>
+                  {% endfor %}
+                {% else %}
+                  <tr>
+                    <td colspan="4" class="seller-table-empty-cell">
+                      <div class="seller-empty-cell-title">No footwear listings in your catalog</div>
+                      <div class="seller-empty-cell-sub">Click "+ List New Shoe" to start displaying shoes in the marketplace.</div>
+                    </td>
+                  </tr>
+                {% endif %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right: Recent Customer Orders -->
+        <div class="seller-table-card">
+          <div class="seller-table-header">
+            <h3 class="seller-table-title">Recent Customer Orders</h3>
+            <a href="{% url 'seller_orders' %}" class="seller-table-action-link">Fulfillment Hub &rarr;</a>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Order / Customer</th>
+                  <th>Item</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="seller-recent-orders-body">
+                {% if recent_orders %}
+                  {% for o in recent_orders %}
+                    <tr>
+                      <td>
+                        <div style="font-weight:700; font-size:13px; color:#0f172a;">#{{ o.order_id }}</div>
+                        <div style="font-size:11px; color:#64748b;">{{ o.full_name|default:'Customer' }}</div>
+                      </td>
+                      <td style="font-size:12.5px; max-width:180px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                        {% with first_item=o.items.first %}{{ first_item.name|default:'Footwear Order' }}{% endwith %}
+                      </td>
+                      <td style="font-weight:700; font-size:13px; color:#0f172a;">₹{{ o.total|floatformat:0 }}</td>
+                      <td>
+                        <span class="badge-pipeline {% if o.status == 'Delivered' %}green{% elif o.status == 'Processing' %}amber{% else %}blue{% endif %}">{{ o.status }}</span>
+                      </td>
+                    </tr>
+                  {% endfor %}
+                {% else %}
+                  <tr>
+                    <td colspan="4" class="seller-table-empty-cell">
+                      <div class="seller-empty-cell-title">No customer orders received yet</div>
+                      <div class="seller-empty-cell-sub">Customer purchases will be tracked here in real time.</div>
+                    </td>
+                  </tr>
+                {% endif %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    window.csrfToken = "{{ csrf_token }}";
+    window.serverShoes = {{ server_shoes_json|default:'[]'|safe }};
+    window.serverOrders = {{ server_orders_json|default:'[]'|safe }};
+  </script>
+  <script src="{% static 'js/data.js' %}?v=3.5"></script>
+  <script src="{% static 'js/store.js' %}?v=3.5"></script>
+  <script src="{% static 'js/app.js' %}?v=3.5"></script>
+  <script src="{% static 'js/seller.js' %}?v=3.7"></script>
+
+  <!-- Toast Notification Container -->
+  <div class="seller-toast" id="seller-toast" role="alert" aria-live="polite">
+    <div class="seller-toast-icon">✓</div>
+    <div class="seller-toast-msg" id="seller-toast-msg">Store metrics updated</div>
+  </div>
+
+  <!-- Boutique Settings Modal -->
+  <div id="boutiqueSettingsModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.65); z-index:9999; align-items:center; justify-content:center; padding:20px;">
+    <div style="background:#ffffff; border-radius:14px; max-width:560px; width:100%; padding:28px; box-shadow:0 20px 50px rgba(0,0,0,0.25); border:1px solid #e2e8f0;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+        <div>
+          <h3 style="margin:0; font-size:18px; font-weight:800; color:#0f172a;">Boutique Storefront Settings</h3>
+          <p style="margin:4px 0 0; font-size:12.5px; color:#64748b;">Update your public shop name, location, contact details, and bio.</p>
+        </div>
+        <button type="button" id="closeBoutiqueModalBtn" style="background:none; border:none; font-size:20px; cursor:pointer; color:#64748b;">&times;</button>
+      </div>
+      <form id="boutiqueSettingsForm" method="post" action="/api/seller/update-shop/">
+        {% csrf_token %}
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;">
+          <div>
+            <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:5px;">Boutique Name *</label>
+            <input type="text" name="name" id="shopInputName" value="{{ seller_shop.name|default:store_name }}" required style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:13.5px;" />
+          </div>
+          <div>
+            <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:5px;">Location / City *</label>
+            <input type="text" name="location" id="shopInputLocation" value="{{ seller_shop.location|default:'Mumbai, India' }}" required style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:13.5px;" />
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;">
+          <div>
+            <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:5px;">Contact Email</label>
+            <input type="email" name="contact_email" id="shopInputEmail" value="{{ seller_shop.contact_email|default:user_email }}" style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:13.5px;" />
+          </div>
+          <div>
+            <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:5px;">Contact Phone</label>
+            <input type="tel" name="contact_phone" id="shopInputPhone" value="{{ seller_shop.contact_phone|default:'' }}" placeholder="10-digit mobile number" maxlength="10" inputmode="numeric" pattern="[0-9]{10}" title="Must be exactly 10 digits" style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:13.5px;" />
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;">
+          <div>
+            <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:5px;">Logo URL (Square)</label>
+            <input type="url" name="logo_url" id="shopInputLogo" value="{{ seller_shop.logo_url|default:'' }}" placeholder="https://images.unsplash.com/..." style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px;" />
+          </div>
+          <div>
+            <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:5px;">Storefront Banner URL</label>
+            <input type="url" name="banner_url" id="shopInputBanner" value="{{ seller_shop.banner_url|default:'' }}" placeholder="https://images.unsplash.com/..." style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px;" />
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;">
+          <div>
+            <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:5px;">Custom Subdomain</label>
+            <input type="text" name="subdomain" id="shopInputSubdomain" value="{{ seller_shop.subdomain|default:'' }}" placeholder="Enter storefront subdomain handle" style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px;" />
+          </div>
+          <div>
+            <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:5px;">Custom Domain</label>
+            <input type="text" name="custom_domain" id="shopInputCustomDomain" value="{{ seller_shop.custom_domain|default:'' }}" placeholder="Enter custom storefront domain" style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px;" />
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-bottom:14px;">
+          <div>
+            <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:5px;">Subscription Plan</label>
+            <select name="subscription_plan" id="shopInputPlan" style="width:100%; padding:9px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; background:#fff;">
+              <option value="free" {% if seller_shop.subscription_plan == 'free' %}selected{% endif %}>Free (10 Shoes)</option>
+              <option value="premium" {% if seller_shop.subscription_plan == 'premium' %}selected{% endif %}>Growth Pro (100 Shoes)</option>
+              <option value="seller_pro" {% if seller_shop.subscription_plan == 'seller_pro' %}selected{% endif %}>Enterprise Elite</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:5px;">Shop Visibility</label>
+            <select name="visibility" id="shopInputVisibility" style="width:100%; padding:9px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; background:#fff;">
+              <option value="public" {% if seller_shop.visibility == 'public' %}selected{% endif %}>Public</option>
+              <option value="pin" {% if seller_shop.visibility == 'pin' %}selected{% endif %}>PIN-Protected</option>
+              <option value="private" {% if seller_shop.visibility == 'private' %}selected{% endif %}>Private</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:5px;">Access PIN (if PIN mode)</label>
+            <input type="text" name="access_pin" id="shopInputPin" value="{{ seller_shop.access_pin|default:'' }}" placeholder="Enter 4-10 digit VIP PIN" maxlength="10" style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px;" />
+          </div>
+        </div>
+        <div style="margin-bottom:14px; display:flex; align-items:center; gap:8px;">
+          <input type="checkbox" name="allow_counter_offers" id="shopInputCounterOffers" value="true" {% if seller_shop.allow_counter_offers|default:True %}checked{% endif %} style="width:16px; height:16px; accent-color:#059669;" />
+          <label for="shopInputCounterOffers" style="font-size:12.5px; font-weight:600; color:#334155; cursor:pointer;">Allow buyers to suggest counter-offer prices on inquiries</label>
+        </div>
+        <div style="margin-bottom:18px;">
+          <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:5px;">Boutique Bio & Description</label>
+          <textarea name="description" id="shopInputDesc" rows="3" style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:13.5px; resize:vertical;">{{ seller_shop.description|default:'' }}</textarea>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button type="button" id="cancelBoutiqueModalBtn" style="padding:9px 16px; border:1px solid #cbd5e1; background:#f8fafc; color:#334155; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;">Cancel</button>
+          <button type="submit" id="saveBoutiqueBtn" style="padding:9px 20px; border:none; background:#059669; color:#ffffff; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer;">Save Storefront</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Counter-Offer & Reply Modal -->
+  <div id="sellerInquiryReplyModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.65); z-index:9999; align-items:center; justify-content:center; padding:20px;">
+    <div style="background:#ffffff; border-radius:14px; max-width:480px; width:100%; padding:26px; box-shadow:0 20px 50px rgba(0,0,0,0.25); border:1px solid #e2e8f0;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <div>
+          <h3 style="margin:0; font-size:18px; font-weight:800; color:#0f172a;">Counter-Offer &amp; Buyer Reply</h3>
+          <p style="margin:4px 0 0; font-size:12.5px; color:#64748b;">Respond to customer price offer with a counter-proposal.</p>
+        </div>
+        <button type="button" id="closeInquiryReplyModalBtn" style="background:none; border:none; font-size:20px; cursor:pointer; color:#64748b;">&times;</button>
+      </div>
+
+      <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px 14px; margin-bottom:16px;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+          <span style="font-size:12px; color:#64748b;">Buyer: <strong id="inqModalBuyer" style="color:#0f172a;"></strong></span>
+          <span style="font-size:12px; color:#64748b;">Ref: <strong id="inqModalRef" style="color:#0f172a;"></strong></span>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:12.5px;">
+          <span>Shoe: <strong id="inqModalShoe" style="color:#0f172a;"></strong></span>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1;">
+          <span style="font-size:12px; color:#64748b;">Listed Price: <strong id="inqModalListed" style="color:#334155;"></strong></span>
+          <span style="font-size:12px; color:#059669;">Buyer Offered: <strong id="inqModalOffered" style="font-size:14px;"></strong></span>
+        </div>
+      </div>
+
+      <form id="sellerInquiryReplyForm">
+        <input type="hidden" id="inqModalId" />
+        <div style="margin-bottom:14px;">
+          <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Your Counter-Offer Price (₹ INR)</label>
+          <input type="number" id="inqModalCounterPrice" placeholder="Enter counter-offer price in INR" min="100" step="50" style="width:100%; padding:10px 14px; border:1px solid #cbd5e1; border-radius:8px; font-size:16px; font-weight:800; color:#0f172a;" />
+          <div style="font-size:11px; color:#64748b; margin-top:4px;">Leave blank if you only want to send a reply message without changing price.</div>
+        </div>
+        <div style="margin-bottom:18px;">
+          <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Message to Buyer</label>
+          <textarea id="inqModalMessage" rows="3" placeholder="Write a message about shipping speed, packaging, or final offer..." style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; resize:vertical;"></textarea>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button type="button" id="cancelInquiryReplyModalBtn" style="padding:9px 16px; border:1px solid #cbd5e1; background:#f8fafc; color:#334155; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;">Cancel</button>
+          <button type="submit" id="submitInquiryReplyBtn" style="padding:9px 20px; border:none; background:#0284c7; color:#ffffff; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer;">Send Counter-Offer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SaaS Plan Upgrade Modal -->
+  <div id="sellerPlanUpgradeModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.65); z-index:9999; align-items:center; justify-content:center; padding:20px;">
+    <div style="background:#ffffff; border-radius:14px; max-width:860px; width:100%; padding:28px; box-shadow:0 25px 60px rgba(0,0,0,0.3); border:1px solid #e2e8f0; max-height:90vh; overflow-y:auto;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+        <div>
+          <span style="font-size:11px; font-weight:800; color:#059669; text-transform:uppercase; letter-spacing:0.05em;">Scale Your Footwear Business</span>
+          <h2 style="margin:4px 0 0; font-size:20px; font-weight:800; color:#0f172a;">Upgrade Your Merchant Suite Subscription</h2>
+          <p style="margin:4px 0 0; font-size:13px; color:#64748b;">Unlock higher catalog capacity, lower platform commissions, and custom domain branding.</p>
+        </div>
+        <button type="button" id="closePlanUpgradeModalBtn" style="background:none; border:none; font-size:24px; cursor:pointer; color:#64748b;">&times;</button>
+      </div>
+
+      <!-- 3 Tier Cards Grid -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:18px; margin-bottom:20px;">
+        
+        <!-- Starter Tier -->
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:20px; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="font-size:14px; font-weight:800; color:#334155;">STARTER FREE</div>
+            <div style="margin:8px 0; font-size:24px; font-weight:800; color:#0f172a;">₹0 <span style="font-size:12px; font-weight:600; color:#64748b;">/ forever</span></div>
+            <p style="font-size:12px; color:#64748b; margin-bottom:14px;">Ideal for hobbyist collectors listing personal rotation.</p>
+            <ul style="list-style:none; padding:0; margin:0 0 16px; font-size:12.5px; color:#334155; line-height:1.8;">
+              <li>&check; Up to 10 Shoe Listings</li>
+              <li>&check; 8% Platform Commission</li>
+              <li>&check; Standard Search Discovery</li>
+              <li>&check; Automated NEFT Payouts</li>
+            </ul>
+          </div>
+          {% if subscription_plan == 'free' %}
+            <button type="button" disabled style="width:100%; padding:9px; border-radius:8px; border:1px solid #cbd5e1; background:#e2e8f0; color:#64748b; font-size:12.5px; font-weight:700;">Current Plan</button>
+          {% else %}
+            <button type="button" class="btn-select-plan" data-plan="free" style="width:100%; padding:9px; border-radius:8px; border:1px solid #cbd5e1; background:#ffffff; color:#334155; font-size:12.5px; font-weight:700; cursor:pointer;">Switch to Free</button>
+          {% endif %}
+        </div>
+
+        <!-- Growth Pro Tier (Featured) -->
+        <div style="background:#ffffff; border:2px solid #059669; border-radius:12px; padding:20px; display:flex; flex-direction:column; justify-content:space-between; position:relative; box-shadow:0 8px 24px rgba(5,150,105,0.12);">
+          <div style="position:absolute; top:-11px; right:16px; background:#059669; color:#fff; font-size:10px; font-weight:800; padding:2px 8px; border-radius:20px; text-transform:uppercase; letter-spacing:0.05em;">POPULAR</div>
+          <div>
+            <div style="font-size:14px; font-weight:800; color:#059669;">GROWTH PRO</div>
+            <div style="margin:8px 0; font-size:24px; font-weight:800; color:#0f172a;">₹1,499 <span style="font-size:12px; font-weight:600; color:#64748b;">/ month</span></div>
+            <p style="font-size:12px; color:#64748b; margin-bottom:14px;">For growing sneaker consignment boutiques.</p>
+            <ul style="list-style:none; padding:0; margin:0 0 16px; font-size:12.5px; color:#1e293b; line-height:1.8;">
+              <li><strong style="color:#059669;">&check; Up to 100 Shoe Listings</strong></li>
+              <li><strong style="color:#059669;">&check; Reduced 5% Commission</strong></li>
+              <li>&check; Custom Subdomain Branding</li>
+              <li>&check; Verified Boutique Gold Badge</li>
+              <li>&check; Advanced Sales &amp; Stock Analytics</li>
+            </ul>
+          </div>
+          {% if subscription_plan == 'premium' %}
+            <button type="button" disabled style="width:100%; padding:10px; border-radius:8px; border:none; background:#ecfdf5; color:#059669; font-size:13px; font-weight:700;">Active Plan &check;</button>
+          {% else %}
+            <button type="button" class="btn-select-plan" data-plan="premium" style="width:100%; padding:10px; border-radius:8px; border:none; background:#059669; color:#ffffff; font-size:13px; font-weight:700; cursor:pointer; box-shadow:0 2px 8px rgba(5,150,105,0.3);">
+              Upgrade to Growth Pro &rarr;
+            </button>
+          {% endif %}
+        </div>
+
+        <!-- Enterprise Elite Tier -->
+        <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:20px; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="font-size:14px; font-weight:800; color:#0284c7;">ENTERPRISE ELITE</div>
+            <div style="margin:8px 0; font-size:24px; font-weight:800; color:#0f172a;">₹4,999 <span style="font-size:12px; font-weight:600; color:#64748b;">/ month</span></div>
+            <p style="font-size:12px; color:#64748b; margin-bottom:14px;">High-volume sneaker retailers &amp; multi-outlet stores.</p>
+            <ul style="list-style:none; padding:0; margin:0 0 16px; font-size:12.5px; color:#334155; line-height:1.8;">
+              <li><strong style="color:#0284c7;">&check; Unlimited Shoe Listings</strong></li>
+              <li><strong style="color:#0284c7;">&check; Lowest 2% Platform Fee</strong></li>
+              <li>&check; Custom Domain (yourboutique.com)</li>
+              <li>&check; Homepage Hero Banner Placement</li>
+              <li>&check; Dedicated Account Concierge</li>
+              <li>&check; 24/7 Priority Support</li>
+            </ul>
+          </div>
+          {% if subscription_plan == 'seller_pro' %}
+            <button type="button" disabled style="width:100%; padding:10px; border-radius:8px; border:none; background:#e0f2fe; color:#0284c7; font-size:13px; font-weight:700;">Active Plan &check;</button>
+          {% else %}
+            <button type="button" class="btn-select-plan" data-plan="seller_pro" style="width:100%; padding:10px; border-radius:8px; border:none; background:#0f172a; color:#ffffff; font-size:13px; font-weight:700; cursor:pointer;">
+              Upgrade to Enterprise &rarr;
+            </button>
+          {% endif %}
+        </div>
+
+      </div>
+
+      <div style="display:flex; justify-content:flex-end;">
+        <button type="button" id="cancelPlanUpgradeModalBtn" style="padding:8px 18px; border:1px solid #cbd5e1; background:#ffffff; color:#334155; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;">Close</button>
+      </div>
+    </div>
+  </div>
+  <!-- Bank Details Modal -->
+  <div id="bankDetailsModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.65); z-index:9999; align-items:center; justify-content:center; padding:20px;">
+    <div style="background:#ffffff; border-radius:14px; max-width:520px; width:100%; padding:26px; box-shadow:0 20px 50px rgba(0,0,0,0.25); border:1px solid #e2e8f0;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <div>
+          <h3 style="margin:0; font-size:18px; font-weight:800; color:#0f172a;">Bank &amp; UPI Settlement Setup</h3>
+          <p style="margin:4px 0 0; font-size:12.5px; color:#64748b;">Enter your settlement account to receive automated payout transfers.</p>
+        </div>
+        <button type="button" id="closeBankModalBtn" style="background:none; border:none; font-size:20px; cursor:pointer; color:#64748b;">&times;</button>
+      </div>
+      <form id="bankDetailsForm">
+        <div style="margin-bottom:12px;">
+          <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">UPI ID (Fastest Settlement)</label>
+          <input type="text" id="bankInputUpi" value="{{ seller_shop.payout_upi_id|default:'' }}" placeholder="Enter your UPI ID (name@bank)" style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:13.5px;" />
+        </div>
+        <div style="text-align:center; color:#94a3b8; font-size:11px; font-weight:700; margin:8px 0; text-transform:uppercase;">&mdash; OR DIRECT BANK ACCOUNT &mdash;</div>
+        <div style="margin-bottom:12px;">
+          <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Account Holder Name</label>
+          <input type="text" id="bankInputHolder" value="{{ seller_shop.payout_account_holder|default:store_name }}" placeholder="Legal Name as per Bank" style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:13.5px;" />
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+          <div>
+            <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Account Number</label>
+            <input type="text" id="bankInputNum" value="{{ seller_shop.payout_account_number|default:'' }}" placeholder="Enter bank account number" style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:13.5px;" />
+          </div>
+          <div>
+            <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">IFSC Code</label>
+            <input type="text" id="bankInputIfsc" value="{{ seller_shop.payout_ifsc_code|default:'' }}" placeholder="11-character IFSC code" maxlength="11" style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:13.5px; text-transform:uppercase;" />
+          </div>
+        </div>
+        <div style="margin-bottom:18px;">
+          <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Bank Name</label>
+          <input type="text" id="bankInputName" value="{{ seller_shop.payout_bank_name|default:'' }}" placeholder="Enter bank name" style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:13.5px;" />
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button type="button" id="cancelBankModalBtn" style="padding:9px 16px; border:1px solid #cbd5e1; background:#f8fafc; color:#334155; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;">Cancel</button>
+          <button type="submit" id="saveBankBtn" style="padding:9px 20px; border:none; background:#059669; color:#ffffff; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer;">Save Bank Details</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Payout Request Modal -->
+  <div id="payoutRequestModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.65); z-index:9999; align-items:center; justify-content:center; padding:20px;">
+    <div style="background:#ffffff; border-radius:14px; max-width:480px; width:100%; padding:26px; box-shadow:0 20px 50px rgba(0,0,0,0.25); border:1px solid #e2e8f0;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <div>
+          <h3 style="margin:0; font-size:18px; font-weight:800; color:#0f172a;">Request Vendor Payout</h3>
+          <p style="margin:4px 0 0; font-size:12.5px; color:#64748b;">Transfer your earned shoe sales directly to your bank account.</p>
+        </div>
+        <button type="button" id="closePayoutModalBtn" style="background:none; border:none; font-size:20px; cursor:pointer; color:#64748b;">&times;</button>
+      </div>
+
+      <div style="background:#f1f5f9; padding:12px 16px; border-radius:10px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size:13px; font-weight:600; color:#475569;">Available Balance:</span>
+        <strong style="font-size:18px; color:#059669;">₹{{ available_balance|floatformat:2 }}</strong>
+      </div>
+
+      <form id="payoutRequestForm">
+        <div style="margin-bottom:14px;">
+          <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Withdrawal Amount (₹) *</label>
+          <input type="number" id="payoutInputAmount" min="1000" max="{{ available_balance|default:'0' }}" step="100" value="{{ available_balance|default:'1000' }}" required style="width:100%; padding:10px 14px; border:1px solid #cbd5e1; border-radius:8px; font-size:16px; font-weight:800; color:#0f172a;" />
+          <div style="font-size:11px; color:#64748b; margin-top:4px;">Minimum withdrawal is ₹1,000. No fee on standard transfers.</div>
+        </div>
+        <div style="margin-bottom:16px;">
+          <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Transfer Notes (Optional)</label>
+          <input type="text" id="payoutInputNotes" placeholder="Enter optional payout notes" style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px;" />
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button type="button" id="cancelPayoutModalBtn" style="padding:9px 16px; border:1px solid #cbd5e1; background:#f8fafc; color:#334155; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;">Cancel</button>
+          <button type="submit" id="submitPayoutBtn" style="padding:9px 20px; border:none; background:#059669; color:#ffffff; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer;">Confirm Withdrawal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      'use strict';
+
+      // Helper for Toast Notifications
+      function showSellerToast(msg, isSuccess = true) {
+        const toast = document.getElementById('seller-toast');
+        const toastMsg = document.getElementById('seller-toast-msg');
+        const toastIcon = toast ? toast.querySelector('.seller-toast-icon') : null;
+        if (toast && toastMsg) {
+          toastMsg.textContent = msg;
+          if (toastIcon) toastIcon.textContent = isSuccess ? '✓' : '✕';
+          toast.style.borderColor = isSuccess ? '#10b981' : '#ef4444';
+          toast.classList.add('show');
+          setTimeout(() => toast.classList.remove('show'), 3500);
+        } else if (window.showToast) {
+          window.showToast(msg, isSuccess ? 'success' : 'danger');
+        } else {
+          alert(msg);
+        }
+      }
+
+      // Bank Details Modal Open / Close
+      const bankModal = document.getElementById('bankDetailsModal');
+      const openBankBtn = document.getElementById('openBankModalBtn');
+      const closeBankBtn = document.getElementById('closeBankModalBtn');
+      const cancelBankBtn = document.getElementById('cancelBankModalBtn');
+      if (bankModal && openBankBtn) {
+        openBankBtn.addEventListener('click', () => { bankModal.style.display = 'flex'; });
+        const closeBank = () => { bankModal.style.display = 'none'; };
+        if (closeBankBtn) closeBankBtn.addEventListener('click', closeBank);
+        if (cancelBankBtn) cancelBankBtn.addEventListener('click', closeBank);
+      }
+
+      // Bank Details Form Submit
+      const bankForm = document.getElementById('bankDetailsForm');
+      if (bankForm) {
+        bankForm.addEventListener('submit', async function(e) {
+          e.preventDefault();
+          const upi = document.getElementById('bankInputUpi').value.trim();
+          const holder = document.getElementById('bankInputHolder').value.trim();
+          const accNum = document.getElementById('bankInputNum').value.trim();
+          const ifsc = document.getElementById('bankInputIfsc').value.trim().toUpperCase();
+          const bankName = document.getElementById('bankInputName').value.trim();
+
+          if (!upi && !accNum) {
+            showSellerToast('Please provide either a valid UPI ID or Bank Account Number for settlement transfers.', false);
+            return;
+          }
+          if (upi && !upi.includes('@')) {
+            showSellerToast('Please enter a valid UPI ID format (e.g. name@bank or phone@upi).', false);
+            return;
+          }
+          if (accNum) {
+            if (accNum.length < 9 || accNum.length > 20 || !/^\d+$/.test(accNum)) {
+              showSellerToast('Please enter a valid numeric Bank Account Number (9 to 20 digits).', false);
+              return;
+            }
+            if (!ifsc || ifsc.length !== 11) {
+              showSellerToast('Please enter a valid 11-character Bank IFSC Code (e.g. HDFC0001234).', false);
+              return;
+            }
+          }
+
+          const btn = document.getElementById('saveBankBtn');
+          if (btn) { btn.disabled = true; btn.textContent = 'Saving...'; }
+          try {
+            const resp = await fetch('/api/saas/bank-details/update/', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'X-CSRFToken': window.csrfToken },
+              body: JSON.stringify({
+                upi_id: upi,
+                account_holder: holder,
+                account_number: accNum,
+                ifsc_code: ifsc,
+                bank_name: bankName
+              })
+            });
+            const data = await resp.json();
+            if (data.status === 'success') {
+              showSellerToast('✓ Settlement bank details verified & updated successfully!', true);
+              if (bankModal) bankModal.style.display = 'none';
+              setTimeout(() => location.reload(), 800);
+            } else {
+              showSellerToast(data.message || 'Error updating bank details.', false);
+            }
+          } catch (err) {
+            showSellerToast('Failed to connect to server. Please try again.', false);
+          } finally {
+            if (btn) { btn.disabled = false; btn.textContent = 'Save Bank Details'; }
+          }
+        });
+      }
+
+      // Payout Modal Open / Close
+      const payoutModal = document.getElementById('payoutRequestModal');
+      const openPayoutBtn = document.getElementById('openPayoutModalBtn');
+      const closePayoutBtn = document.getElementById('closePayoutModalBtn');
+      const cancelPayoutBtn = document.getElementById('cancelPayoutModalBtn');
+      if (payoutModal && openPayoutBtn) {
+        openPayoutBtn.addEventListener('click', () => {
+          const avail = parseFloat('{{ available_balance|default:"0" }}');
+          if (avail < 1000) {
+            showSellerToast('Minimum withdrawal balance is ₹1,000. Your current available balance is ₹' + avail.toFixed(2), false);
+            return;
+          }
+          {% if not has_bank_details %}
+          showSellerToast('Please configure your Bank Account or UPI ID before requesting a withdrawal.', false);
+          if (bankModal) bankModal.style.display = 'flex';
+          return;
+          {% endif %}
+          payoutModal.style.display = 'flex';
+        });
+        const closePo = () => { payoutModal.style.display = 'none'; };
+        if (closePayoutBtn) closePayoutBtn.addEventListener('click', closePo);
+        if (cancelPayoutBtn) cancelPayoutBtn.addEventListener('click', closePo);
+      }
+
+      // Payout Form Submit
+      const payoutForm = document.getElementById('payoutRequestForm');
+      if (payoutForm) {
+        payoutForm.addEventListener('submit', async function(e) {
+          e.preventDefault();
+          const amt = parseFloat(document.getElementById('payoutInputAmount').value);
+          const btn = document.getElementById('submitPayoutBtn');
+          if (btn) { btn.disabled = true; btn.textContent = 'Processing...'; }
+          try {
+            const resp = await fetch('/api/saas/payouts/request/', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'X-CSRFToken': window.csrfToken },
+              body: JSON.stringify({
+                amount: amt,
+                notes: document.getElementById('payoutInputNotes').value.trim()
+              })
+            });
+            const data = await resp.json();
+            if (data.status === 'success') {
+              showSellerToast('✓ ' + data.message, true);
+              if (payoutModal) payoutModal.style.display = 'none';
+              setTimeout(() => location.reload(), 800);
+            } else {
+              showSellerToast(data.message || 'Error requesting payout.', false);
+            }
+          } catch (err) {
+            showSellerToast('Failed to connect to server. Please try again.', false);
+          } finally {
+            if (btn) { btn.disabled = false; btn.textContent = 'Confirm Withdrawal'; }
+          }
+        });
+      }
+
+      // Sidebar Collapse / Expand Toggle
+      const sidebar = document.getElementById('appSidebar');
+      const collapseBtn = document.getElementById('sidebarCollapseBtn');
+      if (sidebar && collapseBtn) {
+        collapseBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          sidebar.classList.toggle('collapsed');
+          window.dispatchEvent(new Event('resize'));
+        });
+      }
+
+      // Mobile Menu Drawer Toggle
+      const mobileBtn = document.getElementById('dashMobileMenuBtn');
+      const mobileCloseBtn = document.getElementById('mobileSidebarCloseBtn');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      if (sidebar && mobileBtn) {
+        window.__sellerDrawerHandled = true;
+        let savedSellerScrollY = 0;
+        const setSellerDrawerLock = function(locked) {
+          if (locked) {
+            if (!document.body.classList.contains('drawer-scroll-locked')) {
+              savedSellerScrollY = window.scrollY || window.pageYOffset || 0;
+              document.documentElement.classList.add('drawer-scroll-locked');
+              document.body.classList.add('drawer-scroll-locked');
+              document.body.style.position = 'fixed';
+              document.body.style.top = '-' + savedSellerScrollY + 'px';
+              document.body.style.left = '0';
+              document.body.style.right = '0';
+              document.body.style.width = '100%';
+            }
+          } else {
+            const wasLocked = document.body.classList.contains('drawer-scroll-locked');
+            document.documentElement.classList.remove('drawer-scroll-locked');
+            document.body.classList.remove('drawer-scroll-locked');
+            document.body.style.position = '';
+            document.body.style.top = '';
+            document.body.style.left = '';
+            document.body.style.right = '';
+            document.body.style.width = '';
+            if (wasLocked) window.scrollTo(0, savedSellerScrollY);
+          }
+        };
+        const closeSellerDrawer = function() {
+          sidebar.classList.remove('mobile-open');
+          if (backdrop) backdrop.classList.remove('show');
+          setSellerDrawerLock(false);
+        };
+        mobileBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          const isOpen = sidebar.classList.toggle('mobile-open');
+          if (backdrop) backdrop.classList.toggle('show', isOpen);
+          setSellerDrawerLock(isOpen);
+        });
+        if (mobileCloseBtn) {
+          mobileCloseBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            closeSellerDrawer();
+          });
+        }
+        if (backdrop) {
+          backdrop.addEventListener('click', closeSellerDrawer);
+          backdrop.addEventListener('touchmove', function(e) {
+            e.preventDefault();
+          }, { passive: false });
+        }
+        document.addEventListener('click', function(e) {
+          if (!sidebar.contains(e.target) && !mobileBtn.contains(e.target)) {
+            closeSellerDrawer();
+          }
+        });
+        window.addEventListener('touchmove', function(e) {
+          if (sidebar.classList.contains('mobile-open') && !e.target.closest('.sidebar-nav')) {
+            e.preventDefault();
+          }
+        }, { passive: false });
+      }
+
+      // Profile Dropdown Toggle
+      const profileWrapper = document.getElementById('dashProfileWrapper');
+      const profileBtn = document.getElementById('dashProfileBtn');
+      const profileDropdown = document.getElementById('dashProfileDropdown');
+      if (profileBtn && profileDropdown) {
+        profileBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          profileDropdown.classList.toggle('show');
+          profileWrapper.classList.toggle('active');
+        });
+      }
+
+      // Close dropdown on outside click
+      document.addEventListener('click', function(e) {
+        if (profileDropdown && !e.target.closest('#dashProfileWrapper')) {
+          profileDropdown.classList.remove('show');
+          if (profileWrapper) profileWrapper.classList.remove('active');
+        }
+      });
+
+      // Refresh Button with Spin Animation
+      const refreshBtn = document.getElementById('dashRefreshBtn');
+      if (refreshBtn) {
+        refreshBtn.addEventListener('click', function() {
+          this.classList.add('spinning');
+          const toast = document.getElementById('seller-toast');
+          const toastMsg = document.getElementById('seller-toast-msg');
+          if (toast && toastMsg) {
+            toastMsg.textContent = 'Syncing latest storefront sales & stock...';
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2400);
+          }
+          setTimeout(() => {
+            window.location.reload();
+          }, 500);
+        });
+      }
+
+      // Boutique Settings Modal Logic
+      const boutiqueModal = document.getElementById('boutiqueSettingsModal');
+      const openSidebarBtn = document.getElementById('openBoutiqueSettingsSidebarBtn');
+      const closeBoutiqueBtn = document.getElementById('closeBoutiqueModalBtn');
+      const cancelBoutiqueBtn = document.getElementById('cancelBoutiqueModalBtn');
+      const boutiqueForm = document.getElementById('boutiqueSettingsForm');
+
+      function openBoutiqueModal(e) {
+        if (e) e.preventDefault();
+        if (boutiqueModal) boutiqueModal.style.display = 'flex';
+      }
+      function closeBoutiqueModal() {
+        if (boutiqueModal) boutiqueModal.style.display = 'none';
+      }
+
+      if (openSidebarBtn) openSidebarBtn.addEventListener('click', openBoutiqueModal);
+      if (closeBoutiqueBtn) closeBoutiqueBtn.addEventListener('click', closeBoutiqueModal);
+      if (cancelBoutiqueBtn) cancelBoutiqueBtn.addEventListener('click', closeBoutiqueModal);
+
+      const shopInputPhone = document.getElementById('shopInputPhone');
+      if (shopInputPhone) {
+        shopInputPhone.addEventListener('input', function() {
+          this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);
+        });
+      }
+
+      if (boutiqueForm) {
+        boutiqueForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const phoneVal = document.getElementById('shopInputPhone') ? document.getElementById('shopInputPhone').value.trim() : '';
+          if (phoneVal && !/^[0-9]{10}$/.test(phoneVal)) {
+            if (typeof showSellerToast === 'function') {
+              showSellerToast('Contact Phone must be exactly 10 digits (numbers only).', false);
+            } else {
+              alert('Contact Phone must be exactly 10 digits (numbers only).');
+            }
+            return;
+          }
+          const payload = {
+            name: document.getElementById('shopInputName').value.trim(),
+            location: document.getElementById('shopInputLocation').value.trim(),
+            contact_email: document.getElementById('shopInputEmail').value.trim(),
+            contact_phone: document.getElementById('shopInputPhone').value.trim(),
+            logo_url: document.getElementById('shopInputLogo').value.trim(),
+            banner_url: document.getElementById('shopInputBanner') ? document.getElementById('shopInputBanner').value.trim() : '',
+            subdomain: document.getElementById('shopInputSubdomain') ? document.getElementById('shopInputSubdomain').value.trim() : '',
+            custom_domain: document.getElementById('shopInputCustomDomain') ? document.getElementById('shopInputCustomDomain').value.trim() : '',
+            subscription_plan: document.getElementById('shopInputPlan') ? document.getElementById('shopInputPlan').value : 'free',
+            visibility: document.getElementById('shopInputVisibility') ? document.getElementById('shopInputVisibility').value : 'public',
+            access_pin: document.getElementById('shopInputPin') ? document.getElementById('shopInputPin').value.trim() : '',
+            allow_counter_offers: document.getElementById('shopInputCounterOffers') ? document.getElementById('shopInputCounterOffers').checked : true,
+            description: document.getElementById('shopInputDesc').value.trim(),
+          };
+          fetch('/api/seller/update-shop/', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Requested-With': 'XMLHttpRequest',
+              'X-CSRFToken': window.csrfToken || ''
+            },
+            body: JSON.stringify(payload)
+          })
+          .then(r => r.json())
+          .then(data => {
+            if (data.status === 'success') {
+              const heading = document.querySelector('.dash-main-heading');
+              if (heading && payload.name) heading.textContent = payload.name;
+              const planBadge = document.getElementById('dash-plan-badge');
+              if (planBadge && payload.subscription_plan) planBadge.textContent = 'Plan: ' + payload.subscription_plan.toUpperCase();
+              const visBadge = document.getElementById('dash-visibility-badge');
+              if (visBadge && payload.visibility) visBadge.innerHTML = 'Access: <strong>' + payload.visibility.toUpperCase() + '</strong>';
+              closeBoutiqueModal();
+              showSellerToast(data.message || 'Boutique storefront updated!');
+              setTimeout(() => window.location.reload(), 700);
+            }
+          })
+          .catch(() => closeBoutiqueModal());
+        });
+      }
+
+      // Helper for Toast Notifications
+      function showSellerToast(msg) {
+        const toast = document.getElementById('seller-toast');
+        const toastMsg = document.getElementById('seller-toast-msg');
+        if (toast && toastMsg) {
+          toastMsg.textContent = msg;
+          toast.classList.add('show');
+          setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+      }
+
+      // ====================================================================
+      // CUSTOMER INQUIRIES & PRICE COUNTER-OFFER ACTIONS
+      // ====================================================================
+      const inqReplyModal = document.getElementById('sellerInquiryReplyModal');
+      const closeInqReplyBtn = document.getElementById('closeInquiryReplyModalBtn');
+      const cancelInqReplyBtn = document.getElementById('cancelInquiryReplyModalBtn');
+      const inqReplyForm = document.getElementById('sellerInquiryReplyForm');
+
+      function closeInquiryReplyModal() {
+        if (inqReplyModal) inqReplyModal.style.display = 'none';
+      }
+      if (closeInqReplyBtn) closeInqReplyBtn.addEventListener('click', closeInquiryReplyModal);
+      if (cancelInqReplyBtn) cancelInqReplyBtn.addEventListener('click', closeInquiryReplyModal);
+
+      // Delegate Inquiry Action Buttons
+      document.addEventListener('click', async function(e) {
+        const btn = e.target.closest('.btn-inquiry-action');
+        if (!btn) return;
+        e.preventDefault();
+
+        const action = btn.dataset.action;
+        const inqId = btn.dataset.id;
+        if (!inqId || !action) return;
+
+        if (action === 'counter') {
+          // Open Counter-Offer Modal
+          if (inqReplyModal) {
+            document.getElementById('inqModalId').value = inqId;
+            document.getElementById('inqModalBuyer').textContent = btn.dataset.buyer || 'Customer';
+            document.getElementById('inqModalRef').textContent = '#' + inqId;
+            document.getElementById('inqModalShoe').textContent = btn.dataset.shoe || 'Footwear Item';
+            document.getElementById('inqModalListed').textContent = '₹' + (btn.dataset.listed || '0');
+            document.getElementById('inqModalOffered').textContent = '₹' + (btn.dataset.offer || '0');
+            document.getElementById('inqModalCounterPrice').value = btn.dataset.offer || '';
+            document.getElementById('inqModalMessage').value = '';
+            inqReplyModal.style.display = 'flex';
+          }
+          return;
+        }
+
+        if (action === 'accept') {
+          if (!confirm(`Are you sure you want to accept this offer for Inquiry #${inqId}?`)) return;
+          btn.disabled = true;
+          try {
+            const resp = await fetch('/api/seller/inquiries/action/', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'X-CSRFToken': window.csrfToken },
+              body: JSON.stringify({ inquiry_id: inqId, action: 'accept' })
+            });
+            const data = await resp.json();
+            if (data.status === 'success') {
+              showSellerToast(data.message || 'Offer accepted successfully!');
+              updateInquiryRow(inqId, 'Accepted');
+            } else {
+              alert(data.message || 'Error accepting offer.');
+            }
+          } catch (err) {
+            alert('Server error. Please try again.');
+          } finally {
+            btn.disabled = false;
+          }
+          return;
+        }
+
+        if (action === 'decline') {
+          if (!confirm(`Decline this inquiry/offer #${inqId}?`)) return;
+          btn.disabled = true;
+          try {
+            const resp = await fetch('/api/seller/inquiries/action/', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'X-CSRFToken': window.csrfToken },
+              body: JSON.stringify({ inquiry_id: inqId, action: 'decline' })
+            });
+            const data = await resp.json();
+            if (data.status === 'success') {
+              showSellerToast(data.message || 'Inquiry declined.');
+              updateInquiryRow(inqId, 'Declined');
+            } else {
+              alert(data.message || 'Error declining inquiry.');
+            }
+          } catch (err) {
+            alert('Server error. Please try again.');
+          } finally {
+            btn.disabled = false;
+          }
+          return;
+        }
+      });
+
+      // Submit Counter-Offer Form
+      if (inqReplyForm) {
+        inqReplyForm.addEventListener('submit', async function(e) {
+          e.preventDefault();
+          const inqId = document.getElementById('inqModalId').value;
+          const counterPrice = document.getElementById('inqModalCounterPrice').value.trim();
+          const msg = document.getElementById('inqModalMessage').value.trim();
+          const submitBtn = document.getElementById('submitInquiryReplyBtn');
+
+          if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending...'; }
+          try {
+            const resp = await fetch('/api/seller/inquiries/action/', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'X-CSRFToken': window.csrfToken },
+              body: JSON.stringify({
+                inquiry_id: inqId,
+                action: 'counter',
+                counter_price: counterPrice,
+                message: msg
+              })
+            });
+            const data = await resp.json();
+            if (data.status === 'success') {
+              showSellerToast(data.message || 'Counter-offer sent to buyer!');
+              closeInquiryReplyModal();
+              updateInquiryRow(inqId, 'Responded');
+            } else {
+              alert(data.message || 'Error sending counter-offer.');
+            }
+          } catch (err) {
+            alert('Failed to send counter-offer. Please try again.');
+          } finally {
+            if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Send Counter-Offer'; }
+          }
+        });
+      }
+
+      function updateInquiryRow(inqId, newStatus) {
+        const row = document.getElementById(`inquiry-row-${inqId}`);
+        if (!row) return;
+        const statusBadge = document.getElementById(`inquiry-status-${inqId}`);
+        if (statusBadge) {
+          statusBadge.textContent = '• ' + newStatus;
+          statusBadge.className = 'badge-pipeline ' + (newStatus === 'Accepted' ? 'green' : newStatus === 'Declined' ? 'red' : 'blue');
+        }
+        const actionCell = row.querySelector('td:last-child');
+        if (actionCell) {
+          actionCell.innerHTML = `<span style="font-size:12px; color:#94a3b8; font-weight:600;">${newStatus}</span>`;
+        }
+        // Decrement pending counter
+        const pendingBadge = document.getElementById('inquiries-desk-pending-badge');
+        const sidebarBadge = document.getElementById('sidebar-inquiries-badge');
+        if (pendingBadge) {
+          let curr = parseInt(pendingBadge.textContent) || 1;
+          curr = Math.max(0, curr - 1);
+          pendingBadge.textContent = `${curr} Pending`;
+          if (sidebarBadge) sidebarBadge.textContent = curr;
+        }
+      }
+
+      // ====================================================================
+      // SAAS PLAN UPGRADE MODAL LOGIC
+      // ====================================================================
+      const planModal = document.getElementById('sellerPlanUpgradeModal');
+      const openPlanBtn = document.getElementById('openPlanUpgradeModalBtn');
+      const openPlanSidebarBtn = document.getElementById('openPlanUpgradeSidebarBtn');
+      const closePlanBtn = document.getElementById('closePlanUpgradeModalBtn');
+      const cancelPlanBtn = document.getElementById('cancelPlanUpgradeModalBtn');
+
+      function openPlanModal(e) {
+        if (e) e.preventDefault();
+        if (planModal) planModal.style.display = 'flex';
+      }
+      function closePlanModal() {
+        if (planModal) planModal.style.display = 'none';
+      }
+
+      if (openPlanBtn) openPlanBtn.addEventListener('click', openPlanModal);
+      if (openPlanSidebarBtn) openPlanSidebarBtn.addEventListener('click', openPlanModal);
+      if (closePlanBtn) closePlanBtn.addEventListener('click', closePlanModal);
+      if (cancelPlanBtn) cancelPlanBtn.addEventListener('click', closePlanModal);
+
+      // Auto-open modal or scroll if navigated via hash
+      if (window.location.hash === '#upgrade-plan') {
+        openPlanModal();
+      } else if (window.location.hash === '#boutique-settings') {
+        openBoutiqueModal();
+      } else if (window.location.hash === '#payout-analytics') {
+        const el = document.getElementById('payout-analytics');
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+          el.style.boxShadow = '0 0 0 3px rgba(5,150,105,0.4)';
+          setTimeout(() => el.style.boxShadow = '', 2500);
+        }
+      } else if (window.location.hash === '#customer-inquiries') {
+        const el = document.getElementById('customer-inquiries');
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+          el.style.boxShadow = '0 0 0 3px rgba(2,132,199,0.4)';
+          setTimeout(() => el.style.boxShadow = '', 2500);
+        }
+      }
+
+      // Smooth scroll for in-page sidebar anchors
+      const payoutLink = document.querySelector('a[href="#payout-analytics"]');
+      if (payoutLink) {
+        payoutLink.addEventListener('click', function(e) {
+          const el = document.getElementById('payout-analytics');
+          if (el) {
+            e.preventDefault();
+            el.scrollIntoView({ behavior: 'smooth' });
+            el.style.boxShadow = '0 0 0 3px rgba(5,150,105,0.4)';
+            setTimeout(() => el.style.boxShadow = '', 2500);
+          }
+        });
+      }
+      const inqLink = document.querySelector('a[href="#customer-inquiries"]');
+      if (inqLink) {
+        inqLink.addEventListener('click', function(e) {
+          const el = document.getElementById('customer-inquiries');
+          if (el) {
+            e.preventDefault();
+            el.scrollIntoView({ behavior: 'smooth' });
+            el.style.boxShadow = '0 0 0 3px rgba(2,132,199,0.4)';
+            setTimeout(() => el.style.boxShadow = '', 2500);
+          }
+        });
+      }
+
+      // Handle Plan Selection Click with Professional Confirmation
+      document.querySelectorAll('.btn-select-plan').forEach(btn => {
+        btn.addEventListener('click', async function(e) {
+          e.preventDefault();
+          const targetPlan = this.dataset.plan;
+          if (!targetPlan) return;
+
+          if (targetPlan !== 'free') {
+            const planTitles = { 'premium': 'Growth Pro (₹1,999/mo)', 'seller_pro': 'Enterprise Elite (₹4,999/mo)' };
+            const confirmed = confirm(`Proceed to activate ${planTitles[targetPlan] || targetPlan} subscription?\n\n• Verified Boutique badge\n• 150+ Sneaker listings quota\n• Lower marketplace commission\n\nClick OK to confirm.`);
+            if (!confirmed) return;
+          }
+          this.disabled = true;
+          this.textContent = 'Activating...';
+          try {
+            const resp = await fetch('/api/seller/update-shop/', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'X-CSRFToken': window.csrfToken },
+              body: JSON.stringify({ subscription_plan: targetPlan })
+            });
+            const data = await resp.json();
+            if (data.status === 'success') {
+              showSellerToast(`✓ Success! Activated ${targetPlan.toUpperCase()} subscription.`);
+              closePlanModal();
+              setTimeout(() => location.reload(), 700);
+            } else {
+              alert(data.message || 'Error updating subscription plan.');
+              this.disabled = false;
+              this.textContent = 'Try Again';
+            }
+          } catch (err) {
+            alert('Server error updating plan.');
+            this.disabled = false;
+            this.textContent = 'Try Again';
+          }
+        });
+      });
+    })();
+  </script>
+  <script src="{% static 'js/seller-mobile.js' %}?v=1.0"></script>
+</body>
+</html>

@@ -1,0 +1,1593 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Orders & Packing Hub | {{ store_name|default:'Listed Shoes Merchant Suite' }}</title>
+
+  <meta name="description"
+
+    content="Manage your footwear boutique customer orders, pack parcels, assign courier tracking, and print shipping labels." />
+
+
+
+  <!-- Google Fonts: Instrument Serif & IBM Plex Sans (Luxury Footwear Typography) -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap"
+
+    rel="stylesheet">
+
+
+
+  <!-- Core & Merchant Suite Stylesheets -->
+
+  <link rel="stylesheet" href="{% static 'css/variables.css' %}" />
+
+  <link rel="stylesheet" href="{% static 'css/base.css' %}?v=13.2" />
+
+  <link rel="stylesheet" href="{% static 'css/components.css' %}" />
+
+  <link rel="stylesheet" href="{% static 'css/seller-dashboard.css' %}?v=14.1" />
+
+
+
+  <style>
+
+    /* Dedicated Seller Orders Custom Polish */
+
+    .filter-pills-wrap {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 8px;
+
+      flex-wrap: wrap;
+
+    }
+
+
+
+    .filter-pill-btn {
+
+      padding: 6px 14px;
+
+      border-radius: 20px;
+
+      border: 1px solid #cbd5e1;
+
+      background: #ffffff;
+
+      color: #475569;
+
+      font-size: 12px;
+
+      font-weight: 700;
+
+      cursor: pointer;
+
+      transition: all 0.15s ease;
+
+    }
+
+
+
+    .filter-pill-btn:hover {
+
+      background: #f1f5f9;
+
+      color: #0f172a;
+
+    }
+
+
+
+    .filter-pill-btn.active {
+
+      background: #0f172a;
+
+      color: #ffffff;
+
+      border-color: #0f172a;
+
+    }
+
+
+
+    .order-search-box {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 8px;
+
+      background: #ffffff;
+
+      border: 1px solid #cbd5e1;
+
+      border-radius: 8px;
+
+      padding: 6px 12px;
+
+      width: 100%;
+
+      max-width: 300px;
+
+    }
+
+
+
+    .order-search-box input {
+
+      border: none;
+
+      outline: none;
+
+      font-size: 13px;
+
+      width: 100%;
+
+      color: #1e293b;
+
+    }
+
+
+
+    .order-item-thumb-row {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 10px;
+
+    }
+
+
+
+    .order-item-thumb {
+
+      width: 44px;
+
+      height: 44px;
+
+      border-radius: 6px;
+
+      object-fit: cover;
+
+      background: #f1f5f9;
+
+      border: 1px solid #e2e8f0;
+
+      flex-shrink: 0;
+
+    }
+
+
+
+    .order-status-badge {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 5px;
+
+      padding: 3px 9px;
+
+      border-radius: 20px;
+
+      font-size: 11px;
+
+      font-weight: 800;
+
+      letter-spacing: 0.03em;
+
+      text-transform: uppercase;
+
+    }
+
+
+
+    .order-status-badge.confirmed {
+
+      background: #fef3c7;
+
+      color: #92400e;
+
+      border: 1px solid #fde68a;
+
+    }
+
+
+
+    .order-status-badge.processing {
+
+      background: #eff6ff;
+
+      color: #1d4ed8;
+
+      border: 1px solid #bfdbfe;
+
+    }
+
+
+
+    .order-status-badge.dispatched {
+
+      background: #f0fdf4;
+
+      color: #15803d;
+
+      border: 1px solid #bbf7d0;
+
+    }
+
+
+
+    .order-status-badge.delivered {
+
+      background: #ecfdf5;
+
+      color: #047857;
+
+      border: 1px solid #a7f3d0;
+
+    }
+
+
+
+    .order-status-badge.cancelled {
+
+      background: #fef2f2;
+
+      color: #b91c1c;
+
+      border: 1px solid #fecaca;
+
+    }
+
+
+
+    .btn-action-small {
+
+      padding: 5px 11px;
+
+      border-radius: 6px;
+
+      font-size: 11.5px;
+
+      font-weight: 700;
+
+      cursor: pointer;
+
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 5px;
+
+      text-decoration: none;
+
+      transition: all 0.15s ease;
+
+      white-space: nowrap;
+
+    }
+
+
+
+    .btn-action-small.primary {
+
+      background: #0f172a;
+
+      color: #ffffff;
+
+      border: 1px solid #0f172a;
+
+    }
+
+
+
+    .btn-action-small.primary:hover {
+
+      background: #1e293b;
+
+    }
+
+
+
+    .btn-action-small.secondary {
+
+      background: #ffffff;
+
+      color: #334155;
+
+      border: 1px solid #cbd5e1;
+
+    }
+
+
+
+    .btn-action-small.secondary:hover {
+
+      background: #f8fafc;
+
+      color: #0f172a;
+
+    }
+
+  </style>
+
+  <!-- Responsive Sidebar Brand Logo Styles (Expanded vs Collapsed) -->
+  <style>
+    .listed-shoes-logo, .sidebar-logo-icon {
+      width: 104px !important; height: 48px !important; min-width: 104px !important; max-width: 104px !important;
+      border-radius: 16px !important; background: #909e8f !important; border: none !important;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12) !important; color: #ffffff !important; display: flex !important;
+      flex-direction: column !important; align-items: center !important; justify-content: center !important;
+      flex-shrink: 0 !important; text-decoration: none !important; line-height: 1.15 !important;
+      transition: width 0.25s ease, height 0.25s ease !important; cursor: pointer;
+    }
+    .listed-shoes-logo .ls-logo-line-top, .sidebar-logo-icon .ls-logo-line-top {
+      font-family: Georgia, 'Times New Roman', serif !important; font-size: 14px !important; font-weight: 700 !important;
+      letter-spacing: 2.2px !important; line-height: 1.1 !important; color: #ffffff !important; text-transform: uppercase !important; display: block !important; text-align: center !important;
+    }
+    .listed-shoes-logo .ls-logo-line-bot, .sidebar-logo-icon .ls-logo-line-bot {
+      font-family: Georgia, 'Times New Roman', serif !important; font-size: 15px !important; font-weight: 700 !important;
+      letter-spacing: 2.2px !important; line-height: 1.1 !important; color: #ffffff !important; text-transform: uppercase !important; display: block !important; text-align: center !important;
+    }
+    .app-sidebar.collapsed .sidebar-header {
+      padding: 14px 6px !important; display: flex !important; flex-direction: column !important;
+      align-items: center !important; justify-content: center !important; gap: 10px !important; min-height: 68px !important;
+    }
+    .app-sidebar.collapsed .sidebar-brand-box {
+      display: flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; margin: 0 auto !important;
+    }
+    .app-sidebar.collapsed .listed-shoes-logo, .app-sidebar.collapsed .sidebar-logo-icon {
+      width: 54px !important; height: 38px !important; min-width: 54px !important; max-width: 54px !important;
+      border-radius: 9px !important; padding: 2px 1px !important; margin: 0 auto !important;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.22) !important;
+    }
+    .app-sidebar.collapsed .listed-shoes-logo .ls-logo-line-top, .app-sidebar.collapsed .sidebar-logo-icon .ls-logo-line-top {
+      font-size: 7.5px !important; letter-spacing: 1px !important; line-height: 1.05 !important;
+    }
+    .app-sidebar.collapsed .listed-shoes-logo .ls-logo-line-bot, .app-sidebar.collapsed .sidebar-logo-icon .ls-logo-line-bot {
+      font-size: 8.5px !important; letter-spacing: 1px !important; line-height: 1.05 !important;
+    }
+    .app-sidebar.collapsed .sidebar-collapse-btn {
+      margin: 0 auto !important;
+    }
+  </style>
+
+</head>
+
+
+
+<body>
+
+
+
+  <!-- Fullscreen App Root (Pure Merchant Suite) -->
+
+  <div class="app-root">
+
+
+
+    <!-- ====================================================================
+
+         DARK NAVY SIDEBAR (LEFT)
+
+         ==================================================================== -->
+
+    <aside class="app-sidebar" id="appSidebar">
+
+
+
+      <!-- Brand Header -->
+
+      <div class="sidebar-header">
+
+        <a href="{% url 'seller_dashboard' %}" class="sidebar-brand-box" title="Listed Shoes Merchant Suite">
+          <div class="sidebar-logo-icon">
+            <span class="ls-logo-line-top">LISTED</span>
+            <span class="ls-logo-line-bot">SHOES</span>
+          </div>
+        </a>
+
+
+
+        <button type="button" class="sidebar-collapse-btn" id="sidebarCollapseBtn" aria-label="Toggle Sidebar"
+
+          title="Collapse / Expand Sidebar">
+
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+
+            <polyline points="15 18 9 12 15 6"></polyline>
+
+          </svg>
+
+        </button>
+
+      </div>
+
+
+
+      <!-- Navigation Menu -->
+
+      <nav class="sidebar-nav">
+
+
+
+        <!-- Section: Store Operations -->
+
+        <div class="sidebar-section-label">Store Operations</div>
+
+
+
+        <!-- 1. Store Overview -->
+
+        <a href="{% url 'seller_dashboard' %}" class="sidebar-link" title="Store Overview">
+
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+
+          </svg>
+
+          <span class="sidebar-text">Store Overview</span>
+
+        </a>
+
+
+
+        <!-- 2. Manage Inventory -->
+        <a href="{% url 'seller_products' %}" class="sidebar-link" title="Manage Shoes & Stock">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="sidebar-text">Manage Inventory</span>
+          <span class="sidebar-badge" id="sidebar-inventory-badge">{{ active_catalog_count|default:'0' }}</span>
+        </a>
+
+        <!-- 3. + List New Shoe -->
+        <a href="{% url 'add_shoe' %}" class="sidebar-link" title="List a new shoe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+          </svg>
+          <span class="sidebar-text">+ List New Shoe</span>
+        </a>
+
+        <!-- 4. Orders & Packing (Active) -->
+        <a href="{% url 'seller_orders' %}" class="sidebar-link active" title="Orders & Packing">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="1" y="3" width="15" height="13"></rect>
+            <polygon points="16 8 20 8 23 11 23 16 16 16 8"></polygon>
+            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+          </svg>
+          <span class="sidebar-text">Orders &amp; Packing</span>
+          <span class="sidebar-badge green" id="sidebar-orders-badge">{{ to_pack_count|default:'0' }}</span>
+        </a>
+
+        <!-- 4b. Price Inquiries & Offers -->
+        <a href="{% url 'seller_inquiries' %}" class="sidebar-link" title="Customer Inquiries & Price Offers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span class="sidebar-text">Price Inquiries</span>
+          <span class="sidebar-badge blue" id="sidebar-inquiries-badge">{{ pending_inquiries_count|default:'0' }}</span>
+        </a>
+
+        <!-- 4c. SaaS Plan & Quota -->
+        <a href="{% url 'seller_plan' %}" class="sidebar-link" title="SaaS Plans & Listing Quota">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          <span class="sidebar-text">SaaS Plan</span>
+        </a>
+
+        <!-- 5. Payout Analytics -->
+        <a href="{% url 'seller_payouts' %}" class="sidebar-link" title="Financials & Payout Analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="1" x2="12" y2="23"></line>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+          <span class="sidebar-text">Payout Analytics</span>
+        </a>
+
+        <!-- 5b. Boutique Settings -->
+        <a href="{% url 'seller_settings' %}" class="sidebar-link" title="Edit Boutique Profile & Storefront Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span class="sidebar-text">Boutique Settings</span>
+        </a>
+
+        <!-- Section: Channels & Views -->
+
+        <div class="sidebar-section-label">Sales Channels</div>
+
+
+
+        <!-- Public Storefront -->
+
+        <a href="{% url 'shop_detail' %}{% if seller_shop %}?shop={{ seller_shop.slug }}{% endif %}" class="sidebar-link" target="_blank" title="View Public Boutique Storefront">
+
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+
+            <polyline points="15 3 21 3 21 9"></polyline>
+
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+
+          </svg>
+
+          <span class="sidebar-text">Public Storefront</span>
+
+        </a>
+
+
+
+        <!-- Marketplace -->
+
+        <a href="{% url 'index' %}" class="sidebar-link" target="_blank" title="Browse Marketplace Catalog">
+
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+
+            <circle cx="12" cy="12" r="10"></circle>
+
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1 4-10z"></path>
+
+          </svg>
+
+          <span class="sidebar-text">Marketplace</span>
+
+        </a>
+
+
+
+      </nav>
+
+
+
+      <!-- Sidebar Footer / Auth Link -->
+
+      <div class="sidebar-footer">
+
+        {% if request.session.user_id or request.user.is_authenticated %}
+
+        <a href="{% url 'logout' %}" class="sidebar-signout-btn" title="Sign out of your boutique session">
+
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+
+            <polyline points="16 17 21 12 16 7"></polyline>
+
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+
+          </svg>
+
+          <span class="sidebar-text">Sign Out</span>
+
+        </a>
+
+        {% endif %}
+
+      </div>
+
+
+
+    </aside>
+
+
+
+    <!-- Mobile Drawer Backdrop Overlay -->
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+
+
+    <!-- ====================================================================
+
+         MAIN CONTENT WORKSPACE CANVAS (RIGHT)
+
+         ==================================================================== -->
+
+    <main class="app-canvas" id="appCanvas">
+
+
+
+      <!-- Top Bar -->
+
+      <div class="dash-topbar">
+
+
+
+        <div class="dash-topbar-left">
+
+          <button type="button" class="dash-mobile-menu-toggle" id="dashMobileMenuBtn" aria-label="Open Navigation">
+
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+
+            </svg>
+
+          </button>
+
+
+
+          <div class="dash-title-group">
+
+            <div class="dash-title-row">
+
+              <h1 class="dash-main-heading">Orders &amp; Dispatch Logistics</h1>
+
+              <span class="dash-suite-badge">FULFILLMENT HUB</span>
+
+            </div>
+
+            <div class="dash-main-subtitle">
+
+              <span>{{ store_name|default:'My Boutique' }}</span>
+
+              <span>•</span>
+
+              <span style="color:#059669; font-weight:700;">Live Dispatch Ready</span>
+
+              <span>•</span>
+
+              <span>{{ total_orders }} Total Orders</span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="dash-topbar-actions">
+
+          <button type="button" class="dash-icon-btn" onclick="window.location.reload();" title="Refresh Orders">
+
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+
+              <polyline points="23 4 23 10 17 10"></polyline>
+
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+
+            </svg>
+
+          </button>
+
+        </div>
+
+
+
+      </div>
+
+
+
+      <!-- ====================================================================
+
+           4-STAGE ORDER FULFILLMENT PIPELINE CARDS
+
+           ==================================================================== -->
+
+      <div class="order-pipeline-grid" style="margin-bottom: 24px;">
+
+        <div class="order-pipeline-card" style="cursor:pointer;" onclick="filterOrdersByStatus('confirmed');">
+
+          <div>
+
+            <div class="order-pipeline-lbl">To Pack &amp; Label</div>
+
+            <div class="order-pipeline-num">{{ to_pack_count }} orders</div>
+
+          </div>
+
+          <span class="badge-pipeline blue">Ready to Pack &rarr;</span>
+
+        </div>
+
+        <div class="order-pipeline-card" style="cursor:pointer;" onclick="filterOrdersByStatus('processing');">
+
+          <div>
+
+            <div class="order-pipeline-lbl">Packed / Awaiting Pickup</div>
+
+            <div class="order-pipeline-num">{{ ready_to_ship_count }} orders</div>
+
+          </div>
+
+          <span class="badge-pipeline green">Awaiting Courier</span>
+
+        </div>
+
+        <div class="order-pipeline-card" style="cursor:pointer;" onclick="filterOrdersByStatus('dispatched');">
+
+          <div>
+
+            <div class="order-pipeline-lbl">In Transit (Dispatched)</div>
+
+            <div class="order-pipeline-num">{{ in_transit_count }} orders</div>
+
+          </div>
+
+          <span class="badge-pipeline neutral">Track Courier</span>
+
+        </div>
+
+        <div class="order-pipeline-card" style="cursor:pointer;" onclick="filterOrdersByStatus('delivered');">
+
+          <div>
+
+            <div class="order-pipeline-lbl">Delivered &amp; Settled</div>
+
+            <div class="order-pipeline-num">{{ delivered_count }} orders</div>
+
+          </div>
+
+          <span class="badge-pipeline green">&check; Earnings Settled</span>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- ====================================================================
+
+           ORDERS TABLE CARD
+
+           ==================================================================== -->
+
+      <div class="seller-table-card">
+
+
+
+        <div class="seller-table-header" style="flex-wrap: wrap; gap: 14px; padding: 18px 24px;">
+
+          <div>
+
+            <h3 class="seller-table-title" style="font-size: 17px;">Boutique Orders Stream</h3>
+
+            <p style="margin: 3px 0 0; font-size: 12px; color: #64748b;">Manage parcels, assign courier tracking
+
+              numbers, and print box shipping labels.</p>
+
+          </div>
+
+
+
+          <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+
+
+
+            <!-- Quick Search Input -->
+
+            <div class="order-search-box">
+
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.2">
+
+                <circle cx="11" cy="11" r="8"></circle>
+
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+
+              </svg>
+
+              <input type="text" id="orderSearchInput" placeholder="Search order ID, customer, city..." />
+
+            </div>
+
+
+
+            <!-- Status Filter Pills -->
+
+            <div class="filter-pills-wrap">
+
+              <button type="button" class="filter-pill-btn active" data-filter="all">All ({{ total_orders }})</button>
+
+              <button type="button" class="filter-pill-btn" data-filter="confirmed">To Pack ({{ to_pack_count|default:"0" }})</button>
+
+              <button type="button" class="filter-pill-btn" data-filter="processing">Packed ({{ ready_to_ship_count|default:"0" }})</button>
+
+              <button type="button" class="filter-pill-btn" data-filter="dispatched">In Transit ({{ in_transit_count|default:"0" }})</button>
+
+              <button type="button" class="filter-pill-btn" data-filter="delivered">Delivered ({{ delivered_count|default:"0" }})</button>
+
+            </div>
+
+
+
+          </div>
+
+        </div>
+
+
+
+        <div class="table-responsive">
+
+          <table class="data-table" id="sellerOrdersTable">
+
+            <thead>
+
+              <tr>
+
+                <th>Order Ref &amp; Date</th>
+
+                <th>Recipient / Destination</th>
+
+                <th>Sneaker Items</th>
+
+                <th>Amount &amp; Mode</th>
+
+                <th>Fulfillment Stage</th>
+
+                <th>Courier Tracking</th>
+
+                <th style="text-align: right;">Actions</th>
+
+              </tr>
+
+            </thead>
+
+            <tbody id="seller-orders-tbody">
+
+              {% for o in orders %}
+
+              <tr class="seller-order-row" data-order-id="{{ o.order_id }}" data-status="{{ o.status|lower }}"
+
+                data-search="{{ o.order_id }} {{ o.full_name }} {{ o.city }} {{ o.phone }}">
+
+
+
+                <!-- Order ID & Date -->
+
+                <td>
+
+                  <strong style="font-family:'IBM Plex Mono', monospace; font-size:13px; color:#0f172a;">#{{ o.order_id }}</strong>
+
+                  <div style="font-size:11.5px; color:#64748b; margin-top:2px;">{{ o.created_at|date:"d M Y, h:i A" }}
+
+                  </div>
+
+                </td>
+
+
+
+                <!-- Recipient & Destination -->
+
+                <td>
+
+                  <div style="font-weight:700; color:#1e293b; font-size:13px;">{{ o.full_name }}</div>
+
+                  <div style="font-size:12px; color:#64748b; margin-top:1px;">{{ o.city }}, {{ o.state }} - {{ o.pincode }}</div>
+
+                  <div style="font-size:11.5px; color:#059669; font-weight:600; margin-top:1px;">Tel: {{ o.phone }}
+
+                  </div>
+
+                </td>
+
+
+
+                <!-- Sneaker Items -->
+
+                <td>
+
+                  {% for it in o.items.all %}
+
+                  <div class="order-item-thumb-row" style="margin-bottom: 6px;">
+
+                    <img
+
+                      src="{{ it.image|default:'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=400&q=80' }}"
+
+                      alt="{{ it.name }}" class="order-item-thumb" />
+
+                    <div>
+
+                      <div style="font-weight:700; font-size:12.5px; color:#0f172a;">{{ it.brand }} {{ it.name }}</div>
+
+                      <div style="font-size:11.5px; color:#64748b;">Size UK: <strong>{{ it.size|default:'Std' }}</strong> &bull; Qty: <strong>{{ it.quantity }}</strong></div>
+
+                    </div>
+
+                  </div>
+
+                  {% empty %}
+
+                  <span style="color:#94a3b8; font-size:12px;">Footwear package</span>
+
+                  {% endfor %}
+
+                </td>
+
+
+
+                <!-- Amount & Payment Mode -->
+
+                <td>
+
+                  <div style="font-size:14px; font-weight:800; color:#059669;">₹{{ o.total|floatformat:0 }}</div>
+
+                  <div
+
+                    style="font-size:11px; font-weight:700; text-transform:uppercase; margin-top:2px; color:{% if o.payment_method == 'cod' %}#b91c1c{% else %}#2563eb{% endif %};">
+
+                    {{ o.payment_method|upper }} ({{ o.payment_status }})
+
+                  </div>
+
+                </td>
+
+
+
+                <!-- Fulfillment Stage -->
+
+                <td>
+
+                  <span class="order-status-badge {{ o.status|lower }}" id="status-badge-{{ o.order_id }}">
+
+                    &bull; {{ o.status }}
+
+                  </span>
+
+                </td>
+
+
+
+                <!-- Courier & Tracking -->
+
+                <td>
+
+                  {% if o.tracking_number %}
+
+                  <div style="font-size:11.5px; font-weight:700; color:#1e293b;">{{ o.courier_partner|default:'Express Cargo' }}</div>
+
+                  <div style="font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:#2563eb; margin-top:1px;">
+
+                    {% if o.tracking_url %}
+
+                    <a href="{{ o.tracking_url }}" target="_blank" style="color:#2563eb; text-decoration:none;"
+
+                      title="Track package with courier">{{ o.tracking_number }} ↗</a>
+
+                    {% else %}
+
+                    {{ o.tracking_number }}
+
+                    {% endif %}
+
+                  </div>
+
+                  {% else %}
+
+                  <span style="font-size:11.5px; color:#94a3b8; font-style:italic;">Not assigned yet</span>
+
+                  {% endif %}
+
+                </td>
+
+
+
+                <!-- Actions -->
+
+                <td style="text-align: right;">
+
+                  <div style="display: inline-flex; gap: 6px; align-items: center; justify-content: flex-end;">
+
+
+
+                    <!-- Fulfill / Dispatch Modal Button -->
+
+                    <button type="button" class="btn-action-small primary btn-open-fulfill-modal"
+
+                      data-order-id="{{ o.order_id }}" data-customer="{{ o.full_name }}" data-status="{{ o.status }}"
+
+                      data-courier="{{ o.courier_partner|default:'' }}"
+
+                      data-tracking="{{ o.tracking_number|default:'' }}"
+
+                      data-tracking-url="{{ o.tracking_url|default:'' }}" title="Update Shipping Stage & Tracking">
+
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+
+                        stroke-width="2.5">
+
+                        <rect x="1" y="3" width="15" height="13"></rect>
+
+                        <polygon points="16 8 20 8 23 11 23 16 16 16 8"></polygon>
+
+                        <circle cx="5.5" cy="18.5" r="2.5"></circle>
+
+                        <circle cx="18.5" cy="18.5" r="2.5"></circle>
+
+                      </svg>
+
+                      <span>Dispatch</span>
+
+                    </button>
+
+
+
+                    <!-- Print Shipping Label Button -->
+
+                    <a href="{% url 'seller_shipping_label' order_id=o.order_id %}" target="_blank"
+
+                      class="btn-action-small secondary" title="Print 4x6 Courier Shipping Label">
+
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+
+                        stroke-width="2.5">
+
+                        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+
+                        <rect x="6" y="14" width="12" height="8"></rect>
+
+                      </svg>
+
+                      <span>Label</span>
+
+                    </a>
+
+
+
+                    <!-- Invoice Link -->
+
+                    <a href="{% url 'download_invoice_pdf' order_id=o.order_id %}" target="_blank"
+
+                      class="btn-action-small secondary" title="Download Order Invoice PDF">
+
+                      PDF
+
+                    </a>
+
+
+
+                  </div>
+
+                </td>
+
+
+
+              </tr>
+
+              {% empty %}
+
+              <tr>
+
+                <td colspan="7" class="seller-table-empty-cell" style="padding: 40px 20px; text-align: center;">
+
+                  <div class="seller-empty-cell-title" style="font-size: 16px; font-weight: 700; color: #1e293b;">No
+
+                    customer orders found</div>
+
+                  <div class="seller-empty-cell-sub" style="font-size: 13px; color: #64748b; margin-top: 4px;">When
+
+                    buyers purchase your footwear from the marketplace, orders appear here for packing and dispatch.
+
+                  </div>
+
+                </td>
+
+              </tr>
+
+              {% endfor %}
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+
+
+      </div>
+
+
+
+    </main>
+
+
+
+  </div>
+
+
+
+  <!-- ====================================================================
+
+       MODAL: UPDATE ORDER FULFILLMENT & COURIER TRACKING
+
+       ==================================================================== -->
+
+  <div id="sellerFulfillModal"
+
+    style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.65); z-index:9999; align-items:center; justify-content:center; padding:20px;">
+
+    <div
+
+      style="background:#ffffff; border-radius:14px; max-width:520px; width:100%; padding:26px; box-shadow:0 20px 50px rgba(0,0,0,0.25); border:1px solid #e2e8f0;">
+
+
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+
+        <div>
+
+          <h3 style="margin:0; font-size:18px; font-weight:800; color:#0f172a;">Dispatch &amp; Courier Tracking</h3>
+
+          <p style="margin:4px 0 0; font-size:12.5px; color:#64748b;" id="fulfillModalSubtitle">Order #LS-000 &bull;
+
+            Assign courier and AWB</p>
+
+        </div>
+
+        <button type="button" id="closeFulfillModalBtn"
+
+          style="background:none; border:none; font-size:22px; cursor:pointer; color:#64748b;">&times;</button>
+
+      </div>
+
+
+
+      <form id="sellerFulfillForm">
+
+        <input type="hidden" id="fulfillOrderId" />
+
+
+
+        <div style="margin-bottom:14px;">
+
+          <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:5px;">Fulfillment
+
+            Stage *</label>
+
+          <select id="fulfillStatusSelect" required
+
+            style="width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:13.5px; font-weight:600; background:#fff;">
+
+            <option value="Confirmed">Confirmed (New order received, ready to pack)</option>
+
+            <option value="Processing">Processing (Shoe boxed &amp; packing slip generated)</option>
+
+            <option value="Dispatched">Dispatched (Handed over to Courier Partner)</option>
+
+            <option value="Delivered">Delivered (Successfully delivered to customer)</option>
+
+            <option value="Cancelled">Cancelled (Order cancelled)</option>
+
+          </select>
+
+        </div>
+
+
+
+        <div style="margin-bottom:14px;">
+
+          <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:5px;">Courier
+
+            Partner</label>
+
+          <select id="fulfillCourierSelect"
+
+            style="width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:13.5px; font-weight:600; background:#fff;">
+
+            <option value="">-- Select Courier Logistics Partner --</option>
+
+            <option value="Delhivery Express">Delhivery Express</option>
+
+            <option value="BlueDart Express">BlueDart Express</option>
+
+            <option value="DTDC Priority">DTDC Priority</option>
+
+            <option value="FedEx India">FedEx India</option>
+
+            <option value="Shadowfax">Shadowfax</option>
+
+            <option value="India Post Speed Post">India Post Speed Post</option>
+
+            <option value="Other Courier">Other Courier</option>
+
+          </select>
+
+        </div>
+
+
+
+        <div style="margin-bottom:16px;">
+
+          <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:5px;">Courier AWB /
+
+            Tracking Number</label>
+
+          <input type="text" id="fulfillTrackingInput" placeholder="Enter courier AWB or tracking number"
+
+            style="width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:13.5px; font-family:'IBM Plex Mono', monospace; font-weight:700;" />
+
+          <div style="font-size:11.5px; color:#64748b; margin-top:4px;">When marked Dispatched, the customer receives an
+
+            automated SMS/Email with the tracking link.</div>
+
+        </div>
+
+
+
+        <div
+
+          style="display:flex; justify-content:space-between; align-items:center; margin-top:20px; border-top:1px solid #e2e8f0; padding-top:16px;">
+
+          <a href="#" id="fulfillModalPrintLabelLink" target="_blank"
+
+            style="font-size:12.5px; font-weight:700; color:#059669; text-decoration:none; display:inline-flex; align-items:center; gap:5px;">
+
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+
+              <rect x="6" y="14" width="12" height="8"></rect>
+
+            </svg>
+
+            Print Shipping Label ↗
+
+          </a>
+
+
+
+          <div style="display:flex; gap:10px;">
+
+            <button type="button" id="cancelFulfillModalBtn"
+
+              style="padding:9px 16px; border:1px solid #cbd5e1; background:#f8fafc; color:#334155; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;">Cancel</button>
+
+            <button type="submit" id="saveFulfillBtn"
+
+              style="padding:9px 20px; border:none; background:#0f172a; color:#ffffff; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer;">Update
+
+              Fulfillment</button>
+
+          </div>
+
+        </div>
+
+
+
+      </form>
+
+
+
+    </div>
+
+  </div>
+
+
+
+  <!-- Toast Notification Container -->
+
+  <div class="seller-toast" id="sellerToast" role="alert"
+
+    style="display:none; position:fixed; bottom:24px; right:24px; background:#0f172a; color:#fff; padding:12px 20px; border-radius:10px; font-size:13px; font-weight:600; box-shadow:0 10px 25px rgba(0,0,0,0.2); z-index:99999; display:flex; align-items:center; gap:8px;">
+
+    <span style="color:#34d399; font-weight:800;">✓</span>
+
+    <span id="sellerToastMsg">Fulfillment updated successfully</span>
+
+  </div>
+
+
+
+  <!-- Inline Script for Interactive Search, Filters, and Modal AJAX -->
+
+  <script>
+
+    (function () {
+
+      'use strict';
+
+
+
+      const modal = document.getElementById('sellerFulfillModal');
+
+      const closeBtn = document.getElementById('closeFulfillModalBtn');
+
+      const cancelBtn = document.getElementById('cancelFulfillModalBtn');
+
+      const form = document.getElementById('sellerFulfillForm');
+
+      const toast = document.getElementById('sellerToast');
+
+      const toastMsg = document.getElementById('sellerToastMsg');
+
+
+
+      function showToast(msg) {
+
+        if (!toast) return;
+
+        toastMsg.textContent = msg;
+
+        toast.style.display = 'flex';
+
+        setTimeout(() => { toast.style.display = 'none'; }, 3500);
+
+      }
+
+
+
+      function closeModal() {
+
+        if (modal) modal.style.display = 'none';
+
+      }
+
+
+
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+
+      if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
+
+
+
+      // Open Modal Handlers
+
+      document.querySelectorAll('.btn-open-fulfill-modal').forEach(btn => {
+
+        btn.addEventListener('click', function () {
+
+          const ordId = this.dataset.orderId;
+
+          const customer = this.dataset.customer;
+
+          const status = this.dataset.status;
+
+          const courier = this.dataset.courier;
+
+          const tracking = this.dataset.tracking;
+
+
+
+          document.getElementById('fulfillOrderId').value = ordId;
+
+          document.getElementById('fulfillModalSubtitle').textContent = `Order #${ordId} • ${customer}`;
+
+          document.getElementById('fulfillStatusSelect').value = status;
+
+          document.getElementById('fulfillCourierSelect').value = courier;
+
+          document.getElementById('fulfillTrackingInput').value = tracking;
+
+
+
+          const labelLink = document.getElementById('fulfillModalPrintLabelLink');
+
+          if (labelLink) {
+
+            labelLink.href = `/seller-orders/${ordId}/shipping-label/`;
+
+          }
+
+
+
+          if (modal) modal.style.display = 'flex';
+
+        });
+
+      });
+
+
+
+      // Submit Fulfillment Update Form
+
+      if (form) {
+
+        form.addEventListener('submit', async function (e) {
+
+          e.preventDefault();
+
+          const ordId = document.getElementById('fulfillOrderId').value;
+
+          const status = document.getElementById('fulfillStatusSelect').value;
+
+          const courier = document.getElementById('fulfillCourierSelect').value;
+
+          const tracking = document.getElementById('fulfillTrackingInput').value;
+
+          const submitBtn = document.getElementById('saveFulfillBtn');
+
+
+
+          if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Saving...'; }
+
+
+
+          try {
+
+            const resp = await fetch('/api/seller/orders/fulfill/', {
+
+              method: 'POST',
+
+              headers: {
+
+                'Content-Type': 'application/json',
+
+                'X-CSRFToken': window.csrfToken || '',
+
+              },
+
+              body: JSON.stringify({
+
+                order_id: ordId,
+
+                status: status,
+
+                courier_partner: courier,
+
+                tracking_number: tracking
+
+              })
+
+            });
+
+
+
+            const data = await resp.json();
+
+            if (data.status === 'success') {
+
+              closeModal();
+
+              showToast(data.message || `Order #${ordId} fulfillment updated!`);
+
+              setTimeout(() => { window.location.reload(); }, 900);
+
+            } else {
+
+              alert(data.message || 'Error updating fulfillment.');
+
+            }
+
+          } catch (err) {
+
+            alert('Failed to connect to server. Please try again.');
+
+          } finally {
+
+            if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Update Fulfillment'; }
+
+          }
+
+        });
+
+      }
+
+
+
+      // Live Quick Search
+
+      const searchInput = document.getElementById('orderSearchInput');
+
+      if (searchInput) {
+
+        searchInput.addEventListener('input', function () {
+
+          const q = this.value.toLowerCase().trim();
+
+          document.querySelectorAll('.seller-order-row').forEach(row => {
+
+            const searchData = (row.dataset.search || '').toLowerCase();
+
+            row.style.display = searchData.includes(q) ? '' : 'none';
+
+          });
+
+        });
+
+      }
+
+
+
+      // Filter Pills
+
+      window.filterOrdersByStatus = function (status) {
+
+        document.querySelectorAll('.filter-pill-btn').forEach(b => {
+
+          if (b.dataset.filter === status) b.classList.add('active');
+
+          else b.classList.remove('active');
+
+        });
+
+
+
+        document.querySelectorAll('.seller-order-row').forEach(row => {
+
+          const rowStatus = (row.dataset.status || '').toLowerCase();
+
+          if (status === 'all') {
+
+            row.style.display = '';
+
+          } else if (status === 'confirmed') {
+
+            row.style.display = (rowStatus === 'confirmed' || rowStatus === 'pending') ? '' : 'none';
+
+          } else {
+
+            row.style.display = (rowStatus === status) ? '' : 'none';
+
+          }
+
+        });
+
+      };
+
+
+
+      document.querySelectorAll('.filter-pill-btn').forEach(btn => {
+
+        btn.addEventListener('click', function () {
+
+          const filter = this.dataset.filter;
+
+          filterOrdersByStatus(filter);
+
+        });
+
+      });
+
+
+
+    })();
+
+  </script>
+  <script src="{% static 'js/seller-mobile.js' %}?v=1.0"></script>
+</body>
+
+
+
+</html>

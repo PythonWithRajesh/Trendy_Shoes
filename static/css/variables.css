@@ -1,0 +1,116 @@
+/* ==========================================================================
+   LISTED SHOES - DESIGN TOKENS & SYSTEM VARIABLES
+   Inspired by the refined, minimalist editorial marketplace aesthetic
+   ========================================================================== */
+
+:root {
+  /* Color Palette - Warm Canvas, Crisp Surfaces & Restrained Accents */
+  --color-bg: #faf9f6;             /* Warm off-white canvas */
+  --color-bg-alt: #f4f3ef;         /* Subtle secondary canvas */
+  --color-surface: #ffffff;        /* Pure white card surface */
+  --color-surface-hover: #fcfcfb;
+  --color-surface-subtle: #f7f6f2;
+
+  /* Typography Colors */
+  --color-text-primary: #121316;   /* Near-black, high contrast */
+  --color-text-secondary: #585c63; /* Refined neutral graphite */
+  --color-text-muted: #888d95;     /* Soft slate placeholder & secondary */
+  --color-text-inverse: #ffffff;
+
+  /* Listed Shoes Heritage Forest & Warm Cream Palette (Exact Match to Reference) */
+  --color-forest: #26362a;         /* Deep moss/forest green */
+  --color-forest-dark: #1e2c22;    /* Dark forest for hero gradient & CTA */
+  --color-forest-deep: #19241b;    /* Deepest forest for footer */
+  --color-cream: #fbfaf6;          /* Warm linen canvas */
+  --color-cream-warm: #f6f4ec;     /* Warm sand value prop strip */
+  --color-cream-card: #f9f8f3;     /* Subtle warm card surface */
+  --color-cream-border: #e8e5dc;   /* Fine cream card border */
+  --color-cream-text: #f7f5ed;     /* Crisp cream text on dark forest */
+  --color-sage: #c2cdbd;           /* Pale sage eyebrow & muted text */
+  --color-sage-subtle: #3a4b3d;    /* Sage border on dark background */
+
+  /* Editorial Accents */
+  --color-accent: #26362a;         /* Heritage forest green */
+  --color-accent-hover: #1b271e;
+  --color-accent-subtle: #edf3ef;  /* Soft green tint */
+  --color-accent-dark: #162019;
+  --color-accent-gold: #b38a2e;    /* Refined muted gold for premium ratings */
+
+  /* Semantic Feedback */
+  --color-success: #1b7a48;
+  --color-success-bg: #eaf6ef;
+  --color-warning: #b45309;
+  --color-warning-bg: #fef3c7;
+  --color-danger: #c53030;
+  --color-danger-bg: #fde8e8;
+  --color-info: #2b6cb0;
+  --color-info-bg: #ebf8ff;
+
+  /* Borders & Dividers */
+  --color-border: #e6e5e0;         /* Very light, crisp gray */
+  --color-border-subtle: #f0efe9;
+  --color-border-strong: #121316;
+  --color-border-hover: #c4c3bc;
+
+  /* Typography Stack - Heritage editorial design */
+  --font-sans: 'IBM Plex Sans', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+
+  /* Type Scale */
+  --font-xs: 0.75rem;    /* 12px */
+  --font-sm: 0.84375rem; /* 13.5px */
+  --font-base: 0.9375rem;/* 15px */
+  --font-md: 1.0625rem;  /* 17px */
+  --font-lg: 1.25rem;    /* 20px */
+  --font-xl: 1.5rem;     /* 24px */
+  --font-2xl: 1.875rem;  /* 30px */
+  --font-3xl: 2.375rem;  /* 38px */
+  --font-4xl: 3.125rem;  /* 50px */
+  --font-hero: clamp(2.25rem, 4.5vw + 1rem, 4.25rem);
+
+  /* Spacing Scale */
+  --space-2xs: 0.25rem;  /* 4px */
+  --space-xs: 0.5rem;    /* 8px */
+  --space-sm: 0.75rem;   /* 12px */
+  --space-md: 1rem;      /* 16px */
+  --space-lg: 1.5rem;    /* 24px */
+  --space-xl: 2rem;      /* 32px */
+  --space-2xl: 3rem;     /* 48px */
+  --space-3xl: 4.5rem;   /* 72px */
+  --space-4xl: 6rem;     /* 96px */
+
+  /* Border Radii - Minimal, Tailored, Restrained */
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-pill: 9999px;
+
+  /* Shadows - Layered, Soft & Whisper-Light */
+  --shadow-subtle: 0 1px 2px rgba(18, 19, 22, 0.04);
+  --shadow-sm: 0 2px 6px rgba(18, 19, 22, 0.05);
+  --shadow-md: 0 6px 18px rgba(18, 19, 22, 0.06);
+  --shadow-lg: 0 16px 36px rgba(18, 19, 22, 0.08);
+  --shadow-hover: 0 12px 28px rgba(18, 19, 22, 0.09);
+  --shadow-dropdown: 0 14px 40px rgba(18, 19, 22, 0.12);
+
+  /* Transitions & Animation Easing */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: 150ms var(--ease-out);
+  --transition-normal: 250ms var(--ease-out);
+  --transition-slow: 400ms var(--ease-out);
+
+  /* Layout Containers - Expanded Luxury Marketplace Canvas */
+  --container-max: 1680px;
+  --container-narrow: 1280px;
+  --header-height: 72px;
+  --header-height-mobile: 62px;
+  --z-nav: 1000;
+  --z-dropdown: 1200;
+  --z-modal: 99999;
+  --z-toast: 100000;
+}

@@ -1,0 +1,998 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}My Orders | Listed Shoes{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/checkout.css' %}?v=7.0" />
+<style>
+  /* Orders & Modals Luxury Design System */
+  .modal-close-icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--chk-border, #e3ded5);
+    background: #ffffff;
+    color: var(--chk-text, #1c241e);
+    font-size: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    line-height: 1;
+    transition: all 0.2s ease;
+    padding: 0;
+  }
+
+  .modal-close-icon-btn:hover {
+    background: #fee2e2;
+    border-color: #fca5a5;
+    color: #991b1b;
+    transform: rotate(90deg);
+  }
+
+  #invoice-modal .modal-card {
+    max-width: 760px !important;
+    padding: 0 !important;
+    background: #faf9f5 !important;
+    border-radius: 18px !important;
+  }
+
+  #tracking-modal .modal-card {
+    max-width: 660px !important;
+    border-radius: 18px !important;
+    overflow: hidden !important;
+    background: #ffffff !important;
+  }
+
+  #cancel-order-modal .modal-card,
+  #return-order-modal .modal-card {
+    max-width: 500px !important;
+    border-radius: 16px !important;
+    padding: 1.5rem !important;
+    background: #ffffff !important;
+  }
+
+  /* Smooth in-modal scrollbars */
+  .modal-card::-webkit-scrollbar,
+  .modal-body::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .modal-card::-webkit-scrollbar-thumb,
+  .modal-body::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.18);
+    border-radius: 4px;
+  }
+
+  .modal-card::-webkit-scrollbar-track,
+  .modal-body::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  @media print {
+    body * {
+      visibility: hidden;
+    }
+
+    #invoice-modal,
+    #invoice-modal * {
+      visibility: visible;
+    }
+
+    #invoice-modal {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      background: #ffffff !important;
+      padding: 0 !important;
+    }
+
+    #invoice-modal .modal-card {
+      box-shadow: none !important;
+      border: none !important;
+      max-width: 100% !important;
+      background: #ffffff !important;
+    }
+
+    .receipt-no-print {
+      display: none !important;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .orders-page-wrapper {
+      padding: 1.25rem 0 calc(5.5rem + env(safe-area-inset-bottom, 0px)) !important;
+    }
+    .orders-actions-row {
+      width: 100%;
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px !important;
+    }
+    .orders-actions-row > * {
+      width: 100%;
+      min-height: 38px;
+      justify-content: center;
+      text-align: center;
+      font-size: 12px !important;
+      padding: 6px 8px !important;
+    }
+    #invoice-modal .receipt-paper-body {
+      margin: 0.75rem !important;
+      padding: 1rem !important;
+    }
+    #invoice-modal .receipt-modal-topbar,
+    #invoice-modal .receipt-modal-footer,
+    #tracking-modal .modal-header {
+      padding: 0.9rem 1rem !important;
+    }
+    #invoice-modal .receipt-modal-footer > * {
+      width: 100%;
+      justify-content: center;
+    }
+    #cancel-order-modal .modal-card,
+    #return-order-modal .modal-card {
+      padding: 1.15rem !important;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="orders-page-wrapper"
+  style="background-color: #f4f1ea; min-height: calc(100vh - 86px); padding: 2.5rem 0 4.5rem;">
+  <div class="container">
+
+    <!-- Breadcrumbs -->
+    <div class="hiw-breadcrumbs">
+      <a href="{% url 'home' %}">Home</a>
+      <span>&rsaquo;</span>
+      <a href="{% url 'dashboard' %}">Buyer Dashboard</a>
+      <span>&rsaquo;</span>
+      <strong>My Orders</strong>
+    </div>
+    <div
+      style="margin-bottom: 2.5rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+      <div>
+        <h1 style="font-size: var(--font-3xl); font-weight:800;">My Order History</h1>
+        <p style="color:var(--color-text-secondary); font-size:var(--font-sm);">Track shipment progress, view payment
+          status, and manage cancellations & returns.</p>
+      </div>
+      <a href="{% url 'marketplace' %}" class="btn btn-secondary btn-sm">Find More Shoes →</a>
+    </div>
+
+    <!-- Orders List Container -->
+    <div style="display:flex; flex-direction:column; gap:1.75rem;" id="orders-list-wrap">
+      {% for i in "12" %}
+      <div class="order-skeleton-card">
+        <div class="order-skel-header">
+          <div style="display:flex; gap:12px; align-items:center;">
+            <div class="lw-skeleton-block" style="width: 140px; height: 18px;"></div>
+            <div class="lw-skeleton-block" style="width: 90px; height: 22px; border-radius: 9999px;"></div>
+          </div>
+          <div class="lw-skeleton-block" style="width: 100px; height: 18px;"></div>
+        </div>
+        <div class="order-skel-body">
+          <div class="lw-skeleton-block order-skel-thumb"></div>
+          <div style="flex:1; display:flex; flex-direction:column; gap:8px;">
+            <div class="lw-skeleton-block" style="width: 60%; height: 18px;"></div>
+            <div class="lw-skeleton-block" style="width: 35%; height: 14px;"></div>
+          </div>
+          <div class="lw-skeleton-block" style="width: 80px; height: 20px;"></div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px; border-top:1px solid #f0ebe1; padding-top:1rem;">
+          <div class="lw-skeleton-block" style="width: 110px; height: 32px; border-radius:6px;"></div>
+          <div class="lw-skeleton-block" style="width: 130px; height: 32px; border-radius:6px;"></div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+  </div>
+
+  <!-- Printable Tax Invoice & Digital Receipt Modal -->
+  <div class="modal-overlay" id="invoice-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <!-- Top Action Bar (No Print) -->
+      <div class="receipt-modal-topbar receipt-no-print"
+        style="display:flex; justify-content:space-between; align-items:center; padding:1.25rem 1.75rem; background:#ffffff; border-bottom:1px solid #e3ded5; position:sticky; top:0; z-index:10; border-top-left-radius:18px; border-top-right-radius:18px;">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div
+            style="width:38px; height:38px; border-radius:50%; background:#ecfdf5; color:#1b7a48; display:flex; align-items:center; justify-content:center; border:1.5px solid #a7f3d0; flex-shrink:0;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <div>
+            <h3
+              style="font-size:18px; font-weight:700; margin:0; color:#1a251c; font-family:'Instrument Serif', Georgia, serif;">
+              Tax Invoice &amp; Payment Receipt</h3>
+            <p style="font-size:12px; color:#6b756d; margin:2px 0 0;">Official VAT/GST compliant invoice and physical
+              authentication certificate.</p>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button type="button" class="btn-receipt-print" onclick="window.print();"
+            style="display:inline-flex; align-items:center; gap:6px; background:#ffffff; border:1px solid #e3ded5; color:#1c241e; padding:7px 14px; border-radius:7px; font-size:12.5px; font-weight:600; cursor:pointer;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            Print
+          </button>
+          <button type="button" id="close-invoice-btn" class="modal-close-icon-btn"
+            aria-label="Close invoice">&times;</button>
+        </div>
+      </div>
+
+      <!-- Printable Invoice Sheet Area -->
+      <div class="modal-body" id="invoice-modal-content" style="padding:0; overflow-y:auto; flex:1;">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Modal Footer (No Print) -->
+      <div class="receipt-modal-footer receipt-no-print"
+        style="position:sticky; bottom:0; z-index:10; background:#ffffff; border-top:1px solid #e3ded5; padding:1rem 1.75rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom-left-radius:18px; border-bottom-right-radius:18px;">
+        <a id="modal-invoice-pdf-link" href="#" target="_blank" class="btn-rec-action-pdf"
+          style="display:inline-flex; align-items:center; gap:7px; background:#ffffff; border:1px solid #e3ded5; color:#1e281f; padding:9px 18px; border-radius:7px; font-size:13px; font-weight:700; text-decoration:none;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Download PDF Invoice
+        </a>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-close-inv"
+          style="min-width:110px; font-weight:700;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Courier Tracking Modal -->
+  <div class="modal-overlay" id="tracking-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header"
+        style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e5e7eb; padding:1.25rem 1.75rem; background:#ffffff; position:sticky; top:0; z-index:10; border-top-left-radius:18px; border-top-right-radius:18px;">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div
+            style="width:38px; height:38px; border-radius:50%; background:#ecfdf5; color:#059669; display:flex; align-items:center; justify-content:center; border:1.5px solid #a7f3d0; flex-shrink:0;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="3" width="15" height="13"></rect>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+              <circle cx="5.5" cy="18.5" r="2.5"></circle>
+              <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+          </div>
+          <div>
+            <h3 style="font-size:1.15rem; font-weight:800; margin:0; color:#0f172a;" id="tracking-modal-title">Shipment
+              Tracking</h3>
+            <p style="font-size:12px; color:#64748b; margin:3px 0 0;" id="tracking-modal-subtitle">Tracking courier
+              progress</p>
+          </div>
+        </div>
+        <button type="button" id="close-tracking-btn" class="modal-close-icon-btn"
+          aria-label="Close tracking modal">&times;</button>
+      </div>
+      <div class="modal-body" id="tracking-modal-content" style="padding:1.5rem 1.75rem; overflow-y:auto; flex:1;">
+        <!-- Filled dynamically -->
+      </div>
+      <div class="modal-footer"
+        style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid #e5e7eb; padding:1rem 1.75rem; background:#f8fafc; position:sticky; bottom:0; z-index:10; border-bottom-left-radius:18px; border-bottom-right-radius:18px;">
+        <a id="tracking-external-link" href="#" target="_blank" class="btn btn-secondary btn-sm"
+          style="display:inline-flex; align-items:center; gap:6px; text-decoration:none; font-weight:600;">
+          <span>Courier Website ↗</span>
+        </a>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-close-tracking"
+          style="min-width:100px; font-weight:700;">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cancel Order Modal -->
+  <div class="modal-overlay" id="cancel-order-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header"
+        style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--color-border); padding-bottom:1rem;">
+        <h3 style="font-size:var(--font-base); font-weight:800; margin:0; color:#d32f2f;">Cancel Footwear Order</h3>
+        <button type="button" id="close-cancel-btn" class="modal-close-icon-btn"
+          aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" style="padding:1.25rem 0;">
+        <p style="font-size:var(--font-sm); color:var(--color-text-primary); margin-bottom:1rem; line-height:1.5;">
+          Are you sure you want to cancel <strong id="cancel-modal-order-id">#Order</strong>? The item's stock will be
+          immediately released back to the marketplace.
+        </p>
+        <div style="margin-bottom:1rem;">
+          <label style="font-size:var(--font-xs); font-weight:700; display:block; margin-bottom:6px;">Please tell us why
+            you are cancelling:</label>
+          <select id="cancel-reason-select"
+            style="width:100%; padding:0.6rem 0.8rem; border-radius:6px; border:1px solid var(--color-border); font-size:var(--font-sm); background:var(--color-surface); outline:none;">
+            <option value="Ordered by mistake">Ordered by mistake</option>
+            <option value="Found a better price elsewhere">Found a better price elsewhere</option>
+            <option value="Need to change shoe size or delivery address">Need to change shoe size or delivery address
+            </option>
+            <option value="Estimated shipping time is too long">Estimated shipping time is too long</option>
+            <option value="Changed mind">Changed mind</option>
+            <option value="Other reason">Other reason</option>
+          </select>
+        </div>
+        <div id="cancel-error-msg" style="color:#d32f2f; font-size:var(--font-xs); display:none; margin-top:8px;"></div>
+      </div>
+      <div class="modal-footer"
+        style="display:flex; justify-content:flex-end; gap:10px; border-top:1px solid var(--color-border); padding-top:1rem;">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-cancel-abort">Keep My Order</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-cancel-confirm"
+          style="background:#d32f2f; border-color:#d32f2f;">Yes, Cancel Order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Return Request Modal -->
+  <div class="modal-overlay" id="return-order-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header"
+        style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--color-border); padding-bottom:1rem;">
+        <h3 style="font-size:var(--font-base); font-weight:800; margin:0; color:#1b7a48;">Request Return / Size Exchange
+        </h3>
+        <button type="button" id="close-return-btn" class="modal-close-icon-btn"
+          aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" style="padding:1.25rem 0;">
+        <p style="font-size:var(--font-sm); color:var(--color-text-primary); margin-bottom:1rem; line-height:1.5;">
+          Initiate return or exchange for <strong id="return-modal-order-id">#Order</strong>. Listed Shoes provides
+          7-day doorstep return pickup for unused sneakers with tags intact.
+        </p>
+        <div style="margin-bottom:1rem;">
+          <label style="font-size:var(--font-xs); font-weight:700; display:block; margin-bottom:6px;">Select reason for
+            return or exchange:</label>
+          <select id="return-reason-select"
+            style="width:100%; padding:0.6rem 0.8rem; border-radius:6px; border:1px solid var(--color-border); font-size:var(--font-sm); background:var(--color-surface); outline:none;">
+            <option value="Size too small (Need next size up)">Size too small (Need next size up)</option>
+            <option value="Size too large (Need next size down)">Size too large (Need next size down)</option>
+            <option value="Item received with defect or scuff mark">Item received with defect or scuff mark</option>
+            <option value="Incorrect model or colorway received">Incorrect model or colorway received</option>
+            <option value="Fit or comfort is not suitable">Fit or comfort is not suitable</option>
+            <option value="Other reason">Other reason</option>
+          </select>
+        </div>
+        <div id="return-error-msg" style="color:#d32f2f; font-size:var(--font-xs); display:none; margin-top:8px;"></div>
+      </div>
+      <div class="modal-footer"
+        style="display:flex; justify-content:flex-end; gap:10px; border-top:1px solid var(--color-border); padding-top:1rem;">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-return-abort">Dismiss</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-return-confirm"
+          style="background:#1b7a48; border-color:#1b7a48;">Submit Return Request</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script id="server-orders-data" type="application/json">{{ server_orders_json|default:'[]'|safe }}</script>
+<script>
+  window.csrfToken = "{{ csrf_token }}";
+  try {
+    window.serverOrders = JSON.parse(document.getElementById('server-orders-data').textContent || '[]');
+  } catch (e) {
+    window.serverOrders = [];
+  }
+  if (window.Store && typeof window.Store.init === 'function') {
+    window.Store.init();
+  }
+</script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    let orders = window.Store.getOrders();
+    const container = document.getElementById('orders-list-wrap');
+    let activeTargetOrderId = null;
+
+    function renderOrders() {
+      if (!container) return;
+
+      if (orders.length === 0) {
+        container.innerHTML = `
+            <div style="background:var(--color-surface); border:1px dashed var(--color-border); border-radius:var(--radius-md); padding:4rem 1rem; text-align:center;">
+              <h3>No Orders Found</h3>
+              <p style="color:var(--color-text-secondary); margin:0.5rem 0 1.5rem;">You haven't completed any orders yet.</p>
+              <a href="{% url 'marketplace' %}" class="btn btn-primary">Discover Marketplace</a>
+            </div>
+          `;
+        return;
+      }
+
+      function isOnlinePaidOrder(order) {
+        const method = String((order && order.paymentMethod) || '').toLowerCase();
+        const status = String((order && order.paymentStatus) || '').toLowerCase();
+        const isOffline = method.includes('cash on delivery') || method.includes('cod') || status.includes('cod');
+        if (isOffline) return false;
+        return (
+          status.includes('paid') ||
+          method.includes('razorpay') ||
+          method.includes('upi') ||
+          method.includes('card') ||
+          method.includes('netbanking') ||
+          method.includes('wallet') ||
+          Boolean(order && order.paymentReferenceId)
+        );
+      }
+
+      container.innerHTML = orders.map(order => {
+        const statusSteps = ['Placed', 'Confirmed', 'Packed', 'Dispatched', 'Delivered'];
+        let stepMap = {
+          'Confirmed': 1,
+          'Processing': 2,
+          'Packed': 2,
+          'Dispatched': 3,
+          'Shipped': 3,
+          'Delivered': 4
+        };
+        const currentIdx = stepMap[order.status] !== undefined ? stepMap[order.status] : 1;
+        const isCancelled = (order.status === 'Cancelled');
+        const isDelivered = (order.status === 'Delivered');
+        const hasReturn = !!order.returnStatus;
+        const canCancel = (order.canCancel !== undefined ? order.canCancel : (['Confirmed', 'Processing'].includes(order.status) && !order.cancellationReason));
+        const canReturn = (order.canReturn !== undefined ? order.canReturn : (isDelivered && !hasReturn));
+        const isOnlinePaid = isOnlinePaidOrder(order);
+
+        let badgeHtml = '';
+        if (isCancelled) {
+          badgeHtml = `<span class="badge" style="background:#fee2e2; color:#991b1b; border:1px solid #fecaca; font-weight:700;">Cancelled</span>`;
+        } else if (hasReturn) {
+          badgeHtml = `<span class="badge" style="background:#fef3c7; color:#92400e; border:1px solid #fde68a; font-weight:700;">Return: ${order.returnStatus}</span>`;
+        } else if (isDelivered) {
+          badgeHtml = `<span class="badge badge-verified">Delivered</span>`;
+        } else if (order.status === 'Dispatched') {
+          badgeHtml = `<span class="badge" style="background:#e0f2fe; color:#0369a1; border:1px solid #bae6fd; font-weight:700;">In Transit (Dispatched)</span>`;
+        } else {
+          badgeHtml = `<span class="badge badge-new">${order.status}</span>`;
+        }
+
+        return `
+            <div style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:var(--radius-md); overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+              <div style="padding:1.25rem 1.5rem; background:var(--color-bg-alt); border-bottom:1px solid var(--color-border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                <div>
+                  <span style="font-weight:800; font-size:var(--font-base);">Order #${order.id}</span>
+                  <span style="color:var(--color-text-muted); font-size:var(--font-xs); margin-left:8px;">Placed on ${order.date}</span>
+                  ${(order.courierPartner || order.trackingNumber) ? `
+                    <span style="display:inline-block; margin-left:8px; font-size:11px; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; padding:2px 8px; border-radius:4px; font-weight:600;">
+                      🚚 ${order.courierPartner || 'Courier'}: ${order.trackingNumber || 'Tracking Active'}
+                    </span>
+                  ` : ''}
+                </div>
+                <div style="display:flex; align-items:center; gap:10px;">
+                  ${badgeHtml}
+                  <span style="font-weight:800; font-size:var(--font-base);">${window.formatINR(order.total)}</span>
+                </div>
+              </div>
+
+              <!-- Shipment Progress or Cancellation Banner -->
+              ${isCancelled ? `
+                <div style="padding:0.9rem 1.5rem; background:#fff1f2; border-bottom:1px solid #fecdd3; color:#9f1239; font-size:12px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+                  <div>
+                    <strong>Order Cancelled:</strong> ${order.cancellationReason || 'Requested by customer'}.
+                    ${order.cancelledAt ? `<span style="opacity:0.85; margin-left:6px;">(${order.cancelledAt})</span>` : ''}
+                  </div>
+                  <span style="font-size:11px; background:#fff; padding:2px 8px; border-radius:4px; border:1px solid #fecdd3; font-weight:700;">Stock Released</span>
+                </div>
+              ` : `
+                <div style="padding:1.25rem 1.5rem; border-bottom:1px solid var(--color-border-subtle); display:flex; justify-content:space-between; overflow-x:auto;">
+                  ${statusSteps.map((st, i) => `
+                    <div style="display:flex; flex-direction:column; align-items:center; gap:4px; opacity:${i <= currentIdx ? 1 : 0.4};">
+                      <div style="width:22px; height:22px; border-radius:50%; background:${i <= currentIdx ? 'var(--color-accent)' : '#e8e7e3'}; color:#fff; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:700;">
+                        ${i <= currentIdx ? '✓' : (i + 1)}
+                      </div>
+                      <span style="font-size:11px; font-weight:${i === currentIdx ? '700' : '500'};">${st}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              `}
+
+              ${hasReturn ? `
+                <div style="padding:0.8rem 1.5rem; background:#fefce8; border-bottom:1px solid #fef08a; color:#854d0e; font-size:12px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+                  <div>
+                    <strong>Return Request (${order.returnStatus}):</strong> ${order.returnReason || 'Exchange/Return initiated'}. Doorstep inspection scheduled.
+                  </div>
+                  <span style="font-size:11px; background:#fff; padding:2px 8px; border-radius:4px; border:1px solid #fde047; font-weight:700;">Pickup In Progress</span>
+                </div>
+              ` : ''}
+
+              <!-- Line Items -->
+              <div style="padding:1.25rem 1.5rem;">
+                ${(order.items || []).map(item => `
+                  <div style="display:flex; align-items:center; gap:1rem; margin-bottom:12px;">
+                    <img src="${item.image || 'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=80'}" alt="${item.name}" style="width:52px; height:52px; border-radius:4px; object-fit:cover; background:#f4f3ef;" />
+                    <div style="flex:1;">
+                      <div style="font-weight:700; font-size:var(--font-sm);">${item.name}</div>
+                      <div style="font-size:var(--font-xs); color:var(--color-text-secondary);">${item.brand} · UK ${String(item.size || '8').replace(/^UK\s*/i, '')} · Qty: ${item.quantity || 1}</div>
+                    </div>
+                    <div style="text-align:right;">
+                      <div style="font-weight:700; font-size:var(--font-sm);">${window.formatINR(item.price * (item.quantity || 1))}</div>
+                      ${isDelivered ? `
+                        <a href="/en/product/${item.id || item.shoeId || ''}/#reviews" style="font-size:11.5px; color:#d97706; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:3px; margin-top:3px;">
+                          ★ Review Pair
+                        </a>
+                      ` : ''}
+                    </div>
+                  </div>
+                `).join('')}
+
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1.25rem; padding-top:1rem; border-top:1px solid var(--color-border-subtle); flex-wrap:wrap; gap:10px;">
+                  <div style="font-size:var(--font-xs); color:var(--color-text-secondary);">
+                    ${isOnlinePaid ? `Paid via <strong>${order.paymentMethod || 'Razorpay Online'}</strong>` : `Payment: <strong>${order.paymentMethod || 'Cash on Delivery (Offline)'}</strong>`} · Sent to <strong>${order.shippingAddress ? order.shippingAddress.city : 'Destination'}</strong>
+                  </div>
+                  <div class="orders-actions-row" style="display:flex; gap:8px; flex-wrap:wrap;">
+                    ${isOnlinePaid ? `
+                      <a href="/orders/${order.id}/invoice/" download target="_blank" class="btn btn-primary btn-sm" style="display:inline-flex; align-items:center; gap:6px; background:#1b7a48; border-color:#1b7a48; color:#fff; text-decoration:none;">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Download PDF Receipt
+                      </a>
+                    ` : ''}
+                    
+                    <button class="btn btn-secondary btn-sm" onclick="window.showTrackingModal('${order.id}')" style="display:inline-flex; align-items:center; gap:5px;">
+                      🚚 Track Courier
+                    </button>
+
+                    ${isOnlinePaid ? `
+                      <button class="btn btn-secondary btn-sm" onclick="window.showInvoice('${order.id}')">
+                        Online Receipt
+                      </button>
+                    ` : ''}
+
+                    ${canCancel ? `
+                      <button class="btn btn-sm" onclick="window.openCancelModal('${order.id}')" style="background:#fee2e2; color:#991b1b; border:1px solid #fecaca; font-weight:700;">
+                        ✕ Cancel Order
+                      </button>
+                    ` : ''}
+
+                    ${canReturn ? `
+                      <button class="btn btn-sm" onclick="window.openReturnModal('${order.id}')" style="background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; font-weight:700;">
+                        🔄 Return / Exchange
+                      </button>
+                    ` : ''}
+
+                    ${isDelivered ? `
+                      <a href="/en/product/${(order.items && order.items[0] && (order.items[0].id || order.items[0].shoeId)) || ''}/#reviews" class="btn btn-sm" style="display:inline-flex; align-items:center; gap:5px; background:#fef3c7; color:#92400e; border:1px solid #fde68a; font-weight:700; text-decoration:none;">
+                        ★ Rate &amp; Review
+                      </a>
+                    ` : ''}
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+      }).join('');
+    }
+
+    // Initial render
+    renderOrders();
+
+    // Listen for order updates
+    window.addEventListener('listedshoes:orders-changed', function () {
+      orders = window.Store.getOrders();
+      renderOrders();
+    });
+
+    // ----------------------------------------------------------------------
+    // MODAL CONTROLLERS & BODY SCROLL LOCKING
+    // ----------------------------------------------------------------------
+    function openModal(modalEl) {
+      if (!modalEl) return;
+      modalEl.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(modalEl) {
+      if (!modalEl) return;
+      modalEl.classList.remove('active');
+      if (!document.querySelector('.modal-overlay.active')) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    // ----------------------------------------------------------------------
+    // 1. Digital Receipt / Tax Invoice Modal Handler
+    // ----------------------------------------------------------------------
+    window.showInvoice = function (orderId) {
+      const order = orders.find(o => o.id === orderId);
+      if (!order) return;
+
+      const method = String(order.paymentMethod || '').toLowerCase();
+      const status = String(order.paymentStatus || '').toLowerCase();
+      const isOffline = method.includes('cash on delivery') || method.includes('cod') || status.includes('cod');
+      if (isOffline || !(status.includes('paid') || method.includes('razorpay') || method.includes('upi') || method.includes('card') || method.includes('netbanking') || method.includes('wallet') || order.paymentReferenceId)) {
+        if (window.showToast) {
+          window.showToast('Online payment receipt is only available for completed online payments.', 'info');
+        }
+        return;
+      }
+
+      const modal = document.getElementById('invoice-modal');
+      const content = document.getElementById('invoice-modal-content');
+      const pdfLink = document.getElementById('modal-invoice-pdf-link');
+      if (pdfLink) {
+        pdfLink.href = `/orders/${encodeURIComponent(order.id)}/invoice/`;
+      }
+
+      const now = new Date();
+      const displayDate = order.dateTime || order.date || now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      const cust = order.shippingAddress || order.customer || {};
+      const custMeta = order.customer || {};
+      const payStatus = order.paymentStatus || 'Confirmed';
+      const isPaid = payStatus.toLowerCase().includes('paid');
+      const statusColor = isPaid ? '#166534' : '#854d0e';
+      const statusBg = isPaid ? '#dcfce7' : '#fef9c3';
+      const statusBorder = isPaid ? '#bbf7d0' : '#fde047';
+      const subVal = Number(order.subtotal || order.total || 0);
+      const taxableVal = subVal / 1.18;
+      const gstVal = subVal - taxableVal;
+
+      const fallbackImg = 'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=400&q=80';
+      const items = order.items || [];
+
+      content.innerHTML = `
+          <div class="receipt-paper-body" style="margin: 1.25rem 1.75rem; background: #ffffff; border: 1px solid var(--chk-border, #e3ded5); border-radius: 12px; padding: 1.75rem; box-shadow: 0 4px 16px rgba(0,0,0,0.03);">
+            
+            <!-- Brand & Invoice Header -->
+            <div class="invoice-brand-row" style="display:flex; justify-content:space-between; align-items:flex-start; padding-bottom:1.25rem; border-bottom:2px solid #1e281f; margin-bottom:1.25rem; flex-wrap:wrap; gap:12px;">
+              <div>
+                <div style="font-family: Georgia, 'Times New Roman', serif; font-size:22px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:#1e281f;">LISTED SHOES</div>
+                <div style="font-size:11.5px; color:#6b756d; margin-top:3px;">Official Online Payment Receipt &amp; Tax Invoice</div>
+                <div style="font-size:11.5px; color:#6b756d;">GSTIN: 24AAACL7890Q1Z5 &middot; CIN: U52100GJ2026PTC123456</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:13.5px; font-weight:800; color:#1e281f; letter-spacing:0.5px;">PAYMENT RECEIPT #LS-INV-${order.id}</div>
+                <div style="font-size:12px; color:#6b756d; margin-top:2px;">Order ID: <strong style="color:#1e281f;">#${order.id}</strong></div>
+                <div style="font-size:11.5px; color:#6b756d;">Paid On: ${displayDate}</div>
+                <div style="margin-top:6px;">
+                  <span style="font-size:10.5px; font-weight:800; padding:3px 10px; border-radius:12px; background:${statusBg}; color:${statusColor}; border:1px solid ${statusBorder}; text-transform:uppercase; letter-spacing:0.5px;">
+                    ${payStatus}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Customer & Courier Info Grid -->
+            <div class="invoice-info-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1.25rem; padding:1.15rem; background:#f7f5f0; border:1px solid #eae5db; border-radius:8px; margin-bottom:1.25rem; font-size:12.5px; line-height:1.6;">
+              <div>
+                <div style="font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:1px; color:#5e7565; margin-bottom:6px;">BILLED &amp; SHIPPED TO</div>
+                <div>
+                  <strong style="color:#1c241e;">${cust.fullName || cust.name || 'Collector'}</strong> ${cust.phone ? `(${cust.phone})` : ''}<br>
+                  ${custMeta.email ? `<span style="color:#6b756d; font-size:11.5px;">${custMeta.email}</span><br>` : ''}
+                  ${cust.addressLine || 'Registered Address'}<br>
+                  ${cust.city || ''}${cust.state ? ', ' + cust.state : ''} - <strong>${cust.pincode || ''}</strong>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:1px; color:#5e7565; margin-bottom:6px;">PAYMENT &amp; LOGISTICS</div>
+                <div>
+                  Payment Method: <strong>${order.paymentMethod || 'Razorpay Secure Online'}</strong><br>
+                  ${(order.paymentReferenceId) ? `Payment ID: <code style="font-family:monospace; background:#e8ede7; padding:2px 6px; border-radius:4px; font-size:11px;">${order.paymentReferenceId}</code><br>` : ''}
+                  ${(order.razorpayOrderId) ? `Razorpay Order ID: <code style="font-family:monospace; background:#ffffff; padding:2px 6px; border-radius:4px; font-size:11px; border:1px solid #e2ddd3;">${order.razorpayOrderId}</code><br>` : ''}
+                  Courier: <strong>${order.courierPartner || order.deliveryMethod || 'Insured Ground Courier'}</strong><br>
+                  ${(order.trackingNumber) ? `Tracking AWB: <code style="font-family:monospace; background:#e8ede7; padding:2px 6px; border-radius:4px; font-size:11px;">${order.trackingNumber}</code><br>` : ''}
+                  Escrow Protection: <span style="font-weight:700; color:#166534;">Active (100% Insured)</span>
+                </div>
+              </div>
+            </div>
+
+          <div class="invoice-table-wrap" style="overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:1.5rem;">
+          <table style="width:100%; min-width:460px; border-collapse:collapse; font-size:12.5px;">
+            <thead>
+              <tr style="border-bottom:1.5px solid #1e281f; text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:0.8px; color:#5e7565;">
+                <th style="padding:8px 0;">Item Description</th>
+                <th style="padding:8px 0; text-align:center;">Size</th>
+                <th style="padding:8px 0; text-align:center;">Qty</th>
+                <th style="padding:8px 0; text-align:right;">Unit Price</th>
+                <th style="padding:8px 0; text-align:right;">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${(order.items || []).map(i => `
+                <tr style="border-bottom:1px solid #eae5db;">
+                  <td style="padding:10px 0; font-weight:700; color:#1e281f;">${i.name} <span style="font-weight:400; color:#6b756d;">(${i.brand})</span></td>
+                  <td style="padding:10px 0; text-align:center; color:#1e281f;">UK ${String(i.size || '8').replace(/^UK\s*/i, '')}</td>
+                  <td style="padding:10px 0; text-align:center; color:#1e281f;">${i.quantity || 1}</td>
+                  <td style="padding:10px 0; text-align:right; color:#6b756d;">${window.formatINR(i.price)}</td>
+                  <td style="padding:10px 0; text-align:right; font-weight:700; color:#1e281f;">${window.formatINR(i.price * (i.quantity || 1))}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+          </div>
+
+          <!-- Total Breakdown & Guarantee -->
+            <div style="display:flex; justify-content:space-between; align-items:flex-end; padding-top:1.25rem; border-top:1.5px solid #e3ded5; flex-wrap:wrap; gap:1.5rem;">
+              <div style="max-width:320px; font-size:11.5px; color:#6b756d; line-height:1.5;">
+                <div style="display:inline-flex; align-items:center; gap:6px; font-weight:700; color:#166534; margin-bottom:4px;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>100% Physically Inspected &amp; Authenticated</span>
+                </div>
+                <div>All footwear items undergo tamper-evident tagging, barcode cross-verification, and double-boxed priority dispatch.</div>
+              </div>
+              <div style="min-width:255px; font-size:13px;">
+                <div style="display:flex; justify-content:space-between; padding:3px 0;">
+                  <span>Subtotal:</span>
+                  <strong>${window.formatINR(subVal)}</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; padding:2px 0; font-size:11.5px; color:#6b756d;">
+                  <span>Taxable Value:</span>
+                  <span>&#8377;${taxableVal.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; padding:2px 0; font-size:11.5px; color:#6b756d;">
+                  <span>CGST (9%) + SGST (9%):</span>
+                  <span>&#8377;${gstVal.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                </div>
+                ${order.discount > 0 ? `
+                  <div style="display:flex; justify-content:space-between; padding:3px 0; color:#166534;">
+                    <span>Promo Discount:</span>
+                    <strong>-${window.formatINR(order.discount)}</strong>
+                  </div>
+                ` : ''}
+                <div style="display:flex; justify-content:space-between; padding:3px 0;">
+                  <span>Delivery &amp; Handling:</span>
+                  <strong>${order.shipping === 0 ? 'FREE' : window.formatINR(order.shipping || 0)}</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; padding:8px 0 2px 0; border-top:2px solid #1e281f; margin-top:6px; font-size:15px; font-weight:800; color:#1e281f;">
+                  <span>Total Paid:</span>
+                  <span>${window.formatINR(order.total)}</span>
+                </div>
+                <div style="font-size:10.5px; color:#6b756d; text-align:right; margin-top:3px;">(Currency: INR &middot; Includes 18% GST &amp; Escrow Coverage)</div>
+              </div>
+            </div>
+
+          </div>
+        `;
+
+      openModal(modal);
+    };
+
+    const closeInv = () => closeModal(document.getElementById('invoice-modal'));
+    document.getElementById('close-invoice-btn').addEventListener('click', closeInv);
+    document.getElementById('btn-close-inv').addEventListener('click', closeInv);
+
+    // ----------------------------------------------------------------------
+    // 2. Courier Live Tracking Modal Handler
+    // ----------------------------------------------------------------------
+    window.showTrackingModal = async function (orderId) {
+      const modal = document.getElementById('tracking-modal');
+      const content = document.getElementById('tracking-modal-content');
+      const title = document.getElementById('tracking-modal-title');
+      const subtitle = document.getElementById('tracking-modal-subtitle');
+      const extLink = document.getElementById('tracking-external-link');
+
+      title.textContent = `Shipment Tracking #${orderId}`;
+      subtitle.textContent = `Fetching live telemetry from logistics hub...`;
+      content.innerHTML = `<div style="text-align:center; padding:2rem;"><div class="spinner" style="width:24px; height:24px; border:2px solid #ccc; border-top-color:#111; border-radius:50%; animation:spin 0.8s linear infinite; margin:0 auto 10px;"></div>Loading tracking events...</div>`;
+      openModal(modal);
+
+      const trackData = await window.Store.getOrderTracking(orderId);
+
+      if (trackData.status !== 'success') {
+        content.innerHTML = `<div style="color:#d32f2f; padding:1.5rem; text-align:center;">${trackData.message || 'Unable to retrieve tracking at this time.'}</div>`;
+        return;
+      }
+
+      subtitle.textContent = `Carrier: ${trackData.courier_partner} · Waybill: ${trackData.tracking_number}`;
+      if (extLink) {
+        extLink.href = trackData.tracking_url;
+      }
+
+      const isCancelled = trackData.is_cancelled || trackData.order_status === 'Cancelled';
+
+      let bannerHtml = '';
+      if (isCancelled) {
+        bannerHtml = `
+            <div style="background:#fef2f2; border:1px solid #fecaca; border-radius:10px; padding:0.9rem 1.1rem; margin-bottom:1.25rem; display:flex; align-items:center; gap:10px; color:#991b1b;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+              <div>
+                <strong style="display:block; font-size:13px;">Shipment Cancelled</strong>
+                <span style="font-size:12px; color:#b91c1c;">${trackData.cancellation_reason || 'Order was cancelled and transit terminated.'}</span>
+              </div>
+            </div>
+          `;
+      }
+
+      content.innerHTML = `
+          ${bannerHtml}
+          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:1.1rem 1.25rem; margin-bottom:1.5rem; display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:14px;">
+            <div>
+              <div style="font-size:11px; text-transform:uppercase; color:#64748b; font-weight:700; letter-spacing:0.5px;">AWB Number</div>
+              <div style="font-size:13.5px; font-weight:800; font-family:monospace; color:#0f172a; margin-top:3px;">${trackData.tracking_number}</div>
+            </div>
+            <div>
+              <div style="font-size:11px; text-transform:uppercase; color:#64748b; font-weight:700; letter-spacing:0.5px;">Destination</div>
+              <div style="font-size:12.5px; font-weight:600; color:#0f172a; margin-top:3px;">${trackData.destination}</div>
+            </div>
+            <div>
+              <div style="font-size:11px; text-transform:uppercase; color:#64748b; font-weight:700; letter-spacing:0.5px;">Estimated Delivery</div>
+              <div style="font-size:12.5px; font-weight:800; color:#059669; margin-top:3px;">${trackData.estimated_delivery}</div>
+            </div>
+          </div>
+
+          <div style="padding:0 4px;">
+            ${trackData.milestones.map((m, idx) => {
+        const isLast = idx === trackData.milestones.length - 1;
+        const isDone = m.done;
+        const isCurrent = m.current;
+
+        const dotBg = isDone ? '#059669' : (isCurrent ? '#2563eb' : '#f1f5f9');
+        const dotBorder = isDone ? '#059669' : (isCurrent ? '#2563eb' : '#cbd5e1');
+        const lineBg = isDone ? '#059669' : '#e2e8f0';
+
+        const iconSvg = isDone
+          ? `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
+          : (isCurrent ? `<div style="width:7px; height:7px; background:#fff; border-radius:50%;"></div>` : '');
+
+        const badgeHtml = isDone
+          ? `<span style="display:inline-flex; align-items:center; gap:4px; font-size:11px; font-weight:600; color:#059669; background:#ecfdf5; border:1px solid #a7f3d0; padding:2px 8px; border-radius:12px; white-space:nowrap;">${m.time}</span>`
+          : (isCurrent
+            ? `<span style="display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:700; color:#1d4ed8; background:#eff6ff; border:1px solid #bfdbfe; padding:2px 8px; border-radius:12px; white-space:nowrap;"><span style="width:6px; height:6px; background:#2563eb; border-radius:50%; animation:pulse 1.5s infinite;"></span>${m.time || 'In Progress'}</span>`
+            : `<span style="font-size:11px; color:#64748b; background:#f8fafc; border:1px solid #e2e8f0; padding:2px 8px; border-radius:12px; white-space:nowrap;">${m.time}</span>`);
+
+        return `
+                <div style="display:flex; gap:14px; position:relative;">
+                  <div style="display:flex; flex-direction:column; align-items:center; width:22px; flex-shrink:0;">
+                    <div style="width:20px; height:20px; border-radius:50%; background:${dotBg}; border:2px solid ${dotBorder}; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 3px ${isCurrent ? 'rgba(37,99,235,0.15)' : 'transparent'}; z-index:1;">
+                      ${iconSvg}
+                    </div>
+                    ${!isLast ? `<div style="width:2px; flex:1; min-height:36px; background:${lineBg}; margin:2px 0;"></div>` : ''}
+                  </div>
+                  <div style="flex:1; padding-bottom:${isLast ? '4px' : '18px'}; min-width:0;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                      <span style="font-size:13.5px; font-weight:700; color:${isDone || isCurrent ? '#0f172a' : '#64748b'};">${m.step}</span>
+                      ${badgeHtml}
+                    </div>
+                    <div style="font-size:12px; color:#475569; margin-top:3px; line-height:1.45;">${m.detail}</div>
+                  </div>
+                </div>
+              `;
+      }).join('')}
+          </div>
+        `;
+    };
+
+    const closeTracking = () => closeModal(document.getElementById('tracking-modal'));
+    document.getElementById('close-tracking-btn').addEventListener('click', closeTracking);
+    document.getElementById('btn-close-tracking').addEventListener('click', closeTracking);
+
+    // ----------------------------------------------------------------------
+    // 3. Cancel Order Modal Handlers
+    // ----------------------------------------------------------------------
+    window.openCancelModal = function (orderId) {
+      activeTargetOrderId = orderId;
+      document.getElementById('cancel-modal-order-id').textContent = `#${orderId}`;
+      document.getElementById('cancel-error-msg').style.display = 'none';
+      openModal(document.getElementById('cancel-order-modal'));
+    };
+
+    const closeCancel = () => {
+      closeModal(document.getElementById('cancel-order-modal'));
+      activeTargetOrderId = null;
+    };
+    document.getElementById('close-cancel-btn').addEventListener('click', closeCancel);
+    document.getElementById('btn-cancel-abort').addEventListener('click', closeCancel);
+
+    document.getElementById('btn-cancel-confirm').addEventListener('click', async function () {
+      if (!activeTargetOrderId) return;
+      const btn = this;
+      const reason = document.getElementById('cancel-reason-select').value;
+      const errBox = document.getElementById('cancel-error-msg');
+
+      btn.disabled = true;
+      btn.textContent = 'Cancelling...';
+      errBox.style.display = 'none';
+
+      const result = await window.Store.cancelOrder(activeTargetOrderId, reason);
+      btn.disabled = false;
+      btn.textContent = 'Yes, Cancel Order';
+
+      if (result.success) {
+        closeCancel();
+        // Update in-memory orders
+        orders = orders.map(o => o.id === activeTargetOrderId ? { ...o, ...result.order } : o);
+        renderOrders();
+        if (window.showToast) {
+          window.showToast(`Order #${activeTargetOrderId} has been successfully cancelled.`, 'success');
+        } else {
+          alert(`Order #${activeTargetOrderId} has been successfully cancelled.`);
+        }
+      } else {
+        errBox.textContent = result.message || 'Failed to cancel order.';
+        errBox.style.display = 'block';
+      }
+    });
+
+    // ----------------------------------------------------------------------
+    // 4. Return Order Modal Handlers
+    // ----------------------------------------------------------------------
+    window.openReturnModal = function (orderId) {
+      activeTargetOrderId = orderId;
+      document.getElementById('return-modal-order-id').textContent = `#${orderId}`;
+      document.getElementById('return-error-msg').style.display = 'none';
+      openModal(document.getElementById('return-order-modal'));
+    };
+
+    const closeReturn = () => {
+      closeModal(document.getElementById('return-order-modal'));
+      activeTargetOrderId = null;
+    };
+    document.getElementById('close-return-btn').addEventListener('click', closeReturn);
+    document.getElementById('btn-return-abort').addEventListener('click', closeReturn);
+
+    document.getElementById('btn-return-confirm').addEventListener('click', async function () {
+      if (!activeTargetOrderId) return;
+      const btn = this;
+      const reason = document.getElementById('return-reason-select').value;
+      const errBox = document.getElementById('return-error-msg');
+
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+      errBox.style.display = 'none';
+
+      const result = await window.Store.returnOrder(activeTargetOrderId, reason);
+      btn.disabled = false;
+      btn.textContent = 'Submit Return Request';
+
+      if (result.success) {
+        closeReturn();
+        orders = orders.map(o => o.id === activeTargetOrderId ? { ...o, ...result.order } : o);
+        renderOrders();
+        if (window.showToast) {
+          window.showToast(`Return request for Order #${activeTargetOrderId} submitted successfully. Doorstep pickup scheduled.`, 'success');
+        } else {
+          alert(`Return request for Order #${activeTargetOrderId} submitted successfully. Our team will schedule a doorstep pickup.`);
+        }
+      } else {
+        errBox.textContent = result.message || 'Failed to submit return request.';
+        errBox.style.display = 'block';
+      }
+    });
+
+    // ----------------------------------------------------------------------
+    // 5. Global Backdrop & Escape Key Listeners
+    // ----------------------------------------------------------------------
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+      overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) {
+          closeModal(overlay);
+        }
+      });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-overlay.active').forEach(modal => {
+          closeModal(modal);
+        });
+      }
+    });
+
+    // ----------------------------------------------------------------------
+    // 6. Auto-open Tracking or Invoice Modal from Email / Query Link
+    // ----------------------------------------------------------------------
+    try {
+      const urlParams = new URLSearchParams(window.location.search);
+      const trackTarget = urlParams.get('track');
+      if (trackTarget) {
+        window.showTrackingModal(trackTarget);
+      }
+      const invoiceTarget = urlParams.get('invoice');
+      if (invoiceTarget) {
+        window.showInvoice(invoiceTarget);
+      }
+    } catch (paramErr) {
+      console.warn('Auto-open modal error:', paramErr);
+    }
+  });
+</script>
+
+{% endblock %}

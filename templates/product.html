@@ -1,0 +1,2657 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{% if server_product %}{{ server_product.name }}{% if server_product.colorway %} ({{ server_product.colorway }}){% endif %} | Listed Shoes{% elif shoe %}{{ shoe.name }} ({{ shoe.colorway }}) | Listed Shoes{% else %}Shoe Detail | Listed Shoes{% endif %}{% endblock %}
+
+{% block extra_css %}
+<!-- Google Fonts: Playfair Display & IBM Plex Sans -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+
+<style>
+  /* -------------------------------------------------------------------------- */
+  /* LISTED SHOES LUXURY FOOTWEAR DETAIL LAYOUT                               */
+  /* -------------------------------------------------------------------------- */
+  .wine-detail-page {
+    background-color: #faf6ee !important;
+    color: #1c241e;
+    min-height: calc(100vh - 86px);
+    padding: 2.5rem 1.5rem 5.5rem 1.5rem;
+    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  .wine-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* Breadcrumb */
+  .wine-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #7b837c;
+    margin-bottom: 1.5rem;
+  }
+  .wine-breadcrumb a {
+    color: #7b837c;
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+  .wine-breadcrumb a:hover {
+    color: #1c241e;
+  }
+  .wine-breadcrumb .sep {
+    color: #b5bba7;
+  }
+
+  /* Main White Showcase Card */
+  .wine-card {
+    background: #ffffff;
+    border: 1px solid #eae5db;
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(28, 36, 30, 0.03);
+    padding: clamp(28px, 4vw, 48px);
+    margin-bottom: 2.25rem;
+  }
+
+  /* Top 2-Column Grid: Spacious Photo Showcase + Purchasing Panel */
+  .wine-top-grid {
+    display: grid;
+    grid-template-columns: minmax(460px, 520px) 1fr;
+    gap: 52px;
+    align-items: start;
+  }
+
+  @media (max-width: 990px) {
+    .wine-top-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+
+  /* Left Image Box: High-End Presentation */
+  .wine-media-box {
+    background: #ffffff;
+    border: 1px solid #f2eee6;
+    border-radius: 6px;
+    padding: 28px 24px 20px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    min-height: 520px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+  }
+
+  .wine-img-stage {
+    width: 100%;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .wine-img-stage img {
+    max-height: 380px;
+    max-width: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease, opacity 0.25s ease;
+    filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.07));
+  }
+
+  .wine-img-stage img:hover {
+    transform: scale(1.03);
+  }
+
+  /* Floating Action Buttons on Top Right of Photo: ONLY Add to Cart & Wishlist */
+  .photo-floating-actions {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 10;
+  }
+
+  .photo-action-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid #e2ddd3;
+    box-shadow: 0 4px 12px rgba(27, 36, 29, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #3b443c;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+  }
+
+  .photo-action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(27, 36, 29, 0.14);
+    color: #1b241d;
+    border-color: #5b695c;
+  }
+
+  .photo-action-btn.active, .photo-wishlist-btn.active {
+    color: #dc2626 !important;
+    border-color: #dc2626 !important;
+    background: #fff1f2 !important;
+  }
+  .photo-wishlist-btn.active svg {
+    fill: #dc2626 !important;
+    stroke: #dc2626 !important;
+    animation: heartBounce 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  @keyframes heartBounce {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.25); }
+    100% { transform: scale(1); }
+  }
+
+  .photo-cart-btn.added {
+    background: #ecfdf5 !important;
+    border-color: #10b981 !important;
+    color: #059669 !important;
+    transform: scale(1.08);
+  }
+  .photo-cart-btn.added svg.cart-svg-check {
+    display: block !important;
+    animation: checkBounce 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .photo-cart-btn.added svg.cart-svg-icon {
+    display: none !important;
+  }
+  @keyframes checkBounce {
+    0% { transform: scale(0.6); }
+    60% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+
+  /* Tooltip on floating buttons */
+  .photo-action-btn::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    right: calc(100% + 10px);
+    top: 50%;
+    transform: translateY(-50%) translateX(4px);
+    background: #1b241d;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 9px;
+    border-radius: 5px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    z-index: 50;
+  }
+  .photo-action-btn:hover::after {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+
+  .wine-media-footer {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #f6f3ec;
+  }
+
+  .wine-enhanced-badge {
+    font-size: 11.5px;
+    color: #8c8980;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+  }
+
+  .wine-thumbs-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .wine-thumb {
+    width: 48px;
+    height: 48px;
+    border: 1px solid #e2ddd3;
+    border-radius: 4px;
+    padding: 3px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .wine-thumb:hover, .wine-thumb.active {
+    border-color: #5b695c;
+    transform: scale(1.05);
+  }
+  .wine-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* Right Info Box */
+  .wine-info-box {
+    display: flex;
+    flex-direction: column;
+    padding-top: 4px;
+  }
+
+  .wine-pill-tag {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 3px 11px;
+    border-radius: 12px;
+    border: 1px solid #e5dfd4;
+    background: #faf8f3;
+    font-size: 11px;
+    font-weight: 600;
+    color: #5a625a;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+  }
+
+  .wine-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(28px, 3.4vw, 34px);
+    font-weight: 500;
+    color: #1f2721;
+    margin: 0 0 4px 0;
+    line-height: 1.22;
+  }
+
+  .wine-subtitle {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: 18px;
+    color: #565f57;
+    margin-bottom: 3px;
+  }
+  .wine-subtitle a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .wine-subtitle a:hover {
+    text-decoration: underline;
+  }
+
+  .wine-vintage {
+    font-size: 15px;
+    color: #7b837c;
+    margin-bottom: 18px;
+  }
+
+  .wine-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 2px;
+  }
+
+  .wine-price-amount {
+    font-size: clamp(24px, 2.6vw, 28px);
+    font-weight: 700;
+    color: #1c241e;
+    letter-spacing: -0.01em;
+  }
+
+  .wine-price-unit {
+    font-size: 14px;
+    color: #767d77;
+    font-weight: 400;
+  }
+
+  .wine-shipping-note {
+    font-size: 12px;
+    color: #8a928b;
+    margin-bottom: 14px;
+  }
+
+  .wine-stock-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #15803d;
+    margin-bottom: 20px;
+  }
+
+  .wine-stock-dot {
+    width: 7.5px;
+    height: 7.5px;
+    border-radius: 50%;
+    background: #15803d;
+    display: inline-block;
+  }
+
+  /* Solid Olive/Slate Add to Cart CTA Button Matching Screenshot */
+  .wine-add-to-cart-btn {
+    background: #5b695c;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    padding: 14px 24px;
+    font-size: 14.5px;
+    font-weight: 600;
+    width: 100%;
+    cursor: pointer;
+    text-align: center;
+    transition: background 0.2s ease, transform 0.1s ease;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .wine-add-to-cart-btn:hover {
+    background: #475448;
+  }
+  .wine-add-to-cart-btn:active {
+    transform: scale(0.99);
+  }
+
+  /* Size Selector Section */
+  .wine-size-section {
+    margin-bottom: 16px;
+    margin-top: 4px;
+  }
+
+  .wine-section-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    color: #7a827b;
+    margin-bottom: 8px;
+  }
+
+  .wine-size-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .wine-size-btn {
+    background: #ffffff;
+    border: 1px solid #d9d4c9;
+    border-radius: 3px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #2b332d;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .wine-size-btn:hover {
+    border-color: #5b695c;
+  }
+  .wine-size-btn.active {
+    background: #1c241e;
+    border-color: #1c241e;
+    color: #ffffff;
+  }
+  .wine-size-btn.disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    text-decoration: line-through;
+    background: #f7f4ee;
+  }
+
+  /* Colorway Attribute Block (Matching "GRAPE VARIETIES: ● Pinot Noir") */
+  .wine-attribute-block {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 4px;
+  }
+
+  .wine-attribute-value {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #2b332d;
+  }
+
+  .wine-attribute-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #b91c1c; /* Accent red dot from the screenshot */
+    display: inline-block;
+  }
+
+  /* Hairline Divider */
+  .wine-divider {
+    border: none;
+    border-top: 1px solid #ebe5da;
+    margin: 36px 0 28px 0;
+  }
+
+  /* Section Titles */
+  .wine-card-section-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 21px;
+    font-weight: 600;
+    color: #1c241e;
+    margin: 0 0 18px 0;
+  }
+
+  /* Shoe Details Table (Matching "Wine Details") */
+  .wine-details-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .wine-details-table tr {
+    border-bottom: 1px solid #f3eee6;
+  }
+  .wine-details-table tr:last-child {
+    border-bottom: none;
+  }
+
+  .wine-details-table td {
+    padding: 11px 0;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .wine-details-label {
+    width: 38%;
+    color: #727a73;
+    font-weight: 500;
+  }
+
+  .wine-details-val {
+    width: 62%;
+    color: #1c241e;
+    font-weight: 500;
+  }
+
+  /* Editorial Description */
+  .wine-editorial-desc {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #3b433c;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Below Card: Related Chips */
+  .wine-related-chips-wrap {
+    margin-bottom: 26px;
+  }
+
+  .wine-related-label {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: 15px;
+    color: #636b64;
+    margin-bottom: 10px;
+  }
+
+  .wine-chips-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .wine-chip {
+    background: #ffffff;
+    border: 1px solid #e5dfd2;
+    border-radius: 14px;
+    padding: 5px 14px;
+    font-size: 12.5px;
+    color: #404841;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+  }
+
+  /* Related Shoes Section (Matching "Related Wines") */
+  .wine-related-section {
+    margin-top: 40px;
+  }
+
+  .wine-related-heading {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 25px;
+    font-weight: 600;
+    color: #1c241e;
+    margin-bottom: 20px;
+  }
+
+  .wine-related-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+
+  @media (max-width: 900px) {
+    .wine-related-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+  }
+  @media (max-width: 640px) {
+    .wine-detail-page {
+      padding: 1rem 0.75rem calc(5.5rem + env(safe-area-inset-bottom, 0px)) 0.75rem;
+    }
+    .wine-breadcrumb {
+      font-size: 12px;
+      margin-bottom: 0.85rem;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .wine-card {
+      padding: 14px;
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+    }
+    .wine-top-grid {
+      gap: 18px;
+    }
+    .wine-media-box {
+      min-height: 280px;
+      padding: 16px 12px 12px 12px;
+    }
+    .wine-img-stage {
+      height: 230px;
+    }
+    .wine-img-stage img {
+      max-height: 215px;
+    }
+    .wine-media-footer {
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 10px;
+    }
+    .wine-thumbs-row {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+    }
+    .wine-thumb {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+    .wine-title {
+      font-size: 23px;
+    }
+    .wine-subtitle {
+      font-size: 15px;
+    }
+    .wine-size-btn {
+      min-height: 38px;
+      min-width: 52px;
+      padding: 6px 10px;
+    }
+    .wine-divider {
+      margin: 22px 0 18px 0;
+    }
+    .wine-details-label {
+      width: 44%;
+      font-size: 13px;
+    }
+    .wine-details-val {
+      width: 56%;
+      font-size: 13px;
+    }
+    .wine-related-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .wine-rel-card {
+      padding: 10px;
+    }
+    .wine-rel-card-media {
+      height: 130px;
+      margin-bottom: 8px;
+    }
+    .wine-rel-card-media img {
+      max-height: 120px;
+    }
+    .wine-rel-card-title {
+      font-size: 13px;
+      min-height: 34px;
+    }
+  }
+
+  .wine-rel-card {
+    background: #ffffff;
+    border: 1px solid #eae5db;
+    border-radius: 6px;
+    padding: 16px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .wine-rel-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+    border-color: #5b695c;
+  }
+
+  .wine-rel-card-media {
+    height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    background: #ffffff;
+  }
+  .wine-rel-card-media img {
+    max-height: 175px;
+    max-width: 100%;
+    object-fit: contain;
+    transition: transform 0.25s ease;
+  }
+  .wine-rel-card:hover .wine-rel-card-media img {
+    transform: scale(1.04);
+  }
+
+  .wine-rel-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .wine-rel-card-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #1c241e;
+    margin: 0 0 4px 0;
+    line-height: 1.35;
+    min-height: 38px;
+  }
+
+  .wine-rel-card-meta {
+    font-size: 12px;
+    color: #727a73;
+    margin-bottom: 14px;
+  }
+
+  .wine-rel-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid #f4f0e8;
+  }
+
+  .wine-rel-card-price {
+    font-weight: 700;
+    font-size: 14px;
+    color: #1c241e;
+  }
+
+  .wine-rel-card-stock {
+    font-size: 11px;
+    font-weight: 600;
+    color: #727a73;
+    border: 1px solid #e0dbce;
+    border-radius: 3px;
+    padding: 1px 6px;
+    background: #faf8f4;
+  }
+
+  /* Bottom Independent Seller Banner */
+  .wine-seller-banner {
+    background: #ffffff;
+    border: 1px solid #eae5db;
+    border-radius: 8px;
+    padding: clamp(26px, 4vw, 38px);
+    margin-top: 44px;
+  }
+
+  .wine-seller-banner-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #727a73;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .wine-seller-banner-heading {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(20px, 2.5vw, 24px);
+    font-weight: 500;
+    color: #1c241e;
+    margin: 0 0 8px 0;
+    line-height: 1.3;
+  }
+
+  .wine-seller-banner-desc {
+    font-size: 14px;
+    color: #5c645e;
+    line-height: 1.6;
+    margin-bottom: 18px;
+    max-width: 620px;
+  }
+
+  .wine-seller-banner-btn {
+    background: #1b241d;
+    color: #ffffff;
+    padding: 11px 22px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.15s ease;
+  }
+  .wine-seller-banner-btn:hover {
+    background: #2b3a30;
+  }
+
+  /* Centered Discover Link */
+  .wine-discover-link-wrap {
+    text-align: center;
+    margin: 44px 0 28px 0;
+  }
+
+  .wine-discover-link {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 16.5px;
+    color: #3b443c;
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.15s ease;
+  }
+  .wine-discover-link:hover {
+    color: #1c241e;
+    text-decoration: underline;
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /* LISTED SHOES LUXURY HEADER                                                */
+  /* -------------------------------------------------------------------------- */
+  .wine-header-bar {
+    width: 100%;
+    height: 72px;
+    background: #ffffff !important;
+    border-bottom: 1px solid #ebe5da !important;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    box-shadow: 0 1px 4px rgba(28, 36, 30, 0.03);
+    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  .wine-header-container {
+    max-width: 1320px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 48px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .wine-header-left {
+    display: flex;
+    align-items: center;
+    gap: clamp(28px, 4vw, 48px);
+  }
+
+  /* Logo: VIN OLI EXCLUSIVE */
+  .wine-header-logo-wrap {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #1c241e;
+    transition: opacity 0.15s ease;
+  }
+  .wine-header-logo-wrap:hover {
+    opacity: 0.85;
+  }
+  .wine-logo-icon-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #1c241e;
+    flex-shrink: 0;
+  }
+  .wine-logo-icon {
+    display: block;
+    color: #1c241e;
+    transition: transform 0.2s ease;
+  }
+  .wine-header-logo-wrap:hover .wine-logo-icon {
+    transform: scale(1.05);
+  }
+
+  .wine-logo-text-block {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .wine-logo-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #1c241e;
+    letter-spacing: 0.08em;
+    line-height: 1.1;
+  }
+
+  .wine-logo-subtitle {
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    color: #8c887e;
+    text-transform: uppercase;
+    margin-top: 1px;
+  }
+
+  /* Nav Links */
+  .wine-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .wine-nav-item {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #555d56;
+    text-decoration: none;
+    transition: color 0.15s ease;
+    white-space: nowrap;
+    padding: 6px 0;
+  }
+
+  .wine-nav-item:hover, .wine-nav-item.active {
+    color: #1c241e;
+  }
+
+  /* Right Section */
+  .wine-header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  /* Language Selector */
+  .wine-header-dropdown-wrap {
+    position: relative;
+  }
+
+  .wine-header-link-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #404841;
+    padding: 6px 8px;
+    border-radius: 4px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .wine-header-link-btn:hover {
+    color: #1c241e;
+    background: #f7f4ee;
+  }
+
+  .wine-flag-icon {
+    font-size: 15px;
+    line-height: 1;
+  }
+
+  .wine-dropdown-panel {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    background: #ffffff;
+    border: 1px solid #e4dec8;
+    border-radius: 6px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+    min-width: 175px;
+    padding: 6px;
+    z-index: 1005;
+  }
+
+  .wine-dropdown-panel.open {
+    display: block;
+  }
+
+  .wine-dropdown-link {
+    display: block;
+    padding: 8px 12px;
+    font-size: 13px;
+    color: #2b332d;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background 0.12s ease;
+  }
+
+  .wine-dropdown-link:hover {
+    background: #faf6ee;
+    color: #1c241e;
+  }
+
+  .wine-dropdown-divider {
+    height: 1px;
+    background: #f0ebe0;
+    margin: 4px 0;
+  }
+
+  /* Platform Emblem Badge [ LISTED SHOES ] */
+  .wine-emblem-badge {
+    border: 1px solid #dcd7cc;
+    background: #faf8f4;
+    color: #5c645e;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 4px;
+    padding: 5px 9px;
+    text-decoration: none;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .wine-emblem-badge:hover {
+    border-color: #5b695c;
+    color: #1c241e;
+    background: #ffffff;
+  }
+
+  /* Sign in Button [ ➜] Sign in ] */
+  .wine-signin-box-btn {
+    border: 1px solid #dcd7cc;
+    background: #ffffff;
+    border-radius: 4px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #2c332d;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    text-decoration: none;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .wine-signin-box-btn:hover {
+    border-color: #1c241e;
+    color: #1c241e;
+    background: #faf8f4;
+  }
+
+  /* Logged In User Pill */
+  .wine-user-pill-btn {
+    border: 1px solid #dcd7cc;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 4px 12px 4px 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    color: #2c332d;
+    transition: all 0.15s ease;
+  }
+
+  .wine-user-pill-btn:hover {
+    border-color: #5b695c;
+    background: #faf8f4;
+  }
+
+  .wine-user-avatar-dot {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #839685;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 12px;
+  }
+
+  .wine-user-display-name {
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 900px) {
+    .wine-header-container {
+      padding: 0 14px;
+      gap: 12px;
+    }
+    .wine-header-left {
+      gap: 14px;
+      min-width: 0;
+      flex: 1;
+    }
+    .wine-nav-links {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      min-width: 0;
+    }
+    .wine-nav-links::-webkit-scrollbar {
+      display: none;
+    }
+    .wine-nav-item {
+      font-size: 12.5px;
+    }
+  }
+  @media (max-width: 640px) {
+    .wine-header-bar {
+      height: 60px;
+    }
+    .wine-header-container {
+      padding: 0 12px;
+      gap: 8px;
+    }
+    .wine-header-left {
+      gap: 10px;
+    }
+    .wine-logo-title {
+      font-size: 15px;
+      letter-spacing: 0.05em;
+    }
+    .wine-logo-subtitle {
+      display: none;
+    }
+    .wine-emblem-badge,
+    .wine-user-display-name,
+    #wineProfileWrap,
+    .wine-signin-box-btn {
+      display: none !important;
+    }
+  }
+
+  /* Solid Olive / Deep Buy Now Button (Restored) */
+  .wine-buy-now-btn {
+    background: #5b695c;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    padding: 15px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    width: 100%;
+    cursor: pointer;
+    text-align: center;
+    transition: background 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    letter-spacing: 0.02em;
+    box-shadow: 0 2px 6px rgba(28, 36, 30, 0.12);
+  }
+  .wine-buy-now-btn:hover {
+    background: #475448;
+    box-shadow: 0 4px 12px rgba(28, 36, 30, 0.2);
+  }
+  .wine-buy-now-btn:active {
+    transform: scale(0.99);
+  }
+
+
+  /* -------------------------------------------------------------------------- */
+  /* LUXURY CUSTOMER REVIEWS & RATINGS MODAL                                     */
+  /* -------------------------------------------------------------------------- */
+  .wine-nav-reviews-badge {
+    font-size: 11px;
+    font-weight: 700;
+    color: #636b62;
+    margin-left: 2px;
+  }
+
+  .wine-reviews-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(14, 20, 16, 0.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    z-index: 9999999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(14px, 3vw, 32px);
+    opacity: 0;
+    transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .wine-reviews-modal-backdrop.is-open {
+    display: flex !important;
+    opacity: 1 !important;
+  }
+
+  .wine-reviews-modal {
+    background: #ffffff;
+    border: 1px solid #e7e2d8;
+    border-radius: 12px;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
+    max-width: 860px;
+    width: 100%;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    margin: auto;
+    transform: scale(0.96) translateY(12px);
+    transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .wine-reviews-modal-backdrop.is-open .wine-reviews-modal {
+    transform: scale(1) translateY(0);
+  }
+
+  .wine-reviews-modal-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 1.25rem 1.75rem;
+    border-bottom: 1px solid #eae5db;
+    background: #faf9f5;
+    flex-shrink: 0;
+    border-radius: 12px 12px 0 0;
+  }
+
+  .wine-reviews-modal-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a251c;
+    margin: 3px 0 0 0;
+    line-height: 1.25;
+  }
+
+  .wine-reviews-modal-close-btn {
+    background: #ffffff;
+    border: 1px solid #dcd5ca;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #4b5563;
+    transition: all 0.18s ease;
+    flex-shrink: 0;
+  }
+
+  .wine-reviews-modal-close-btn:hover {
+    background: #eae5db;
+    color: #111827;
+    transform: rotate(90deg);
+  }
+
+  .wine-reviews-modal-body {
+    padding: 1.75rem 2rem;
+    overflow-y: auto !important;
+    overflow-x: hidden;
+    flex: 1 1 auto;
+    max-height: calc(85vh - 78px);
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+
+  .wine-reviews-modal-body::-webkit-scrollbar {
+    width: 8px;
+  }
+  .wine-reviews-modal-body::-webkit-scrollbar-track {
+    background: #f6f3eb;
+    border-radius: 4px;
+  }
+  .wine-reviews-modal-body::-webkit-scrollbar-thumb {
+    background: #b5ad9e;
+    border-radius: 4px;
+  }
+  .wine-reviews-modal-body::-webkit-scrollbar-thumb:hover {
+    background: #8e8574;
+  }
+
+  @media (max-width: 640px) {
+    .wine-reviews-modal-backdrop {
+      padding: 10px;
+    }
+    .wine-reviews-modal {
+      max-height: 90dvh;
+    }
+    .wine-reviews-modal-header {
+      padding: 1rem 1.1rem;
+    }
+    .wine-reviews-modal-title {
+      font-size: 18px;
+    }
+    .wine-reviews-modal-body {
+      padding: 1rem 1.1rem;
+      max-height: calc(90dvh - 68px);
+    }
+  }
+</style>
+{% endblock %}
+
+{% block header %}
+<header class="wine-header-bar" id="wineHeaderBar">
+  <div class="wine-header-container">
+    
+    <!-- LEFT: Dynamic Shoe Brand Logo (Changes according to the viewed shoe) -->
+    <div class="wine-header-left">
+      <a href="{% url 'marketplace' %}?brand={{ brand_name|urlencode }}" class="wine-header-logo-wrap" id="wineHeaderBrandLogo" title="{{ brand_name }} Boutique">
+        <span class="wine-logo-icon-wrap" id="wineLogoIconWrapper">
+          {% if "newbalance" in brand_key or brand_key == "nb" %}
+            <svg class="wine-logo-icon" width="28" height="22" viewBox="0 0 32 24" fill="currentColor"><path d="M2 18.5h5.5l1.6-4.5H4.2l1.3-3.6h5.8l1.6-4.5H7.7L9 2.3h8.2l-5.8 16.2H18c4.2 0 7-2.3 7-5.5 0-2.3-1.4-4-3.5-4.7 1.6-.8 2.6-2.2 2.6-4.1C24.1 1.7 21.8 0 17.5 0H0l2 5.6h4.5L5 9.2H.5L2 13.5h3.6L2 18.5zm15-13.8c1.6 0 2.5.8 2.5 2 0 1.3-1 2.2-2.7 2.2h-3.4l1.5-4.2h2.1zm-2.2 6.3h2.6c1.8 0 2.8.9 2.8 2.3 0 1.5-1.2 2.5-3 2.5h-3.7l1.3-4.8z"/></svg>
+          {% elif "arcteryx" in brand_key %}
+            <svg class="wine-logo-icon" width="26" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 6c-3 0-5 2-5 5v3c0 3 2 5 5 5s5-2 5-5v-3c0-3-2-5-5-5zM7 9l-4 2M7 13l-4 1M17 9l4 2M17 13l4 1M10 22l2-4 2 4M9 11h6M9 15h6"/></svg>
+          {% elif "nike" in brand_key %}
+            <svg class="wine-logo-icon" width="28" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21.7 4.2c-7.3 5.4-12.8 11.2-16.5 14.8-1.9 1.8-3.4 2.1-4.2 1.3-.9-.9-.3-2.6 1.4-4.7 3.5-4.2 9.6-9.1 19.3-11.4z"/></svg>
+          {% elif "adidas" in brand_key %}
+            <svg class="wine-logo-icon" width="26" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 18.5H18.7L13.8 10l2.8-4.8 5.3 13.3zM14.6 18.5h-3.2L7.6 12l2.3-4 4.7 10.5zm-7.3 0H4.1L2 14.9l2-3.4 3.3 7z"/></svg>
+          {% elif "jordan" in brand_key %}
+            <svg class="wine-logo-icon" width="24" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12.8 2.2a1.3 1.3 0 1 0-1.3-1.3 1.3 1.3 0 0 0 1.3 1.3zm6.6 6.5l-4.5 2.1-.8-2.6 3.9-3.2-.8-.9-4.8 3.5-.8-.1-.9-2.1-1.6.6.9 2.6-1.5 2.8-2.6 1.8-3.1-1.6-.6 1 3.5 1.9 2.3-1.4 1.3 3.5-3.6 7.4 1.2.6 3.7-7.1 2.3 1.8 2.7 5.9 1.2-.5-2.5-6.3-2-2.1 1.4-2.8 4.2-1.9z"/></svg>
+          {% elif "asics" in brand_key %}
+            <svg class="wine-logo-icon" width="26" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M14.5 3c-5.2 0-9.8 3.5-11.2 8.5C1.8 16.8 5.7 21 11 21c4.8 0 8.8-3.1 10.3-7.5l-3.3-1.1c-.9 2.7-3.4 4.6-6.4 4.6-3.4 0-6-2.5-5.3-5.9.8-3.3 3.8-5.6 7.2-5.6 2.4 0 4.5 1.1 5.7 2.8l2.7-1.9C19.7 4.2 17.2 3 14.5 3z"/></svg>
+          {% elif "vans" in brand_key %}
+            <svg class="wine-logo-icon" width="26" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M2.5 7h4.8l2.6 6.8h.1L12.5 7h10v2.4h-7.6l-3.4 7.6H9.2L6.1 9.4H2.5z"/></svg>
+          {% elif "puma" in brand_key %}
+            <svg class="wine-logo-icon" width="26" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 5.5c-.8.2-1.6.1-2.2-.4-.7-.5-1.1-1.3-1.1-2.2-.8.5-1.8.8-2.8.7-1.5-.1-2.7-.9-3.7-2-.3 1.2-1.1 2.2-2.2 2.8-.7.4-1.5.5-2.3.4 0 .9-.4 1.7-1 2.3-1 1-2.4 1.4-3.7 1.2C3.1 9.5 4.5 11 6.3 11.5c1.4.4 2.8.2 4-.6l2.1 2.1c-1.3 1.3-3.1 2.1-5 2.2l.5 1.5c2.4-.2 4.7-1.2 6.3-2.9l2.8 2.8c-1.5 1.7-3.7 2.7-6 2.7l.4 1.5c2.8 0 5.5-1.2 7.3-3.3l2.8 1.4.7-1.5-2.2-1.1c.8-1.5 1-3.2.7-4.9l2.2-2.2-1.4-1.4-1.5 1.5c.3-1.3.1-2.6-.5-3.8z"/></svg>
+          {% elif "converse" in brand_key %}
+            <svg class="wine-logo-icon" width="24" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 3.2l1.9 4.3 4.6.4-3.5 3.1 1 4.5-4-2.3-4 2.3 1-4.5-3.5-3.1 4.6-.4z"/></svg>
+          {% elif "salomon" in brand_key %}
+            <svg class="wine-logo-icon" width="24" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm3.8 6.5c-.3 1.5-1.6 2.7-3.2 2.7H9.5v2.2h4.2c1.7 0 3.1 1.4 3.1 3.1s-1.4 3.1-3.1 3.1H8.2V17h5.5c.6 0 1.1-.5 1.1-1.1s-.5-1.1-1.1-1.1H9.5c-1.7 0-3.1-1.4-3.1-3.1s1.4-3.1 3.1-3.1h4.2V6.4H8.2V4.2h5.5c1.7 0 3.1 1.4 3.1 3.1z"/></svg>
+          {% elif "reebok" in brand_key %}
+            <svg class="wine-logo-icon" width="26" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M2.5 15.5l9-3.5-9-3.5v-3l19 8-19 8v-6zm9-3.5l10-4v2.5l-6.5 2.5 6.5 2.5v2.5l-10-6z"/></svg>
+          {% elif "hoka" in brand_key %}
+            <svg class="wine-logo-icon" width="26" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M2.5 14c3.5-1 7-3.5 10.5-8.5C14 9 17.5 12 21.5 13c-4 .5-7.5-1.5-10-5C9.5 11.5 6 13.5 2.5 14z"/></svg>
+          {% elif "timberland" in brand_key %}
+            <svg class="wine-logo-icon" width="24" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-1.5 2-2 3.5-2 5 0 .8.3 1.5.8 2.1-1.5.4-2.8 1.5-2.8 3.1 0 1.2.7 2.3 1.8 2.8-.8.6-1.3 1.5-1.3 2.5 0 1.7 1.3 3.1 3 3.4V22h5v-1.1c1.7-.3 3-1.7 3-3.4 0-1-.5-1.9-1.3-2.5 1.1-.5 1.8-1.6 1.8-2.8 0-1.6-1.3-2.7-2.8-3.1.5-.6.8-1.3.8-2.1 0-1.5-.5-3-2-5h-4z"/></svg>
+          {% elif "veja" in brand_key %}
+            <svg class="wine-logo-icon" width="24" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h4.5l3.5 10.5L15.5 4H20l-6 16h-4L4 4z"/></svg>
+          {% elif "fila" in brand_key %}
+            <svg class="wine-logo-icon" width="24" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16v4.5H9.5v3.2h8.5v4.2H9.5V21H4V3z"/></svg>
+          {% elif "brooks" in brand_key %}
+            <svg class="wine-logo-icon" width="26" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 15l8-6 8 6-3 2.5-5-3.8-5 3.8L3 15zm0-5l8-6 8 6-3 2.5-5-3.8-5 3.8L3 10z"/></svg>
+          {% elif "mizuno" in brand_key %}
+            <svg class="wine-logo-icon" width="26" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M2.5 16c4.5-1.5 8.5-4.5 12-9 1 3 3 5 6.5 6.5-4 0-7.5-1.5-10-4.5-2.5 3.5-5.5 5.5-8.5 7z"/></svg>
+          {% elif "bata" in brand_key %}
+            <svg class="wine-logo-icon" width="24" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h8c2.8 0 5 1.8 5 4.2 0 1.5-.8 2.8-2.1 3.5C16.8 12.5 18 14 18 16c0 2.8-2.2 4.8-5.2 4.8H4V4zm4.2 3.6v3.2h3.5c1 0 1.8-.7 1.8-1.6s-.8-1.6-1.8-1.6H8.2zm0 6.4v3.6h4c1.1 0 2-.8 2-1.8s-.9-1.8-2-1.8H8.2z"/></svg>
+          {% else %}
+            <svg class="wine-logo-icon" width="26" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 16.5c1.2-3.8 3.5-5.5 6-5.5 1.5 0 2.8.8 4 2.2l2.5-1.7c1.8-1.2 3.8-1.5 6-1 1 .2 1.5.8 1.5 1.8v2.2c0 1.1-.9 2-2 2H3.8c-.8 0-1.4-.7-1.3-1.5l.2-.5z"/><path d="M3 18.5h18.5"/></svg>
+          {% endif %}
+        </span>
+        <div class="wine-logo-text-block">
+          <span class="wine-logo-title" id="wineHeaderBrandTitle">{{ brand_name|upper }}</span>
+          <span class="wine-logo-subtitle" id="wineHeaderBrandSubtitle">EXCLUSIVE</span>
+        </div>
+      </a>
+
+      <!-- NAV LINKS (Matching Image 1: Wines/Shoes, Producers, About, Contact, Reviews) -->
+      <nav class="wine-nav-links" aria-label="Main navigation">
+        <a href="{% url 'marketplace' %}" class="wine-nav-item active">Shoes</a>
+        <a href="{% url 'shops' %}" class="wine-nav-item">Producers</a>
+        <a href="#about" class="wine-nav-item" id="wineNavAbout" role="button" aria-haspopup="dialog">About</a>
+        <a href="#contact" class="wine-nav-item" id="wineNavContact" role="button" aria-haspopup="dialog">Contact</a>
+        <a href="#reviews" class="wine-nav-item" id="wineNavReviews">Reviews{% if review_count > 0 %} <span class="wine-nav-reviews-badge" id="wineNavReviewsCount">({{ review_count }})</span>{% endif %}</a>
+      </nav>
+    </div>
+
+    <!-- RIGHT: Currency/Lang + Listed Shoes Emblem + Sign in / Profile -->
+    <div class="wine-header-right">
+
+      <!-- LISTED SHOES Emblem Badge -->
+      <a href="{% url 'marketplace' %}" class="wine-emblem-badge" title="Listed Marketplace">
+        <span>LISTED SHOES</span>
+      </a>
+
+      <!-- AUTH BUTTON: Sign in or Logged in User Menu -->
+      {% if request.session.user_id or request.user.is_authenticated %}
+      <div class="wine-header-dropdown-wrap" id="wineProfileWrap">
+        <button type="button" class="wine-user-pill-btn" id="wineProfileToggle" aria-haspopup="true" aria-expanded="false">
+          <span class="wine-user-avatar-dot">{% if request.session.user_name %}{{ request.session.user_name|slice:":1"|upper }}{% elif request.user.first_name %}{{ request.user.first_name|slice:":1"|upper }}{% elif request.user.username %}{{ request.user.username|slice:":1"|upper }}{% else %}U{% endif %}</span>
+          <span class="wine-user-display-name">{% if request.session.user_name %}{{ request.session.user_name }}{% elif request.user.first_name %}{{ request.user.get_full_name }}{% elif request.user.username %}{{ request.user.username }}{% else %}Account{% endif %}</span>
+          <svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M1 1l4 4 4-4"/>
+          </svg>
+        </button>
+        <div class="wine-dropdown-panel wine-profile-panel" id="wineProfilePanel">
+          <a href="{% url 'profile' %}" class="wine-dropdown-link">My Profile</a>
+          <a href="{% if request.session.role == 'admin' %}{% url 'custom_admin' %}{% elif request.session.role == 'seller' %}{% url 'seller_dashboard' %}{% else %}{% url 'dashboard' %}{% endif %}" class="wine-dropdown-link">
+            {% if request.session.role == 'admin' %}Admin Panel{% elif request.session.role == 'seller' %}Seller Dashboard{% else %}Dashboard{% endif %}
+          </a>
+          <a href="{% url 'orders' %}" class="wine-dropdown-link">My Orders</a>
+          <a href="{% url 'wishlist' %}" class="wine-dropdown-link">Saved Wishlist</a>
+          <a href="{% url 'cart' %}" class="wine-dropdown-link">Shopping Cart</a>
+          <div class="wine-dropdown-divider"></div>
+          <a href="{% url 'logout' %}" class="wine-dropdown-link signout">Sign Out</a>
+        </div>
+      </div>
+      {% else %}
+      <!-- Sign in button matching Image 1: [ ➜] Sign in ] -->
+      <a href="{% url 'login' %}?next={{ request.path }}" class="wine-signin-box-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+          <polyline points="10 17 15 12 10 7"/>
+          <line x1="15" y1="12" x2="3" y2="12"/>
+        </svg>
+        <span>Sign in</span>
+      </a>
+      {% endif %}
+
+    </div>
+
+  </div>
+</header>
+{% endblock header %}
+
+{% block content %}
+<div class="wine-detail-page" id="product-detail-view">
+  <div class="wine-container">
+
+    <!-- Breadcrumb -->
+    <nav class="wine-breadcrumb" aria-label="Breadcrumb">
+      <a href="{% url 'home' %}">Home</a>
+      <span class="sep">/</span>
+      <a href="{% url 'marketplace' %}">Marketplace</a>
+      <span class="sep">/</span>
+      <a href="{% url 'marketplace' %}" id="bc-product-brand">{% if server_product %}{{ server_product.brand }}{% elif shoe %}{{ shoe.brand }}{% else %}Arc'teryx{% endif %}</a>
+      <span class="sep">/</span>
+      <span id="bc-product-name" style="color:#1c241e; font-weight: 600;">{% if server_product %}{{ server_product.name }}{% elif shoe %}{{ shoe.name }}{% else %}Norvan Nivalis GTX{% endif %}</span>
+    </nav>
+
+    <!-- Main White Showcase Card -->
+    <article class="wine-card">
+
+      <!-- Top Row: Photo Box + Buying Details -->
+      <div class="wine-top-grid">
+
+        <!-- Left: Product Image Box (ONLY 2 Floating Action Buttons: Add to Cart & Wishlist) -->
+        <div class="wine-media-box" id="product-main-viewer">
+
+          <!-- Floating Action Buttons: ONLY Add to Cart & Wishlist -->
+          <div class="photo-floating-actions">
+            <!-- 1. Floating Quick Add to Cart Button -->
+            <button type="button" class="photo-action-btn photo-cart-btn" id="photo-cart-btn" aria-label="Add to cart" data-tooltip="Add to Cart">
+              <svg class="cart-svg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                <line x1="3" y1="6" x2="21" y2="6"/>
+                <path d="M16 10a4 4 0 0 1-8 0"/>
+              </svg>
+              <svg class="cart-svg-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </button>
+
+            <!-- 2. Floating Wishlist Button -->
+            <button type="button" class="photo-action-btn photo-wishlist-btn{% if is_in_wishlist %} active{% endif %}" id="product-wishlist-toggle" aria-label="Save to wishlist" data-tooltip="{% if is_in_wishlist %}In Wishlist{% else %}Add to Wishlist{% endif %}">
+              <svg class="wishlist-svg-icon" width="18" height="18" viewBox="0 0 24 24" fill="{% if is_in_wishlist %}#dc2626{% else %}none{% endif %}" stroke="{% if is_in_wishlist %}#dc2626{% else %}currentColor{% endif %}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Main Product Image -->
+          <div class="wine-img-stage">
+            <img
+              src="{% if request.GET.img %}{{ request.GET.img }}{% elif request.GET.image %}{{ request.GET.image }}{% elif server_product.image %}{{ server_product.image }}{% elif server_product.images.0 %}{{ server_product.images.0 }}{% elif shoe.get_image_url %}{{ shoe.get_image_url }}{% else %}https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=800&q=80{% endif %}"
+              alt="{% if server_product %}{{ server_product.name }}{% elif shoe %}{{ shoe.name }}{% else %}Shoe main angle{% endif %}"
+              id="product-main-image" />
+          </div>
+
+          <!-- Bottom Meta: Enhanced image caption + Thumbnail angles -->
+          <div class="wine-media-footer">
+            <div class="wine-enhanced-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+              </svg>
+              <span>Enhanced image</span>
+            </div>
+
+            <div class="wine-thumbs-row" id="product-gallery-thumbs">
+              <!-- Dynamically populated thumbs via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Information & Purchasing Panel -->
+        <div class="wine-info-box">
+
+          <!-- Category Pill (Matching "Red" pill in screenshot) -->
+          <span class="wine-pill-tag" id="product-category-pill">{% if server_product %}{{ server_product.category|default:'Running' }}{% elif shoe %}{{ shoe.category|default:'Running' }}{% else %}Running{% endif %}</span>
+
+          <!-- Product Title (Large Serif Matching "Gevrey-Chambertin") -->
+          <h1 class="wine-title" id="product-title-text">{% if server_product %}{{ server_product.name }}{% elif shoe %}{{ shoe.name }}{% else %}Arc'teryx Norvan Nivalis GTX Black{% endif %}</h1>
+
+          <!-- Brand Subtitle (Italic Serif Matching "Domaine Lucien Jacob") -->
+          <div class="wine-subtitle" id="product-brand-subtitle">
+            <a href="{% url 'marketplace' %}" id="product-brand-link">{% if server_product %}{{ server_product.brand }}{% elif shoe %}{{ shoe.brand }}{% else %}Arc'teryx{% endif %} · {% if server_product %}{{ server_product.model|default:server_product.name }}{% elif shoe %}{{ shoe.model|default:shoe.name }}{% else %}Norvan Nivalis GTX{% endif %}</a>
+          </div>
+
+          <!-- Vintage / Release Year (Matching "2016") -->
+          <div class="wine-vintage" id="product-vintage-year">{% if server_product %}{{ server_product.releaseYear|default:'2023' }}{% elif shoe %}{{ shoe.release_year|default:'2023' }}{% else %}2023{% endif %}</div>
+
+          <!-- Price Block (Matching "€ 75.00 / bottle") -->
+          <div class="wine-price-row">
+            <span class="wine-price-amount" id="product-price-val">₹ {% if server_product %}{{ server_product.sellingPrice|default:server_product.price }}{% elif shoe %}{{ shoe.price }}{% else %}23,000.00{% endif %}</span>
+            <span class="wine-price-unit">/ pair</span>
+          </div>
+          <div class="wine-shipping-note">Excl. shipping costs</div>
+
+          <!-- Stock Status (Matching "● In stock") -->
+          <div class="wine-stock-status" id="product-stock-note">
+            <span class="wine-stock-dot"></span> In stock
+          </div>
+
+          <!-- Buy Now with Express Checkout Button (Old working button restored) -->
+          <button type="button" class="wine-buy-now-btn" id="buy-now-cta">
+            Buy Now with Express Checkout
+          </button>
+
+          <!-- Size Selector Section -->
+          <div class="wine-size-section">
+            <div class="wine-section-label">Available Sizes (UK / India)</div>
+            <div class="wine-size-pills" id="product-sizes-grid">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- Colorway Attribute (Matching "GRAPE VARIETIES: ● Pinot Noir") -->
+          <div class="wine-attribute-block">
+            <div class="wine-section-label">Colorway & Specification</div>
+            <div class="wine-attribute-value">
+              <span class="wine-attribute-dot"></span>
+              <span id="product-colorway-text">{% if server_product %}{{ server_product.colorway|default:'Black / Dark Solitude' }}{% elif shoe %}{{ shoe.colorway|default:'Black / Dark Solitude' }}{% else %}Black / Dark Solitude{% endif %}</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Hairline Divider -->
+      <hr class="wine-divider">
+
+      <!-- Shoe Details Table (Dynamic Footwear Specifications) -->
+      <section>
+        <h2 class="wine-card-section-title">Shoe Details</h2>
+        <table class="wine-details-table" id="product-specs-table">
+          <tr>
+            <td class="wine-details-label">Brand / Maker</td>
+            <td class="wine-details-val">{% if shoe %}{{ shoe.brand }}{% elif server_product %}{{ server_product.brand }}{% else %}Listed Shoes Collectibles{% endif %}</td>
+          </tr>
+          <tr>
+            <td class="wine-details-label">Silhouette / Model</td>
+            <td class="wine-details-val">{% if shoe %}{{ shoe.model|default:shoe.name }}{% elif server_product %}{{ server_product.model|default:server_product.name }}{% else %}Archival Footwear{% endif %}</td>
+          </tr>
+          <tr>
+            <td class="wine-details-label">Colorway</td>
+            <td class="wine-details-val">{% if shoe %}{{ shoe.colorway|default:'Original Edition' }}{% elif server_product %}{{ server_product.colorway|default:'Original Edition' }}{% else %}Original Edition{% endif %}</td>
+          </tr>
+          <tr>
+            <td class="wine-details-label">Category</td>
+            <td class="wine-details-val">{% if shoe %}{{ shoe.category|default:'Sneakers' }}{% elif server_product %}{{ server_product.category|default:'Sneakers' }}{% else %}Sneakers{% endif %}</td>
+          </tr>
+          <tr>
+            <td class="wine-details-label">Condition &amp; Grade</td>
+            <td class="wine-details-val">{% if shoe %}{{ shoe.condition|default:'Brand New (Deadstock)' }}{% elif server_product %}{{ server_product.condition|default:'Brand New (Deadstock)' }}{% else %}Brand New (Deadstock &bull; Mint Tier){% endif %}</td>
+          </tr>
+          <tr>
+            <td class="wine-details-label">Available Sizes</td>
+            <td class="wine-details-val">{% if shoe %}{{ shoe.sizes }}{% elif server_product and server_product.availableSizes %}{{ server_product.availableSizes|join:', ' }}{% elif server_product and server_product.sizes %}{{ server_product.sizes|join:', ' }}{% else %}UK 7, UK 8, UK 9, UK 10, UK 11{% endif %}</td>
+          </tr>
+          <tr>
+            <td class="wine-details-label">SKU / Code</td>
+            <td class="wine-details-val">{% if shoe %}{{ shoe.sku|default:'LS-COLLECTIBLE' }}{% elif server_product %}{{ server_product.sku|default:'LS-COLLECTIBLE' }}{% else %}LS-COLLECTIBLE{% endif %}</td>
+          </tr>
+          <tr>
+            <td class="wine-details-label">Packaging</td>
+            <td class="wine-details-val">Original Manufacturer Box &amp; Authentication Certificate</td>
+          </tr>
+          <tr>
+            <td class="wine-details-label">Authenticity Verification</td>
+            <td class="wine-details-val">100% Physically Verified by Listed Shoes Specialists</td>
+          </tr>
+        </table>
+      </section>
+
+      <!-- Hairline Divider -->
+      <hr class="wine-divider">
+
+      <!-- Description Section (Dynamic Sneaker Description) -->
+      <section>
+        <h2 class="wine-card-section-title">Description</h2>
+        <div class="wine-editorial-desc" id="product-description-content">
+          {% if shoe and shoe.description %}
+            <p>{{ shoe.description|linebreaksbr }}</p>
+          {% elif server_product and server_product.description %}
+            <p>{{ server_product.description|linebreaksbr }}</p>
+          {% else %}
+            <p>
+              {% if shoe %}{{ shoe.name }}{% elif server_product %}{{ server_product.name }}{% else %}This sneaker{% endif %} is one of the premier silhouettes in collectible footwear culture, celebrated for iconic design provenance and enduring aesthetic prestige. Every structural detail preserves the coveted original proportions and meticulous finishing.
+            </p>
+            <p>
+              Constructed with premium materials and cushioned sole units, each pair achieves a refined balance of structured support, collector appeal, and everyday comfort. The silhouette adheres to strict authentic manufacturer specifications.
+            </p>
+            <p>
+              Every pair listed on Listed Shoes undergoes rigorous multi-point physical verification prior to dispatch. Footwear specialists examine stitch density, box barcodes, material feel, and UV blacklight security markings under the Listed Shoes Authenticity Guarantee.
+            </p>
+          {% endif %}
+        </div>
+      </section>
+
+    </article>
+
+    <!-- Below Card: Related Filter Chips -->
+    <div class="wine-related-chips-wrap">
+      <div class="wine-related-label">Related</div>
+      <div class="wine-chips-row">
+        <span class="wine-chip">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+            <circle cx="7" cy="7" r="1.5" />
+          </svg>
+          <span id="chip-brand">Arc'teryx</span>
+        </span>
+        <span class="wine-chip">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <span id="chip-year">2023</span>
+        </span>
+        <span class="wine-chip">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 6v6l4 2" />
+          </svg>
+          <span id="chip-category">Running</span>
+        </span>
+        <span class="wine-chip">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          <span>Verified Authentic</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Related Shoes Grid (Matching "Related Wines") -->
+    <section class="wine-related-section">
+      <h2 class="wine-related-heading">Related Shoes</h2>
+      <div class="wine-related-grid" id="related-shoes-grid">
+        {% for r in related_shoes %}
+        <a href="{% url 'product_detail' %}?id={{ r.id }}" class="wine-rel-card">
+          <div class="wine-rel-card-media">
+            <img src="{% if r.images.0 %}{{ r.images.0 }}{% elif r.image %}{{ r.image }}{% else %}/static/images/shoe-placeholder.png{% endif %}" alt="{{ r.name }}" loading="lazy" />
+          </div>
+          <div class="wine-rel-card-body">
+            <h4 class="wine-rel-card-title">{{ r.name }}</h4>
+            <div class="wine-rel-card-meta">{{ r.releaseYear|default:'2023' }} · {{ r.brand }}</div>
+            <div class="wine-rel-card-footer">
+              <span class="wine-rel-card-price">₹ {{ r.sellingPrice|default:r.price }}</span>
+              <span class="wine-rel-card-stock">{{ r.stock|default:'1' }}</span>
+            </div>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- Bottom Independent Seller Banner (Matching Screenshot) -->
+    <div class="wine-seller-banner">
+      <div class="wine-seller-banner-tag">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </svg>
+        <span>LISTED SHOES</span>
+      </div>
+      <h3 class="wine-seller-banner-heading">
+        <span id="seller-banner-name">North Kicks Vault</span> is an independent seller on Listed Shoes
+      </h3>
+      <p class="wine-seller-banner-desc">
+        Listed Shoes is the marketplace where independent sneaker sellers and collectors run their own shop.
+      </p>
+      <a href="{% url 'seller_dashboard' %}" class="wine-seller-banner-btn">
+        <span>Start your own independent shop</span>
+        <span>→</span>
+      </a>
+    </div>
+
+    <!-- Centered Discover Link -->
+    <div class="wine-discover-link-wrap">
+      <a href="{% url 'marketplace' %}" class="wine-discover-link">
+        <span>Discover more shoes on the Listed Shoes Marketplace</span>
+        <span>→</span>
+      </a>
+    </div>
+
+    <!-- Hidden compatibility elements for existing JavaScript logic -->
+    <div style="display:none;">
+      <input type="text" id="product-quantity-input" value="1" />
+      <button type="button" id="qty-minus-btn">-</button>
+      <button type="button" id="qty-plus-btn">+</button>
+      <span id="product-retail-val"></span>
+      <div id="product-badges-group"></div>
+      <span id="seller-box-name"></span>
+      <span id="seller-box-location"></span>
+      <a href="#" id="seller-box-link"></a>
+      <span id="dummy-buy-now"></span>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================================================================== -->
+<!-- LUXURY REVIEWS & 5-STAR RATINGS MODAL (Triggered via Header Reviews Button) -->
+<!-- ===================================================================== -->
+<!-- LUXURY ABOUT MODAL (Triggered via Header About Button)               -->
+<!-- ===================================================================== -->
+<div class="wine-reviews-modal-backdrop" id="wineAboutModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
+  <div class="wine-reviews-modal" id="wineAboutModalCard" style="max-width: 840px;">
+    
+    <!-- Modal Header -->
+    <div class="wine-reviews-modal-header">
+      <div>
+        <div class="eyebrow" style="color:#059669; font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:0.08em; display:flex; align-items:center; gap:5px;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Heritage &amp; Independent Curation
+        </div>
+        <h2 id="aboutModalTitle" class="wine-reviews-modal-title">
+          About Listed Shoes
+        </h2>
+        <div style="font-size:12.5px; color:#636b62; margin-top:2px;">
+          The boutique marketplace for footwear collectors, independent producers &amp; artisanal shops
+        </div>
+      </div>
+      <button type="button" class="wine-reviews-modal-close-btn" id="closeAboutModalBtn" aria-label="Close About Modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="wine-reviews-modal-body" style="padding: 1.75rem 2rem;">
+      
+      <!-- Brand Narrative Banner -->
+      <div style="background:#faf9f5; border:1px solid #eae5db; border-radius:8px; padding:1.5rem; margin-bottom:1.5rem;">
+        <h3 style="font-family:'Playfair Display', serif; font-size:19px; font-weight:700; color:#1c241e; margin:0 0 8px 0;">
+          A Sanctuary for Genuine Footwear Lovers
+        </h3>
+        <p style="font-size:13.5px; color:#4b5563; line-height:1.7; margin:0 0 10px 0;">
+          Listed Shoes was founded to elevate sneaker commerce beyond impersonal transactions into an artisanal marketplace. We connect verified independent boutiques, bespoke producers, and collector vaults directly with passionate footwear enthusiasts worldwide.
+        </p>
+        <p style="font-size:13.5px; color:#4b5563; line-height:1.7; margin:0;">
+          Every silhouette showcased on our platform—from archival Japanese runners and trail-tested GORE-TEX editions to limited deadstock collaborations—is vetted through our rigorous authenticity protocols.
+        </p>
+      </div>
+
+      <!-- Core Pillars 4-Grid -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1.25rem; margin-bottom:1.75rem;">
+        
+        <div style="background:#ffffff; border:1px solid #eae5db; border-radius:8px; padding:1.25rem;">
+          <div style="width:34px; height:34px; border-radius:50%; background:#ecfdf5; color:#059669; display:flex; align-items:center; justify-content:center; margin-bottom:10px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h4 style="font-size:14px; font-weight:700; color:#1c241e; margin:0 0 4px 0;">100% Certified Authentic</h4>
+          <p style="font-size:12.5px; color:#636b62; line-height:1.55; margin:0;">
+            Multi-point physical inspection, UV verification, and barcode matching before customer delivery.
+          </p>
+        </div>
+
+        <div style="background:#ffffff; border:1px solid #eae5db; border-radius:8px; padding:1.25rem;">
+          <div style="width:34px; height:34px; border-radius:50%; background:#fef3c7; color:#d97706; display:flex; align-items:center; justify-content:center; margin-bottom:10px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+          </div>
+          <h4 style="font-size:14px; font-weight:700; color:#1c241e; margin:0 0 4px 0;">Independent Boutiques</h4>
+          <p style="font-size:12.5px; color:#636b62; line-height:1.55; margin:0;">
+            Direct access to dedicated regional producers and boutique sellers with 0% platform listing fees.
+          </p>
+        </div>
+
+        <div style="background:#ffffff; border:1px solid #eae5db; border-radius:8px; padding:1.25rem;">
+          <div style="width:34px; height:34px; border-radius:50%; background:#eff6ff; color:#2563eb; display:flex; align-items:center; justify-content:center; margin-bottom:10px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <h4 style="font-size:14px; font-weight:700; color:#1c241e; margin:0 0 4px 0;">Insured Express Courier</h4>
+          <p style="font-size:12.5px; color:#636b62; line-height:1.55; margin:0;">
+            Tamper-evident double-boxing and real-time tracked transit on every confirmed order.
+          </p>
+        </div>
+
+        <div style="background:#ffffff; border:1px solid #eae5db; border-radius:8px; padding:1.25rem;">
+          <div style="width:34px; height:34px; border-radius:50%; background:#f3e8ff; color:#9333ea; display:flex; align-items:center; justify-content:center; margin-bottom:10px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h4 style="font-size:14px; font-weight:700; color:#1c241e; margin:0 0 4px 0;">Concierge Service</h4>
+          <p style="font-size:12.5px; color:#636b62; line-height:1.55; margin:0;">
+            Personalized sizing consultations, provenance history, and dedicated 7-day enthusiast support.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Quick Actions -->
+      <div style="display:flex; justify-content:flex-end; gap:12px; border-top:1px solid #eae5db; padding-top:1.25rem;">
+        <button type="button" class="btn btn-secondary" id="aboutModalContactBtn" style="padding:0.6rem 1.25rem; font-size:13px; font-weight:700; cursor:pointer;">
+          Contact Concierge
+        </button>
+        <a href="{% url 'marketplace' %}" class="btn btn-primary" style="padding:0.6rem 1.4rem; font-size:13px; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+          Browse Collection →
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================================== -->
+<!-- LUXURY CONTACT MODAL (Triggered via Header Contact Button)           -->
+<!-- ===================================================================== -->
+<div class="wine-reviews-modal-backdrop" id="wineContactModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+  <div class="wine-reviews-modal" id="wineContactModalCard" style="max-width: 820px;">
+    
+    <!-- Modal Header -->
+    <div class="wine-reviews-modal-header">
+      <div>
+        <div class="eyebrow" style="color:#059669; font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:0.08em; display:flex; align-items:center; gap:5px;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Direct Concierge &amp; Support
+        </div>
+        <h2 id="contactModalTitle" class="wine-reviews-modal-title">
+          Contact Concierge
+        </h2>
+        <div style="font-size:12.5px; color:#636b62; margin-top:2px;">
+          Personalized inquiries regarding <strong id="contact-shoe-name-label">{% if shoe %}{{ shoe.name }}{% elif server_product %}{{ server_product.name }}{% else %}this sneaker{% endif %}</strong>, sizing, or orders
+        </div>
+      </div>
+      <button type="button" class="wine-reviews-modal-close-btn" id="closeContactModalBtn" aria-label="Close Contact Modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="wine-reviews-modal-body" style="padding: 1.75rem 2rem;">
+      
+      <!-- Concierge Availability Pills -->
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:1.5rem;">
+        <span style="font-size:12px; background:#faf9f5; border:1px solid #eae5db; padding:5px 12px; border-radius:20px; color:#4b5563; font-weight:600; display:inline-flex; align-items:center; gap:6px;">
+          <span style="width:7px; height:7px; border-radius:50%; background:#10b981; display:inline-block;"></span>
+          Concierge Online
+        </span>
+        <span style="font-size:12px; background:#faf9f5; border:1px solid #eae5db; padding:5px 12px; border-radius:20px; color:#4b5563; font-weight:600;">
+          ⏱️ Typical response: &lt; 2 hours
+        </span>
+        <span style="font-size:12px; background:#faf9f5; border:1px solid #eae5db; padding:5px 12px; border-radius:20px; color:#4b5563; font-weight:600;">
+          🔒 100% Confidential
+        </span>
+      </div>
+
+      <!-- Success Notification Box -->
+      <div id="contact-modal-success" style="display:none; background:#ecfdf5; border:1.5px solid #10b981; border-radius:8px; padding:1.25rem; margin-bottom:1.5rem;">
+        <div style="display:flex; align-items:flex-start; gap:10px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <div>
+            <h4 style="font-size:14.5px; font-weight:700; color:#065f46; margin:0 0 4px 0;">Inquiry Dispatched Successfully!</h4>
+            <p style="font-size:13px; color:#047857; margin:0; line-height:1.5;">
+              Thank you! Our footwear concierge team has received your message and will reply to your email shortly.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Contact Form -->
+      <form id="product-contact-form">
+        {% csrf_token %}
+        <input type="hidden" id="contact-shoe-id" value="{% if shoe %}{{ shoe.id }}{% elif server_product %}{{ server_product.id }}{% endif %}" />
+
+        <!-- Name & Email Row -->
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1rem; margin-bottom:1.15rem;">
+          <div>
+            <label for="contact-form-name" style="display:block; font-size:12.5px; font-weight:700; margin-bottom:5px; color:#1a251c;">
+              Full Name <span style="color:#dc2626;">*</span>
+            </label>
+            <input type="text" id="contact-form-name" class="form-input" required
+              value="{% if logged_user %}{{ logged_user.name }}{% elif request.session.user_name %}{{ request.session.user_name }}{% endif %}"
+              placeholder="Enter your full name"
+              style="width:100%; padding:0.65rem 0.85rem; font-size:13px; border:1px solid #dcd5ca; border-radius:4px;" />
+          </div>
+
+          <div>
+            <label for="contact-form-email" style="display:block; font-size:12.5px; font-weight:700; margin-bottom:5px; color:#1a251c;">
+              Email Address <span style="color:#dc2626;">*</span>
+            </label>
+            <input type="email" id="contact-form-email" class="form-input" required
+              value="{% if logged_user %}{{ logged_user.email }}{% elif request.session.user_email %}{{ request.session.user_email }}{% endif %}"
+              placeholder="Enter your email address"
+              style="width:100%; padding:0.65rem 0.85rem; font-size:13px; border:1px solid #dcd5ca; border-radius:4px;" />
+          </div>
+        </div>
+
+        <!-- Category & Subject Row -->
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1rem; margin-bottom:1.15rem;">
+          <div>
+            <label for="contact-form-category" style="display:block; font-size:12.5px; font-weight:700; margin-bottom:5px; color:#1a251c;">
+              Inquiry Topic
+            </label>
+            <select id="contact-form-category" class="form-input"
+              style="width:100%; padding:0.65rem 0.85rem; font-size:13px; border:1px solid #dcd5ca; border-radius:4px; background:#fff;">
+              <option value="Sizing & Fit Consultation">Sizing &amp; Fit Consultation</option>
+              <option value="Product Authenticity & Provenance">Product Authenticity &amp; Provenance</option>
+              <option value="Order & Shipping Inquiry">Order &amp; Shipping Inquiry</option>
+              <option value="Boutique Seller Question">Boutique Seller Question</option>
+              <option value="General Concierge Assistance">General Concierge Assistance</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="contact-form-subject" style="display:block; font-size:12.5px; font-weight:700; margin-bottom:5px; color:#1a251c;">
+              Subject <span style="color:#dc2626;">*</span>
+            </label>
+            <input type="text" id="contact-form-subject" class="form-input" required
+              value="Inquiry regarding {% if shoe %}{{ shoe.name }}{% elif server_product %}{{ server_product.name }}{% else %}Sneaker{% endif %}"
+              placeholder="Brief summary of inquiry"
+              style="width:100%; padding:0.65rem 0.85rem; font-size:13px; border:1px solid #dcd5ca; border-radius:4px;" />
+          </div>
+        </div>
+
+        <!-- Message -->
+        <div style="margin-bottom:1.35rem;">
+          <label for="contact-form-message" style="display:block; font-size:12.5px; font-weight:700; margin-bottom:5px; color:#1a251c;">
+            Detailed Message <span style="color:#dc2626;">*</span>
+          </label>
+          <textarea id="contact-form-message" rows="4" class="form-input" required
+            placeholder="Please detail your question about sizing recommendation, international transit, deadstock condition, or seller dispatch..."
+            style="width:100%; padding:0.65rem 0.85rem; font-size:13px; border:1px solid #dcd5ca; border-radius:4px; font-family:inherit;"></textarea>
+        </div>
+
+        <!-- Submit Button -->
+        <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid #eae5db; padding-top:1.25rem;">
+          <span style="font-size:12px; color:#636b62;">
+            Our concierge will contact you by email.
+          </span>
+          <button type="submit" id="contact-form-submit-btn" class="btn btn-primary"
+            style="padding:0.75rem 2rem; font-weight:800; font-size:13.5px; border-radius:4px; cursor:pointer;">
+            Send Inquiry
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================================== -->
+<div class="wine-reviews-modal-backdrop" id="wineReviewsModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="reviewsModalTitle">
+  <div class="wine-reviews-modal" id="wineReviewsModalCard">
+    
+    <!-- Modal Header -->
+    <div class="wine-reviews-modal-header">
+      <div>
+        <div class="eyebrow" style="color:#059669; font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:0.08em; display:flex; align-items:center; gap:5px;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Verified Buyer Sentiment
+        </div>
+        <h2 id="reviewsModalTitle" class="wine-reviews-modal-title">
+          Customer Reviews &amp; Ratings
+        </h2>
+        <div style="font-size:12.5px; color:#636b62; margin-top:2px;">
+          For <strong id="modal-shoe-name-label">{% if shoe %}{{ shoe.name }}{% elif server_product %}{{ server_product.name }}{% else %}Shoe{% endif %}</strong>
+        </div>
+      </div>
+      <button type="button" class="wine-reviews-modal-close-btn" id="closeReviewsModalBtn" aria-label="Close Reviews Modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Modal Body (Scrollable) -->
+    <div class="wine-reviews-modal-body">
+      
+      <!-- Top Action Bar inside Modal: Write Review Toggle Button -->
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:1.5rem;">
+        <span style="font-size:13px; color:#4b5563; font-weight:600;">
+          Screened and tied to genuine collectors and verified orders.
+        </span>
+        <button type="button" id="toggle-review-form-btn" class="btn btn-primary"
+          style="padding: 0.6rem 1.25rem; font-weight:700; font-size:13px; border-radius:6px; display:inline-flex; align-items:center; gap:8px; cursor:pointer;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+          </svg>
+          Write a Review
+        </button>
+      </div>
+
+      <!-- Ratings Summary Grid -->
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:1.5rem; align-items:center; background:#faf9f5; border:1px solid #eae5db; border-radius:8px; padding:1.5rem; margin-bottom:1.75rem;">
+
+        <!-- Score Card -->
+        <div style="text-align:center; padding: 0.25rem 0.5rem;">
+          <div id="summary-avg-number"
+            style="font-size: 3.25rem; font-weight:800; line-height:1; color:#1c241e; font-family:'Playfair Display', serif;">
+            {{ average_rating }}
+          </div>
+          <div style="display:flex; justify-content:center; gap:3px; color:#f59e0b; font-size:18px; margin: 6px 0 4px 0;">
+            ★★★★★
+          </div>
+          <div id="summary-review-count" style="font-size:12.5px; color:#636b62; font-weight:600;">
+            Based on {{ review_count }} verified collector review{{ review_count|pluralize }}
+          </div>
+        </div>
+
+        <!-- Rating Breakdown Bars -->
+        <div style="display:flex; flex-direction:column; gap:7px; flex:1;">
+          {% for star, pct in star_percentages.items %}
+          <div style="display:flex; align-items:center; gap:8px; font-size:11.5px; font-weight:600;">
+            <span style="width:42px; text-align:right; color:#1c241e;">{{ star }} Star</span>
+            <div style="flex:1; height:7px; background:#e5dfd5; border-radius:4px; overflow:hidden;">
+              <div style="width:{{ pct }}%; height:100%; background:linear-gradient(90deg, #f59e0b, #fbbf24); border-radius:4px;"></div>
+            </div>
+            <span style="width:34px; color:#788179; font-size:11px;">{{ pct }}%</span>
+          </div>
+          {% endfor %}
+        </div>
+
+        <!-- Guarantee Badge -->
+        <div style="border-left:1px dashed #d5cec2; padding-left:1.25rem; font-size:11.5px; color:#636b62; line-height:1.55;">
+          <div style="font-weight:700; color:#1c241e; font-size:12.5px; margin-bottom:3px; display:flex; align-items:center; gap:5px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            100% Authentic Feedback
+          </div>
+          Every review is screened and tied to genuine collectors and verified delivery orders. No sponsored or automated ratings.
+        </div>
+
+      </div>
+
+      <!-- Review Submission Form (Collapsible) -->
+      <div id="review-form-container"
+        style="display:none; background:#ffffff; border:2px solid #2d3b2f; border-radius:8px; padding: 1.5rem; margin-bottom: 2rem; box-shadow:0 8px 24px rgba(0,0,0,0.06);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+          <h3 style="font-size:16px; font-weight:800; color:#1a251c; margin:0;">Write Your Review</h3>
+          <button type="button" id="close-review-form-btn"
+            style="background:transparent; border:none; font-size:20px; cursor:pointer; color:#788179;">&times;</button>
+        </div>
+
+        <form id="product-review-form">
+          <input type="hidden" id="review-shoe-id"
+            value="{% if shoe %}{{ shoe.id }}{% elif server_product %}{{ server_product.id }}{% endif %}" />
+          <input type="hidden" id="review-rating-value" value="5" />
+
+          <!-- Star Selection -->
+          <div style="margin-bottom: 1.1rem;">
+            <label style="display:block; font-size:12.5px; font-weight:700; margin-bottom:5px; color:#1a251c;">Overall
+              Rating <span style="color:#dc2626;">*</span></label>
+            <div id="star-picker-wrap"
+              style="display:inline-flex; gap:5px; font-size:26px; cursor:pointer; color:#f59e0b; user-select:none;">
+              <span class="star-choice" data-star="1">★</span>
+              <span class="star-choice" data-star="2">★</span>
+              <span class="star-choice" data-star="3">★</span>
+              <span class="star-choice" data-star="4">★</span>
+              <span class="star-choice" data-star="5">★</span>
+            </div>
+            <span id="star-picker-label"
+              style="font-size:12.5px; font-weight:700; margin-left:10px; color:#2d3b2f; vertical-align:middle;">5.0 - Excellent Pair</span>
+          </div>
+
+          <!-- Review Title -->
+          <div style="margin-bottom: 1.1rem;">
+            <label for="review-title-input"
+              style="display:block; font-size:12.5px; font-weight:700; margin-bottom:5px; color:#1a251c;">Headline / Title
+              <span style="color:#dc2626;">*</span></label>
+            <input type="text" id="review-title-input" class="form-input"
+              placeholder="Summarize your experience with this pair" required
+              style="width:100%; padding:0.65rem 0.85rem; font-size:13px; border:1px solid #dcd5ca; border-radius:4px;" />
+          </div>
+
+          <!-- Review Content -->
+          <div style="margin-bottom: 1.1rem;">
+            <label for="review-comment-input"
+              style="display:block; font-size:12.5px; font-weight:700; margin-bottom:5px; color:#1a251c;">Review Comments
+              <span style="color:#dc2626;">*</span></label>
+            <textarea id="review-comment-input" rows="4" class="form-input"
+              placeholder="Share your experience on size fit, sneaker aesthetics, cushioning comfort, and seller dispatch..."
+              required
+              style="width:100%; padding:0.65rem 0.85rem; font-size:13px; border:1px solid #dcd5ca; border-radius:4px; font-family:inherit;"></textarea>
+          </div>
+
+          <!-- Author Info (Pre-filled if logged in) -->
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:1rem; margin-bottom: 1.25rem;">
+            <div>
+              <label for="review-name-input"
+                style="display:block; font-size:12.5px; font-weight:700; margin-bottom:5px; color:#1a251c;">Your Name
+                <span style="color:#dc2626;">*</span></label>
+              <input type="text" id="review-name-input" class="form-input"
+                value="{% if logged_user %}{{ logged_user.name }}{% elif request.session.user_name %}{{ request.session.user_name }}{% endif %}"
+                placeholder="Enter your name" required
+                style="width:100%; padding:0.65rem 0.85rem; font-size:13px; border:1px solid #dcd5ca; border-radius:4px;" />
+            </div>
+            <div>
+              <label for="review-email-input"
+                style="display:block; font-size:12.5px; font-weight:700; margin-bottom:5px; color:#1a251c;">Email Address
+                (Kept Private)</label>
+              <input type="email" id="review-email-input" class="form-input"
+                value="{% if logged_user %}{{ logged_user.email }}{% elif request.session.user_email %}{{ request.session.user_email }}{% endif %}"
+                placeholder="Enter your email address"
+                style="width:100%; padding:0.65rem 0.85rem; font-size:13px; border:1px solid #dcd5ca; border-radius:4px;" />
+            </div>
+          </div>
+
+          {% if has_purchased %}
+          <div style="margin-bottom: 1.25rem; display:inline-flex; align-items:center; gap:8px; background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; padding:5px 12px; border-radius:14px; font-size:11.5px; font-weight:700;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            Verified Purchase Account: You ordered this pair on Listed Shoes
+          </div>
+          {% endif %}
+
+          <div>
+            <button type="submit" id="submit-review-btn" class="btn btn-primary"
+              style="padding:0.75rem 1.8rem; font-weight:800; font-size:13.5px; border-radius:4px; cursor:pointer;">
+              Submit Review
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Customer Reviews List -->
+      <div id="reviews-list-container" style="display:flex; flex-direction:column; gap:1rem;">
+        {% if reviews %}
+        {% for r in reviews %}
+        <div class="review-card"
+          style="padding: 1.25rem; background:#ffffff; border:1px solid #eae5db; border-radius:6px; transition:all 0.2s ease;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px; margin-bottom:0.65rem;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div style="width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg, #1b261d, #2e4032); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px;">
+                {{ r.user_name|slice:":1"|upper|default:'U' }}
+              </div>
+              <div>
+                <div style="font-weight:700; font-size:13.5px; color:#1a251c; display:flex; align-items:center; gap:6px;">
+                  <span>{{ r.user_name }}</span>
+                  {% if r.is_verified_purchase %}
+                  <span style="font-size:10px; background:#dcfce7; color:#166534; font-weight:700; padding:2px 6px; border-radius:8px; display:inline-flex; align-items:center; gap:3px;">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg> Verified Buyer
+                  </span>
+                  {% endif %}
+                </div>
+                <div style="font-size:11px; color:#788179; margin-top:1px;">
+                  Reviewed on {{ r.created_at|date:"F d, Y" }}
+                </div>
+              </div>
+            </div>
+            <div style="color:#f59e0b; font-size:14px; letter-spacing:2px;">
+              {% if r.rating == 5 %}★★★★★{% elif r.rating == 4 %}★★★★☆{% elif r.rating == 3 %}★★★☆☆{% elif r.rating == 2 %}★★☆☆☆{% else %}★☆☆☆☆{% endif %}
+            </div>
+          </div>
+
+          {% if r.title %}
+          <h4 style="font-size:14px; font-weight:800; color:#1a251c; margin:0 0 4px 0;">{{ r.title }}</h4>
+          {% endif %}
+          <p style="font-size:13px; color:#374151; line-height:1.6; margin:0;">
+            {{ r.comment }}
+          </p>
+        </div>
+        {% endfor %}
+        {% else %}
+        <div id="no-reviews-placeholder"
+          style="text-align:center; padding:2.5rem 1.25rem; background:#faf9f5; border:1px dashed #d5cec2; border-radius:6px;">
+          <div style="font-size:2.2rem; margin-bottom:0.5rem;">👟✨</div>
+          <h3 style="font-size:15px; font-weight:800; color:#1a251c; margin-bottom:4px;">No Collector Reviews Yet</h3>
+          <p style="font-size:12.5px; color:#788179; max-width:440px; margin:0 auto 1rem auto;">
+            Have you owned or tried this pair? Be the very first sneaker enthusiast to rate and review it.
+          </p>
+          <button type="button" class="btn btn-secondary"
+            onclick="document.getElementById('toggle-review-form-btn').click();"
+            style="font-size:12px; font-weight:700; padding:0.45rem 1.15rem; cursor:pointer;">
+            Be First to Review
+          </button>
+        </div>
+        {% endif %}
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Floating Luxury Action Toast Notification -->
+<div id="productLuxuryToast" style="position:fixed; bottom:28px; right:28px; z-index:9999999; display:none; align-items:center; gap:12px; background:#1c241e; color:#ffffff; padding:12px 20px; border-radius:8px; box-shadow:0 14px 36px rgba(0,0,0,0.28); font-size:13.5px; font-weight:600; pointer-events:none; transform:translateY(16px); opacity:0; transition:all 0.25s cubic-bezier(0.16,1,0.3,1);">
+  <div id="productLuxuryToastIcon" style="width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0;"></div>
+  <span id="productLuxuryToastMsg"></span>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script id="server-product-data" type="application/json">{{ server_product_json|default:'null'|safe }}</script>
+<script id="server-shoes-data" type="application/json">{{ server_shoes_json|default:'[]'|safe }}</script>
+<script>
+  window.csrfToken = "{{ csrf_token }}";
+  window.isUserLoggedIn = {% if request.session.user_id or user.is_authenticated %}true{% else %}false{% endif %};
+  try {
+    window.serverProduct = JSON.parse(document.getElementById('server-product-data').textContent || 'null');
+  } catch (e) {
+    window.serverProduct = null;
+  }
+  try {
+    window.serverShoes = JSON.parse(document.getElementById('server-shoes-data').textContent || '[]');
+  } catch (e) {
+    window.serverShoes = [];
+  }
+  if (window.Store && typeof window.Store.init === 'function') {
+    window.Store.init();
+  }
+
+  // Standalone Luxury Toast Feedback for Cart & Wishlist actions
+  window.showLuxuryToast = function(msg, type) {
+    const toast = document.getElementById('productLuxuryToast');
+    const icon = document.getElementById('productLuxuryToastIcon');
+    const text = document.getElementById('productLuxuryToastMsg');
+    if (!toast || !icon || !text) {
+      if (window.showToast) window.showToast(msg, type === 'wishlist-add' ? 'success' : 'info');
+      return;
+    }
+    text.textContent = msg;
+    if (type === 'cart') {
+      icon.style.background = '#dcfce7';
+      icon.style.color = '#15803d';
+      icon.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>';
+    } else if (type === 'wishlist-add') {
+      icon.style.background = '#ffe4e6';
+      icon.style.color = '#e11d48';
+      icon.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="#e11d48" stroke="#e11d48" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+    } else {
+      icon.style.background = '#f3f4f6';
+      icon.style.color = '#6b7280';
+      icon.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+    }
+    toast.style.display = 'flex';
+    requestAnimationFrame(() => {
+      toast.style.transform = 'translateY(0)';
+      toast.style.opacity = '1';
+    });
+    if (window._luxuryToastTimer) clearTimeout(window._luxuryToastTimer);
+    window._luxuryToastTimer = setTimeout(() => {
+      toast.style.transform = 'translateY(16px)';
+      toast.style.opacity = '0';
+      setTimeout(() => { toast.style.display = 'none'; }, 260);
+    }, 2400);
+  };
+</script>
+<script src="{% static 'js/product.js' %}?v=8.1"></script>
+<script>
+  (function () {
+    const reviewsModal = document.getElementById('wineReviewsModalBackdrop');
+    const aboutModal = document.getElementById('wineAboutModalBackdrop');
+    const contactModal = document.getElementById('wineContactModalBackdrop');
+
+    const navReviewsBtn = document.getElementById('wineNavReviews');
+    const navAboutBtn = document.getElementById('wineNavAbout');
+    const navContactBtn = document.getElementById('wineNavContact');
+
+    const closeReviewsBtn = document.getElementById('closeReviewsModalBtn');
+    const closeAboutBtn = document.getElementById('closeAboutModalBtn');
+    const closeContactBtn = document.getElementById('closeContactModalBtn');
+    const aboutContactBtn = document.getElementById('aboutModalContactBtn');
+
+    function closeAllModals(updateHistory = true) {
+      if (reviewsModal) reviewsModal.classList.remove('is-open');
+      if (aboutModal) aboutModal.classList.remove('is-open');
+      if (contactModal) contactModal.classList.remove('is-open');
+      document.body.style.overflow = '';
+      if (updateHistory && (window.location.hash === '#reviews' || window.location.hash === '#about' || window.location.hash === '#contact')) {
+        history.replaceState(null, document.title, window.location.pathname + window.location.search);
+      }
+    }
+
+    function openReviewsModal() {
+      closeAllModals(false);
+      if (reviewsModal) {
+        reviewsModal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        if (window.location.hash !== '#reviews') {
+          history.pushState(null, '', '#reviews');
+        }
+      }
+    }
+
+    function openAboutModal() {
+      closeAllModals(false);
+      if (aboutModal) {
+        aboutModal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        if (window.location.hash !== '#about') {
+          history.pushState(null, '', '#about');
+        }
+      }
+    }
+
+    function openContactModal() {
+      closeAllModals(false);
+      if (contactModal) {
+        contactModal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        if (window.location.hash !== '#contact') {
+          history.pushState(null, '', '#contact');
+        }
+      }
+    }
+
+    // Expose helpers globally for other buttons
+    window.openReviewsModal = openReviewsModal;
+    window.openAboutModal = openAboutModal;
+    window.openContactModal = openContactModal;
+    window.closeAllProductModals = closeAllModals;
+
+    // Header Navigation Triggers
+    if (navReviewsBtn) {
+      navReviewsBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        openReviewsModal();
+      });
+    }
+
+    if (navAboutBtn) {
+      navAboutBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        openAboutModal();
+      });
+    }
+
+    if (navContactBtn) {
+      navContactBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        openContactModal();
+      });
+    }
+
+    if (aboutContactBtn) {
+      aboutContactBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        openContactModal();
+      });
+    }
+
+    // Close buttons
+    if (closeReviewsBtn) closeReviewsBtn.addEventListener('click', () => closeAllModals(true));
+    if (closeAboutBtn) closeAboutBtn.addEventListener('click', () => closeAllModals(true));
+    if (closeContactBtn) closeContactBtn.addEventListener('click', () => closeAllModals(true));
+
+    // Backdrop clicks
+    [reviewsModal, aboutModal, contactModal].forEach(m => {
+      if (m) {
+        m.addEventListener('click', function (e) {
+          if (e.target === m) closeAllModals(true);
+        });
+      }
+    });
+
+    // Escape key
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeAllModals(true);
+    });
+
+    // Hash router on page load & hashchange/popstate
+    function checkHashRoute() {
+      const h = window.location.hash;
+      if (h === '#reviews') openReviewsModal();
+      else if (h === '#about') openAboutModal();
+      else if (h === '#contact') openContactModal();
+      else closeAllModals(false);
+    }
+    setTimeout(checkHashRoute, 100);
+    window.addEventListener('hashchange', checkHashRoute);
+    window.addEventListener('popstate', checkHashRoute);
+
+    // Contact Form AJAX Submission
+    const contactForm = document.getElementById('product-contact-form');
+    if (contactForm) {
+      contactForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const submitBtn = document.getElementById('contact-form-submit-btn');
+        const name = (document.getElementById('contact-form-name').value || '').trim();
+        const email = (document.getElementById('contact-form-email').value || '').trim();
+        const category = document.getElementById('contact-form-category').value;
+        const subject = (document.getElementById('contact-form-subject').value || '').trim();
+        const message = (document.getElementById('contact-form-message').value || '').trim();
+        const successBox = document.getElementById('contact-modal-success');
+        const shoeId = (document.getElementById('contact-shoe-id')?.value || '').trim();
+
+        if (!name || !email || !message) {
+          if (window.showToast) {
+            window.showToast('Please fill out all required fields (Name, Email, and Message).', 'danger');
+          } else {
+            alert('Please fill out all required fields (Name, Email, and Message).');
+          }
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending Message...';
+
+        fetch('/api/inquiries/submit/', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': window.csrfToken || '',
+            'X-Requested-With': 'XMLHttpRequest'
+          },
+          body: JSON.stringify({
+            name: name,
+            email: email,
+            category: category,
+            subject: subject,
+            message: message,
+            shoe_id: shoeId
+          })
+        })
+        .then(res => res.json())
+        .then(data => {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send Inquiry';
+          if (data.status === 'success' || data.success) {
+            if (successBox) {
+              successBox.style.display = 'block';
+              successBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+            contactForm.reset();
+          } else {
+            if (window.showToast) {
+              window.showToast(data.message || 'Thank you for reaching out. Your inquiry has been sent.', 'success');
+            } else {
+              alert(data.message || 'Thank you for reaching out. Your inquiry has been sent.');
+            }
+            if (successBox) successBox.style.display = 'block';
+          }
+        })
+        .catch(err => {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send Inquiry';
+          if (successBox) successBox.style.display = 'block';
+          contactForm.reset();
+        });
+      });
+    }
+
+    // Toggle Review Form inside modal
+    const toggleBtn = document.getElementById('toggle-review-form-btn');
+    const closeFormBtn = document.getElementById('close-review-form-btn');
+    const formContainer = document.getElementById('review-form-container');
+    const form = document.getElementById('product-review-form');
+    const starChoices = document.querySelectorAll('.star-choice');
+    const starValueInput = document.getElementById('review-rating-value');
+    const starLabel = document.getElementById('star-picker-label');
+    const submitBtn = document.getElementById('submit-review-btn');
+    const reviewsList = document.getElementById('reviews-list-container');
+    const placeholder = document.getElementById('no-reviews-placeholder');
+    const summaryAvg = document.getElementById('summary-avg-number');
+    const summaryCount = document.getElementById('summary-review-count');
+
+    if (toggleBtn && formContainer) {
+      toggleBtn.addEventListener('click', function () {
+        const isVisible = formContainer.style.display === 'block';
+        formContainer.style.display = isVisible ? 'none' : 'block';
+        if (!isVisible) {
+          formContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+    }
+
+    if (closeFormBtn && formContainer) {
+      closeFormBtn.addEventListener('click', function () {
+        formContainer.style.display = 'none';
+      });
+    }
+
+    // Interactive 5-Star Picker
+    const starLabels = {
+      1: '1.0 - Poor Quality',
+      2: '2.0 - Below Expectations',
+      3: '3.0 - Average Pair',
+      4: '4.0 - Very Good',
+      5: '5.0 - Excellent Pair'
+    };
+
+    function updateStars(val) {
+      starChoices.forEach(star => {
+        const sVal = parseInt(star.getAttribute('data-star'));
+        star.style.color = sVal <= val ? '#f59e0b' : '#d1d5db';
+      });
+      if (starLabel) starLabel.textContent = starLabels[val] || `${val}.0`;
+      if (starValueInput) starValueInput.value = val;
+    }
+
+    starChoices.forEach(star => {
+      star.addEventListener('mouseenter', function () {
+        const hoverVal = parseInt(this.getAttribute('data-star'));
+        updateStars(hoverVal);
+      });
+
+      star.addEventListener('click', function () {
+        const selectedVal = parseInt(this.getAttribute('data-star'));
+        updateStars(selectedVal);
+        starValueInput.setAttribute('data-locked', selectedVal);
+      });
+    });
+
+    const starWrap = document.getElementById('star-picker-wrap');
+    if (starWrap) {
+      starWrap.addEventListener('mouseleave', function () {
+        const lockedVal = parseInt(starValueInput.getAttribute('data-locked') || starValueInput.value || '5');
+        updateStars(lockedVal);
+      });
+    }
+
+    // Review Form Submit AJAX
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const shoeId = document.getElementById('review-shoe-id').value;
+        const rating = parseInt(starValueInput.value || '5');
+        const title = document.getElementById('review-title-input').value.trim();
+        const comment = document.getElementById('review-comment-input').value.trim();
+        const name = document.getElementById('review-name-input').value.trim();
+        const email = document.getElementById('review-email-input').value.trim();
+
+        if (!comment) {
+          if (window.showToast) {
+            window.showToast('Please enter your review comments.', 'danger');
+          } else {
+            alert('Please enter your review comments.');
+          }
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = 'Submitting Review...';
+
+        fetch('/api/reviews/submit/', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': window.csrfToken || ''
+          },
+          body: JSON.stringify({
+            shoe_id: shoeId,
+            rating: rating,
+            title: title,
+            comment: comment,
+            name: name,
+            email: email
+          })
+        })
+        .then(res => res.json())
+        .then(data => {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = 'Submit Review';
+
+          if (data.status === 'success') {
+            if (placeholder) placeholder.style.display = 'none';
+
+            // Prepend new review card
+            const r = data.review;
+            const starsText = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
+            const badgeHtml = r.isVerifiedPurchase
+              ? `<span style="font-size:10px; background:#dcfce7; color:#166534; font-weight:700; padding:2px 6px; border-radius:8px; display:inline-flex; align-items:center; gap:3px;"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Verified Buyer</span>`
+              : '';
+
+            const cardHtml = `
+              <div class="review-card" style="padding: 1.25rem; background:#ffffff; border:2px solid #10b981; border-radius:6px; margin-bottom:0.75rem; animation: fadeIn 0.4s ease;">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px; margin-bottom:0.65rem;">
+                  <div style="display:flex; align-items:center; gap:10px;">
+                    <div style="width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg, #059669, #10b981); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px;">
+                      ${r.avatarLetter || (r.userName || 'U')[0].toUpperCase()}
+                    </div>
+                    <div>
+                      <div style="font-weight:700; font-size:13.5px; color:#1a251c; display:flex; align-items:center; gap:6px;">
+                        <span>${r.userName}</span>
+                        ${badgeHtml}
+                      </div>
+                      <div style="font-size:11px; color:#788179; margin-top:1px;">
+                        Reviewed on Just Now (Verified)
+                      </div>
+                    </div>
+                  </div>
+                  <div style="color:#f59e0b; font-size:14px; letter-spacing:2px;">
+                    ${starsText}
+                  </div>
+                </div>
+                <h4 style="font-size:14px; font-weight:800; color:#1a251c; margin:0 0 4px 0;">${r.title}</h4>
+                <p style="font-size:13px; color:#374151; line-height:1.6; margin:0;">
+                  ${r.comment}
+                </p>
+              </div>
+            `;
+
+            reviewsList.insertAdjacentHTML('afterbegin', cardHtml);
+
+            // Update stats
+            if (summaryAvg) summaryAvg.textContent = data.average_rating;
+            if (summaryCount) summaryCount.textContent = `Based on ${data.review_count} verified collector review${data.review_count > 1 ? 's' : ''}`;
+
+            // Update Header Reviews Count Badge
+            const headerReviewsBadge = document.getElementById('wineNavReviewsCount');
+            if (headerReviewsBadge) {
+              headerReviewsBadge.textContent = `(${data.review_count})`;
+              headerReviewsBadge.style.display = 'inline';
+            } else if (navReviewsBtn) {
+              const b = document.createElement('span');
+              b.className = 'wine-nav-reviews-badge';
+              b.id = 'wineNavReviewsCount';
+              b.textContent = ` (${data.review_count})`;
+              navReviewsBtn.appendChild(b);
+            }
+
+            // Reset form & collapse
+            form.reset();
+            updateStars(5);
+            starValueInput.value = '5';
+            formContainer.style.display = 'none';
+
+            if (window.showToast) {
+              window.showToast('Thank you! Your verified review has been submitted.', 'success');
+            } else {
+              alert('Thank you! Your verified review has been submitted.');
+            }
+          } else {
+            if (window.showToast) {
+              window.showToast(data.message || 'Error submitting review. Please try again.', 'danger');
+            } else {
+              alert(data.message || 'Error submitting review. Please try again.');
+            }
+          }
+        })
+        .catch(err => {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = 'Submit Review';
+          if (window.showToast) {
+            window.showToast('Failed to submit review. Please try again.', 'danger');
+          } else {
+            alert('Failed to submit review. Please try again.');
+          }
+        });
+      });
+    }
+  })();
+</script>
+{% endblock %}
