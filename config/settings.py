@@ -195,10 +195,11 @@ LOCALE_PATHS = [
 
 STATIC_URL = '/static/'
 
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
 STATICFILES_DIRS = [
     BASE_DIR / 'static',
 ]
-STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 
 # Media files (Product uploads, etc.)
@@ -247,3 +248,13 @@ elif EMAIL_HOST_USER not in _placeholder_email_users:
 else:
     DEFAULT_FROM_EMAIL = "Listed Shoes <noreply@listedshoes.com>"
 
+
+
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
