@@ -263,7 +263,6 @@ EMAIL_TIMEOUT = int(os.environ.get('EMAIL_TIMEOUT', 10))
 EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '').strip()
 _raw_email_password = os.environ.get('EMAIL_HOST_PASSWORD', '').strip()
 EMAIL_HOST_PASSWORD = _raw_email_password.replace(' ', '') if 'gmail.com' in EMAIL_HOST.lower() else _raw_email_password
-CONTACT_RECIPIENT_EMAIL = os.environ.get('CONTACT_RECIPIENT_EMAIL', '').strip() or EMAIL_HOST_USER
 
 # If real user/pass provided in .env, send real emails via Gmail SMTP; else fallback to console
 _placeholder_email_users = {'', 'your-email@gmail.com'}
@@ -280,6 +279,14 @@ elif EMAIL_HOST_USER not in _placeholder_email_users:
     DEFAULT_FROM_EMAIL = f"Listed Shoes <{EMAIL_HOST_USER}>"
 else:
     DEFAULT_FROM_EMAIL = "Listed Shoes <rajeshlagdhir07@gmail.com>"
+
+from email.utils import parseaddr as _parse_email_addr
+CONTACT_RECIPIENT_EMAIL = (
+    os.environ.get('CONTACT_RECIPIENT_EMAIL', '').strip()
+    or (EMAIL_HOST_USER if EMAIL_HOST_USER not in _placeholder_email_users else '')
+    or _parse_email_addr(DEFAULT_FROM_EMAIL)[1]
+    or 'rajeshlagdhir07@gmail.com'
+)
 
 
 

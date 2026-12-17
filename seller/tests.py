@@ -589,5 +589,46 @@ class ListedShoesPlatformTests(TestCase):
             self.assertNotContains(detail_resp, 'No footwear listed yet.')
             self.assertRegex(detail_resp.content.decode('utf-8'), r'jordan_1_chicago(?:\.[0-9a-f]+)?\.jpg')
 
+    def test_contact_page_layout_and_render_db_persistence_fallback(self):
+        """Contact page renders cleanly without <main> padding reset and saves inquiries even if email fails."""
+        from django.test import override_settings
+
+        get_resp = self.client.get('/en/contact/')
+        self.assertEqual(get_resp.status_code, 200)
+        self.assertContains(get_resp, '<div class="contact-page">')
+        self.assertNotContains(get_resp, '<main class="contact-page">')
+        self.assertNotContains(get_resp, 'arguments.callee')
+
+        with override_settings(
+            IS_RENDER=True,
+            DEBUG=False,
+            EMAIL_BACKEND='django.core.mail.backends.console.EmailBackend',
+            BREVO_API_KEY='',
+            RESEND_API_KEY='',
+            SENDGRID_API_KEY='',
+            EMAIL_WEBHOOK_URL='',
+        ):
+            post_resp = self.client.post(
+                '/en/contact/',
+                {
+                    'name': 'Aman Patel',
+                    'email': 'aman.patel@example.com',
+                    'phone': '9876501122',
+                    'category': 'General Inquiries',
+                    'subject': 'Order help',
+                    'message': 'Checking delivery ETA for my pair.',
+                },
+                HTTP_X_REQUESTED_WITH='XMLHttpRequest',
+            )
+        self.assertEqual(post_resp.status_code, 200)
+        payload = post_resp.json()
+        self.assertEqual(payload['status'], 'success')
+        self.assertTrue(
+            Inquiry.objects.filter(
+                inquiry_id=payload['inquiry_id'],
+                buyer_email='aman.patel@example.com',
+            ).exists()
+        )
+
 
 

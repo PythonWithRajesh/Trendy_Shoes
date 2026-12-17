@@ -255,6 +255,7 @@ def contact_view(request):
 
         inquiry_id = f"INQ-{uuid.uuid4().hex[:8].upper()}"
 
+        inquiry = None
         try:
             inquiry = Inquiry.objects.create(
                 inquiry_id=inquiry_id,
@@ -275,6 +276,11 @@ def contact_view(request):
             )
         except Exception as inq_err:
             logger.exception(f"Error creating contact inquiry: {inq_err}")
+            err_msg = 'Could not save your inquiry right now. Please try again.'
+            if is_ajax:
+                return JsonResponse({'status': 'error', 'message': err_msg}, status=500)
+            messages.error(request, err_msg)
+            return render(request, 'contact.html', {'form_data': data})
 
         email_sent = False
         try:
@@ -293,14 +299,11 @@ def contact_view(request):
         except Exception as email_err:
             logger.error(f"Failed to dispatch contact notification email for #{inquiry_id}: {email_err}")
 
-        if not email_sent:
-            err_msg = f"Your inquiry #{inquiry_id} was saved, but email notification could not be delivered right now. Please try again."
-            if is_ajax:
-                return JsonResponse({'status': 'error', 'message': err_msg, 'inquiry_id': inquiry_id}, status=502)
-            messages.error(request, err_msg)
-            return render(request, 'contact.html', {'form_data': data})
-
-        success_msg = f"Thank you, {name}! Your message has been sent to our support email (Ref #{inquiry_id}). Our team will respond shortly."
+        if email_sent:
+            success_msg = f"Thank you, {name}! Your message has been sent to our support email (Ref #{inquiry_id}). Our team will respond shortly."
+        else:
+            logger.warning(f"Contact inquiry #{inquiry_id} saved in DB, but outbound email could not be sent right now.")
+            success_msg = f"Thank you, {name}! Your message has been received by our support team (Ref #{inquiry_id}). We will respond to {email} shortly."
 
         if is_ajax:
             return JsonResponse({

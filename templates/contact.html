@@ -18,7 +18,7 @@
 
     .contact-page {
         min-height: 100vh;
-        padding: 65px 20px 80px;
+        padding: 36px 20px 72px;
         background: var(--contact-bg);
         color: var(--contact-text);
         font-family: inherit;
@@ -288,7 +288,7 @@
 
 {% block content %}
 
-<main class="contact-page">
+<div class="contact-page">
     <div class="contact-container">
 
         <!-- Page Heading -->
@@ -530,7 +530,7 @@
         </section>
 
     </div>
-</main>
+</div>
 
 {% endblock %}
 
@@ -569,7 +569,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    form.addEventListener("submit", async function (event) {
+    async function handleContactSubmit(event) {
         /*
          * Use normal Django form submission unless the server
          * explicitly supports AJAX and returns JSON.
@@ -604,7 +604,7 @@ document.addEventListener("DOMContentLoaded", function () {
                  * A normal Django redirect or HTML response means
                  * the view may not support AJAX. Submit normally.
                  */
-                form.removeEventListener("submit", arguments.callee);
+                form.removeEventListener("submit", handleContactSubmit);
                 form.submit();
                 return;
             }
@@ -642,7 +642,9 @@ document.addEventListener("DOMContentLoaded", function () {
             submitButton.disabled = false;
             submitButton.innerHTML = originalButtonHTML;
         }
-    });
+    }
+
+    form.addEventListener("submit", handleContactSubmit);
 });
 </script>
 {% endblock %}
