@@ -3,7 +3,7 @@ services:
     name: trendy-shoes
     env: python
     plan: free
-    buildCommand: "./build.sh"
+    buildCommand: "bash build.sh"
     startCommand: "gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --threads 4"
     envVars:
       - key: PYTHON_VERSION

@@ -630,5 +630,25 @@ class ListedShoesPlatformTests(TestCase):
             ).exists()
         )
 
+    def test_marketplace_and_nav_context_recover_on_db_operational_error(self):
+        """Marketplace view and nav_user_context must not return 500 if DB raises OperationalError."""
+        from unittest.mock import patch
+        from django.core.cache import cache
+        from django.db import OperationalError
+        from django.test import override_settings
+
+        cache.clear()
+        session = self.client.session
+        session['user_id'] = self.buyer.id
+        session.save()
+
+        with override_settings(DEBUG=False, IS_RENDER=True):
+            with patch('admin_site.views._get_published_shoes_queryset', side_effect=OperationalError('no such table: seller_shoe')):
+                with patch('User.context_processors.User.objects.filter', side_effect=OperationalError('no such table: User_user')):
+                    resp = self.client.get('/en/marketplace/')
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, 'marketplace-products-grid')
+        self.assertGreater(resp.context['total_count'], 0)
+
 
 

@@ -25,11 +25,14 @@ def nav_user_context(request):
             'user_avatar_url': cached['avatar_url'],
         }
 
-    nav_user = (
-        User.objects.filter(id=user_id)
-        .only('id', 'name', 'email', 'role', 'profile')
-        .first()
-    )
+    try:
+        nav_user = (
+            User.objects.filter(id=user_id)
+            .only('id', 'name', 'email', 'role', 'profile')
+            .first()
+        )
+    except Exception:
+        return {'nav_user': None, 'user_avatar_url': ''}
     avatar_url = ''
     if nav_user and nav_user.profile and nav_user.profile.name:
         try:

@@ -19,7 +19,7 @@ from django.http import JsonResponse, HttpResponse
 from django.views.decorators.http import require_POST
 from django.views.decorators.csrf import csrf_exempt
 from django.utils import timezone
-from django.db import transaction, IntegrityError
+from django.db import transaction, IntegrityError, OperationalError
 from django.core.cache import cache
 
 logger = logging.getLogger(__name__)
@@ -40,12 +40,20 @@ _AUTO_SEED_DONE = False
 
 
 def _ensure_catalog_seeded_if_empty():
-    """Auto-seed catalog shoes and SaaS plans on fresh deployments (e.g. Render) when DB has 0 shoes."""
+    """Auto-migrate and seed catalog shoes/SaaS plans on fresh deployments (e.g. Render) when DB is empty."""
     global _AUTO_SEED_DONE
     if _AUTO_SEED_DONE or 'test' in sys.argv:
         return
     try:
-        if Shoe.objects.exists():
+        try:
+            has_shoes = Shoe.objects.exists()
+        except OperationalError:
+            # Render Free Tier resets ephemeral SQLite on deploy; ensure schema exists if build skipped migrate
+            with _SEED_LOCK:
+                call_command('migrate', '--noinput', verbosity=0)
+            has_shoes = Shoe.objects.exists()
+
+        if has_shoes:
             _AUTO_SEED_DONE = True
             return
         with _SEED_LOCK:
@@ -202,49 +210,68 @@ def marketplace_view(request):
     if cached_payload is not None:
         return render(request, 'marketplace.html', cached_payload)
 
-    shoes = list(_get_published_shoes_queryset('-created_at'))
-    brands = list(Brand.objects.filter(is_active=True).order_by('name'))
-    categories = list(Category.objects.filter(is_active=True).order_by('name'))
-
     catalog = get_catalog_products()
     catalog_by_sku = {str(cp.get('sku', '')).strip().lower(): cp for cp in catalog if cp.get('sku')}
     catalog_by_name = {str(cp.get('name', '')).strip().lower(): cp for cp in catalog if cp.get('name')}
 
+    shoes = []
+    brands = []
+    categories = []
     server_shoes = []
-    seen_skus = set()
-    seen_names = set()
-    for s in shoes:
-        sku_key = (s.sku or '').strip().lower()
-        name_key = (s.name or '').strip().lower()
-        if (sku_key and sku_key in seen_skus) or (name_key and name_key in seen_names):
-            continue
-        if sku_key:
-            seen_skus.add(sku_key)
-        if name_key:
-            seen_names.add(name_key)
+    server_brands = []
+    db_ok = True
 
-        d = s.to_dict()
-        cp = catalog_by_sku.get(sku_key) or catalog_by_name.get(name_key)
-        if cp:
-            for k in ('releaseYear', 'releaseDate', 'gender', 'material', 'badge', 'isFeatured', 'isTrending', 'isNewArrival'):
-                if k in cp:
-                    d[k] = cp[k]
-        if 'releaseYear' not in d and getattr(s, 'created_at', None):
-            d['releaseYear'] = s.created_at.year
-        server_shoes.append(d)
+    try:
+        shoes = list(_get_published_shoes_queryset('-created_at'))
+        brands = list(Brand.objects.filter(is_active=True).order_by('name'))
+        categories = list(Category.objects.filter(is_active=True).order_by('name'))
 
-    server_shoes_json = json.dumps(server_shoes)
+        seen_skus = set()
+        seen_names = set()
+        for s in shoes:
+            sku_key = (s.sku or '').strip().lower()
+            name_key = (s.name or '').strip().lower()
+            if (sku_key and sku_key in seen_skus) or (name_key and name_key in seen_names):
+                continue
+            if sku_key:
+                seen_skus.add(sku_key)
+            if name_key:
+                seen_names.add(name_key)
+
+            d = s.to_dict()
+            cp = catalog_by_sku.get(sku_key) or catalog_by_name.get(name_key)
+            if cp:
+                for k in ('releaseYear', 'releaseDate', 'gender', 'material', 'badge', 'isFeatured', 'isTrending', 'isNewArrival'):
+                    if k in cp:
+                        d[k] = cp[k]
+            if 'releaseYear' not in d and getattr(s, 'created_at', None):
+                d['releaseYear'] = s.created_at.year
+            server_shoes.append(d)
+
+        server_brands = [b.to_dict() for b in brands]
+    except Exception as exc:
+        db_ok = False
+        logger.exception(f"Marketplace DB fallback triggered: {exc}")
+        server_shoes = [dict(cp) for cp in catalog]
+        brand_names = sorted({str(cp.get('brand') or '').strip() for cp in catalog if cp.get('brand')})
+        server_brands = [{'name': bn, 'slug': bn.lower().replace(' ', '-')} for bn in brand_names]
 
     context = {
         'shoes': shoes,
         'brands': brands,
         'categories': categories,
         'server_shoes': server_shoes,
-        'server_shoes_json': server_shoes_json,
-        'server_brands_json': json.dumps([b.to_dict() for b in brands]),
+        'server_shoes_json': json.dumps(server_shoes),
+        'server_brands_json': json.dumps(server_brands),
         'total_count': len(server_shoes),
     }
-    cache.set(f'marketplace_ctx_v{ver}', context, 120)
+    if db_ok and server_shoes:
+        cache.set(f'marketplace_ctx_v{ver}', {
+            'server_shoes': server_shoes,
+            'server_shoes_json': context['server_shoes_json'],
+            'server_brands_json': context['server_brands_json'],
+            'total_count': context['total_count'],
+        }, 120)
     return render(request, 'marketplace.html', context)
 
 
@@ -1037,7 +1064,12 @@ BRAND_COUNTRY_MAP = {
 
 def brands_view(request):
     """Render the brand directory page with database brands and their real shoes."""
-    brands = Brand.objects.filter(is_active=True).order_by('name')
+    _ensure_catalog_seeded_if_empty()
+    try:
+        brands = Brand.objects.filter(is_active=True).order_by('name')
+    except Exception as exc:
+        logger.exception(f"Brands view DB error: {exc}")
+        brands = []
     lang = getattr(request, 'LANGUAGE_CODE', 'en') or 'en'
     server_brands = []
 
@@ -1229,8 +1261,14 @@ def brand_detail_view(request):
 
 def prices_view(request):
     """Render the live shoe prices tracker and market data page."""
-    shoes = list(_get_published_shoes_queryset('-price'))
-    server_shoes = [s.to_dict() for s in shoes]
+    _ensure_catalog_seeded_if_empty()
+    try:
+        shoes = list(_get_published_shoes_queryset('-price'))
+        server_shoes = [s.to_dict() for s in shoes]
+    except Exception as exc:
+        logger.exception(f"Prices view DB fallback triggered: {exc}")
+        shoes = []
+        server_shoes = [dict(cp) for cp in get_catalog_products()]
 
     context = {
         'shoes': shoes,

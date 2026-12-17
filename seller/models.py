@@ -305,7 +305,7 @@ class Shoe(models.Model):
                 'slug': self.shop.slug,
                 'location': self.shop.location,
                 'verified': self.shop.is_verified,
-                'rating': float(self.shop.rating),
+                'rating': float(self.shop.rating or 4.9),
                 'reviewCount': 15,
                 'logo': self.shop.get_logo_url
             }
@@ -337,9 +337,9 @@ class Shoe(models.Model):
             'sku': self.sku or f'LS-{self.id:04d}',
             'colorway': self.colorway or '',
             'condition': self.condition or 'New',
-            'retailPrice': float(self.retail_price) if self.retail_price else float(self.price),
-            'sellingPrice': float(self.price),
-            'price': float(self.price),
+            'retailPrice': float(self.retail_price) if self.retail_price else float(self.price or 0),
+            'sellingPrice': float(self.price or 0),
+            'price': float(self.price or 0),
             'stock': self.stock,
             'sizes': size_list,
             'availableSizes': size_list,
