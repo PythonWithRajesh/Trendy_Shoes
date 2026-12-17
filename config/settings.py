@@ -73,6 +73,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'config.middleware.EnsureDatabaseReadyMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'config.middleware.ShopSubdomainMiddleware',
     'django.middleware.common.CommonMiddleware',

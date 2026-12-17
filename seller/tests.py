@@ -650,5 +650,19 @@ class ListedShoesPlatformTests(TestCase):
         self.assertContains(resp, 'marketplace-products-grid')
         self.assertGreater(resp.context['total_count'], 0)
 
+    def test_shop_subdomain_middleware_skips_render_host_and_survives_missing_table(self):
+        """ShopSubdomainMiddleware must skip *.onrender.com hosts and not crash if seller_shop is missing."""
+        from unittest.mock import patch
+        from django.core.cache import cache
+        from django.db import OperationalError
+
+        cache.clear()
+        render_resp = self.client.get('/en/marketplace/', HTTP_HOST='trendy-shoes.onrender.com')
+        self.assertEqual(render_resp.status_code, 200)
+
+        with patch('config.middleware.Shop.objects.filter', side_effect=OperationalError('no such table: seller_shop')):
+            custom_resp = self.client.get('/en/marketplace/', HTTP_HOST='unknownshop.example.org')
+        self.assertEqual(custom_resp.status_code, 200)
+
 
 

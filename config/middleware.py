@@ -1,7 +1,18 @@
 import ipaddress
+import logging
+import os
+import sys
+import threading
 from django.core.cache import cache
+from django.core.management import call_command
+from django.db import connection
 from django.utils.deprecation import MiddlewareMixin
-from seller.models import Shop
+from seller.models import Shop, Shoe
+
+logger = logging.getLogger(__name__)
+
+_DB_INIT_LOCK = threading.Lock()
+_DB_READY = False
 
 
 def _is_ip_host(host):
@@ -13,6 +24,29 @@ def _is_ip_host(host):
         return True
     except ValueError:
         return False
+
+
+class EnsureDatabaseReadyMiddleware(MiddlewareMixin):
+    """Ensure schema migrations and catalog seed exist on ephemeral hosts (e.g. Render)."""
+    def process_request(self, request):
+        global _DB_READY
+        if _DB_READY or 'test' in sys.argv:
+            _DB_READY = True
+            return
+        with _DB_INIT_LOCK:
+            if _DB_READY:
+                return
+            try:
+                tables = set(connection.introspection.table_names())
+                required = {'django_session', 'User_user', 'seller_shop', 'seller_shoe'}
+                if not required.issubset(tables):
+                    call_command('migrate', '--noinput', verbosity=0)
+                if not Shoe.objects.exists():
+                    call_command('seed_catalog', verbosity=0)
+                    call_command('seed_saas_data', verbosity=0)
+                _DB_READY = True
+            except Exception as exc:
+                logger.warning(f"Database auto-init warning: {exc}")
 
 
 class ShopSubdomainMiddleware(MiddlewareMixin):
@@ -31,7 +65,13 @@ class ShopSubdomainMiddleware(MiddlewareMixin):
             return
 
         host = request.get_host().split(':')[0].lower()
-        if host in ('localhost', '127.0.0.1', 'testserver', 'listedshoes.com', 'www.listedshoes.com') or _is_ip_host(host):
+        render_host = os.environ.get('RENDER_EXTERNAL_HOSTNAME', '').split(':')[0].strip().lower()
+        if (
+            host in ('localhost', '127.0.0.1', 'testserver', 'listedshoes.com', 'www.listedshoes.com')
+            or (render_host and host == render_host)
+            or host.endswith('.onrender.com')
+            or _is_ip_host(host)
+        ):
             return
 
         cache_key = f'tenant_shop_v1:{host}'
@@ -53,11 +93,15 @@ class ShopSubdomainMiddleware(MiddlewareMixin):
                 subdomain = cand
 
         shop = None
-        if subdomain:
-            shop = Shop.objects.filter(subdomain=subdomain, status='Active').first()
+        try:
+            if subdomain:
+                shop = Shop.objects.filter(subdomain=subdomain, status='Active').first()
 
-        if not shop:
-            shop = Shop.objects.filter(custom_domain=host, status='Active').first()
+            if not shop:
+                shop = Shop.objects.filter(custom_domain=host, status='Active').first()
+        except Exception as exc:
+            logger.warning(f"Tenant lookup skipped safely for host {host}: {exc}")
+            return
 
         cache.set(cache_key, shop or False, 300)
         if shop:
