@@ -428,3 +428,86 @@ class UserSecurityTests(TestCase):
         self.assertEqual(wish_api_resp.status_code, 401)
         self.assertTrue(wish_api_resp.json().get('login_required'))
 
+    def test_render_never_exposes_dev_otp_and_brevo_https_dispatches_otp(self):
+        """Render never prints Local Dev Mode OTP on screen, and HTTPS API sends real OTP when configured."""
+        import json
+        from unittest.mock import patch
+
+        # 1. Even if DEBUG is accidentally True on Render without SMTP/API, never expose dev_otp
+        with override_settings(
+            DEBUG=True,
+            IS_RENDER=True,
+            EMAIL_BACKEND='django.core.mail.backends.console.EmailBackend',
+            BREVO_API_KEY='',
+            RESEND_API_KEY='',
+            SENDGRID_API_KEY='',
+            EMAIL_WEBHOOK_URL='',
+        ):
+            resp_no_api = self.client.post('/en/register/', {
+                'name': 'Render Guest',
+                'email': 'renderguest@example.com',
+                'phone': '9876509988',
+                'password': 'password123',
+                'confirm_password': 'password123',
+                'role': 'buyer',
+            })
+            self.assertEqual(resp_no_api.status_code, 200)
+            otp_hidden = self.client.session.get('reg_otp')
+            self.assertIsNotNone(otp_hidden)
+            self.assertNotContains(resp_no_api, 'Local Dev Mode')
+            self.assertNotContains(resp_no_api, otp_hidden)
+
+        # 2. On Render with BREVO_API_KEY configured, OTP dispatches via HTTPS port 443 cleanly
+        captured = []
+
+        class _FakeResp:
+            status = 201
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return False
+
+        def _fake_urlopen(req, timeout=12):
+            captured.append((req.full_url, dict(req.header_items()), json.loads(req.data.decode('utf-8'))))
+            return _FakeResp()
+
+        self.client.session.flush()
+        with override_settings(
+            DEBUG=False,
+            IS_RENDER=True,
+            EMAIL_BACKEND='django.core.mail.backends.console.EmailBackend',
+            BREVO_API_KEY='xkeysib-test-key',
+            RESEND_API_KEY='',
+            SENDGRID_API_KEY='',
+            EMAIL_WEBHOOK_URL='',
+        ):
+            with patch('admin_site.emails.urllib.request.urlopen', side_effect=_fake_urlopen):
+                resp_api = self.client.post('/en/register/', {
+                    'name': 'Render Real Mail',
+                    'email': 'renderreal@example.com',
+                    'phone': '9876509999',
+                    'password': 'password123',
+                    'confirm_password': 'password123',
+                    'role': 'buyer',
+                })
+                self.assertEqual(resp_api.status_code, 200)
+                otp_sent = self.client.session.get('reg_otp')
+                self.assertIsNotNone(otp_sent)
+                self.assertNotContains(resp_api, 'Local Dev Mode')
+                self.assertNotContains(resp_api, otp_sent)
+                self.assertContains(resp_api, 'has been sent to renderreal@example.com')
+
+                reset_resp = self.client.post('/en/forgot-password/', {
+                    'action': 'send_otp',
+                    'email': self.buyer.email,
+                })
+                self.assertEqual(reset_resp.status_code, 200)
+                self.assertContains(reset_resp, f'has been sent to {self.buyer.email}')
+
+        self.assertEqual(len(captured), 2)
+        self.assertEqual(captured[0][0], 'https://api.brevo.com/v3/smtp/email')
+        self.assertEqual(captured[0][2]['to'][0]['email'], 'renderreal@example.com')
+        self.assertIn(otp_sent, captured[0][2]['htmlContent'])
+        self.assertEqual(captured[1][2]['to'][0]['email'], self.buyer.email)
+
+

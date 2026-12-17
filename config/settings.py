@@ -27,10 +27,28 @@ load_dotenv(BASE_DIR / '.env', override=True)
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-hv&k^3og*kxlokxsl915ob#%2v+fc3()+t96+45gsza!9&vh4f')
 
+# Detect Render environment automatically so production defaults stay safe even without manual DEBUG env
+IS_RENDER = (
+    os.environ.get('RENDER', '').lower() in ('true', '1', 'yes')
+    or bool(os.environ.get('RENDER_EXTERNAL_HOSTNAME', '').strip())
+)
+
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.environ.get('DEBUG', 'True').lower() in ('true', '1', 'yes')
+_default_debug = 'False' if IS_RENDER else 'True'
+DEBUG = os.environ.get('DEBUG', _default_debug).lower() in ('true', '1', 'yes')
 
 ALLOWED_HOSTS = ['*']
+
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip()
+    for origin in os.environ.get('CSRF_TRUSTED_ORIGINS', '').split(',')
+    if origin.strip()
+]
+_render_hostname = os.environ.get('RENDER_EXTERNAL_HOSTNAME', '').strip()
+if _render_hostname:
+    _render_origin = f'https://{_render_hostname}'
+    if _render_origin not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(_render_origin)
 
 
 # Application definition
@@ -225,8 +243,15 @@ RAZORPAY_WEBHOOK_SECRET = os.environ.get('RAZORPAY_WEBHOOK_SECRET', '').strip()
 RAZORPAY_ENV = os.environ.get('RAZORPAY_ENV', 'TEST').upper()
 
 # ==============================================================================
-# EMAIL NOTIFICATIONS CONFIGURATION (Gmail SMTP / Console Dev Fallback)
+# EMAIL NOTIFICATIONS CONFIGURATION (HTTPS APIs for Render Free Tier + SMTP)
 # ==============================================================================
+# Note: Render Free Tier blocks outbound SMTP ports 25/465/587; HTTPS APIs (port 443) work everywhere.
+BREVO_API_KEY = os.environ.get('BREVO_API_KEY', '').strip()
+RESEND_API_KEY = os.environ.get('RESEND_API_KEY', '').strip()
+SENDGRID_API_KEY = os.environ.get('SENDGRID_API_KEY', '').strip()
+EMAIL_WEBHOOK_URL = os.environ.get('EMAIL_WEBHOOK_URL', '').strip()
+EMAIL_WEBHOOK_SECRET = os.environ.get('EMAIL_WEBHOOK_SECRET', '').strip()
+
 EMAIL_HOST = os.environ.get('EMAIL_HOST', 'smtp.gmail.com')
 EMAIL_PORT = int(os.environ.get('EMAIL_PORT', 587))
 EMAIL_USE_TLS = os.environ.get('EMAIL_USE_TLS', 'True').lower() in ('true', '1', 'yes')
@@ -250,7 +275,7 @@ if _env_from and 'your-email@gmail.com' not in _env_from:
 elif EMAIL_HOST_USER not in _placeholder_email_users:
     DEFAULT_FROM_EMAIL = f"Listed Shoes <{EMAIL_HOST_USER}>"
 else:
-    DEFAULT_FROM_EMAIL = "Listed Shoes <noreply@listedshoes.com>"
+    DEFAULT_FROM_EMAIL = "Listed Shoes <rajeshlagdhir07@gmail.com>"
 
 
 

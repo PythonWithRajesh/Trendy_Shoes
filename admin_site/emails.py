@@ -5,12 +5,194 @@ Handles responsive HTML email dispatches for:
 2. Security Password Reset OTP verification
 """
 
+import base64
 import html
+import json
 import logging
+import urllib.error
+import urllib.request
+from email.utils import parseaddr
 from django.conf import settings
 from django.core.mail import EmailMultiAlternatives
 
 logger = logging.getLogger(__name__)
+
+
+def has_real_email_provider():
+    """Return True if an HTTPS Email API or non-console Django email backend is configured."""
+    if any(
+        getattr(settings, key, '').strip()
+        for key in ('BREVO_API_KEY', 'RESEND_API_KEY', 'SENDGRID_API_KEY', 'EMAIL_WEBHOOK_URL')
+    ):
+        return True
+    backend = getattr(settings, 'EMAIL_BACKEND', '') or ''
+    return not backend.endswith('console.EmailBackend')
+
+
+def _post_json_https(url, payload, headers, timeout=12):
+    """Send a JSON POST request over HTTPS (port 443) and return True on 2xx response."""
+    data = json.dumps(payload).encode('utf-8')
+    req_headers = {'Content-Type': 'application/json', 'Accept': 'application/json'}
+    req_headers.update(headers or {})
+    req = urllib.request.Request(url, data=data, headers=req_headers, method='POST')
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return 200 <= getattr(resp, 'status', 200) < 300
+
+
+def _serialize_attachments(attachments):
+    """Convert EmailMultiAlternatives attachment tuples into JSON-safe descriptors."""
+    items = []
+    for att in attachments or []:
+        if not isinstance(att, (tuple, list)) or len(att) < 2:
+            continue
+        fname, content = att[0], att[1]
+        mimetype = att[2] if len(att) > 2 else 'application/octet-stream'
+        raw_bytes = content.encode('utf-8') if isinstance(content, str) else bytes(content)
+        items.append({
+            'name': fname,
+            'content': base64.b64encode(raw_bytes).decode('ascii'),
+            'type': mimetype,
+        })
+    return items
+
+
+def _send_via_https_api(subject, plain_content, html_content, from_email, recipients, reply_to=None, attachments=None):
+    """Try configured HTTPS email providers (Brevo, Resend, SendGrid, or custom webhook)."""
+    sender_name, sender_addr = parseaddr(from_email or '')
+    if not sender_addr:
+        sender_addr = getattr(settings, 'EMAIL_HOST_USER', '') or 'rajeshlagdhir07@gmail.com'
+    sender_name = sender_name or 'Listed Shoes'
+    formatted_from = f'{sender_name} <{sender_addr}>'
+    to_list = [r.strip() for r in (recipients or []) if r and '@' in r]
+    if not to_list:
+        return False
+
+    reply_addr = ''
+    if reply_to:
+        _, parsed_reply = parseaddr(reply_to[0] if isinstance(reply_to, (list, tuple)) else str(reply_to))
+        reply_addr = parsed_reply
+
+    encoded_attachments = _serialize_attachments(attachments)
+
+    # 1. Brevo Transactional Email API (HTTPS port 443)
+    brevo_key = getattr(settings, 'BREVO_API_KEY', '').strip()
+    if brevo_key:
+        try:
+            payload = {
+                'sender': {'name': sender_name, 'email': sender_addr},
+                'to': [{'email': addr} for addr in to_list],
+                'subject': subject,
+                'htmlContent': html_content or f'<pre>{html.escape(plain_content or "")}</pre>',
+                'textContent': plain_content or '',
+            }
+            if reply_addr:
+                payload['replyTo'] = {'email': reply_addr}
+            if encoded_attachments:
+                payload['attachment'] = [
+                    {'name': a['name'], 'content': a['content']} for a in encoded_attachments
+                ]
+            if _post_json_https('https://api.brevo.com/v3/smtp/email', payload, {'api-key': brevo_key}):
+                return True
+        except Exception as exc:
+            logger.warning(f'Brevo HTTPS email failed: {exc}')
+
+    # 2. Resend Email API (HTTPS port 443)
+    resend_key = getattr(settings, 'RESEND_API_KEY', '').strip()
+    if resend_key:
+        try:
+            payload = {
+                'from': formatted_from,
+                'to': to_list,
+                'subject': subject,
+                'html': html_content or f'<pre>{html.escape(plain_content or "")}</pre>',
+                'text': plain_content or '',
+            }
+            if reply_addr:
+                payload['reply_to'] = reply_addr
+            if encoded_attachments:
+                payload['attachments'] = [
+                    {'filename': a['name'], 'content': a['content']} for a in encoded_attachments
+                ]
+            if _post_json_https('https://api.resend.com/emails', payload, {'Authorization': f'Bearer {resend_key}'}):
+                return True
+        except Exception as exc:
+            logger.warning(f'Resend HTTPS email failed: {exc}')
+
+    # 3. SendGrid v3 Mail API (HTTPS port 443)
+    sg_key = getattr(settings, 'SENDGRID_API_KEY', '').strip()
+    if sg_key:
+        try:
+            content_blocks = []
+            if plain_content:
+                content_blocks.append({'type': 'text/plain', 'value': plain_content})
+            if html_content:
+                content_blocks.append({'type': 'text/html', 'value': html_content})
+            payload = {
+                'personalizations': [{'to': [{'email': addr} for addr in to_list]}],
+                'from': {'email': sender_addr, 'name': sender_name},
+                'subject': subject,
+                'content': content_blocks or [{'type': 'text/plain', 'value': subject}],
+            }
+            if reply_addr:
+                payload['reply_to'] = {'email': reply_addr}
+            if encoded_attachments:
+                payload['attachments'] = [
+                    {'content': a['content'], 'type': a['type'], 'filename': a['name']}
+                    for a in encoded_attachments
+                ]
+            if _post_json_https('https://api.sendgrid.com/v3/mail/send', payload, {'Authorization': f'Bearer {sg_key}'}):
+                return True
+        except Exception as exc:
+            logger.warning(f'SendGrid HTTPS email failed: {exc}')
+
+    # 4. Custom HTTPS Email Webhook (e.g. Google Apps Script Gmail relay on Render Free Tier)
+    webhook_url = getattr(settings, 'EMAIL_WEBHOOK_URL', '').strip()
+    if webhook_url:
+        try:
+            payload = {
+                'secret': getattr(settings, 'EMAIL_WEBHOOK_SECRET', '').strip(),
+                'from_email': formatted_from,
+                'to': to_list,
+                'subject': subject,
+                'text': plain_content or '',
+                'html': html_content or '',
+                'reply_to': reply_addr,
+            }
+            if _post_json_https(webhook_url, payload, {}):
+                return True
+        except Exception as exc:
+            logger.warning(f'Webhook HTTPS email failed: {exc}')
+
+    return False
+
+
+def _dispatch_email_message(msg, html_content=''):
+    """Deliver an EmailMultiAlternatives via test locmem, HTTPS Email API, or SMTP/console backend."""
+    backend = getattr(settings, 'EMAIL_BACKEND', '') or ''
+    if backend.endswith('locmem.EmailBackend'):
+        msg.send(fail_silently=False)
+        return True
+
+    if _send_via_https_api(
+        subject=msg.subject,
+        plain_content=msg.body,
+        html_content=html_content,
+        from_email=msg.from_email,
+        recipients=msg.to,
+        reply_to=getattr(msg, 'reply_to', None),
+        attachments=getattr(msg, 'attachments', None),
+    ):
+        return True
+
+    if backend.endswith('console.EmailBackend'):
+        # In production / Render, console backend does not deliver real mail to users.
+        if getattr(settings, 'IS_RENDER', False) or not settings.DEBUG:
+            return False
+        msg.send(fail_silently=False)
+        return True
+
+    msg.send(fail_silently=False)
+    return True
 
 
 def send_order_confirmation_email(order, domain="127.0.0.1:8000"):
@@ -241,9 +423,10 @@ def send_order_confirmation_email(order, domain="127.0.0.1:8000"):
         except Exception as pdf_err:
             logger.warning(f"Failed to generate/attach PDF invoice for #{order.order_id}: {pdf_err}")
 
-        msg.send(fail_silently=False)
-        logger.info(f"Order confirmation email sent successfully to {recipient} for Order #{order.order_id}")
-        return True
+        if _dispatch_email_message(msg, html_content):
+            logger.info(f"Order confirmation email sent successfully to {recipient} for Order #{order.order_id}")
+            return True
+        return False
     except Exception as e:
         logger.warning(f"Could not send order confirmation email to {recipient}: {str(e)}")
         return False
@@ -545,9 +728,10 @@ def send_order_status_update_email(order, new_status, domain="127.0.0.1:8000"):
             except Exception as pdf_err:
                 logger.warning(f"Could not attach PDF invoice to status email: {pdf_err}")
 
-        msg.send(fail_silently=False)
-        logger.info(f"Order status update email ({new_status}) sent successfully to {recipient} for Order #{order.order_id}")
-        return True
+        if _dispatch_email_message(msg, html_content):
+            logger.info(f"Order status update email ({new_status}) sent successfully to {recipient} for Order #{order.order_id}")
+            return True
+        return False
     except Exception as e:
         logger.warning(f"Could not send order status email ({new_status}) to {recipient}: {str(e)}")
         return False
@@ -610,8 +794,7 @@ def send_password_reset_otp_email(user, otp_code):
     try:
         msg = EmailMultiAlternatives(subject, plain_content, from_email, [recipient])
         msg.attach_alternative(html_content, "text/html")
-        msg.send(fail_silently=False)
-        return True
+        return _dispatch_email_message(msg, html_content)
     except Exception as e:
         logger.warning(f"Could not send OTP email to {recipient}: {str(e)}")
         return False
@@ -776,9 +959,10 @@ def send_inquiry_reply_email(inquiry, reply_message, subject=None, domain="127.0
     try:
         msg = EmailMultiAlternatives(mail_subject, plain_content, from_email, [recipient])
         msg.attach_alternative(html_content, "text/html")
-        msg.send(fail_silently=False)
-        logger.info(f"Successfully sent inquiry reply email to {recipient} for #{inquiry_ref}")
-        return True
+        if _dispatch_email_message(msg, html_content):
+            logger.info(f"Successfully sent inquiry reply email to {recipient} for #{inquiry_ref}")
+            return True
+        return False
     except Exception as e:
         logger.warning(f"Could not send inquiry reply email to {recipient}: {str(e)}")
         return False
@@ -878,9 +1062,10 @@ def send_registration_otp_email(recipient_email, recipient_name, otp_code, domai
     try:
         msg = EmailMultiAlternatives(mail_subject, plain_content, from_email, [recipient])
         msg.attach_alternative(html_content, "text/html")
-        msg.send(fail_silently=False)
-        logger.info(f"Successfully sent registration OTP email to {recipient}")
-        return True
+        if _dispatch_email_message(msg, html_content):
+            logger.info(f"Successfully sent registration OTP email to {recipient}")
+            return True
+        return False
     except Exception as e:
         logger.warning(f"Could not send registration OTP email to {recipient}: {str(e)}")
         print(f"\n[DEV FALLBACK] REGISTRATION OTP for {recipient}: {otp_code}\n")
@@ -1122,9 +1307,10 @@ def send_saas_subscription_email(subscription, domain="127.0.0.1:8000"):
     try:
         msg = EmailMultiAlternatives(mail_subject, plain_content, from_email, [recipient])
         msg.attach_alternative(html_content, "text/html")
-        msg.send(fail_silently=False)
-        logger.info(f"Successfully sent SaaS subscription upgrade email to {recipient} for plan {plan_name}")
-        return True
+        if _dispatch_email_message(msg, html_content):
+            logger.info(f"Successfully sent SaaS subscription upgrade email to {recipient} for plan {plan_name}")
+            return True
+        return False
     except Exception as e:
         logger.warning(f"Could not send SaaS subscription email to {recipient}: {str(e)}")
         print(f"\n[DEV FALLBACK] SAAS SUBSCRIPTION EMAIL for {recipient}: Plan={plan_name}, Amount={amount_display}, Ref={payment_ref}\n")
@@ -1285,9 +1471,10 @@ Source: http://{domain}/
             reply_to=reply_to,
         )
         msg.attach_alternative(html_content, "text/html")
-        msg.send(fail_silently=False)
-        logger.info(f"Contact notification email sent to {recipients} for #{inq_ref} from {sender_email}")
-        return True
+        if _dispatch_email_message(msg, html_content):
+            logger.info(f"Contact notification email sent to {recipients} for #{inq_ref} from {sender_email}")
+            return True
+        return False
     except Exception as e:
         logger.error(f"Could not send contact notification email to {recipients}: {str(e)}")
         print(f"\n[DEV FALLBACK] CONTACT MESSAGE #{inq_ref} from {sender_name} <{sender_email}>: {body_text}\n")
