@@ -862,7 +862,7 @@
         },
         body: JSON.stringify(orderData)
       })
-      .then(r => r.json())
+      .then(r => safeJsonResponse(r, 'Payment server error'))
       .then(data => {
         if (data.login_required) {
           resetTriggerBtn();
@@ -1048,7 +1048,7 @@
             },
             body: JSON.stringify(codOrderData)
           })
-          .then(r => r.json())
+          .then(r => safeJsonResponse(r, 'Order server error'))
           .then(data => {
             placeOrderBtn.disabled = false;
             placeOrderBtn.style.opacity = '1';
@@ -1084,6 +1084,15 @@
           });
         }
       });
+    }
+  }
+
+  async function safeJsonResponse(resp, label) {
+    const text = await resp.text();
+    try {
+      return JSON.parse(text);
+    } catch (_parseErr) {
+      return { status: 'error', message: `${label || 'Server error'} (${resp.status}). Please try again.` };
     }
   }
 
@@ -1142,7 +1151,7 @@
         razorpay_signature: rzpSignature || ''
       })
     })
-    .then(r => r.json())
+    .then(r => safeJsonResponse(r, 'Verification error'))
     .then(res => {
       isPaymentInFlight = false;
       if (res.status === 'success') {

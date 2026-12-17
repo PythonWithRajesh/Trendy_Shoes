@@ -176,8 +176,8 @@ def user_avatar_api(request):
 
 def _dispatch_registration_otp(request, email, name, otp_code, is_resend=False):
     """
-    Send registration OTP via HTTPS Email API / SMTP and attach accurate UI feedback.
-    Returns dev_otp (str) only in local DEBUG mode (never on Render) when mail isn't configured/sent.
+    Send registration OTP via HTTPS Email API / SMTP and attach clean UI feedback.
+    Returns (sent_ok: bool, dev_otp: str | None). Never exposes dev_otp on Render.
     """
     from admin_site.emails import send_registration_otp_email, has_real_email_provider
 
@@ -197,32 +197,40 @@ def _dispatch_registration_otp(request, email, name, otp_code, is_resend=False):
                 request,
                 f'SMTP/API email is not configured in .env yet (console mode). Use Development OTP: {otp_code}.'
             )
-            return otp_code
+            return True, otp_code
+        logger.error(
+            'Registration OTP aborted on Render/Prod: no email provider configured. '
+            'Set BREVO_API_KEY, RESEND_API_KEY, SENDGRID_API_KEY, or EMAIL_WEBHOOK_URL in Render Environment Variables.'
+        )
         messages.error(
             request,
-            'Email delivery is not configured on the server yet. Please set BREVO_API_KEY in Render Environment Variables.'
+            'Email verification service is temporarily unavailable. Please try again shortly.'
         )
-        return None
+        return False, None
 
     if sent:
         messages.success(
             request,
             f'A {"fresh " if is_resend else ""}6-digit verification code has been sent to {email}.'
         )
-        return None
+        return True, None
 
     if allow_dev_otp:
         messages.warning(
             request,
             f'Email delivery failed (verify Gmail App Password or API key in .env). Development OTP: {otp_code}.'
         )
-        return otp_code
+        return True, otp_code
 
+    logger.error(
+        f'Registration OTP delivery failed for {email}. '
+        'If hosted on Render Free Tier, ensure an HTTPS provider (BREVO_API_KEY or EMAIL_WEBHOOK_URL) is configured.'
+    )
     messages.error(
         request,
-        'Could not deliver verification email. On Render Free Tier, configure BREVO_API_KEY (HTTPS) instead of SMTP.'
+        'Could not send the verification email to your inbox right now. Please try again in a moment.'
     )
-    return None
+    return False, None
 
 
 def register_view(request):
@@ -286,7 +294,16 @@ def register_view(request):
             request.session['reg_otp_time'] = int(time.time())
             request.session['reg_otp_attempts'] = 0
 
-            dev_otp = _dispatch_registration_otp(request, email, name, otp_code, is_resend=True)
+            sent_ok, dev_otp = _dispatch_registration_otp(request, email, name, otp_code, is_resend=True)
+            if not sent_ok:
+                request.session.pop('reg_dev_otp', None)
+                return render(request, 'register.html', {
+                    'step': 'verify',
+                    'email': email,
+                    'next': next_url,
+                    'selected_plan': selected_plan,
+                    'dev_otp': None,
+                })
             if dev_otp:
                 request.session['reg_dev_otp'] = dev_otp
             else:
@@ -554,7 +571,18 @@ def register_view(request):
             request.session['reg_otp_time'] = int(time.time())
 
             # Send OTP email with fallback awareness
-            dev_otp = _dispatch_registration_otp(request, email, name, otp_code, is_resend=False)
+            sent_ok, dev_otp = _dispatch_registration_otp(request, email, name, otp_code, is_resend=False)
+            if not sent_ok:
+                request.session.pop('reg_pending', None)
+                request.session.pop('reg_otp', None)
+                request.session.pop('reg_otp_time', None)
+                request.session.pop('reg_dev_otp', None)
+                return render(request, 'register.html', {
+                    'step': 'form',
+                    'form_data': form_data,
+                    'next': next_url,
+                    'selected_plan': selected_plan,
+                })
             if dev_otp:
                 request.session['reg_dev_otp'] = dev_otp
             else:
@@ -868,9 +896,13 @@ def forgot_password_view(request):
                 elif allow_dev_otp:
                     messages.info(request, f'Development OTP: {otp_code} (email delivery failed or unconfigured).')
                 else:
+                    logger.error(
+                        f'Password reset OTP delivery failed for {email}. '
+                        'Set BREVO_API_KEY, RESEND_API_KEY, SENDGRID_API_KEY, or EMAIL_WEBHOOK_URL in Render Environment.'
+                    )
                     messages.error(
                         request,
-                        'Could not send reset email. On Render Free Tier, set BREVO_API_KEY in Environment Variables.'
+                        'Could not send the password reset email right now. Please try again shortly.'
                     )
 
                 return render(request, 'forgot-password.html', {

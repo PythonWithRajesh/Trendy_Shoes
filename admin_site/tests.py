@@ -347,3 +347,21 @@ class SecurityAndBugFixTests(TestCase):
         resp = self.client.get('/api/saas/financials/')
         self.assertEqual(resp.status_code, 200)
         self.assertEqual(resp.json()['financials']['grossSales'], 0.0)
+
+    def test_render_proxy_https_and_razorpay_missing_credentials_message(self):
+        """Missing Razorpay keys return clear Render env guidance and X-Forwarded-Proto marks request secure."""
+        self._login_as(self.buyer_a)
+        with override_settings(RAZORPAY_KEY_ID='', RAZORPAY_KEY_SECRET=''):
+            resp = self.client.post(
+                '/api/razorpay/create-order/',
+                data=json.dumps({
+                    'items': [{'id': str(self.shoe_a.id), 'size': 'UK 9', 'quantity': 1}],
+                    'shippingAddress': {'fullName': 'Buyer A', 'phone': '9111111111', 'city': 'Ahmedabad', 'state': 'Gujarat', 'pincode': '380001'},
+                }),
+                content_type='application/json',
+                HTTP_X_FORWARDED_PROTO='https',
+                HTTP_X_FORWARDED_HOST='trendy-shoes.onrender.com',
+            )
+        self.assertEqual(resp.status_code, 500)
+        self.assertIn('Render Environment Variables', resp.json().get('message', ''))
+        self.assertTrue(resp.wsgi_request.is_secure())

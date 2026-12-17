@@ -452,10 +452,11 @@ class UserSecurityTests(TestCase):
                 'role': 'buyer',
             })
             self.assertEqual(resp_no_api.status_code, 200)
-            otp_hidden = self.client.session.get('reg_otp')
-            self.assertIsNotNone(otp_hidden)
+            self.assertIsNone(self.client.session.get('reg_otp'))
             self.assertNotContains(resp_no_api, 'Local Dev Mode')
-            self.assertNotContains(resp_no_api, otp_hidden)
+            self.assertNotContains(resp_no_api, 'BREVO_API_KEY')
+            self.assertNotContains(resp_no_api, 'We have sent a 6-digit verification code')
+            self.assertContains(resp_no_api, 'Email verification service is temporarily unavailable')
 
         # 2. On Render with BREVO_API_KEY configured, OTP dispatches via HTTPS port 443 cleanly
         captured = []

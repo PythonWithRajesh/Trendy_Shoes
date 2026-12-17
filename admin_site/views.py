@@ -2189,7 +2189,7 @@ def create_razorpay_order_view(request):
     if not has_real_credentials:
         return JsonResponse({
             'status': 'error',
-            'message': 'Razorpay API credentials (RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET) are not configured.'
+            'message': 'Razorpay API credentials (RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET) are not configured. Set them in Render Environment Variables.'
         }, status=500)
 
     payload = {

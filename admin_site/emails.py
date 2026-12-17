@@ -35,8 +35,17 @@ def _post_json_https(url, payload, headers, timeout=12):
     req_headers = {'Content-Type': 'application/json', 'Accept': 'application/json'}
     req_headers.update(headers or {})
     req = urllib.request.Request(url, data=data, headers=req_headers, method='POST')
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return 200 <= getattr(resp, 'status', 200) < 300
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return 200 <= getattr(resp, 'status', 200) < 300
+    except urllib.error.HTTPError as http_err:
+        err_body = ''
+        try:
+            err_body = http_err.read().decode('utf-8', 'ignore')[:400]
+        except Exception:
+            pass
+        logger.warning(f'HTTPS email API HTTP {http_err.code} from {url}: {err_body}')
+        raise
 
 
 def _serialize_attachments(attachments):
