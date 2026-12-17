@@ -73,6 +73,11 @@ def user_can_access_inquiry(user, inquiry, seller_only=False):
 
 def home(request):
     """Render the homepage with live database shoes and distinct featured boutique showcases."""
+    try:
+        from admin_site.views import _ensure_catalog_seeded_if_empty
+        _ensure_catalog_seeded_if_empty()
+    except Exception:
+        pass
     published_shoes = list(
         Shoe.objects.filter(is_published=True)
         .select_related('shop', 'seller')

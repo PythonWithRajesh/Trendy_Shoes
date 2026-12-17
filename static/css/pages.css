@@ -2837,9 +2837,12 @@
 }
 
 .shop-feed-thumb-box img {
+  width: 100%;
+  height: 100%;
   max-width: 92%;
   max-height: 92%;
   object-fit: contain;
+  display: block;
   transition: transform 0.25s ease;
 }
 

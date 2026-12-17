@@ -1,5 +1,7 @@
 import json
 import os
+import sys
+import threading
 import random
 import logging
 import re
@@ -9,6 +11,7 @@ import hashlib
 import base64
 import uuid
 from django.conf import settings
+from django.core.management import call_command
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.contrib.auth.hashers import make_password
@@ -32,6 +35,29 @@ from User.models import User, UserAddress
 from User.decorators import get_logged_in_user, login_required_custom
 
 _CATALOG_CACHE = None
+_SEED_LOCK = threading.Lock()
+_AUTO_SEED_DONE = False
+
+
+def _ensure_catalog_seeded_if_empty():
+    """Auto-seed catalog shoes and SaaS plans on fresh deployments (e.g. Render) when DB has 0 shoes."""
+    global _AUTO_SEED_DONE
+    if _AUTO_SEED_DONE or 'test' in sys.argv:
+        return
+    try:
+        if Shoe.objects.exists():
+            _AUTO_SEED_DONE = True
+            return
+        with _SEED_LOCK:
+            if Shoe.objects.exists():
+                _AUTO_SEED_DONE = True
+                return
+            call_command('seed_catalog')
+            call_command('seed_saas_data')
+            cache.incr('catalog_cache_ver') if cache.get('catalog_cache_ver') else cache.set('catalog_cache_ver', 2)
+            _AUTO_SEED_DONE = True
+    except Exception as exc:
+        logger.warning(f"Auto-seed skipped/failed cleanly: {exc}")
 
 def get_catalog_products():
     """Load and cache catalog products from seller/fixtures/catalog_products.json or root."""
@@ -170,6 +196,7 @@ def _get_cached_published_shoes():
 
 def marketplace_view(request):
     """Render the marketplace browsing catalog page with database shoes, brands, and categories."""
+    _ensure_catalog_seeded_if_empty()
     ver = cache.get('catalog_cache_ver', 1)
     cached_payload = cache.get(f'marketplace_ctx_v{ver}')
     if cached_payload is not None:
@@ -329,6 +356,7 @@ def get_all_shops_registry():
     Central registry of all shops and boutiques on Listed Shoes,
     combining real registered sellers and verified curated boutiques (without N+1 queries).
     """
+    _ensure_catalog_seeded_if_empty()
     all_published_shoes = list(
         Shoe.objects.filter(is_published=True)
         .select_related('shop', 'seller')
@@ -338,6 +366,31 @@ def get_all_shops_registry():
     for sh in all_published_shoes:
         if sh.seller_id:
             shoes_by_seller.setdefault(sh.seller_id, []).append(sh)
+
+    catalog_fallback = get_catalog_products() if not all_published_shoes else []
+
+    def _fallback_items_from_catalog(keywords=None, offset=0):
+        pool = catalog_fallback
+        if keywords:
+            matched = [
+                p for p in pool
+                if any(w in str(p.get('brand', '')).lower() or w in str(p.get('category', '')).lower() for w in keywords)
+            ]
+            if matched:
+                pool = matched
+        chosen = pool[offset:offset + 3] or pool[:3]
+        out = []
+        for idx, p in enumerate(chosen):
+            imgs = p.get('images') or []
+            img = imgs[0] if imgs else (p.get('image') or '/static/images/shoes/jordan_1_chicago.jpg')
+            price_num = p.get('sellingPrice') or p.get('price') or 9999
+            out.append({
+                'id': p.get('id') or f'ls-{idx + 1:03d}',
+                'name': p.get('name', 'Sneaker'),
+                'price': f"₹{int(float(price_num)):,}",
+                'img': img,
+            })
+        return out
 
     # 1. Real registered sellers and shops from database
     sellers = list(User.objects.filter(role__iexact='seller').select_related('shop').order_by('-id'))
@@ -357,6 +410,8 @@ def get_all_shops_registry():
                 'price': f"₹{int(sh.price):,}",
                 'img': sh.get_image_url,
             })
+        if not recent_items and catalog_fallback:
+            recent_items = _fallback_items_from_catalog(offset=idx * 3)
 
         try:
             shop_obj = seller.shop
@@ -401,7 +456,7 @@ def get_all_shops_registry():
     salomon_shoes = [s for s in all_published_shoes if any(w in (s.brand or '').lower() for w in ['salomon', 'asics', 'brooks', 'hoka', 'veja']) or 'running' in (s.category or '').lower()]
     skate_shoes = [s for s in all_published_shoes if any(w in (s.brand or '').lower() for w in ['vans', 'converse', 'campus']) or 'skate' in (s.category or '').lower() or 'casual' in (s.category or '').lower()]
 
-    def _fmt(shoes_list):
+    def _fmt(shoes_list, keywords=None, offset=0):
         items = []
         for sh in (shoes_list or all_published_shoes)[:3]:
             items.append({
@@ -410,6 +465,8 @@ def get_all_shops_registry():
                 'price': f"₹{int(sh.price):,}",
                 'img': sh.get_image_url,
             })
+        if not items and catalog_fallback:
+            return _fallback_items_from_catalog(keywords=keywords, offset=offset)
         return items
 
     curated_shops = [
@@ -432,7 +489,7 @@ def get_all_shops_registry():
             'announcement_1': 'Safe and fast shipping',
             'announcement_2': 'Delivery in France, Europe & Global',
             'announcement_3': 'Direct from Atelier Vault',
-            'recentAdditions': _fmt(salomon_shoes),
+            'recentAdditions': _fmt(salomon_shoes, ['salomon', 'asics', 'running'], 0),
             'shop_url': '/en/shop-detail/?shop=shop-rouge-bleu',
         },
         {
@@ -447,14 +504,14 @@ def get_all_shops_registry():
             'country': 'India',
             'verified': True,
             'is_real_seller': False,
-            'shoeCount': len(all_published_shoes),
+            'shoeCount': max(len(all_published_shoes), len(catalog_fallback)),
             'rating': 4.98,
             'category': 'boutique',
             'bio': 'Premier Indian sneaker destination specializing in high-heat limited retros, Dunks, and verified grail footwear with insured priority dispatch.',
             'announcement_1': 'Safe and fast shipping',
             'announcement_2': 'Insured Delivery across India & Global',
             'announcement_3': 'Direct from Independent Collector Vault',
-            'recentAdditions': _fmt(nike_shoes),
+            'recentAdditions': _fmt(nike_shoes, ['nike', 'jordan'], 0),
             'shop_url': '/en/shop-detail/?shop=shop-sneaker-vault',
         },
         {
@@ -476,7 +533,7 @@ def get_all_shops_registry():
             'announcement_1': 'Safe and fast shipping',
             'announcement_2': 'Insured Global Express Courier',
             'announcement_3': 'Direct from Producer Vault',
-            'recentAdditions': _fmt(nike_shoes),
+            'recentAdditions': _fmt(nike_shoes, ['nike', 'jordan'], 3),
             'shop_url': '/en/shop-detail/?shop=shop-nike',
         },
         {
@@ -498,7 +555,7 @@ def get_all_shops_registry():
             'announcement_1': 'Safe and fast shipping',
             'announcement_2': 'Direct from Independent European Vault',
             'announcement_3': 'Insured Continental Courier',
-            'recentAdditions': _fmt(adidas_shoes),
+            'recentAdditions': _fmt(adidas_shoes, ['adidas'], 0),
             'shop_url': '/en/shop-detail/?shop=shop-kicks-pieter',
         },
         {
@@ -520,7 +577,7 @@ def get_all_shops_registry():
             'announcement_1': 'Safe and fast shipping',
             'announcement_2': 'Insured Express from Italy to Worldwide',
             'announcement_3': 'Direct from Collector Atelier',
-            'recentAdditions': _fmt(nb_shoes),
+            'recentAdditions': _fmt(nb_shoes, ['new balance', 'luxury'], 0),
             'shop_url': '/en/shop-detail/?shop=shop-arcelli',
         },
         {
@@ -542,7 +599,7 @@ def get_all_shops_registry():
             'announcement_1': 'Safe and fast shipping',
             'announcement_2': 'Insured European & Global Shipping',
             'announcement_3': 'Direct from Independent Skate Vault',
-            'recentAdditions': _fmt(skate_shoes),
+            'recentAdditions': _fmt(skate_shoes, ['vans', 'casual', 'skate'], 0),
             'shop_url': '/en/shop-detail/?shop=shop-street-sole',
         },
         {
@@ -557,14 +614,14 @@ def get_all_shops_registry():
             'country': 'Japan',
             'verified': True,
             'is_real_seller': False,
-            'shoeCount': len(all_published_shoes),
+            'shoeCount': max(len(all_published_shoes), len(catalog_fallback)),
             'rating': 4.99,
             'category': 'collector',
             'bio': 'Japanese exclusive streetwear drops, Harajuku deadstock sneakers, and rare regional collaborations.',
             'announcement_1': 'Safe and fast shipping',
             'announcement_2': 'Direct Air Courier from Tokyo to India & Global',
             'announcement_3': 'Direct from Tokyo Collector Vault',
-            'recentAdditions': _fmt(all_published_shoes[3:6]),
+            'recentAdditions': _fmt(all_published_shoes[3:6], ['asics', 'salomon', 'new balance'], 3),
             'shop_url': '/en/shop-detail/?shop=shop-tokyo-sole',
         },
     ]
@@ -601,6 +658,7 @@ def shop_detail_view(request, shop_slug=None):
     (Domaine Rouge-Bleu reference screenshot) with dynamic per-shop branding, live filters,
     and database-backed shoe catalog.
     """
+    _ensure_catalog_seeded_if_empty()
     shop_param = (shop_slug or request.GET.get('shop') or request.GET.get('slug') or request.GET.get('id') or '').strip()
 
     all_published_shoes = list(Shoe.objects.filter(is_published=True).order_by('-created_at'))
@@ -745,6 +803,30 @@ def shop_detail_view(request, shop_slug=None):
         })
 
     shop_data['shoeCount'] = len(formatted_shoes)
+
+    if not formatted_shoes and not is_real_boutique:
+        for idx, cp in enumerate(get_catalog_products()[:16]):
+            imgs = cp.get('images') or []
+            img = imgs[0] if imgs else (cp.get('image') or '/static/images/shoes/jordan_1_chicago.jpg')
+            price_val = float(cp.get('sellingPrice') or cp.get('price') or 9999.0)
+            yr = int(cp.get('releaseYear') or 2023)
+            formatted_shoes.append({
+                'id': cp.get('id') or f'ls-{idx + 1:03d}',
+                'db_id': idx + 1,
+                'name': str(cp.get('name', 'Sneaker')).upper(),
+                'price': f"₹{int(price_val):,}",
+                'raw_price': price_val,
+                'vintage': yr,
+                'year': yr,
+                'shop_name': shop_display_name,
+                'brand': str(cp.get('brand') or 'Footwear').strip(),
+                'category': str(cp.get('category') or 'Sneakers').strip(),
+                'stock': int(cp.get('stock') or 5),
+                'stock_pill': str(cp.get('stock') or 5),
+                'image': img,
+                'product_url': f"/{lang}/product/?id={cp.get('id') or f'ls-{idx + 1:03d}'}",
+            })
+        shop_data['shoeCount'] = len(formatted_shoes)
 
     # Categories and brands summary for sidebar filters
     cat_counts = {}

@@ -202,6 +202,9 @@ STATICFILES_DIRS = [
     BASE_DIR / 'static',
 ]
 
+WHITENOISE_USE_FINDERS = True
+WHITENOISE_MANIFEST_STRICT = False
+
 
 # Media files (Product uploads, etc.)
 MEDIA_URL = '/media/'

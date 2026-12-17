@@ -118,7 +118,7 @@
               {% for item in shop.recentAdditions %}
               <a href="{{ shop.shop_url }}" class="shop-feed-item" title="{{ item.name }}">
                 <div class="shop-feed-thumb-box">
-                  <img src="{{ item.img }}" alt="{{ item.name }}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=600&q=80';" />
+                  <img src="{{ item.img }}" alt="{{ item.name }}" loading="lazy" onerror="this.onerror=null;this.src='{% static 'images/shoes/jordan_1_chicago.jpg' %}';" />
                 </div>
                 <div class="shop-feed-item-name">{{ item.name }}</div>
                 <div class="shop-feed-item-price">{{ item.price }}</div>

@@ -2,6 +2,31 @@ from django.db import models
 from django.utils.text import slugify
 from User.models import User
 
+_BUNDLED_SHOE_IMAGES = (
+    '/static/images/shoes/jordan_1_chicago.jpg',
+    '/static/images/shoes/adidas_samba_og.jpg',
+    '/static/images/shoes/nb_990v6_grey.jpg',
+    '/static/images/shoes/nike_dunk_low.jpg',
+    '/static/images/shoes/salomon_xt6.jpg',
+    '/static/images/shoes/balenciaga_track_black.jpg',
+    '/static/images/shoes/nike_af1_olive.jpg',
+    '/static/images/shoes/nb_2002r_magnet.jpg',
+    '/static/images/shoes/nike_waffle_sail.jpg',
+)
+
+
+def _resolve_media_or_url(image_field, external_url, default_url):
+    """Return uploaded media URL only if the file exists on disk; otherwise return external/local fallback."""
+    if image_field and getattr(image_field, 'name', ''):
+        try:
+            if image_field.storage.exists(image_field.name):
+                return image_field.url
+        except Exception:
+            pass
+    if external_url:
+        return external_url
+    return default_url
+
 
 class Brand(models.Model):
     name = models.CharField(max_length=100, unique=True)
@@ -23,14 +48,11 @@ class Brand(models.Model):
 
     @property
     def get_logo_url(self):
-        if self.logo:
-            try:
-                return self.logo.url
-            except Exception:
-                pass
-        if self.logo_url:
-            return self.logo_url
-        return 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=300&q=80'
+        return _resolve_media_or_url(
+            self.logo,
+            self.logo_url,
+            'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=300&q=80',
+        )
 
     def to_dict(self):
         return {
@@ -67,14 +89,11 @@ class Category(models.Model):
 
     @property
     def get_image_url(self):
-        if self.image:
-            try:
-                return self.image.url
-            except Exception:
-                pass
-        if self.image_url:
-            return self.image_url
-        return 'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=600&q=80'
+        return _resolve_media_or_url(
+            self.image,
+            self.image_url,
+            _BUNDLED_SHOE_IMAGES[(self.id or 0) % len(_BUNDLED_SHOE_IMAGES)],
+        )
 
     def to_dict(self):
         return {
@@ -153,25 +172,19 @@ class Shop(models.Model):
 
     @property
     def get_logo_url(self):
-        if self.logo:
-            try:
-                return self.logo.url
-            except Exception:
-                pass
-        if self.logo_url:
-            return self.logo_url
-        return 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=300&q=80'
+        return _resolve_media_or_url(
+            self.logo,
+            self.logo_url,
+            'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=300&q=80',
+        )
 
     @property
     def get_banner_url(self):
-        if self.banner:
-            try:
-                return self.banner.url
-            except Exception:
-                pass
-        if self.banner_url:
-            return self.banner_url
-        return 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80'
+        return _resolve_media_or_url(
+            self.banner,
+            self.banner_url,
+            'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80',
+        )
 
     def to_dict(self):
         return {
@@ -248,14 +261,11 @@ class Shoe(models.Model):
 
     @property
     def get_image_url(self):
-        if self.image:
-            try:
-                return self.image.url
-            except Exception:
-                pass
-        if self.image_url:
-            return self.image_url
-        return 'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=80'
+        return _resolve_media_or_url(
+            self.image,
+            self.image_url,
+            _BUNDLED_SHOE_IMAGES[(self.id or 0) % len(_BUNDLED_SHOE_IMAGES)],
+        )
 
     def to_dict(self):
         # 1. Sizes from variants or sizes string (prefetched-friendly: avoids extra queries)
@@ -388,14 +398,7 @@ class ShoeImage(models.Model):
 
     @property
     def get_image_url(self):
-        if self.image:
-            try:
-                return self.image.url
-            except Exception:
-                pass
-        if self.image_url:
-            return self.image_url
-        return ''
+        return _resolve_media_or_url(self.image, self.image_url, '')
 
     def __str__(self):
         return f"Image for {self.shoe.name} (#{self.id})"

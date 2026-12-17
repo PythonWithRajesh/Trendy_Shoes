@@ -500,11 +500,13 @@ class ListedShoesPlatformTests(TestCase):
             '/en/seller-payouts/',
             '/en/seller-settings/',
         ]
+        import re
         for url in seller_urls:
             resp = self.client.get(url)
             self.assertEqual(resp.status_code, 200, f'Failed loading {url}')
-            self.assertContains(resp, 'seller-dashboard.css?v=14.1')
-            self.assertContains(resp, 'seller-mobile.js?v=1.0')
+            html = resp.content.decode('utf-8')
+            self.assertRegex(html, r'seller-dashboard(?:\.[0-9a-f]+)?\.css\?v=14\.1')
+            self.assertRegex(html, r'seller-mobile(?:\.[0-9a-f]+)?\.js\?v=1\.0')
             self.assertContains(resp, 'id="dashMobileMenuBtn"')
             self.assertContains(resp, 'id="sidebarBackdrop"')
 
@@ -536,5 +538,56 @@ class ListedShoesPlatformTests(TestCase):
         self.assertEqual(inq_resp.json()['status'], 'success')
         created = Inquiry.objects.filter(shop=self.shop, seller=self.seller, buyer_email='rohan@listedshoes.in').first()
         self.assertIsNotNone(created)
+
+    def test_render_shop_images_media_fallback_and_empty_db_resilience(self):
+        """Shops and shop-detail render valid shoe images when DEBUG=False, media is missing, or DB is empty."""
+        import os
+        import re
+        from django.conf import settings
+        from django.test import override_settings
+        from seller.models import Shoe, _BUNDLED_SHOE_IMAGES
+
+        missing_shoe = Shoe(
+            seller=self.seller,
+            shop=self.shop,
+            name='Missing Media Probe',
+            brand='Nike',
+            sizes='UK 9',
+            price=9999,
+            image='shoes/nonexistent_render_probe.jpg',
+            image_url='',
+        )
+        with override_settings(DEBUG=False):
+            resolved_url = missing_shoe.get_image_url
+            self.assertIn(resolved_url, _BUNDLED_SHOE_IMAGES)
+            self.assertNotIn('/media/', resolved_url)
+
+            # Verify /media/ serves existing files even with DEBUG=False
+            os.makedirs(settings.MEDIA_ROOT, exist_ok=True)
+            probe_rel = '_render_test_probe.jpg'
+            probe_abs = os.path.join(settings.MEDIA_ROOT, probe_rel)
+            with open(probe_abs, 'wb') as fh:
+                fh.write(b'\xff\xd8\xff\xe0probe')
+            try:
+                media_resp = self.client.get(f'/media/{probe_rel}')
+                self.assertEqual(media_resp.status_code, 200)
+                if hasattr(media_resp, 'close'):
+                    media_resp.close()
+            finally:
+                if os.path.exists(probe_abs):
+                    os.remove(probe_abs)
+
+            # Verify /en/shops/ and /en/shop-detail/ still populate shoe images when DB has 0 shoes
+            Shoe.objects.all().delete()
+            shops_resp = self.client.get('/en/shops/')
+            self.assertEqual(shops_resp.status_code, 200)
+            self.assertNotContains(shops_resp, 'No footwear listed yet.')
+            self.assertRegex(shops_resp.content.decode('utf-8'), r'jordan_1_chicago(?:\.[0-9a-f]+)?\.jpg')
+
+            detail_resp = self.client.get('/en/shop-detail/?shop=shop-rouge-bleu')
+            self.assertEqual(detail_resp.status_code, 200)
+            self.assertNotContains(detail_resp, 'No footwear listed yet.')
+            self.assertRegex(detail_resp.content.decode('utf-8'), r'jordan_1_chicago(?:\.[0-9a-f]+)?\.jpg')
+
 
 

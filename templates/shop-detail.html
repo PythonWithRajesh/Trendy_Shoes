@@ -1602,7 +1602,7 @@
           <!-- Upper Stage: Shoe Cutout on Pure White Stage -->
           <div class="boutique-card-stage">
             <img src="{{ shoe.image }}" alt="{{ shoe.name }}" class="boutique-card-img" loading="lazy"
-                 onerror="this.src='https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=600&q=80';">
+                 onerror="this.onerror=null;this.src='{% static 'images/shoes/jordan_1_chicago.jpg' %}';">
           </div>
 
           <!-- Bottom Soft Mauve/Grey Info Strip (#f5eff1 matching screenshot) -->

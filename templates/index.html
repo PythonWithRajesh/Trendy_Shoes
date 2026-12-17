@@ -908,7 +908,7 @@ Listed Shoes | The Marketplace for Footwear Lovers, Independent Sellers & Brands
                 {% for item in db_shop.items %}
                 <a href="/en/product/?id={{ item.id }}" class="shop-vitem">
                   <div class="shop-vthumb">
-                    <img src="{{ item.img }}" alt="{{ item.name }}" loading="lazy" />
+                    <img src="{{ item.img }}" alt="{{ item.name }}" loading="lazy" onerror="this.onerror=null;this.src='{% static 'images/shoes/jordan_1_chicago.jpg' %}';" />
                   </div>
                   <div class="shop-vinfo">
                     <span class="shop-vitem-name">{{ item.name }}</span>

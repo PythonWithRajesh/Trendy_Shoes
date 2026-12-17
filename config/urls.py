@@ -21,6 +21,7 @@ from django.urls import path, include
 from django.urls import path, include, re_path
 from django.shortcuts import redirect
 from django.http import HttpResponse
+from django.views.static import serve
 
 
 def favicon_view(request):
@@ -147,9 +148,12 @@ urlpatterns += i18n_patterns(
     path('', include('admin_site.urls')),
 )
 
+# Serve uploaded user/product media files in both DEBUG=True and production (Render)
+urlpatterns += [
+    re_path(r'^media/(?P<path>.*)$', serve, {'document_root': settings.MEDIA_ROOT}),
+]
 if settings.DEBUG:
     urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 # Custom Global HTTP Error Handlers
 handler404 = 'admin_site.views.custom_404_view'
 handler500 = 'admin_site.views.custom_500_view'
