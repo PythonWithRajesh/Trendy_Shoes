@@ -29,15 +29,26 @@ def has_real_email_provider():
     return not backend.endswith('console.EmailBackend')
 
 
-def _post_json_https(url, payload, headers, timeout=12):
+def _post_json_https(url, payload, headers, timeout=12, reject_html=False):
     """Send a JSON POST request over HTTPS (port 443) and return True on 2xx response."""
     data = json.dumps(payload).encode('utf-8')
-    req_headers = {'Content-Type': 'application/json', 'Accept': 'application/json'}
+    req_headers = {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        'User-Agent': 'ListedShoes-Mailer/1.0',
+    }
     req_headers.update(headers or {})
     req = urllib.request.Request(url, data=data, headers=req_headers, method='POST')
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return 200 <= getattr(resp, 'status', 200) < 300
+            status_code = getattr(resp, 'status', 200)
+            if reject_html and hasattr(resp, 'read'):
+                body_bytes = resp.read(512) or b''
+                body_text = body_bytes.decode('utf-8', 'ignore').lstrip().lower()
+                if body_text.startswith('<!doctype html') or body_text.startswith('<html'):
+                    logger.warning(f'Webhook {url} returned HTML login/error page instead of JSON; ensure access is set to Anyone.')
+                    return False
+            return 200 <= status_code < 300
     except urllib.error.HTTPError as http_err:
         err_body = ''
         try:
@@ -167,7 +178,7 @@ def _send_via_https_api(subject, plain_content, html_content, from_email, recipi
                 'html': html_content or '',
                 'reply_to': reply_addr,
             }
-            if _post_json_https(webhook_url, payload, {}):
+            if _post_json_https(webhook_url, payload, {}, reject_html=True):
                 return True
         except Exception as exc:
             logger.warning(f'Webhook HTTPS email failed: {exc}')
@@ -200,8 +211,16 @@ def _dispatch_email_message(msg, html_content=''):
         msg.send(fail_silently=False)
         return True
 
-    msg.send(fail_silently=False)
-    return True
+    try:
+        msg.send(fail_silently=False)
+        return True
+    except Exception as smtp_err:
+        if getattr(settings, 'IS_RENDER', False):
+            logger.error(
+                f'SMTP delivery failed on Render ({smtp_err}). Note: Render Free Tier blocks outbound SMTP ports 25/465/587; '
+                'configure BREVO_API_KEY or EMAIL_WEBHOOK_URL (HTTPS port 443) instead.'
+            )
+        raise
 
 
 def send_order_confirmation_email(order, domain="127.0.0.1:8000"):

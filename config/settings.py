@@ -259,8 +259,9 @@ EMAIL_WEBHOOK_SECRET = os.environ.get('EMAIL_WEBHOOK_SECRET', '').strip()
 
 EMAIL_HOST = os.environ.get('EMAIL_HOST', 'smtp.gmail.com')
 EMAIL_PORT = int(os.environ.get('EMAIL_PORT', 587))
-EMAIL_USE_TLS = os.environ.get('EMAIL_USE_TLS', 'True').lower() in ('true', '1', 'yes')
-EMAIL_TIMEOUT = int(os.environ.get('EMAIL_TIMEOUT', 10))
+EMAIL_USE_TLS = os.environ.get('EMAIL_USE_TLS', 'False' if EMAIL_PORT == 465 else 'True').lower() in ('true', '1', 'yes')
+EMAIL_USE_SSL = os.environ.get('EMAIL_USE_SSL', 'True' if EMAIL_PORT == 465 else 'False').lower() in ('true', '1', 'yes')
+EMAIL_TIMEOUT = int(os.environ.get('EMAIL_TIMEOUT', 5 if IS_RENDER else 10))
 EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '').strip()
 _raw_email_password = os.environ.get('EMAIL_HOST_PASSWORD', '').strip()
 EMAIL_HOST_PASSWORD = _raw_email_password.replace(' ', '') if 'gmail.com' in EMAIL_HOST.lower() else _raw_email_password

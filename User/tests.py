@@ -507,6 +507,7 @@ class UserSecurityTests(TestCase):
 
         self.assertEqual(len(captured), 2)
         self.assertEqual(captured[0][0], 'https://api.brevo.com/v3/smtp/email')
+        self.assertEqual(captured[0][1].get('User-agent'), 'ListedShoes-Mailer/1.0')
         self.assertEqual(captured[0][2]['to'][0]['email'], 'renderreal@example.com')
         self.assertIn(otp_sent, captured[0][2]['htmlContent'])
         self.assertEqual(captured[1][2]['to'][0]['email'], self.buyer.email)
