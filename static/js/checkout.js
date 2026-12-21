@@ -1,5 +1,5 @@
 /**
- * LISTED SHOES - REAL-WORLD CHECKOUT CONTROLLER
+ * TREADY SHOES - REAL-WORLD CHECKOUT CONTROLLER
  * Full 4-Step E-Commerce Journey:
  * 1. Delivery Address: Saved Addresses ("Potanu Address") + Add New Address form
  * 2. Delivery Speed: Priority Express (+₹499) vs Standard Ground (FREE) with live pricing calculation
@@ -885,7 +885,7 @@
             key: data.razorpay_key_id,
             amount: data.amount,
             currency: data.currency || 'INR',
-            name: 'Listed Shoes',
+            name: 'Tready Shoes',
             description: `Order #${data.order_id}`,
             order_id: data.razorpay_order_id,
             prefill: {

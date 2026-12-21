@@ -1,5 +1,5 @@
 /**
- * LISTED SHOES - SELLER DASHBOARD & INVENTORY CRUD CONTROLLER
+ * TREADY SHOES - SELLER DASHBOARD & INVENTORY CRUD CONTROLLER
  * Comprehensive controller for sales analytics charts, inventory CRUD table,
  * inline stock steppers, quick-edit modal, batch actions, and studio listing builder.
  */
@@ -701,7 +701,7 @@
                 </div>
               </td>
               <td>
-                <div style="font-weight:700; color:var(--inv-text-dark);">${escapeHtml(p.brand || 'Listed Shoes')}</div>
+                <div style="font-weight:700; color:var(--inv-text-dark);">${escapeHtml(p.brand || 'Tready Shoes')}</div>
                 <div style="font-size:11.5px; color:var(--inv-text-muted);">${escapeHtml(p.category || 'Sneakers')}</div>
               </td>
               <td>
@@ -815,7 +815,7 @@
                 </div>
               </div>
               <div class="inv-grid-body">
-                <div class="inv-grid-brand">${escapeHtml(p.brand || 'Listed Shoes')} · ${escapeHtml(p.category || 'Sneakers')}</div>
+                <div class="inv-grid-brand">${escapeHtml(p.brand || 'Tready Shoes')} · ${escapeHtml(p.category || 'Sneakers')}</div>
                 <h4 class="inv-grid-title">
                   <a href="/en/product/${strId}/" target="_blank">${escapeHtml(p.name)}</a>
                 </h4>
@@ -1097,7 +1097,7 @@
           if (modalPreviewImg) modalPreviewImg.src = imgSrc;
           if (modalPreviewName) modalPreviewName.textContent = p.name;
           if (modalPreviewSku) modalPreviewSku.textContent = p.sku || 'LS-SNK';
-          if (modalPreviewBrand) modalPreviewBrand.textContent = p.brand || 'Listed Shoes';
+          if (modalPreviewBrand) modalPreviewBrand.textContent = p.brand || 'Tready Shoes';
 
           if (editShoeStudioBtn) {
             const dbId = String(id).replace('db-', '');

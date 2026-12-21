@@ -1,5 +1,5 @@
 /**
- * LISTED SHOES MARKETPLACE
+ * TREADY SHOES MARKETPLACE
  * Layout and filters matched to listedwines.com/marketplace.
  */
 (function () {

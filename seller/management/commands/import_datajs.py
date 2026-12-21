@@ -135,7 +135,7 @@ class Command(BaseCommand):
 
         for p in demo_products:
             pname = p.get('name', '').strip()
-            pbrand_str = p.get('brand', 'Listed Shoes').strip()
+            pbrand_str = p.get('brand', 'Tready Shoes').strip()
             if not pname:
                 continue
 

@@ -437,7 +437,7 @@ def register_view(request):
             request.session['role'] = new_user.role
             invalidate_nav_user_cache(new_user.id)
 
-            messages.success(request, f'Welcome to Listed Shoes, {new_user.name}! Your account has been verified and created successfully.')
+            messages.success(request, f'Welcome to Tready Shoes, {new_user.name}! Your account has been verified and created successfully.')
 
             if next_url and next_url.startswith('/') and not next_url.startswith('//'):
                 return redirect(next_url)

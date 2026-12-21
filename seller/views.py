@@ -1759,7 +1759,7 @@ def seller_shipping_label_view(request, order_id):
     if not shop:
         shop = Shop.objects.first()
 
-    boutique_name = shop.name if shop else "Listed Shoes Vault"
+    boutique_name = shop.name if shop else "Tready Shoes Vault"
     boutique_address = shop.location if (shop and shop.location) else "Vault Logistics Center, Mumbai, MH, India"
     boutique_phone = shop.contact_phone if (shop and shop.contact_phone) else "+91 98765 43210"
 
@@ -1829,7 +1829,7 @@ def seller_inquiry_action_api(request):
                 send_inquiry_reply_email_async(
                     inquiry=inquiry,
                     reply_message=msg_text,
-                    subject=f"Offer Accepted! [Ref #{inquiry.inquiry_id}] - Listed Shoes",
+                    subject=f"Offer Accepted! [Ref #{inquiry.inquiry_id}] - Tready Shoes",
                     domain=request.get_host() or '127.0.0.1:8000'
                 )
             except Exception as mail_err:
@@ -1857,7 +1857,7 @@ def seller_inquiry_action_api(request):
                 send_inquiry_reply_email_async(
                     inquiry=inquiry,
                     reply_message=reason,
-                    subject=f"Inquiry Update [Ref #{inquiry.inquiry_id}] - Listed Shoes",
+                    subject=f"Inquiry Update [Ref #{inquiry.inquiry_id}] - Tready Shoes",
                     domain=request.get_host() or '127.0.0.1:8000'
                 )
             except Exception as mail_err:
@@ -1896,7 +1896,7 @@ def seller_inquiry_action_api(request):
                 send_inquiry_reply_email_async(
                     inquiry=inquiry,
                     reply_message=final_counter_msg,
-                    subject=f"Counter-Proposal [Ref #{inquiry.inquiry_id}] - Listed Shoes",
+                    subject=f"Counter-Proposal [Ref #{inquiry.inquiry_id}] - Tready Shoes",
                     domain=request.get_host() or '127.0.0.1:8000'
                 )
             except Exception as mail_err:

@@ -351,7 +351,7 @@ def product_detail_view(request, shoe_id=None, shop_slug=None, shoe_slug=None):
     elif server_product and server_product.get('brand'):
         brand_name = str(server_product.get('brand')).strip()
     if not brand_name:
-        brand_name = 'Listed Shoes'
+        brand_name = 'Tready Shoes'
 
     brand_key = brand_name.lower().replace("'", "").replace(" ", "").replace("-", "")
 
@@ -380,7 +380,7 @@ def product_detail_view(request, shoe_id=None, shop_slug=None, shoe_slug=None):
 
 def get_all_shops_registry():
     """
-    Central registry of all shops and boutiques on Listed Shoes,
+    Central registry of all shops and boutiques on Tready Shoes,
     combining real registered sellers and verified curated boutiques (without N+1 queries).
     """
     _ensure_catalog_seeded_if_empty()
@@ -4320,7 +4320,7 @@ def admin_shoe_create_api(request):
 
     data = _get_request_data(request)
     name = (data.get('name') or request.POST.get('name', '')).strip()
-    brand_name = (data.get('brand') or request.POST.get('brand', 'Listed Shoes')).strip()
+    brand_name = (data.get('brand') or request.POST.get('brand', 'Tready Shoes')).strip()
     category_name = (data.get('category') or request.POST.get('category', 'Sneakers')).strip()
     condition = (data.get('condition') or request.POST.get('condition', 'New')).strip()
     price_raw = data.get('price') or request.POST.get('price')
@@ -5114,7 +5114,7 @@ def admin_inquiry_reply_api(request):
     if admin_id:
         admin_user = User.objects.filter(id=admin_id).first()
 
-    admin_name = request.session.get('user_name') or (admin_user.name if admin_user else 'Listed Shoes Support')
+    admin_name = request.session.get('user_name') or (admin_user.name if admin_user else 'Tready Shoes Support')
 
     try:
         with transaction.atomic():
@@ -6093,7 +6093,7 @@ def notification_list_api(request):
             Notification.objects.bulk_create([
                 Notification(
                     user=user,
-                    title="Welcome to Listed Shoes Vault",
+                    title="Welcome to Tready Shoes Vault",
                     message="Your verified destination for limited kicks, deadstock heat, and 100% authenticated footwear.",
                     notification_type="system",
                     link="/en/marketplace/",
@@ -6132,7 +6132,7 @@ def notification_list_api(request):
     guest_items = [
         {
             'id': 'guest-1',
-            'title': 'Welcome to Listed Shoes',
+            'title': 'Welcome to Tready Shoes',
             'message': 'Sign in to track orders, receive drop alerts, and manage sneaker inquiries.',
             'type': 'system',
             'link': '/en/login/',
@@ -6210,7 +6210,7 @@ def notification_mark_read_api(request):
 
 def custom_404_view(request, exception=None):
     """
-    Custom 404 handler: displays a luxury Listed Shoes branded Page Not Found screen.
+    Custom 404 handler: displays a luxury Tready Shoes branded Page Not Found screen.
     Returns JSON response if request is an API or AJAX call.
     """
     if request.path.startswith('/api/') or request.headers.get('x-requested-with') == 'XMLHttpRequest' or 'application/json' in request.headers.get('Accept', ''):
@@ -6224,7 +6224,7 @@ def custom_404_view(request, exception=None):
 
 def custom_500_view(request):
     """
-    Custom 500 handler: displays an elegant luxury Listed Shoes error recovery screen.
+    Custom 500 handler: displays an elegant luxury Tready Shoes error recovery screen.
     Returns JSON response if request is an API or AJAX call.
     """
     if request.path.startswith('/api/') or request.headers.get('x-requested-with') == 'XMLHttpRequest' or 'application/json' in request.headers.get('Accept', ''):

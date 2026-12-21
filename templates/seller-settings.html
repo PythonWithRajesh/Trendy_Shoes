@@ -5,7 +5,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Boutique Settings & Storefront Configuration | {{ store_name|default:'Listed Shoes Merchant Suite' }}</title>
+  <title>Boutique Settings & Storefront Configuration | {{ store_name|default:'Tready Shoes Merchant Suite' }}</title>
   <meta name="description" content="Configure your sneaker boutique profile, branding, custom domain, contact details, and visibility settings." />
 
   <!-- Google Fonts: Instrument Serif & IBM Plex Sans -->
@@ -363,9 +363,9 @@
     <aside class="app-sidebar" id="appSidebar">
       <!-- Brand Header -->
       <div class="sidebar-header">
-        <a href="{% url 'seller_dashboard' %}" class="sidebar-brand-box" title="Listed Shoes Merchant Suite">
+        <a href="{% url 'seller_dashboard' %}" class="sidebar-brand-box" title="Tready Shoes Merchant Suite">
           <div class="sidebar-logo-icon">
-            <span class="ls-logo-line-top">LISTED</span>
+            <span class="ls-logo-line-top">TREADY</span>
             <span class="ls-logo-line-bot">SHOES</span>
           </div>
         </a>
@@ -736,7 +736,7 @@
                   <input type="radio" name="visibility" value="public" {% if seller_shop.visibility != 'private' and seller_shop.visibility != 'pin' %}checked{% endif %} style="margin-top:3px;" />
                   <div class="radio-card-content">
                     <strong>Public Storefront</strong>
-                    <span>Listed publicly on ListedShoes marketplace and search engine directories.</span>
+                    <span>Listed publicly on Tready Shoes marketplace and search engine directories.</span>
                   </div>
                 </label>
 

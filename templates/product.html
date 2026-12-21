@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}{% if server_product %}{{ server_product.name }}{% if server_product.colorway %} ({{ server_product.colorway }}){% endif %} | Listed Shoes{% elif shoe %}{{ shoe.name }} ({{ shoe.colorway }}) | Listed Shoes{% else %}Shoe Detail | Listed Shoes{% endif %}{% endblock %}
+{% block title %}{% if server_product %}{{ server_product.name }}{% if server_product.colorway %} ({{ server_product.colorway }}){% endif %} | Tready Shoes{% elif shoe %}{{ shoe.name }} ({{ shoe.colorway }}) | Tready Shoes{% else %}Shoe Detail | Tready Shoes{% endif %}{% endblock %}
 
 {% block extra_css %}
 <!-- Google Fonts: Playfair Display & IBM Plex Sans -->
@@ -11,7 +11,7 @@
 
 <style>
   /* -------------------------------------------------------------------------- */
-  /* LISTED SHOES LUXURY FOOTWEAR DETAIL LAYOUT                               */
+  /* TREADY SHOES LUXURY FOOTWEAR DETAIL LAYOUT                               */
   /* -------------------------------------------------------------------------- */
   .wine-detail-page {
     background-color: #faf6ee !important;
@@ -807,7 +807,7 @@
   }
 
   /* -------------------------------------------------------------------------- */
-  /* LISTED SHOES LUXURY HEADER                                                */
+  /* TREADY SHOES LUXURY HEADER                                                */
   /* -------------------------------------------------------------------------- */
   .wine-header-bar {
     width: 100%;
@@ -988,7 +988,7 @@
     margin: 4px 0;
   }
 
-  /* Platform Emblem Badge [ LISTED SHOES ] */
+  /* Platform Emblem Badge [ TREADY SHOES ] */
   .wine-emblem-badge {
     border: 1px solid #dcd7cc;
     background: #faf8f4;
@@ -1362,12 +1362,12 @@
       </nav>
     </div>
 
-    <!-- RIGHT: Currency/Lang + Listed Shoes Emblem + Sign in / Profile -->
+    <!-- RIGHT: Currency/Lang + Tready Shoes Emblem + Sign in / Profile -->
     <div class="wine-header-right">
 
-      <!-- LISTED SHOES Emblem Badge -->
+      <!-- TREADY SHOES Emblem Badge -->
       <a href="{% url 'marketplace' %}" class="wine-emblem-badge" title="Listed Marketplace">
-        <span>LISTED SHOES</span>
+        <span>TREADY SHOES</span>
       </a>
 
       <!-- AUTH BUTTON: Sign in or Logged in User Menu -->
@@ -1543,7 +1543,7 @@
         <table class="wine-details-table" id="product-specs-table">
           <tr>
             <td class="wine-details-label">Brand / Maker</td>
-            <td class="wine-details-val">{% if shoe %}{{ shoe.brand }}{% elif server_product %}{{ server_product.brand }}{% else %}Listed Shoes Collectibles{% endif %}</td>
+            <td class="wine-details-val">{% if shoe %}{{ shoe.brand }}{% elif server_product %}{{ server_product.brand }}{% else %}Tready Shoes Collectibles{% endif %}</td>
           </tr>
           <tr>
             <td class="wine-details-label">Silhouette / Model</td>
@@ -1575,7 +1575,7 @@
           </tr>
           <tr>
             <td class="wine-details-label">Authenticity Verification</td>
-            <td class="wine-details-val">100% Physically Verified by Listed Shoes Specialists</td>
+            <td class="wine-details-val">100% Physically Verified by Tready Shoes Specialists</td>
           </tr>
         </table>
       </section>
@@ -1599,7 +1599,7 @@
               Constructed with premium materials and cushioned sole units, each pair achieves a refined balance of structured support, collector appeal, and everyday comfort. The silhouette adheres to strict authentic manufacturer specifications.
             </p>
             <p>
-              Every pair listed on Listed Shoes undergoes rigorous multi-point physical verification prior to dispatch. Footwear specialists examine stitch density, box barcodes, material feel, and UV blacklight security markings under the Listed Shoes Authenticity Guarantee.
+              Every pair listed on Tready Shoes undergoes rigorous multi-point physical verification prior to dispatch. Footwear specialists examine stitch density, box barcodes, material feel, and UV blacklight security markings under the Tready Shoes Authenticity Guarantee.
             </p>
           {% endif %}
         </div>
@@ -1672,13 +1672,13 @@
           <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
           <polyline points="9 22 9 12 15 12 15 22" />
         </svg>
-        <span>LISTED SHOES</span>
+        <span>TREADY SHOES</span>
       </div>
       <h3 class="wine-seller-banner-heading">
-        <span id="seller-banner-name">North Kicks Vault</span> is an independent seller on Listed Shoes
+        <span id="seller-banner-name">North Kicks Vault</span> is an independent seller on Tready Shoes
       </h3>
       <p class="wine-seller-banner-desc">
-        Listed Shoes is the marketplace where independent sneaker sellers and collectors run their own shop.
+        Tready Shoes is the marketplace where independent sneaker sellers and collectors run their own shop.
       </p>
       <a href="{% url 'seller_dashboard' %}" class="wine-seller-banner-btn">
         <span>Start your own independent shop</span>
@@ -1689,7 +1689,7 @@
     <!-- Centered Discover Link -->
     <div class="wine-discover-link-wrap">
       <a href="{% url 'marketplace' %}" class="wine-discover-link">
-        <span>Discover more shoes on the Listed Shoes Marketplace</span>
+        <span>Discover more shoes on the Tready Shoes Marketplace</span>
         <span>→</span>
       </a>
     </div>
@@ -1726,7 +1726,7 @@
           Heritage &amp; Independent Curation
         </div>
         <h2 id="aboutModalTitle" class="wine-reviews-modal-title">
-          About Listed Shoes
+          About Tready Shoes
         </h2>
         <div style="font-size:12.5px; color:#636b62; margin-top:2px;">
           The boutique marketplace for footwear collectors, independent producers &amp; artisanal shops
@@ -1749,7 +1749,7 @@
           A Sanctuary for Genuine Footwear Lovers
         </h3>
         <p style="font-size:13.5px; color:#4b5563; line-height:1.7; margin:0 0 10px 0;">
-          Listed Shoes was founded to elevate sneaker commerce beyond impersonal transactions into an artisanal marketplace. We connect verified independent boutiques, bespoke producers, and collector vaults directly with passionate footwear enthusiasts worldwide.
+          Tready Shoes was founded to elevate sneaker commerce beyond impersonal transactions into an artisanal marketplace. We connect verified independent boutiques, bespoke producers, and collector vaults directly with passionate footwear enthusiasts worldwide.
         </p>
         <p style="font-size:13.5px; color:#4b5563; line-height:1.7; margin:0;">
           Every silhouette showcased on our platform—from archival Japanese runners and trail-tested GORE-TEX editions to limited deadstock collaborations—is vetted through our rigorous authenticity protocols.
@@ -2120,7 +2120,7 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
               <polyline points="20 6 9 17 4 12" />
             </svg>
-            Verified Purchase Account: You ordered this pair on Listed Shoes
+            Verified Purchase Account: You ordered this pair on Tready Shoes
           </div>
           {% endif %}
 

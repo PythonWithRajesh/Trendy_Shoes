@@ -1,5 +1,5 @@
 /**
- * LISTED SHOES - SHOPPING CART CONTROLLER
+ * TREADY SHOES - SHOPPING CART CONTROLLER
  * Line items table, quantity controls, promo coupon processing, and order totals.
  */
 
@@ -82,7 +82,7 @@
       const maxQty = Math.min(5, Math.max(1, stock || 5));
       const atMax = item.quantity >= maxQty;
       const sizeText = formatSize(item.size);
-      const brand = escapeHtml(item.product.brand || 'Listed Shoes');
+      const brand = escapeHtml(item.product.brand || 'Tready Shoes');
       const name = escapeHtml(item.product.name || 'Footwear');
       const colorway = escapeHtml(item.product.colorway || 'Original');
       const unitPrice = Number(item.product.sellingPrice || item.product.price || 0);

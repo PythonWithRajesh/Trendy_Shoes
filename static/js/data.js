@@ -1,5 +1,5 @@
 /**
- * LISTED SHOES - DATA LAYER & DEMO REPOSITORY
+ * TREADY SHOES - DATA LAYER & DEMO REPOSITORY
  * 48 unique authentic footwear models, independent curated shops, brands,
  * price indexes, educational resources, and customer reviews.
  */
@@ -5092,7 +5092,7 @@ const DEMO_RESOURCES = [
     title: 'Sneaker Authentication Handbook: 10 Checkpoints for Buyers',
     category: 'Authentication Guide',
     readTime: '8 min read',
-    excerpt: 'How Listed Shoes verifies leather quality, blacklight UV stitching, UPC barcodes, toe box symmetry, and factory midsole stamps.',
+    excerpt: 'How Tready Shoes verifies leather quality, blacklight UV stitching, UPC barcodes, toe box symmetry, and factory midsole stamps.',
     date: 'March 2026'
   },
   {

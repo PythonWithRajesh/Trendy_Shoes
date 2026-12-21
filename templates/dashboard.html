@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Buyer Dashboard | Listed Shoes</title>
-  <meta name="description" content="ListedShoes Buyer Suite - Unified portal for orders, saved grails, shopping cart, and concierge support." />
+  <title>Buyer Dashboard | Tready Shoes</title>
+  <meta name="description" content="Tready Shoes Buyer Suite - Unified portal for orders, saved grails, shopping cart, and concierge support." />
 
   <!-- Google Fonts: Instrument Serif & IBM Plex Sans (Luxury Footwear Typography) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="{% static 'css/variables.css' %}" />
   <link rel="stylesheet" href="{% static 'css/base.css' %}?v=13.1" />
   <link rel="stylesheet" href="{% static 'css/components.css' %}" />
-  <link rel="stylesheet" href="{% static 'css/dashboard.css' %}?v=13.0" />
+  <link rel="stylesheet" href="{% static 'css/dashboard.css' %}?v=14.0" />
 
   <style>
     /* Tab Navigation & Panel Transitions */
@@ -1025,6 +1025,261 @@ body:has(.dash-modal-backdrop.open, .dash-modal-backdrop[style*="flex"], .dash-m
       border-top: 1px solid #f0ebe4;
     }
 
+    .receipt-footer-sig {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      border-top: 1px solid #eeeae3;
+      padding-top: 16px;
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    .receipt-sig-right {
+      text-align: right;
+    }
+
+    .receipt-header-meta {
+      text-align: right;
+    }
+
+    @keyframes dashSheetUp {
+      from { transform: translateY(28px); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Mobile Luxury Bottom-Sheet Modals & Receipt Cards */
+    @media (max-width: 768px) {
+      .dash-modal-backdrop {
+        align-items: flex-end !important;
+        justify-content: center !important;
+        padding: 0 !important;
+        overflow-y: hidden !important;
+      }
+
+      .dash-modal-box {
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: 92dvh !important;
+        border-radius: 22px 22px 0 0 !important;
+        padding: 16px 16px calc(20px + env(safe-area-inset-bottom, 12px)) 16px !important;
+        border: none !important;
+        border-top: 1px solid #e4dfd4 !important;
+        box-shadow: 0 -14px 40px rgba(15, 23, 42, 0.24) !important;
+        animation: dashSheetUp 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .dash-modal-box::before {
+        content: "";
+        display: block;
+        width: 40px;
+        height: 4px;
+        border-radius: 999px;
+        background: #d8d2c6;
+        margin: 0 auto 14px auto;
+      }
+
+      .dash-modal-close {
+        top: 14px !important;
+        right: 14px !important;
+        width: 36px !important;
+        height: 36px !important;
+        background: #f4f1ea !important;
+        color: #1b241d !important;
+        border: 1px solid #e4dfd4 !important;
+        font-size: 22px !important;
+        z-index: 5;
+      }
+
+      .receipt-container {
+        padding: 16px 14px !important;
+        border-radius: 14px !important;
+      }
+
+      .receipt-brand-header {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 12px !important;
+        padding-bottom: 14px !important;
+        padding-right: 40px !important;
+        margin-bottom: 14px !important;
+      }
+
+      .receipt-header-meta {
+        text-align: left !important;
+        width: 100%;
+      }
+
+      .receipt-logo-title {
+        font-size: 18px !important;
+      }
+
+      .receipt-doc-badge {
+        font-size: 10px !important;
+        padding: 4px 10px !important;
+      }
+
+      .receipt-meta-grid {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+        padding: 12px 14px !important;
+        margin-bottom: 14px !important;
+      }
+
+      .receipt-meta-block + .receipt-meta-block {
+        border-top: 1px dashed #e4dfd4;
+        padding-top: 12px;
+      }
+
+      .receipt-meta-sub {
+        overflow-wrap: anywhere !important;
+        word-break: break-word !important;
+        font-size: 12px !important;
+      }
+
+      .receipt-auth-seal {
+        padding: 12px !important;
+        gap: 10px !important;
+        margin-bottom: 14px !important;
+        align-items: flex-start !important;
+      }
+
+      .receipt-seal-icon {
+        width: 34px !important;
+        height: 34px !important;
+      }
+
+      /* Turn 6-column tax invoice table into crisp mobile cards */
+      .receipt-table,
+      .receipt-table thead,
+      .receipt-table tbody,
+      .receipt-table tr,
+      .receipt-table td {
+        display: block !important;
+        width: 100% !important;
+      }
+
+      .receipt-table thead {
+        display: none !important;
+      }
+
+      .receipt-table tbody tr {
+        background: #faf8f5;
+        border: 1px solid #e6e1d7;
+        border-radius: 12px;
+        padding: 10px 12px;
+        margin-bottom: 10px;
+      }
+
+      .receipt-table tbody td {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: flex-start !important;
+        gap: 10px;
+        padding: 6px 0 !important;
+        border-bottom: 1px dashed #e6e1d7 !important;
+        text-align: right !important;
+        font-size: 12.5px !important;
+      }
+
+      .receipt-table tbody td:first-child {
+        display: block !important;
+        text-align: left !important;
+        padding: 2px 0 8px 0 !important;
+        border-bottom: 1px solid #e4dfd4 !important;
+        margin-bottom: 4px;
+      }
+
+      .receipt-table tbody td:last-child {
+        border-bottom: none !important;
+        padding-bottom: 2px !important;
+        font-size: 14px !important;
+        color: #121316 !important;
+      }
+
+      .receipt-table tbody td:not(:first-child)::before {
+        content: attr(data-label);
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #64748b;
+        text-align: left;
+        flex-shrink: 0;
+      }
+
+      .receipt-total-card {
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-bottom: 16px !important;
+        padding: 12px 14px !important;
+      }
+
+      .receipt-total-row.grand {
+        font-size: 15px !important;
+      }
+
+      .receipt-footer-sig {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 10px !important;
+        padding-top: 12px !important;
+      }
+
+      .receipt-sig-right {
+        text-align: left !important;
+      }
+
+      .receipt-actions-row {
+        position: sticky;
+        bottom: calc(-20px - env(safe-area-inset-bottom, 12px));
+        background: #ffffff;
+        flex-direction: column-reverse !important;
+        align-items: stretch !important;
+        gap: 8px !important;
+        margin: 14px -16px calc(-20px - env(safe-area-inset-bottom, 12px)) -16px !important;
+        padding: 12px 16px calc(14px + env(safe-area-inset-bottom, 12px)) 16px !important;
+        border-top: 1px solid #e4dfd4 !important;
+        box-shadow: 0 -6px 18px rgba(15, 23, 42, 0.06);
+        z-index: 4;
+      }
+
+      .receipt-actions-row > div {
+        display: flex !important;
+        width: 100% !important;
+      }
+
+      .receipt-actions-row button {
+        width: 100% !important;
+        min-height: 44px !important;
+        justify-content: center !important;
+        font-size: 13.5px !important;
+        border-radius: 11px !important;
+      }
+
+      /* Order Details Modal Mobile Polish */
+      .order-modal-header-row {
+        flex-wrap: wrap !important;
+        gap: 6px 10px !important;
+        padding-right: 40px !important;
+      }
+
+      .order-modal-footer {
+        flex-direction: column-reverse !important;
+        align-items: stretch !important;
+        gap: 8px !important;
+      }
+
+      .order-modal-footer button {
+        width: 100% !important;
+        min-height: 44px !important;
+        justify-content: center !important;
+        border-radius: 11px !important;
+      }
+    }
+
     /* Print Styles */
     @media print {
       body * {
@@ -1554,9 +1809,9 @@ body:has(.dash-modal-backdrop.open, .dash-modal-backdrop[style*="flex"], .dash-m
       
       <!-- Brand Header -->
       <div class="sidebar-header">
-        <a href="{% url 'dashboard' %}" class="sidebar-brand-box" title="Listed Shoes">
+        <a href="{% url 'dashboard' %}" class="sidebar-brand-box" title="Tready Shoes">
           <div class="sidebar-logo-icon">
-            <span class="ls-logo-line-top">LISTED</span>
+            <span class="ls-logo-line-top">TREADY</span>
             <span class="ls-logo-line-bot">SHOES</span>
           </div>
         </a>
@@ -1970,8 +2225,8 @@ body:has(.dash-modal-backdrop.open, .dash-modal-backdrop[style*="flex"], .dash-m
           </div>
 
           {% if recent_orders %}
-            <div class="dash-orders-table-wrap">
-              <table class="dash-orders-table">
+            <div class="dash-orders-table-wrap dash-responsive-cards-wrap">
+              <table class="dash-orders-table dash-responsive-cards-table" id="recentOrdersTable">
                 <thead>
                   <tr>
                     <th>Shoe Model</th>
@@ -1986,7 +2241,7 @@ body:has(.dash-modal-backdrop.open, .dash-modal-backdrop[style*="flex"], .dash-m
                 <tbody>
                   {% for order in recent_orders %}
                     <tr>
-                      <td>
+                      <td class="dash-card-cell-item" data-label="Shoe Model">
                         <div class="dash-order-item-wrap">
                           <img src="{{ order.image }}" alt="{{ order.name }}" class="dash-order-thumb" />
                           <div class="dash-order-info">
@@ -1995,17 +2250,19 @@ body:has(.dash-modal-backdrop.open, .dash-modal-backdrop[style*="flex"], .dash-m
                           </div>
                         </div>
                       </td>
-                      <td><span class="dash-order-id-pill">{{ order.formatted_id }}</span></td>
-                      <td>
-                        <div style="font-size:12px; font-weight:600;">{{ order.delivery_method }}</div>
-                        <div style="font-size:11px; color:#6d746e;">{{ order.city }}</div>
+                      <td class="dash-card-cell-kv" data-label="Order Ref"><span class="dash-order-id-pill">{{ order.formatted_id }}</span></td>
+                      <td class="dash-card-cell-kv" data-label="Courier">
+                        <div>
+                          <div style="font-size:12px; font-weight:600;">{{ order.delivery_method }}</div>
+                          <div style="font-size:11px; color:#6d746e;">{{ order.city }}</div>
+                        </div>
                       </td>
-                      <td style="color:#64748b; font-size:12px;">{{ order.date }}</td>
-                      <td style="font-weight:800; font-size:13px;">₹{{ order.total }}</td>
-                      <td>
+                      <td class="dash-card-cell-kv" data-label="Date" style="color:#64748b; font-size:12px;">{{ order.date }}</td>
+                      <td class="dash-card-cell-total" data-label="Total" style="font-weight:800; font-size:13px;">₹{{ order.total }}</td>
+                      <td class="dash-card-cell-kv dash-card-cell-status" data-label="Status">
                         <span class="status-badge {{ order.status_class }}">{{ order.status }}</span>
                       </td>
-                      <td style="text-align:right;">
+                      <td class="dash-card-cell-action" data-label="Action" style="text-align:right;">
                         <button type="button" class="dash-table-action-btn" onclick="openInvoiceReceiptModal('{{ order.id }}')">Details</button>
                       </td>
                     </tr>
@@ -2084,8 +2341,8 @@ body:has(.dash-modal-backdrop.open, .dash-modal-backdrop[style*="flex"], .dash-m
         </div>
 
         {% if all_orders %}
-          <div class="dash-orders-table-wrap">
-            <table class="dash-orders-table" id="allOrdersTable">
+          <div class="dash-orders-table-wrap dash-responsive-cards-wrap">
+            <table class="dash-orders-table dash-responsive-cards-table" id="allOrdersTable">
               <thead>
                 <tr>
                   <th>Footwear Item</th>
@@ -2114,7 +2371,7 @@ body:has(.dash-modal-backdrop.open, .dash-modal-backdrop[style*="flex"], .dash-m
                       data-item-brand="{{ order.brand }}"
                       data-item-size="{{ order.size }}"
                       data-item-img="{{ order.image }}">
-                    <td>
+                    <td class="dash-card-cell-item" data-label="Footwear Item">
                       <div class="dash-order-item-wrap">
                         <img src="{{ order.image }}" alt="{{ order.name }}" class="dash-order-thumb" />
                         <div class="dash-order-info">
@@ -2123,21 +2380,23 @@ body:has(.dash-modal-backdrop.open, .dash-modal-backdrop[style*="flex"], .dash-m
                         </div>
                       </div>
                     </td>
-                    <td>
+                    <td class="dash-card-cell-kv" data-label="Order Ref">
                       <span class="dash-order-id-pill">{{ order.formatted_id }}</span>
                     </td>
-                    <td>
-                      <div style="font-size:12.5px; font-weight:600; color:#121316;">{{ order.delivery_method }}</div>
-                      <div style="font-size:11px; color:#6d746e;">{{ order.city }}, {{ order.state }}</div>
+                    <td class="dash-card-cell-kv" data-label="Courier">
+                      <div>
+                        <div style="font-size:12.5px; font-weight:600; color:#121316;">{{ order.delivery_method }}</div>
+                        <div style="font-size:11px; color:#6d746e;">{{ order.city }}, {{ order.state }}</div>
+                      </div>
                     </td>
-                    <td style="color:#64748b; font-size:12.5px;">{{ order.date }}</td>
-                    <td style="font-weight:800; color:#121316; font-size:13.5px;">₹{{ order.total }}</td>
-                    <td>
+                    <td class="dash-card-cell-kv" data-label="Date" style="color:#64748b; font-size:12.5px;">{{ order.date }}</td>
+                    <td class="dash-card-cell-total" data-label="Amount" style="font-weight:800; color:#121316; font-size:13.5px;">₹{{ order.total }}</td>
+                    <td class="dash-card-cell-kv dash-card-cell-status" data-label="Status">
                       <span class="status-badge {{ order.status_class }}">{{ order.status }}</span>
                     </td>
-                    <td style="text-align:right;">
+                    <td class="dash-card-cell-action" data-label="Actions" style="text-align:right;">
                       <button type="button" class="dash-table-action-btn" onclick="openOrderModal('{{ order.id }}')">
-                        View Receipt &rarr;
+                        Details &rarr;
                       </button>
                     </td>
                   </tr>
@@ -2535,8 +2794,8 @@ body:has(.dash-modal-backdrop.open, .dash-modal-backdrop[style*="flex"], .dash-m
 
         <!-- Complete Payments Ledger Table -->
         {% if all_payments %}
-          <div class="dash-orders-table-wrap">
-            <table class="dash-orders-table" id="allPaymentsTable">
+          <div class="dash-orders-table-wrap dash-responsive-cards-wrap">
+            <table class="dash-orders-table dash-responsive-cards-table" id="allPaymentsTable">
               <thead>
                 <tr>
                   <th>Payment Ref</th>
@@ -2560,11 +2819,13 @@ body:has(.dash-modal-backdrop.open, .dash-modal-backdrop[style*="flex"], .dash-m
                       data-city="{{ pay.payer_city|lower }}"
                       data-shoe="{{ pay.shoe_name|lower }}"
                       data-amount="{{ pay.raw_amount }}">
-                    <td>
-                      <span class="dash-order-id-pill" style="font-family:monospace; font-weight:700;">{{ pay.payment_id }}</span>
-                      <div style="font-size:11px; color:#64748b; margin-top:2px;">{{ pay.date_short }}</div>
+                    <td class="dash-card-cell-kv" data-label="Payment Ref">
+                      <div>
+                        <span class="dash-order-id-pill" style="font-family:monospace; font-weight:700;">{{ pay.payment_id }}</span>
+                        <div style="font-size:11px; color:#64748b; margin-top:2px;">{{ pay.date_short }}</div>
+                      </div>
                     </td>
-                    <td>
+                    <td class="dash-card-cell-item" data-label="Footwear Item">
                       <div class="dash-order-item-wrap">
                         <img src="{{ pay.shoe_image }}" alt="{{ pay.shoe_name }}" class="dash-order-thumb" style="width:50px; height:42px; border-radius:6px;" />
                         <div class="dash-order-info">
@@ -2573,29 +2834,35 @@ body:has(.dash-modal-backdrop.open, .dash-modal-backdrop[style*="flex"], .dash-m
                         </div>
                       </div>
                     </td>
-                    <td>
-                      <div style="font-weight:700; color:#121316; font-size:13px;">{{ pay.payer_name }}</div>
-                      <div style="font-size:11.5px; color:#4b5563;">{{ pay.payer_phone }}</div>
-                      <div style="font-size:11px; color:#64748b;">{{ pay.payer_city }}</div>
-                    </td>
-                    <td>
-                      <span class="status-badge {{ pay.method_badge }}" style="font-weight:700;">{{ pay.payment_method }}</span>
-                      <div style="font-size:11px; color:#64748b; margin-top:3px;">
-                        {% if pay.is_online %}Instant Bank Transfer{% else %}Cash at Doorstep / Counter{% endif %}
+                    <td class="dash-card-cell-kv" data-label="Customer">
+                      <div>
+                        <div style="font-weight:700; color:#121316; font-size:13px;">{{ pay.payer_name }}</div>
+                        <div style="font-size:11.5px; color:#4b5563;">{{ pay.payer_phone }}</div>
+                        <div style="font-size:11px; color:#64748b;">{{ pay.payer_city }}</div>
                       </div>
                     </td>
-                    <td>
-                      <div style="font-weight:800; font-size:14px; color:#121316;">₹{{ pay.amount }}</div>
+                    <td class="dash-card-cell-kv" data-label="Channel">
+                      <div>
+                        <span class="status-badge {{ pay.method_badge }}" style="font-weight:700;">{{ pay.payment_method }}</span>
+                        <div style="font-size:11px; color:#64748b; margin-top:3px;">
+                          {% if pay.is_online %}Instant Bank Transfer{% else %}Cash at Doorstep / Counter{% endif %}
+                        </div>
+                      </div>
+                    </td>
+                    <td class="dash-card-cell-total" data-label="Amount">
+                      <div style="font-weight:800; font-size:16px; color:#121316;">₹{{ pay.amount }}</div>
                       <span class="status-badge green" style="font-size:10px; padding:1px 6px;">{{ pay.payment_status }}</span>
                     </td>
-                    <td>
-                      <div style="font-size:12px; font-weight:700; color:#1b7a48;">{{ pay.escrow_status }}</div>
-                      <div style="font-size:10.5px; color:#64748b;">12-point authentication</div>
+                    <td class="dash-card-cell-kv dash-card-cell-status" data-label="Escrow">
+                      <div>
+                        <div style="font-size:12px; font-weight:700; color:#1b7a48;">{{ pay.escrow_status }}</div>
+                        <div style="font-size:10.5px; color:#64748b;">12-point authentication</div>
+                      </div>
                     </td>
-                    <td style="text-align:right;">
+                    <td class="dash-card-cell-action" data-label="Receipt" style="text-align:right;">
                       {% if pay.is_online %}
                         <button type="button" class="btn-action-primary" style="font-size:11.5px; padding:6px 14px;" onclick="openInvoiceReceiptModal('{{ pay.order_id }}')">
-                          Download Receipt
+                          Receipt
                         </button>
                       {% else %}
                         <span style="font-size:11.5px; color:#64748b; font-weight:600;">COD · Pay on Arrival</span>
@@ -2691,7 +2958,7 @@ body:has(.dash-modal-backdrop.open, .dash-modal-backdrop[style*="flex"], .dash-m
       
       <div style="margin-bottom: 16px;">
         <span class="dash-suite-badge" style="margin-bottom: 6px;">ORDER &amp; SHIPMENT RECEIPT</span>
-        <div style="display:flex; align-items:baseline; gap:10px;">
+        <div class="order-modal-header-row" style="display:flex; align-items:baseline; gap:10px;">
           <h3 style="font-size: 21px; font-weight: 800; color: #121316;" id="modalOrderNum">#LS-2026-8942</h3>
           <span class="status-badge green" id="modalOrderStatus">Delivered</span>
         </div>
@@ -2771,8 +3038,9 @@ body:has(.dash-modal-backdrop.open, .dash-modal-backdrop[style*="flex"], .dash-m
         </div>
       </div>
 
-      <div style="margin-top: 20px; display: flex; justify-content: flex-end;">
-        <button type="button" class="btn-action-primary" style="padding: 8px 22px; font-size: 13px;" onclick="closeOrderModal()">Done</button>
+      <div class="order-modal-footer" style="margin-top: 20px; display: flex; justify-content: flex-end; gap: 10px;">
+        <button type="button" class="btn-action-secondary" id="modalOrderInvoiceBtn" style="padding: 9px 18px; font-size: 13px;" onclick="closeOrderModal(); openInvoiceReceiptModal(window._activeOrderModalId || '');">View Tax Invoice</button>
+        <button type="button" class="btn-action-primary" style="padding: 9px 22px; font-size: 13px;" onclick="closeOrderModal()">Done</button>
       </div>
     </div>
   </div>
@@ -2792,12 +3060,12 @@ body:has(.dash-modal-backdrop.open, .dash-modal-backdrop[style*="flex"], .dash-m
           <div>
             <div class="receipt-logo-title">
               <span style="background:#2b3a33; color:#f5f0eb; width:28px; height:28px; display:inline-flex; align-items:center; justify-content:center; border-radius:4px; font-size:14px; font-weight:800;">LS</span>
-              LISTED SHOES
+              TREADY SHOES
             </div>
             <div class="receipt-tagline">Curated Deadstock Footwear &bull; Escrow Vaults India</div>
             <div style="font-size:11px; color:#64748b; margin-top:2px;">GSTIN: 24AAACL8920C1Z9 &bull; HSN Code: 6404 &bull; Reg: GJ-AHM-2026</div>
           </div>
-          <div style="text-align:right;">
+          <div class="receipt-header-meta">
             <div class="receipt-doc-badge">OFFICIAL TAX INVOICE &amp; RECEIPT</div>
             <div style="font-size:13px; font-weight:800; color:#121316;" id="rcptInvoiceNum">INV-LS-2026-8942</div>
             <div style="font-size:11.5px; color:#64748b;" id="rcptInvoiceDate">23 Oct 2026, 14:30</div>
@@ -2850,15 +3118,15 @@ body:has(.dash-modal-backdrop.open, .dash-modal-backdrop[style*="flex"], .dash-m
           </thead>
           <tbody id="rcptItemsTableBody">
             <tr>
-              <td>
+              <td data-label="Item">
                 <div style="font-weight:700; color:#121316;">Air Jordan 1 High OG Chicago Lost &amp; Found</div>
                 <div style="font-size:11px; color:#64748b;">Jordan &bull; Deadstock &bull; SKU: DZ5485-612</div>
               </td>
-              <td>UK 9</td>
-              <td style="text-align:center;">1</td>
-              <td style="text-align:right;">₹24,575.42</td>
-              <td style="text-align:right;">₹4,423.58</td>
-              <td style="text-align:right; font-weight:700;">₹28,999.00</td>
+              <td data-label="Size">UK 9</td>
+              <td data-label="Qty" style="text-align:center;">1</td>
+              <td data-label="Unit Price" style="text-align:right;">₹24,575.42</td>
+              <td data-label="GST (18%)" style="text-align:right;">₹4,423.58</td>
+              <td data-label="Total" style="text-align:right; font-weight:700;">₹28,999.00</td>
             </tr>
           </tbody>
         </table>
@@ -2888,13 +3156,13 @@ body:has(.dash-modal-backdrop.open, .dash-modal-backdrop[style*="flex"], .dash-m
         </div>
 
         <!-- Official Signatory & Footer -->
-        <div style="display:flex; justify-content:space-between; align-items:flex-end; border-top:1px solid #eeeae3; padding-top:16px; font-size:11px; color:#64748b;">
+        <div class="receipt-footer-sig">
           <div>
-            <div><strong>Listed Shoes India Vaults &bull; Private Limited</strong></div>
+            <div><strong>Tready Shoes India Vaults &bull; Private Limited</strong></div>
             <div>Support Desk: concierge@listedshoes.com &bull; +91 79 4000 8820</div>
             <div>This is a computer-generated official tax invoice and physical authenticity pass.</div>
           </div>
-          <div style="text-align:right;">
+          <div class="receipt-sig-right">
             <div style="font-family:'Brush Script MT', cursive, serif; font-size:19px; color:#2b3a33;">Listed Authenticator</div>
             <div style="font-size:10px; text-transform:uppercase; letter-spacing:0.08em; color:#888d95;">Authorized Signatory</div>
           </div>
@@ -3829,15 +4097,15 @@ body:has(.dash-modal-backdrop.open, .dash-modal-backdrop[style*="flex"], .dash-m
           let itGst = itPrice - itTaxable;
           rowsHtml += `
             <tr>
-              <td>
+              <td data-label="Item">
                 <div style="font-weight:700; color:#121316;">${escapeHtml(it.name)}</div>
                 <div style="font-size:11px; color:#64748b;">${escapeHtml(it.brand)} &bull; Verified Authentic &bull; 100% Deadstock</div>
               </td>
-              <td>${escapeHtml(it.size || 'UK 9')}</td>
-              <td style="text-align:center;">${it.quantity || 1}</td>
-              <td style="text-align:right;">₹${itTaxable.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
-              <td style="text-align:right;">₹${itGst.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
-              <td style="text-align:right; font-weight:700;">₹${it.subtotal || it.price}</td>
+              <td data-label="Size">${escapeHtml(it.size || 'UK 9')}</td>
+              <td data-label="Qty" style="text-align:center;">${it.quantity || 1}</td>
+              <td data-label="Unit Price" style="text-align:right;">₹${itTaxable.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
+              <td data-label="GST (18%)" style="text-align:right;">₹${itGst.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
+              <td data-label="Total" style="text-align:right; font-weight:700;">₹${it.subtotal || it.price}</td>
             </tr>
           `;
         });
@@ -3850,6 +4118,7 @@ body:has(.dash-modal-backdrop.open, .dash-modal-backdrop[style*="flex"], .dash-m
 
       modal.classList.add('open');
       modal.style.display = 'flex';
+      document.body.classList.add('modal-open');
       document.body.style.overflow = 'hidden';
     }
 
@@ -3859,6 +4128,7 @@ body:has(.dash-modal-backdrop.open, .dash-modal-backdrop[style*="flex"], .dash-m
         modal.classList.remove('open');
         modal.style.display = 'none';
       }
+      document.body.classList.remove('modal-open');
       document.body.style.overflow = '';
     }
 
@@ -3876,40 +4146,92 @@ body:has(.dash-modal-backdrop.open, .dash-modal-backdrop[style*="flex"], .dash-m
         openInvoiceReceiptModal(orderId);
         return;
       }
-      
+
+      window._activeOrderModalId = orderId;
       const orders = window.serverOrders || [];
-      const order = orders.find(o => String(o.id) === String(orderId) || String(o.order_id) === String(orderId)) || (window.allPayments && window.allPayments.find(p => String(p.order_id) === String(orderId)));
-      
-      if (order) {
+      const order = orders.find(o => String(o.id) === String(orderId) || String(o.order_id) === String(orderId))
+        || (window.allPayments && window.allPayments.find(p => String(p.order_id) === String(orderId)));
+      const row = document.querySelector(`[data-order-id="${orderId}"]`);
+
+      if (order || row) {
         const orderNumEl = document.getElementById('modalOrderNum');
         const orderStatusEl = document.getElementById('modalOrderStatus');
         const orderDateEl = document.getElementById('modalOrderDate');
+        const orderCourierEl = document.getElementById('modalOrderCourier');
         const orderCustomerEl = document.getElementById('modalOrderCustomer');
         const orderAddressEl = document.getElementById('modalOrderAddress');
         const orderTotalEl = document.getElementById('modalOrderTotal');
         const orderGrandTotalEl = document.getElementById('modalOrderGrandTotal');
         const itemsListEl = document.getElementById('modalOrderItemsList');
 
-        if (orderNumEl) orderNumEl.textContent = '#' + (order.order_id || order.id);
-        if (orderStatusEl) orderStatusEl.textContent = order.status || order.payment_status || 'Confirmed';
-        if (orderDateEl) orderDateEl.textContent = order.date || order.created_at || 'Recently placed';
-        if (orderCustomerEl) orderCustomerEl.textContent = order.payer_name || order.full_name || 'Customer';
-        if (orderAddressEl) orderAddressEl.textContent = order.payer_address || (order.city + ', ' + order.state);
-        if (orderTotalEl) orderTotalEl.textContent = '₹' + (order.amount || order.total || '0.00');
-        if (orderGrandTotalEl) orderGrandTotalEl.textContent = '₹' + (order.amount || order.total || '0.00');
+        const displayId = (order && (order.order_id || order.id)) || orderId;
+        const statusVal = (order && (order.status || order.payment_status)) || (row && row.getAttribute('data-status')) || 'Confirmed';
+        const dateVal = (order && (order.date || order.created_at)) || (row && row.getAttribute('data-date')) || 'Recently placed';
+        const courierVal = (order && (order.deliveryMethod || order.delivery_method)) || (row && row.getAttribute('data-courier')) || 'Express Air';
+        const custName = (order && (order.payer_name || order.full_name || (order.customer && order.customer.name))) || 'Collector';
+        const cityVal = (order && ((order.shippingAddress && order.shippingAddress.city) || order.city)) || (row && row.getAttribute('data-city')) || '';
+        const stateVal = (order && ((order.shippingAddress && order.shippingAddress.state) || order.state)) || (row && row.getAttribute('data-state')) || '';
+        const pincodeVal = (order && ((order.shippingAddress && order.shippingAddress.pincode) || order.pincode)) || (row && row.getAttribute('data-pincode')) || '';
+        const fallbackAddr = [cityVal, stateVal].filter(Boolean).join(', ') + (pincodeVal ? ' - ' + pincodeVal : '');
+        const addrVal = (order && order.payer_address) || fallbackAddr || 'Verified Vault Shipping Address';
+        const totalDisplay = (order && (order.amount || order.total)) || (row && row.getAttribute('data-total')) || '0.00';
+
+        const stLower = String(statusVal).toLowerCase();
+        const badgeCls = stLower.includes('deliver') ? 'green' : (stLower.includes('process') || stLower.includes('pending') || stLower.includes('inspect') ? 'amber' : 'blue');
+
+        if (orderNumEl) orderNumEl.textContent = '#' + displayId;
+        if (orderStatusEl) {
+          orderStatusEl.textContent = statusVal;
+          orderStatusEl.className = 'status-badge ' + badgeCls;
+        }
+        if (orderDateEl) orderDateEl.textContent = 'Placed on ' + dateVal;
+        if (orderCourierEl) orderCourierEl.textContent = courierVal;
+        if (orderCustomerEl) orderCustomerEl.textContent = custName;
+        if (orderAddressEl) orderAddressEl.textContent = addrVal;
+        if (orderTotalEl) orderTotalEl.textContent = '₹' + String(totalDisplay).replace(/^₹/, '');
+        if (orderGrandTotalEl) orderGrandTotalEl.textContent = '₹' + String(totalDisplay).replace(/^₹/, '');
+
+        // Sync 4-stage delivery timeline tracker
+        const s1 = document.getElementById('step-placed');
+        const s2 = document.getElementById('step-inspect');
+        const s3 = document.getElementById('step-transit');
+        const s4 = document.getElementById('step-delivered');
+        const isDelivered = stLower.includes('deliver');
+        const isTransit = stLower.includes('transit') || stLower.includes('ship') || stLower.includes('dispatch');
+        const isInspect = stLower.includes('inspect') || stLower.includes('process') || stLower.includes('review');
+        if (s1) s1.className = 'order-tracker-step completed';
+        if (s2) s2.className = 'order-tracker-step ' + ((isDelivered || isTransit) ? 'completed' : (isInspect ? 'active' : 'active'));
+        if (s3) s3.className = 'order-tracker-step ' + (isDelivered ? 'completed' : (isTransit ? 'active' : ''));
+        if (s4) s4.className = 'order-tracker-step ' + (isDelivered ? 'completed' : '');
 
         if (itemsListEl) {
-          itemsListEl.innerHTML = `
-            <div style="display:flex; align-items:center; gap:12px; background:#faf8f5; border:1px solid #eeeae3; border-radius:8px; padding:10px 14px;">
-              <div style="font-weight:700; color:#121316; font-size:13.5px;">${escapeHtml(order.shoe_name || order.name || 'Footwear Model')}</div>
-              <div style="margin-left:auto; font-weight:800; font-size:14px; color:#121316;">₹${order.amount || order.total}</div>
+          let items = (order && order.items && order.items.length) ? order.items : [];
+          if (!items.length) {
+            items = [{
+              name: (order && (order.shoe_name || order.name)) || (row && row.getAttribute('data-item-name')) || 'Footwear Model',
+              brand: (order && (order.shoe_brand || order.brand)) || (row && row.getAttribute('data-item-brand')) || 'Tready Shoes',
+              size: (order && (order.shoe_size || order.size)) || (row && row.getAttribute('data-item-size')) || 'UK 9',
+              image: (order && (order.shoe_image || order.image)) || (row && row.getAttribute('data-item-img')) || '',
+              price: String(totalDisplay).replace(/^₹/, ''),
+              quantity: 1
+            }];
+          }
+          itemsListEl.innerHTML = items.map(it => `
+            <div style="display:flex; align-items:center; gap:12px; background:#faf8f5; border:1px solid #eeeae3; border-radius:10px; padding:10px 12px; margin-bottom:8px;">
+              ${it.image ? `<img src="${escapeHtml(it.image)}" alt="${escapeHtml(it.name || 'Shoe')}" style="width:48px; height:48px; border-radius:8px; object-fit:cover; border:1px solid #e4dfd4; flex-shrink:0; background:#fff;" />` : ''}
+              <div style="min-width:0; flex:1;">
+                <div style="font-weight:700; color:#121316; font-size:13px; line-height:1.3; word-break:break-word;">${escapeHtml(it.name || 'Footwear Model')}</div>
+                <div style="font-size:11.5px; color:#6d746e; margin-top:2px;">${escapeHtml(it.brand || 'Tready Shoes')} &middot; ${escapeHtml(it.size || 'UK 9')} &middot; Qty ${it.quantity || 1}</div>
+              </div>
+              <div style="font-weight:800; font-size:13.5px; color:#121316; white-space:nowrap;">₹${String(it.subtotal || it.price || totalDisplay).replace(/^₹/, '')}</div>
             </div>
-          `;
+          `).join('');
         }
       }
 
       modal.classList.add('open');
       modal.style.display = 'flex';
+      document.body.classList.add('modal-open');
       document.body.style.overflow = 'hidden';
     }
 
@@ -3919,6 +4241,7 @@ body:has(.dash-modal-backdrop.open, .dash-modal-backdrop[style*="flex"], .dash-m
         modal.classList.remove('open');
         modal.style.display = 'none';
       }
+      document.body.classList.remove('modal-open');
       document.body.style.overflow = '';
     }
 

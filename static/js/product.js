@@ -1,5 +1,5 @@
 /**
- * LISTED SHOES - PRODUCT DETAIL PAGE CONTROLLER
+ * TREADY SHOES - PRODUCT DETAIL PAGE CONTROLLER
  * Multi-angle gallery, zoom viewer, dynamic size selector, stock validation,
  * Add to Cart / Buy Now CTAs, seller card, specs accordions, and related shoes.
  */
@@ -306,11 +306,11 @@
     const logoLinkEl = document.getElementById('wineHeaderBrandLogo');
 
     if (brandTitleEl) {
-      brandTitleEl.textContent = (brand || 'LISTED SHOES').toUpperCase();
+      brandTitleEl.textContent = (brand || 'TREADY SHOES').toUpperCase();
     }
     if (logoLinkEl) {
       logoLinkEl.href = `${resolveUrl('marketplace')}?brand=${encodeURIComponent(brand || '')}`;
-      logoLinkEl.title = `${brand || 'Listed Shoes'} Exclusive Boutique`;
+      logoLinkEl.title = `${brand || 'Tready Shoes'} Exclusive Boutique`;
     }
     if (iconWrapEl) {
       iconWrapEl.innerHTML = getBrandSvg(brand);
@@ -323,7 +323,7 @@
     const fallbackImage = 'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=80';
 
     // Page Title
-    document.title = `${p.name} (${p.colorway || 'Original'}) | Listed Shoes`;
+    document.title = `${p.name} (${p.colorway || 'Original'}) | Tready Shoes`;
 
     // Dynamic Boutique Header Brand Logo & Title (Changes dynamically for each shoe)
     updateHeaderBrandLogo(p.brand);
@@ -423,7 +423,7 @@
       badgeGroup.innerHTML = `
         <span class="badge badge-verified" style="display:inline-flex; align-items:center; gap:5px;">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-          ${p.authenticityStatus || 'Verified Authentic by Listed Shoes'}
+          ${p.authenticityStatus || 'Verified Authentic by Tready Shoes'}
         </span>
         <span class="badge badge-condition">Condition: ${p.condition || 'New (Deadstock)'}</span>
         ${p.badge ? `<span class="badge badge-${p.badge.toLowerCase()}">${p.badge}</span>` : ''}
@@ -529,7 +529,7 @@
       specsTable.innerHTML = `
         <tr>
           <td class="wine-details-label">Brand / Maker</td>
-          <td class="wine-details-val">${p.brand || 'Listed Shoes Collectibles'}</td>
+          <td class="wine-details-val">${p.brand || 'Tready Shoes Collectibles'}</td>
         </tr>
         <tr>
           <td class="wine-details-label">Silhouette / Model</td>
@@ -561,7 +561,7 @@
         </tr>
         <tr>
           <td class="wine-details-label">Authenticity Verification</td>
-          <td class="wine-details-val">${p.authenticityStatus || '100% Physically Verified by Listed Shoes Specialists'}</td>
+          <td class="wine-details-val">${p.authenticityStatus || '100% Physically Verified by Tready Shoes Specialists'}</td>
         </tr>
       `;
     }
@@ -580,7 +580,7 @@
             Constructed with ${p.material || 'full-grain leather, supple suede and cushioned rubber soles'}, each pair achieves a refined balance of structured support, collector appeal, and everyday comfort. The construction adheres to strict original specifications, featuring precise stitch tension, padded collar lining, and an encapsulated sole unit engineered for long-term preservation.
           </p>
           <p>
-            Every sneaker listed on Listed Shoes sits within the expected market benchmark for authentic collectible footwear. To ensure complete collector confidence, our footwear specialists perform rigorous multi-point physical inspections prior to dispatch, validating box serial numbers, UV blacklight reactivity, panel alignment, and deadstock integrity under Listed Shoes Buyer Shield.
+            Every sneaker listed on Tready Shoes sits within the expected market benchmark for authentic collectible footwear. To ensure complete collector confidence, our footwear specialists perform rigorous multi-point physical inspections prior to dispatch, validating box serial numbers, UV blacklight reactivity, panel alignment, and deadstock integrity under Tready Shoes Buyer Shield.
           </p>
         `;
       }
@@ -1026,7 +1026,7 @@
         const img = (p.images && p.images[0]) || p.image || '/static/images/shoe-placeholder.png';
         const price = window.formatINR ? window.formatINR(p.sellingPrice || p.price) : `₹ ${p.sellingPrice || p.price}`;
         const year = p.releaseYear || '2022';
-        const brand = p.brand || 'Listed Shoes';
+        const brand = p.brand || 'Tready Shoes';
         const stock = p.stock || 1;
 
         return `

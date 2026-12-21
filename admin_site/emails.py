@@ -1,5 +1,5 @@
 """
-LISTED SHOES - LUXURY FOOTWEAR EMAIL NOTIFICATION SERVICE
+TREADY SHOES - LUXURY FOOTWEAR EMAIL NOTIFICATION SERVICE
 Handles responsive HTML email dispatches for:
 1. Customer Order Confirmation & Tax Invoice Link
 2. Security Password Reset OTP verification
@@ -94,7 +94,7 @@ def _send_via_https_api(subject, plain_content, html_content, from_email, recipi
     sender_name, sender_addr = parseaddr(from_email or '')
     if not sender_addr:
         sender_addr = getattr(settings, 'EMAIL_HOST_USER', '') or 'rajeshlagdhir07@gmail.com'
-    sender_name = sender_name or 'Listed Shoes'
+    sender_name = sender_name or 'Tready Shoes'
     formatted_from = f'{sender_name} <{sender_addr}>'
     to_list = [r.strip() for r in (recipients or []) if r and '@' in r]
     if not to_list:
@@ -246,7 +246,7 @@ def send_order_confirmation_email(order, domain="127.0.0.1:8000"):
         logger.info(f"Order #{order.order_id} has no valid customer email. Skipping email dispatch.")
         return False
 
-    subject = f"Order Confirmed: #{order.order_id} - Listed Shoes Luxury Marketplace"
+    subject = f"Order Confirmed: #{order.order_id} - Tready Shoes Luxury Marketplace"
     from_email = getattr(settings, 'DEFAULT_FROM_EMAIL', None) or getattr(settings, 'EMAIL_HOST_USER', '')
 
     # Construct line items HTML
@@ -309,7 +309,7 @@ def send_order_confirmation_email(order, domain="127.0.0.1:8000"):
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Order Confirmation - Listed Shoes</title>
+        <title>Order Confirmation - Tready Shoes</title>
     </head>
     <body style="margin: 0; padding: 0; background-color: #f3f4f6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #111827;">
         <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #f3f4f6; padding: 30px 15px;">
@@ -320,7 +320,7 @@ def send_order_confirmation_email(order, domain="127.0.0.1:8000"):
                         <!-- Header Banner -->
                         <tr>
                             <td style="background-color: #1b261d; padding: 32px 30px; text-align: center;">
-                                <div style="font-size: 24px; font-weight: 900; letter-spacing: 2px; color: #ffffff; margin-bottom: 6px;">LISTED SHOES</div>
+                                <div style="font-size: 24px; font-weight: 900; letter-spacing: 2px; color: #ffffff; margin-bottom: 6px;">TREADY SHOES</div>
                                 <div style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: #10b981;">Authentication Guaranteed &middot; Escrow Secured</div>
                             </td>
                         </tr>
@@ -330,7 +330,7 @@ def send_order_confirmation_email(order, domain="127.0.0.1:8000"):
                             <td style="padding: 32px 30px;">
                                 <h1 style="font-size: 20px; font-weight: 800; color: #111827; margin: 0 0 10px 0;">Order Confirmed, {order.full_name}! &#127881;</h1>
                                 <p style="font-size: 14px; color: #4b5563; line-height: 1.6; margin: 0 0 24px 0;">
-                                    Thank you for choosing Listed Shoes. Your sneaker order <strong>#{order.order_id}</strong> has been successfully placed and received by our authentication vault specialists.
+                                    Thank you for choosing Tready Shoes. Your sneaker order <strong>#{order.order_id}</strong> has been successfully placed and received by our authentication vault specialists.
                                 </p>
 
                                 <!-- Order Metadata Card -->
@@ -412,7 +412,7 @@ def send_order_confirmation_email(order, domain="127.0.0.1:8000"):
                                     Questions regarding authentication or delivery? Contact our 24/7 concierge at <a href="mailto:support@listedshoes.com" style="color: #059669; text-decoration: none; font-weight: 600;">support@listedshoes.com</a>.
                                 </p>
                                 <p style="margin: 0;">
-                                    &copy; 2026 Listed Shoes Marketplace Pvt Ltd. All rights reserved.
+                                    &copy; 2026 Tready Shoes Marketplace Pvt Ltd. All rights reserved.
                                 </p>
                             </td>
                         </tr>
@@ -426,7 +426,7 @@ def send_order_confirmation_email(order, domain="127.0.0.1:8000"):
     """
 
     plain_content = f"""
-    LISTED SHOES - ORDER CONFIRMATION
+    TREADY SHOES - ORDER CONFIRMATION
     ========================================
     Order ID: #{order.order_id}
     Order Date: {order_date}
@@ -445,7 +445,7 @@ def send_order_confirmation_email(order, domain="127.0.0.1:8000"):
     Download Invoice online:
     {invoice_url}
 
-    Thank you for shopping on Listed Shoes!
+    Thank you for shopping on Tready Shoes!
     Support: support@listedshoes.com
     """
 
@@ -523,7 +523,7 @@ def send_order_status_update_email(order, new_status, domain="127.0.0.1:8000"):
             'headline': "Enjoy Your New Kicks!",
             'message': (
                 "Our courier partner has confirmed that your package for Order #{order.order_id} has been delivered. "
-                "We hope you love your sneakers! Every pair remains backed by Listed Shoes Buyer Protection."
+                "We hope you love your sneakers! Every pair remains backed by Tready Shoes Buyer Protection."
             ),
             'next_step': "You have a 48-hour inspection window to request a return or size exchange if needed."
         },
@@ -566,7 +566,7 @@ def send_order_status_update_email(order, new_status, domain="127.0.0.1:8000"):
                 f"The returned item for Order #{order.order_id} has arrived at our warehouse and passed inspection. "
                 "Your refund has been released."
             ),
-            'next_step': "We hope to see you back on Listed Shoes soon!"
+            'next_step': "We hope to see you back on Tready Shoes soon!"
         }
     }
 
@@ -644,7 +644,7 @@ def send_order_status_update_email(order, new_status, domain="127.0.0.1:8000"):
                         <!-- Header Banner -->
                         <tr>
                             <td style="background-color: #1b261d; padding: 28px 30px; text-align: center;">
-                                <div style="font-size: 22px; font-weight: 900; letter-spacing: 2px; color: #ffffff; margin-bottom: 4px;">LISTED SHOES</div>
+                                <div style="font-size: 22px; font-weight: 900; letter-spacing: 2px; color: #ffffff; margin-bottom: 4px;">TREADY SHOES</div>
                                 <div style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: #10b981;">Authenticity Verified &middot; Live Tracking</div>
                             </td>
                         </tr>
@@ -721,7 +721,7 @@ def send_order_status_update_email(order, new_status, domain="127.0.0.1:8000"):
                                     Have questions about your delivery? Reply to this email or reach us at <a href="mailto:support@listedshoes.com" style="color: #059669; text-decoration: none; font-weight: 600;">support@listedshoes.com</a>.
                                 </p>
                                 <p style="margin: 0;">
-                                    &copy; 2026 Listed Shoes Marketplace Pvt Ltd. All rights reserved.
+                                    &copy; 2026 Tready Shoes Marketplace Pvt Ltd. All rights reserved.
                                 </p>
                             </td>
                         </tr>
@@ -735,7 +735,7 @@ def send_order_status_update_email(order, new_status, domain="127.0.0.1:8000"):
     """
 
     plain_content = f"""
-    LISTED SHOES - ORDER STATUS UPDATE
+    TREADY SHOES - ORDER STATUS UPDATE
     ========================================
     Status: {new_status.upper()}
     Order ID: #{order.order_id}
@@ -786,7 +786,7 @@ def send_password_reset_otp_email(user, otp_code):
     if not recipient or '@' not in recipient:
         return False
 
-    subject = f"Your Password Reset Verification Code: {otp_code} - Listed Shoes"
+    subject = f"Your Password Reset Verification Code: {otp_code} - Tready Shoes"
     from_email = getattr(settings, 'DEFAULT_FROM_EMAIL', None) or getattr(settings, 'EMAIL_HOST_USER', '')
 
     html_content = f"""
@@ -798,7 +798,7 @@ def send_password_reset_otp_email(user, otp_code):
             <tr>
                 <td align="center">
                     <div style="max-width: 520px; background-color: #ffffff; border-radius: 10px; border: 1px solid #e5e7eb; padding: 30px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); text-align: center;">
-                        <div style="font-size: 20px; font-weight: 900; letter-spacing: 2px; color: #1b261d; margin-bottom: 20px;">LISTED SHOES</div>
+                        <div style="font-size: 20px; font-weight: 900; letter-spacing: 2px; color: #1b261d; margin-bottom: 20px;">TREADY SHOES</div>
                         <h2 style="font-size: 18px; color: #111827; margin-bottom: 10px;">Password Reset Request</h2>
                         <p style="font-size: 13.5px; color: #4b5563; line-height: 1.5; margin-bottom: 24px;">
                             Hello {user.name}, we received a request to reset your password. Use the verification code below to complete the reset.
@@ -819,7 +819,7 @@ def send_password_reset_otp_email(user, otp_code):
     """
 
     plain_content = f"""
-    LISTED SHOES - PASSWORD RESET CODE
+    TREADY SHOES - PASSWORD RESET CODE
     ==================================
     Hello {user.name},
 
@@ -829,7 +829,7 @@ def send_password_reset_otp_email(user, otp_code):
 
     This code will expire in 10 minutes. If you did not request this, please ignore.
 
-    Listed Shoes Security Team
+    Tready Shoes Security Team
     """
 
     try:
@@ -899,8 +899,8 @@ def send_inquiry_reply_email(inquiry, reply_message, subject=None, domain="127.0
     customer_name = inquiry.buyer_name or "Valued Customer"
     inquiry_ref = inquiry.inquiry_id
 
-    mail_subject = subject if subject else f"Re: {inquiry.subject or 'Your Inquiry'} - Listed Shoes Concierge [Ref #{inquiry_ref}]"
-    from_email = getattr(settings, 'DEFAULT_FROM_EMAIL', 'Listed Shoes <support@listedshoes.com>')
+    mail_subject = subject if subject else f"Re: {inquiry.subject or 'Your Inquiry'} - Tready Shoes Concierge [Ref #{inquiry_ref}]"
+    from_email = getattr(settings, 'DEFAULT_FROM_EMAIL', 'Tready Shoes <support@listedshoes.com>')
 
     formatted_reply = reply_message.replace('\n', '<br/>')
     formatted_original = (inquiry.message or '').replace('\n', '<br/>')
@@ -921,7 +921,7 @@ def send_inquiry_reply_email(inquiry, reply_message, subject=None, domain="127.0
                         <!-- Header Banner -->
                         <div style="background-color: #1b241d; padding: 24px 32px; border-bottom: 2px solid #10b981;">
                             <div style="font-size: 11px; font-weight: 800; letter-spacing: 1.5px; color: #10b981; text-transform: uppercase; margin-bottom: 4px;">CONCIERGE RESPONSE</div>
-                            <h1 style="color: #ffffff; font-size: 20px; font-weight: 800; margin: 0; letter-spacing: 0.5px;">Listed Shoes Client Care</h1>
+                            <h1 style="color: #ffffff; font-size: 20px; font-weight: 800; margin: 0; letter-spacing: 0.5px;">Tready Shoes Client Care</h1>
                         </div>
 
                         <!-- Content Area -->
@@ -940,7 +940,7 @@ def send_inquiry_reply_email(inquiry, reply_message, subject=None, domain="127.0
                                 Dear <strong>{customer_name}</strong>,
                             </p>
                             <p style="font-size: 14px; line-height: 1.6; color: #475569;">
-                                Thank you for reaching out to Listed Shoes. Our concierge team has reviewed your inquiry, and here is our response:
+                                Thank you for reaching out to Tready Shoes. Our concierge team has reviewed your inquiry, and here is our response:
                             </p>
 
                             <!-- Concierge Official Reply Box -->
@@ -963,7 +963,7 @@ def send_inquiry_reply_email(inquiry, reply_message, subject=None, domain="127.0
 
                         <!-- Footer -->
                         <div style="background-color: #f8fafc; border-top: 1px solid #e2e8f0; padding: 20px 32px; text-align: center; font-size: 12px; color: #94a3b8;">
-                            <div>&copy; 2026 Listed Shoes Inc. &middot; Verified Authentic Sneaker Marketplace</div>
+                            <div>&copy; 2026 Tready Shoes Inc. &middot; Verified Authentic Sneaker Marketplace</div>
                             <div style="margin-top: 4px;">Ahmedabad, Gujarat, India &middot; Concierge Escrow & Authentication Support</div>
                         </div>
                     </div>
@@ -975,12 +975,12 @@ def send_inquiry_reply_email(inquiry, reply_message, subject=None, domain="127.0
     """
 
     plain_content = f"""
-    LISTED SHOES - CONCIERGE RESPONSE
+    TREADY SHOES - CONCIERGE RESPONSE
     ==================================
     Inquiry Ref: #{inquiry_ref}
     Hello {customer_name},
 
-    Thank you for reaching out to Listed Shoes. Our team has reviewed your inquiry:
+    Thank you for reaching out to Tready Shoes. Our team has reviewed your inquiry:
 
     -------------------------------------------------------
     OFFICIAL CONCIERGE RESPONSE:
@@ -993,7 +993,7 @@ def send_inquiry_reply_email(inquiry, reply_message, subject=None, domain="127.0
     If you have further questions, feel free to reply directly to this email.
 
     Warm regards,
-    Listed Shoes Concierge Team
+    Tready Shoes Concierge Team
     http://{domain}/
     """
 
@@ -1026,8 +1026,8 @@ def send_registration_otp_email(recipient_email, recipient_name, otp_code, domai
         return False
 
     name = recipient_name or "Footwear Collector"
-    mail_subject = f"Your Account Verification Code: {otp_code} - Listed Shoes"
-    from_email = getattr(settings, 'DEFAULT_FROM_EMAIL', None) or getattr(settings, 'EMAIL_HOST_USER', '') or 'Listed Shoes <support@listedshoes.com>'
+    mail_subject = f"Your Account Verification Code: {otp_code} - Tready Shoes"
+    from_email = getattr(settings, 'DEFAULT_FROM_EMAIL', None) or getattr(settings, 'EMAIL_HOST_USER', '') or 'Tready Shoes <support@listedshoes.com>'
 
     html_content = f"""
     <!DOCTYPE html>
@@ -1045,12 +1045,12 @@ def send_registration_otp_email(recipient_email, recipient_name, otp_code, domai
                         <!-- Header Banner -->
                         <div style="background-color: #1b241d; padding: 24px 32px; border-bottom: 3px solid #10b981; text-align: center;">
                             <div style="font-size: 11px; font-weight: 800; letter-spacing: 2px; color: #10b981; text-transform: uppercase; margin-bottom: 4px;">SECURE REGISTRATION</div>
-                            <h1 style="color: #ffffff; font-size: 22px; font-weight: 800; margin: 0; letter-spacing: 1px;">LISTED SHOES</h1>
+                            <h1 style="color: #ffffff; font-size: 22px; font-weight: 800; margin: 0; letter-spacing: 1px;">TREADY SHOES</h1>
                         </div>
 
                         <!-- Content Area -->
                         <div style="padding: 32px 28px;">
-                            <h2 style="font-size: 18px; font-weight: 700; color: #1b241d; margin: 0 0 12px;">Welcome to Listed Shoes, {name}!</h2>
+                            <h2 style="font-size: 18px; font-weight: 700; color: #1b241d; margin: 0 0 12px;">Welcome to Tready Shoes, {name}!</h2>
                             <p style="font-size: 14px; line-height: 1.6; color: #4b5563; margin: 0 0 24px;">
                                 Thank you for creating your account with us. To verify your email address and activate your luxury footwear marketplace profile, please enter the 6-digit verification code below:
                             </p>
@@ -1071,7 +1071,7 @@ def send_registration_otp_email(recipient_email, recipient_name, otp_code, domai
 
                         <!-- Footer -->
                         <div style="background-color: #fdfcf9; border-top: 1px solid #f0ede6; padding: 18px 28px; text-align: center; font-size: 12px; color: #879288;">
-                            &copy; 2026 Listed Shoes Inc. &middot; Verified Footwear Marketplace &middot; Ahmedabad, Gujarat
+                            &copy; 2026 Tready Shoes Inc. &middot; Verified Footwear Marketplace &middot; Ahmedabad, Gujarat
                         </div>
                     </div>
                 </td>
@@ -1082,11 +1082,11 @@ def send_registration_otp_email(recipient_email, recipient_name, otp_code, domai
     """
 
     plain_content = f"""
-    LISTED SHOES - ACCOUNT VERIFICATION
+    TREADY SHOES - ACCOUNT VERIFICATION
     ===================================
     Hello {name},
 
-    Thank you for registering with Listed Shoes.
+    Thank you for registering with Tready Shoes.
     Your 6-digit email verification code is:
 
     --> {otp_code} <--
@@ -1096,7 +1096,7 @@ def send_registration_otp_email(recipient_email, recipient_name, otp_code, domai
     If you did not initiate this registration, please ignore this email.
 
     Warm regards,
-    The Listed Shoes Team
+    The Tready Shoes Team
     http://{domain}/
     """
 
@@ -1188,8 +1188,8 @@ def send_saas_subscription_email(subscription, domain="127.0.0.1:8000"):
     plan_url = f"http://{domain}/en/seller-plan/"
     catalog_url = f"http://{domain}/en/seller-products/"
 
-    mail_subject = f"🎉 SaaS Subscription Activated: {plan_name} - Listed Shoes Merchant Suite"
-    from_email = getattr(settings, 'DEFAULT_FROM_EMAIL', None) or getattr(settings, 'EMAIL_HOST_USER', '') or 'Listed Shoes <support@listedshoes.com>'
+    mail_subject = f"🎉 SaaS Subscription Activated: {plan_name} - Tready Shoes Merchant Suite"
+    from_email = getattr(settings, 'DEFAULT_FROM_EMAIL', None) or getattr(settings, 'EMAIL_HOST_USER', '') or 'Tready Shoes <support@listedshoes.com>'
 
     html_content = f"""
     <!DOCTYPE html>
@@ -1208,7 +1208,7 @@ def send_saas_subscription_email(subscription, domain="127.0.0.1:8000"):
                         <!-- Header Banner -->
                         <div style="background-color: #1b241d; padding: 28px 32px; border-bottom: 3px solid #10b981; text-align: center;">
                             <div style="font-size: 11px; font-weight: 800; letter-spacing: 2px; color: #10b981; text-transform: uppercase; margin-bottom: 6px;">MERCHANT SUITE &middot; TIER ACTIVATED</div>
-                            <h1 style="color: #ffffff; font-size: 24px; font-weight: 900; margin: 0; letter-spacing: 1.5px;">LISTED SHOES</h1>
+                            <h1 style="color: #ffffff; font-size: 24px; font-weight: 900; margin: 0; letter-spacing: 1.5px;">TREADY SHOES</h1>
                             <div style="font-size: 12px; color: #9ca3af; margin-top: 4px;">Exclusive Footwear Partner Network</div>
                         </div>
 
@@ -1301,7 +1301,7 @@ def send_saas_subscription_email(subscription, domain="127.0.0.1:8000"):
 
                         <!-- Footer -->
                         <div style="background-color: #fdfcf9; border-top: 1px solid #f0ede6; padding: 20px 28px; text-align: center; font-size: 12px; color: #879288;">
-                            <div>&copy; 2026 Listed Shoes Inc. &middot; Verified Merchant & Multi-Vendor Network &middot; Ahmedabad, Gujarat</div>
+                            <div>&copy; 2026 Tready Shoes Inc. &middot; Verified Merchant & Multi-Vendor Network &middot; Ahmedabad, Gujarat</div>
                             <div style="margin-top: 5px;">This is an automated subscription confirmation sent to {recipient}.</div>
                         </div>
                     </div>
@@ -1313,7 +1313,7 @@ def send_saas_subscription_email(subscription, domain="127.0.0.1:8000"):
     """
 
     plain_content = f"""
-    LISTED SHOES - MERCHANT SUITE SAAS ACTIVATION
+    TREADY SHOES - MERCHANT SUITE SAAS ACTIVATION
     =============================================
     Hello {seller_name},
 
@@ -1341,7 +1341,7 @@ def send_saas_subscription_email(subscription, domain="127.0.0.1:8000"):
     - Product Catalog: {catalog_url}
 
     Warm regards,
-    Listed Shoes Concierge & Merchant Operations
+    Tready Shoes Concierge & Merchant Operations
     http://{domain}/
     """
 
@@ -1399,8 +1399,8 @@ def send_contact_notification_email(
     inq_ref = (inquiry_id or '').strip() or 'N/A'
     body_text = (message_text or '').strip()
 
-    mail_subject = f"[Listed Shoes Contact] [{topic}] {subject_line} (#{inq_ref})"
-    from_email = getattr(settings, 'DEFAULT_FROM_EMAIL', None) or getattr(settings, 'EMAIL_HOST_USER', '') or 'Listed Shoes <noreply@listedshoes.com>'
+    mail_subject = f"[Tready Shoes Contact] [{topic}] {subject_line} (#{inq_ref})"
+    from_email = getattr(settings, 'DEFAULT_FROM_EMAIL', None) or getattr(settings, 'EMAIL_HOST_USER', '') or 'Tready Shoes <noreply@listedshoes.com>'
     reply_to = [sender_email] if '@' in sender_email else None
 
     esc_name = html.escape(sender_name)
@@ -1427,7 +1427,7 @@ def send_contact_notification_email(
                     <div style="max-width: 600px; width: 100%; background-color: #ffffff; border-radius: 12px; border: 1px solid #e5dfd3; overflow: hidden; box-shadow: 0 4px 20px rgba(27,36,29,0.06); text-align: left;">
                         <div style="background-color: #1b241d; padding: 24px 32px; border-bottom: 3px solid #10b981;">
                             <div style="font-size: 11px; font-weight: 800; letter-spacing: 1.5px; color: #10b981; text-transform: uppercase; margin-bottom: 4px;">NEW CONTACT FORM SUBMISSION</div>
-                            <h1 style="color: #ffffff; font-size: 20px; font-weight: 800; margin: 0;">Listed Shoes Support Inbox</h1>
+                            <h1 style="color: #ffffff; font-size: 20px; font-weight: 800; margin: 0;">Tready Shoes Support Inbox</h1>
                         </div>
 
                         <div style="padding: 28px 32px;">
@@ -1473,7 +1473,7 @@ def send_contact_notification_email(
                         </div>
 
                         <div style="background-color: #f8fafc; border-top: 1px solid #e2e8f0; padding: 16px 32px; text-align: center; font-size: 12px; color: #94a3b8;">
-                            Sent from Listed Shoes Contact Form &middot; http://{html.escape(str(domain))}/
+                            Sent from Tready Shoes Contact Form &middot; http://{html.escape(str(domain))}/
                         </div>
                     </div>
                 </td>
@@ -1484,7 +1484,7 @@ def send_contact_notification_email(
     """
 
     plain_content = f"""
-LISTED SHOES - NEW CONTACT FORM SUBMISSION
+TREADY SHOES - NEW CONTACT FORM SUBMISSION
 ==========================================
 Reference ID : #{inq_ref}
 Full Name    : {sender_name}

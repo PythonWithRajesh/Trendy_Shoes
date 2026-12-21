@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% if is_edit %}Edit {{ shoe.name }}{% else %}List New Footwear{% endif %} | {{ store_name|default:'Listed Shoes Merchant Suite' }}</title>
+  <title>{% if is_edit %}Edit {{ shoe.name }}{% else %}List New Footwear{% endif %} | {{ store_name|default:'Tready Shoes Merchant Suite' }}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -926,9 +926,9 @@
     <!-- DARK NAVY SIDEBAR (LEFT) -->
     <aside class="app-sidebar" id="appSidebar">
       <div class="sidebar-header">
-        <a href="{% url 'seller_dashboard' %}" class="sidebar-brand-box" title="Listed Shoes Merchant Suite">
+        <a href="{% url 'seller_dashboard' %}" class="sidebar-brand-box" title="Tready Shoes Merchant Suite">
           <div class="sidebar-logo-icon">
-            <span class="ls-logo-line-top">LISTED</span>
+            <span class="ls-logo-line-top">TREADY</span>
             <span class="ls-logo-line-bot">SHOES</span>
           </div>
         </a>
@@ -1046,7 +1046,7 @@
           {% if is_edit %}
             Update pricing, sizing stock, condition notes, and imagery for "{{ shoe.name }}". Changes sync live immediately.
           {% else %}
-            Publish verified authentic sneakers and luxury footwear to the Listed Shoes marketplace with live real-time card preview.
+            Publish verified authentic sneakers and luxury footwear to the Tready Shoes marketplace with live real-time card preview.
           {% endif %}
         </p>
       </div>
@@ -1233,7 +1233,7 @@
               <span class="studio-step-num">3</span>
               <div class="studio-step-title-wrap">
                 <h2 class="studio-step-title">Pricing & Payout Valuation</h2>
-                <p class="studio-step-sub">Set your competitive selling price. Listed Shoes charges 0% seller commission.</p>
+                <p class="studio-step-sub">Set your competitive selling price. Tready Shoes charges 0% seller commission.</p>
               </div>
             </div>
 
@@ -1274,7 +1274,7 @@
               </div>
               <div class="seller-calc-row">
                 <span>Escrow & Authentication Fee:</span>
-                <span style="color:#15803d; font-weight:700;">₹0 (Covered by Listed Shoes)</span>
+                <span style="color:#15803d; font-weight:700;">₹0 (Covered by Tready Shoes)</span>
               </div>
               <div class="seller-calc-row">
                 <span>Payment Gateway Processing:</span>
@@ -1347,7 +1347,7 @@
               <span class="studio-step-num">5</span>
               <div class="studio-step-title-wrap">
                 <h2 class="studio-step-title">Condition Notes & Authenticity Verification</h2>
-                <p class="studio-step-sub">Provide detailed item provenance and acknowledge the Listed Shoes authenticity policy.</p>
+                <p class="studio-step-sub">Provide detailed item provenance and acknowledge the Tready Shoes authenticity policy.</p>
               </div>
             </div>
 
@@ -1368,7 +1368,7 @@
               </label>
               <label class="checklist-label">
                 <input type="checkbox" checked required />
-                <span class="checklist-text"><strong>100% Authentic Guarantee:</strong> I guarantee the absolute authenticity of this product under the Listed Shoes Seller Agreement.</span>
+                <span class="checklist-text"><strong>100% Authentic Guarantee:</strong> I guarantee the absolute authenticity of this product under the Tready Shoes Seller Agreement.</span>
               </label>
             </div>
           </div>
@@ -1483,7 +1483,7 @@
 <script src="{% static 'js/seller.js' %}"></script>
 <script>
   /**
-   * Listed Shoes - Add Shoe Studio Controller Fallback
+   * Tready Shoes - Add Shoe Studio Controller Fallback
    * Guarantees 100% reliable interactive buttons & dynamic live preview
    */
   (function () {

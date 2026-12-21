@@ -512,7 +512,7 @@
       if (!items.length && row) {
         items = [{
           name: row.getAttribute('data-item-name') || 'Authentic Footwear',
-          brand: row.getAttribute('data-item-brand') || 'Listed Shoes',
+          brand: row.getAttribute('data-item-brand') || 'Tready Shoes',
           size: row.getAttribute('data-item-size') || 'UK 9',
           image: row.getAttribute('data-item-img') || 'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=120&q=80',
           price: totalVal,

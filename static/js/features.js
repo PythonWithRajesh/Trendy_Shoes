@@ -1,5 +1,5 @@
 /**
- * LISTED SHOES - FEATURES & AI SHOE ANALYSIS SIMULATOR
+ * TREADY SHOES - FEATURES & AI SHOE ANALYSIS SIMULATOR
  * Interactive demonstration UI for computer vision shoe classification:
  * detects brand, silhouette model, colorway, estimated market value, and condition.
  */

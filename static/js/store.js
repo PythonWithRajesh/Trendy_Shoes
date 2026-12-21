@@ -1,5 +1,5 @@
 /**
- * LISTED SHOES - UNIFIED LOCAL STORAGE STATE STORE
+ * TREADY SHOES - UNIFIED LOCAL STORAGE STATE STORE
  * Manages reactive client state: Products CRUD, Shopping Cart, Wishlist,
  * User Session (Buyer / Seller), Orders, and Coupons.
  */
@@ -538,7 +538,7 @@ const Store = {
         const all = this.getProducts();
         product = (all && all.length) ? all[0] : {
           name: 'Authentic Footwear',
-          brand: 'Listed Shoes',
+          brand: 'Tready Shoes',
           sellingPrice: 9499,
           price: 9499,
           images: ['https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=80']

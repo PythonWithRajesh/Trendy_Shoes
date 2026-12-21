@@ -1,5 +1,5 @@
 /**
- * LISTED SHOES - SHOE DATABASE & PRICE INTELLIGENCE CONTROLLER
+ * TREADY SHOES - SHOE DATABASE & PRICE INTELLIGENCE CONTROLLER
  * - 8,478+ authentic shoes with real market & auction price history in INR (₹)
  * - Merges live Django database shoes from window.serverShoes first
  * - Horizontal filter toolbar (search, origin, colour, min/max INR, sort, apply)
@@ -160,7 +160,7 @@
         list.push({
           id: s.id || (`db-${s.dbId}`),
           name: s.name,
-          producer: s.brand || 'Listed Shoes',
+          producer: s.brand || 'Tready Shoes',
           region: inferOriginFromBrand(s.brand),
           colour: inferColour(s.colorway),
           editions: (s.availableSizes && s.availableSizes.length) ? s.availableSizes.length : 4,

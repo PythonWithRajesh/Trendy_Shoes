@@ -278,9 +278,9 @@ _env_from = os.environ.get('DEFAULT_FROM_EMAIL', '').strip()
 if _env_from and 'your-email@gmail.com' not in _env_from:
     DEFAULT_FROM_EMAIL = _env_from
 elif EMAIL_HOST_USER not in _placeholder_email_users:
-    DEFAULT_FROM_EMAIL = f"Listed Shoes <{EMAIL_HOST_USER}>"
+    DEFAULT_FROM_EMAIL = f"Tready Shoes <{EMAIL_HOST_USER}>"
 else:
-    DEFAULT_FROM_EMAIL = "Listed Shoes <rajeshlagdhir07@gmail.com>"
+    DEFAULT_FROM_EMAIL = "Tready Shoes <rajeshlagdhir07@gmail.com>"
 
 from email.utils import parseaddr as _parse_email_addr
 CONTACT_RECIPIENT_EMAIL = (

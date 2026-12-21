@@ -416,7 +416,7 @@ class ListedShoesPlatformTests(TestCase):
         with override_settings(
             EMAIL_HOST_USER='rajeshlagdhir07@gmail.com',
             CONTACT_RECIPIENT_EMAIL='rajeshlagdhir07@gmail.com',
-            DEFAULT_FROM_EMAIL='Listed Shoes <rajeshlagdhir07@gmail.com>',
+            DEFAULT_FROM_EMAIL='Tready Shoes <rajeshlagdhir07@gmail.com>',
         ):
             resp = self.client.post(
                 '/en/contact/',

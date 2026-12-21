@@ -2,7 +2,7 @@
 
 {% load static %} 
 
-{% block title %}Marketplace |Listed Shoes{% endblock %} 
+{% block title %}Marketplace |Tready Shoes{% endblock %} 
 
 {% block extra_css %}
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -906,7 +906,8 @@
   </div>
 </div>
 {% endblock %}
-{% block extra_js %}
+
+{% block extra_js %}
 <script id="server-shoes-data" type="application/json">{{ server_shoes_json|default:'[]'|safe }}</script>
 <script>
   window.csrfToken = "{{ csrf_token }}";
@@ -920,4 +921,4 @@
   }
 </script>
 <script src="{% static 'js/marketplace.js' %}?v=2.6"></script>
-{% endblock %}
+{% endblock %}

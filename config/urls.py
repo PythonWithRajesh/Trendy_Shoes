@@ -25,7 +25,7 @@ from django.views.static import serve
 
 
 def favicon_view(request):
-    """Serve a lightweight Listed Shoes SVG favicon so /favicon.ico never returns 404."""
+    """Serve a lightweight Tready Shoes SVG favicon so /favicon.ico never returns 404."""
     svg = (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
         '<rect width="64" height="64" rx="14" fill="#1b241d"/>'

@@ -1,5 +1,5 @@
 /**
- * LISTED SHOES - Shared Seller Suite Mobile UX Controller
+ * TREADY SHOES - Shared Seller Suite Mobile UX Controller
  * Provides uniform mobile navigation drawer, strict background scroll lock,
  * and quick pill tabs across all Merchant Suite pages.
  */

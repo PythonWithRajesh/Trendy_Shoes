@@ -1,5 +1,5 @@
 """
-LISTED SHOES - LUXURY FOOTWEAR TAX INVOICE GENERATOR
+TREADY SHOES - LUXURY FOOTWEAR TAX INVOICE GENERATOR
 Generates clean, vectorized, GST-compliant PDF invoices using ReportLab.
 """
 
@@ -182,12 +182,12 @@ def generate_invoice_pdf(order):
     # ---------------------------------------------------------
     header_data = [
         [
-            Paragraph("<b>LISTED SHOES</b>", title_style),
+            Paragraph("<b>TREADY SHOES</b>", title_style),
             Paragraph("<b>PAYMENT RECEIPT & TAX INVOICE</b>", h2_style)
         ],
         [
             Paragraph(
-                "<b>Listed Shoes Marketplace Private Limited</b><br/>"
+                "<b>Tready Shoes Marketplace Private Limited</b><br/>"
                 "CIN: U52100GJ2026PTC123456 | GSTIN: 24AAACL7890Q1Z5<br/>"
                 "Registered Vault: Ring Road, Surat, Gujarat - 395006<br/>"
                 "Email: support@listedshoes.com | Web: www.listedshoes.com",
@@ -237,7 +237,7 @@ def generate_invoice_pdf(order):
                 f"<b>Payment Status:</b> <font color='#059669'><b>{pay_status}</b></font><br/>"
                 f"<b>Payment ID:</b> {pay_ref}<br/>"
                 f"<b>Gateway Order ID:</b> {rzp_ord_ref}<br/>"
-                f"<b>Escrow Protection:</b> 100% Secured by Listed Shoes",
+                f"<b>Escrow Protection:</b> 100% Secured by Tready Shoes",
                 meta_val
             )
         ]
@@ -268,7 +268,7 @@ def generate_invoice_pdf(order):
                 meta_val
             ),
             Paragraph(
-                "<b>Listed Shoes Authentication Vault #01</b><br/>"
+                "<b>Tready Shoes Authentication Vault #01</b><br/>"
                 "Inspected, UV-Tested & Double-Boxed<br/>"
                 "Ring Road Sneaker Logistics Center<br/>"
                 "Surat, Gujarat - 395006",
@@ -413,7 +413,7 @@ def generate_invoice_pdf(order):
         [Paragraph(
             "<b>Terms & Authenticity Guarantee:</b><br/>"
             "• All sneakers are verified authentic by multi-point physical inspection.<br/>"
-            "• Buyer funds held in escrow under Listed Shoes Buyer Protection.<br/>"
+            "• Buyer funds held in escrow under Tready Shoes Buyer Protection.<br/>"
             "• Return window valid up to 48 hours post verified delivery arrival.",
             ParagraphStyle('TermsStyle', parent=tagline_style, fontSize=7.5, leading=10)
         )]
@@ -440,7 +440,7 @@ def generate_invoice_pdf(order):
     # 5. FOOTER & DIGITAL AUTHENTICATION SEAL
     # ---------------------------------------------------------
     footer_text = (
-        "<b>Listed Shoes Verified Authentic Footwear Escrow Platform</b><br/>"
+        "<b>Tready Shoes Verified Authentic Footwear Escrow Platform</b><br/>"
         "This is an electronically generated and authorized tax invoice under the Information Technology Act, 2000 "
         "and does not require physical signature."
     )

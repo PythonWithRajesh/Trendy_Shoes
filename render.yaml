@@ -29,7 +29,7 @@ services:
       - key: EMAIL_WEBHOOK_SECRET
         sync: false
       - key: DEFAULT_FROM_EMAIL
-        value: "Listed Shoes <rajeshlagdhir07@gmail.com>"
+        value: "Tready Shoes <rajeshlagdhir07@gmail.com>"
       - key: CONTACT_RECIPIENT_EMAIL
         value: "rajeshlagdhir07@gmail.com"
       - key: EMAIL_HOST_USER

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Saved Wishlist | Listed Shoes{% endblock %}
+{% block title %}Saved Wishlist | Tready Shoes{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/wishlist.css' %}?v=2.0" />
@@ -261,7 +261,7 @@
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
             </svg>
-            {{ shoe.seller.name|default:'Listed Shoes Certified' }}
+            {{ shoe.seller.name|default:'Tready Shoes Certified' }}
           </div>
           <div class="wl-card-price-row">
             <span class="wl-card-price">&#8377;{{ shoe.price|floatformat:0 }}</span>

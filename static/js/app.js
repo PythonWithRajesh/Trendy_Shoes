@@ -1,5 +1,5 @@
 /**
- * LISTED SHOES - GLOBAL CLIENT LOGIC & NAVIGATION DRIVER
+ * TREADY SHOES - GLOBAL CLIENT LOGIC & NAVIGATION DRIVER
  * Powers sticky header, global search modal (Ctrl+K), mobile navigation drawer,
  * toast notifications, dynamic badge counters, and account menu.
  */

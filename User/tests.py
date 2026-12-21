@@ -188,7 +188,15 @@ class UserSecurityTests(TestCase):
         self.assertEqual(resp.status_code, 200)
         self.assertContains(resp, 'name="next" value="/en/checkout/"')
 
-    @override_settings(DEBUG=True, EMAIL_BACKEND='django.core.mail.backends.console.EmailBackend')
+    @override_settings(
+        DEBUG=True,
+        IS_RENDER=False,
+        EMAIL_BACKEND='django.core.mail.backends.console.EmailBackend',
+        BREVO_API_KEY='',
+        RESEND_API_KEY='',
+        SENDGRID_API_KEY='',
+        EMAIL_WEBHOOK_URL='',
+    )
     def test_register_shows_dev_otp_in_debug_console_mode(self):
         """In DEBUG console mode without SMTP, verification page surfaces Development OTP."""
         resp = self.client.post('/en/register/', {

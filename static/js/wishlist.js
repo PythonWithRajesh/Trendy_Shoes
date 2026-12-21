@@ -1,5 +1,5 @@
 /**
- * LISTED SHOES - WISHLIST CONTROLLER
+ * TREADY SHOES - WISHLIST CONTROLLER
  * Real-time sync, dynamic filtering, table/grid switching, and bag movements.
  */
 
