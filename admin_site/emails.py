@@ -29,7 +29,7 @@ def has_real_email_provider():
     return not backend.endswith('console.EmailBackend')
 
 
-def _post_json_https(url, payload, headers, timeout=12, reject_html=False):
+def _post_json_https(url, payload, headers, timeout=15, reject_html=False):
     """Send a JSON POST request over HTTPS (port 443) and return True on 2xx response."""
     data = json.dumps(payload).encode('utf-8')
     req_headers = {
@@ -43,11 +43,24 @@ def _post_json_https(url, payload, headers, timeout=12, reject_html=False):
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             status_code = getattr(resp, 'status', 200)
             if reject_html and hasattr(resp, 'read'):
-                body_bytes = resp.read(512) or b''
-                body_text = body_bytes.decode('utf-8', 'ignore').lstrip().lower()
-                if body_text.startswith('<!doctype html') or body_text.startswith('<html'):
+                body_bytes = resp.read(2048) or b''
+                body_text = body_bytes.decode('utf-8', 'ignore').lstrip()
+                lower_text = body_text.lower()
+                if lower_text.startswith('<!doctype html') or lower_text.startswith('<html'):
                     logger.warning(f'Webhook {url} returned HTML login/error page instead of JSON; ensure access is set to Anyone.')
                     return False
+                if body_text.startswith('{'):
+                    try:
+                        parsed = json.loads(body_text)
+                        if isinstance(parsed, dict) and (
+                            parsed.get('ok') is False
+                            or parsed.get('success') is False
+                            or str(parsed.get('status', '')).lower() == 'error'
+                        ):
+                            logger.warning(f'Webhook {url} reported failure: {parsed.get("error") or parsed.get("message") or parsed}')
+                            return False
+                    except Exception:
+                        pass
             return 200 <= status_code < 300
     except urllib.error.HTTPError as http_err:
         err_body = ''

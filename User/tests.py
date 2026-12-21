@@ -512,4 +512,29 @@ class UserSecurityTests(TestCase):
         self.assertIn(otp_sent, captured[0][2]['htmlContent'])
         self.assertEqual(captured[1][2]['to'][0]['email'], self.buyer.email)
 
+    def test_webhook_rejects_html_and_json_error_payloads(self):
+        """HTTPS email webhook must treat HTML login pages and JSON error responses as failures."""
+        from unittest.mock import patch
+        from admin_site.emails import _post_json_https
+
+        class _FakeBodyResp:
+            status = 200
+            def __init__(self, body):
+                self._body = body
+            def read(self, n=-1):
+                return self._body[:n] if n and n > 0 else self._body
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return False
+
+        with patch('admin_site.emails.urllib.request.urlopen', return_value=_FakeBodyResp(b'<!DOCTYPE html><html>Login</html>')):
+            self.assertFalse(_post_json_https('https://script.google.com/macros/s/test/exec', {'to': ['a@b.com']}, {}, reject_html=True))
+
+        with patch('admin_site.emails.urllib.request.urlopen', return_value=_FakeBodyResp(b'{"ok": false, "error": "Unauthorized"}')):
+            self.assertFalse(_post_json_https('https://script.google.com/macros/s/test/exec', {'to': ['a@b.com']}, {}, reject_html=True))
+
+        with patch('admin_site.emails.urllib.request.urlopen', return_value=_FakeBodyResp(b'{"ok": true}')):
+            self.assertTrue(_post_json_https('https://script.google.com/macros/s/test/exec', {'to': ['a@b.com']}, {}, reject_html=True))
+
 

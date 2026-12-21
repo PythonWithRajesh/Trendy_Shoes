@@ -24,11 +24,15 @@ services:
         value: "TEST"
       - key: BREVO_API_KEY
         sync: false
+      - key: EMAIL_WEBHOOK_URL
+        sync: false
+      - key: EMAIL_WEBHOOK_SECRET
+        sync: false
       - key: DEFAULT_FROM_EMAIL
         value: "Listed Shoes <rajeshlagdhir07@gmail.com>"
       - key: CONTACT_RECIPIENT_EMAIL
         value: "rajeshlagdhir07@gmail.com"
       - key: EMAIL_HOST_USER
-        sync: false
+        value: "rajeshlagdhir07@gmail.com"
       - key: EMAIL_HOST_PASSWORD
         sync: false
