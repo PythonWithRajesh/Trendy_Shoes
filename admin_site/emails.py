@@ -488,6 +488,19 @@ def send_order_status_update_email(order, new_status, domain="127.0.0.1:8000"):
 
     # Status configuration: color, icon, badge title, and customer-facing message
     status_config = {
+        'Confirmed': {
+            'subject': f"Order Confirmed: #{order.order_id} - Tready Shoes",
+            'badge': "ORDER CONFIRMED",
+            'color': "#059669",
+            'bg': "#d1fae5",
+            'icon': "&#9989;",
+            'headline': f"Your Order #{order.order_id} is Confirmed!",
+            'message': (
+                f"Great news! Your order #{order.order_id} has been confirmed by our Tready Shoes team. "
+                "We are preparing your pair to move into our authentication vault for quality & authenticity inspection."
+            ),
+            'next_step': "You will receive another email update as soon as your order enters Processing and Dispatch."
+        },
         'Processing': {
             'subject': f"Order Update: #{order.order_id} is Now in Authentication Vault",
             'badge': "VAULT VERIFICATION & PROCESSING",

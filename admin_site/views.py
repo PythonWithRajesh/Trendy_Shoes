@@ -4192,18 +4192,31 @@ def admin_update_order_status_ajax(request):
 
         order.save()
 
-        # Send live order status update email to customer with tracking link & invoice non-blockingly
+        # Send live order status update email to customer directly so Gunicorn never drops it
+        email_sent = False
+        email_note = ''
         if status_changed:
-            try:
-                from admin_site.emails import send_order_status_update_email_async
-                send_order_status_update_email_async(order, new_status, domain=request.get_host())
-            except Exception as email_err:
-                logger.warning(f"Failed to dispatch status email for #{order.order_id}: {email_err}")
+            recipient = (order.email or '').strip()
+            if recipient and '@' in recipient:
+                try:
+                    from admin_site.emails import send_order_status_update_email
+                    email_sent = bool(send_order_status_update_email(order, new_status, domain=request.get_host()))
+                    email_note = (
+                        f' Email notification sent to {recipient}.'
+                        if email_sent else
+                        f' Status saved, but email could not be sent to {recipient}.'
+                    )
+                except Exception as email_err:
+                    logger.warning(f"Failed to dispatch status email for #{order.order_id}: {email_err}")
+                    email_note = f' Status saved, but email failed for {recipient}.'
+            else:
+                email_note = ' Status saved (no customer email on order).'
 
         return JsonResponse({
             'success': True,
-            'message': f'Order #{order_id} updated successfully.',
+            'message': f'Order #{order_id} updated to {order.status}.{email_note}',
             'new_status': order.status,
+            'email_sent': email_sent,
             'order': order.to_dict()
         })
     except Exception as e:
@@ -4870,8 +4883,12 @@ def admin_order_create_api(request):
         return JsonResponse({'success': False, 'error': 'Customer Name must contain only letters and spaces (min. 2 characters).'}, status=400)
 
     clean_phone = re.sub(r'[^0-9]', '', phone)
-    if len(clean_phone) != 10 or not re.match(r"^[0-9]{10}$", phone):
-        return JsonResponse({'success': False, 'error': 'Phone Number must be exactly 10 digits (numbers only).'}, status=400)
+    if len(clean_phone) == 12 and clean_phone.startswith('91'):
+        clean_phone = clean_phone[2:]
+    elif len(clean_phone) == 11 and clean_phone.startswith('0'):
+        clean_phone = clean_phone[1:]
+    if len(clean_phone) != 10:
+        return JsonResponse({'success': False, 'error': 'Phone Number must be a valid 10-digit number.'}, status=400)
     phone = clean_phone
 
     try:
@@ -4936,9 +4953,26 @@ def admin_order_create_api(request):
                 shoe.stock = max(0, shoe.stock - qty)
                 shoe.save(update_fields=['stock'])
 
+        # Send confirmation email to customer when email is provided
+        email_sent = False
+        email_note = ''
+        recipient = (order.email or '').strip()
+        if recipient and '@' in recipient:
+            try:
+                from admin_site.emails import send_order_confirmation_email
+                email_sent = bool(send_order_confirmation_email(order, domain=request.get_host()))
+                email_note = (
+                    f' Confirmation email sent to {recipient}.'
+                    if email_sent else
+                    f' Order saved, but confirmation email could not be sent to {recipient}.'
+                )
+            except Exception as email_err:
+                logger.warning(f"Failed to send confirmation email for created order #{order.order_id}: {email_err}")
+
         return JsonResponse({
             'success': True,
-            'message': f'Order #{order.order_id} created successfully for {full_name}.',
+            'message': f'Order #{order.order_id} created successfully for {full_name}.{email_note}',
+            'email_sent': email_sent,
             'order': {
                 'id': order.id,
                 'order_id': order.order_id,
@@ -4986,8 +5020,12 @@ def admin_order_update_api(request):
                 ph = (data.get('phone') or request.POST.get('phone', '')).strip()
                 if ph:
                     clean_ph = re.sub(r'[^0-9]', '', ph)
-                    if len(clean_ph) != 10 or not re.match(r"^[0-9]{10}$", ph):
-                        return JsonResponse({'success': False, 'error': 'Phone Number must be exactly 10 digits (numbers only).'}, status=400)
+                    if len(clean_ph) == 12 and clean_ph.startswith('91'):
+                        clean_ph = clean_ph[2:]
+                    elif len(clean_ph) == 11 and clean_ph.startswith('0'):
+                        clean_ph = clean_ph[1:]
+                    if len(clean_ph) != 10:
+                        return JsonResponse({'success': False, 'error': 'Phone Number must be a valid 10-digit number.'}, status=400)
                     order.phone = clean_ph
             if 'address_line' in data or 'address_line' in request.POST:
                 order.address_line = (data.get('address_line') or request.POST.get('address_line', '')).strip() or order.address_line
@@ -5010,30 +5048,51 @@ def admin_order_update_api(request):
                     pass
 
             old_status = order.status
-            new_status = data.get('status') or request.POST.get('status')
-            if new_status and new_status != old_status:
+            new_status = (data.get('status') or request.POST.get('status') or '').strip()
+            status_changed = bool(new_status and new_status != old_status)
+            if status_changed:
                 if new_status == 'Cancelled' and old_status not in ('Cancelled', 'Returned'):
                     _restore_order_inventory(order)
                     order.cancelled_at = timezone.now()
+                    order.cancellation_reason = (data.get('cancellation_reason') or 'Cancelled by Administrator').strip()
+                    if order.payment_status == 'Paid':
+                        order.payment_status = 'Refund Initiated'
                 elif new_status == 'Returned' and old_status != 'Returned':
                     if old_status != 'Cancelled':
                         _restore_order_inventory(order)
+                    order.return_status = 'Completed'
+                    if order.payment_status in ('Paid', 'Refund Initiated'):
+                        order.payment_status = 'Refunded'
                 order.status = new_status
 
             order.save()
 
+        # Dispatch email to customer whenever status changed via Edit Order modal
+        email_sent = False
+        email_note = ''
+        if status_changed:
+            recipient = (order.email or '').strip()
+            if recipient and '@' in recipient:
+                try:
+                    from admin_site.emails import send_order_status_update_email
+                    email_sent = bool(send_order_status_update_email(order, new_status, domain=request.get_host()))
+                    email_note = (
+                        f' Email notification sent to {recipient}.'
+                        if email_sent else
+                        f' Status saved, but email could not be sent to {recipient}.'
+                    )
+                except Exception as email_err:
+                    logger.warning(f"Failed to send status email from edit order #{order.order_id}: {email_err}")
+                    email_note = f' Status saved, but email failed for {recipient}.'
+            else:
+                email_note = ' Status saved (no customer email on order).'
+
         return JsonResponse({
             'success': True,
-            'message': f'Order #{order.order_id} updated successfully.',
-            'order': {
-                'id': order.id,
-                'order_id': order.order_id,
-                'full_name': order.full_name,
-                'total': float(order.total),
-                'status': order.status,
-                'payment_status': order.payment_status,
-                'payment_method': order.payment_method
-            }
+            'message': f'Order #{order.order_id} updated successfully.{email_note}',
+            'new_status': order.status,
+            'email_sent': email_sent,
+            'order': order.to_dict(),
         })
     except Exception as e:
         logger.exception("admin_order_update_api error")

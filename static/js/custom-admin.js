@@ -441,13 +441,21 @@
     });
 
     // 2. Live Order Fulfillment Status Select Change
+    document.addEventListener('focusin', function (e) {
+      const select = e.target.closest('.admin-order-status-select');
+      if (select) select.dataset.prevStatus = select.value;
+    });
+
     document.addEventListener('change', function (e) {
       const select = e.target.closest('.admin-order-status-select');
       if (select) {
         const orderId = select.getAttribute('data-order-id');
         const newStatus = select.value;
+        const prevStatus = select.dataset.prevStatus || newStatus;
         const row = select.closest('tr.order-row');
 
+        select.disabled = true;
+        select.style.opacity = '0.65';
         const updateUrl = window.ADMIN_UPDATE_ORDER_URL || '/api/admin/update-order-status/';
 
         fetch(updateUrl, {
@@ -463,18 +471,37 @@
         })
           .then(res => res.json())
           .then(data => {
+            select.disabled = false;
+            select.style.opacity = '1';
             if (data.success) {
+              select.dataset.prevStatus = newStatus;
               if (row) {
                 row.setAttribute('data-status', newStatus);
               }
-              notify(data.message || `Order #${orderId} status updated to ${newStatus}`);
+              // Sync in-memory serverOrders so Edit & Invoice modals stay fresh
+              if (Array.isArray(window.serverOrders)) {
+                const match = window.serverOrders.find(o => String(o.order_id).replace('#', '').trim() === String(orderId).replace('#', '').trim());
+                if (match) {
+                  match.status = newStatus;
+                  if (data.order && data.order.payment_status) match.payment_status = data.order.payment_status;
+                }
+              }
+              notify(data.message || `Order #${orderId} updated to ${newStatus}`);
+              const activePill = document.querySelector('#orderStatusFilters .order-filter-pill.active');
+              if (activePill && activePill.getAttribute('data-filter') !== 'all') {
+                activePill.click();
+              }
             } else {
+              select.value = prevStatus;
               alert(data.error || 'Failed to update order status');
             }
           })
           .catch(err => {
+            select.disabled = false;
+            select.style.opacity = '1';
+            select.value = prevStatus;
             console.error('Order status update error:', err);
-            notify(`Order #${orderId} set to ${newStatus}`);
+            alert('Network error while updating order status. Please try again.');
           });
       }
     });
@@ -1010,9 +1037,12 @@
       const btn = e.target.closest('.btn-inspect-order');
       if (!btn) return;
 
-      const orderIdStr = String(btn.getAttribute('data-order-id'));
+      const orderIdStr = String(btn.getAttribute('data-order-id') || '').replace('#', '').trim().toLowerCase();
       const orders = window.serverOrders || [];
-      const ord = orders.find(o => String(o.order_id) === orderIdStr || String(o.id) === orderIdStr);
+      const ord = orders.find(o =>
+        String(o.order_id || '').replace('#', '').trim().toLowerCase() === orderIdStr ||
+        String(o.id || '').trim().toLowerCase() === orderIdStr
+      );
 
       if (!ord) {
         alert('Order record could not be found in active memory.');
@@ -1784,7 +1814,10 @@
         const dataObj = Object.fromEntries(formData.entries());
 
         const nameVal = (dataObj.full_name || '').trim();
-        const phoneVal = (dataObj.phone || '').trim();
+        let phoneVal = (dataObj.phone || '').replace(/[^0-9]/g, '');
+        if (phoneVal.length === 12 && phoneVal.startsWith('91')) phoneVal = phoneVal.slice(2);
+        else if (phoneVal.length === 11 && phoneVal.startsWith('0')) phoneVal = phoneVal.slice(1);
+        dataObj.phone = phoneVal;
         if (!/^[A-Za-z\s]{2,60}$/.test(nameVal)) {
           alert('Customer Name must contain only letters and spaces (min. 2 characters).');
           if (btn) { btn.disabled = false; btn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Create & Record Order</span>'; }
@@ -1830,9 +1863,12 @@
       const btn = e.target.closest('.btn-edit-order-trigger');
       if (btn) {
         e.preventDefault();
-        const orderId = btn.getAttribute('data-order-id');
+        const orderId = String(btn.getAttribute('data-order-id') || '').replace('#', '').trim();
         const orders = window.serverOrders || [];
-        const order = orders.find(o => String(o.order_id).replace('#', '').trim() === String(orderId).replace('#', '').trim());
+        const order = orders.find(o =>
+          String(o.order_id || '').replace('#', '').trim().toLowerCase() === orderId.toLowerCase() ||
+          String(o.id || '').trim() === orderId
+        );
 
         const editIdInput = document.getElementById('editOrderId');
         const editNameInput = document.getElementById('editOrderName');
@@ -1889,7 +1925,10 @@
         const dataObj = Object.fromEntries(formData.entries());
 
         const nameVal = (dataObj.full_name || '').trim();
-        const phoneVal = (dataObj.phone || '').trim();
+        let phoneVal = (dataObj.phone || '').replace(/[^0-9]/g, '');
+        if (phoneVal.length === 12 && phoneVal.startsWith('91')) phoneVal = phoneVal.slice(2);
+        else if (phoneVal.length === 11 && phoneVal.startsWith('0')) phoneVal = phoneVal.slice(1);
+        if (phoneVal) dataObj.phone = phoneVal;
         if (nameVal && !/^[A-Za-z\s]{2,60}$/.test(nameVal)) {
           alert('Customer Name must contain only letters and spaces (min. 2 characters).');
           if (btn) { btn.disabled = false; btn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Update Order Record</span>'; }

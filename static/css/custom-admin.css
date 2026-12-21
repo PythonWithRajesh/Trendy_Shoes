@@ -3289,11 +3289,22 @@ html:has(.app-sidebar.mobile-open) .app-canvas {
 
   .admin-table tbody td .admin-order-status-select {
     width: 100% !important;
-    max-width: 170px !important;
-    min-height: 36px !important;
-    font-size: 13px !important;
-    border-radius: 9px !important;
-    padding: 4px 10px !important;
+    max-width: 185px !important;
+    min-height: 40px !important;
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    border-radius: 10px !important;
+    padding: 6px 34px 6px 12px !important;
+    text-align: left !important;
+    text-align-last: left !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    background-color: #ffffff !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%231b241d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 10px center !important;
+    border: 1px solid #d7d0c3 !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
   }
 
   /* Card header cell styling */

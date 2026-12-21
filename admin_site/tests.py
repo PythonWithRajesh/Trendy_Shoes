@@ -365,3 +365,79 @@ class SecurityAndBugFixTests(TestCase):
         self.assertEqual(resp.status_code, 500)
         self.assertIn('Render Environment Variables', resp.json().get('message', ''))
         self.assertTrue(resp.wsgi_request.is_secure())
+
+    def test_admin_order_status_dropdown_edit_and_create_send_emails(self):
+        """All admin order status changes (Processing, Dispatched, Delivered, Cancelled, Confirmed) and Create Order must dispatch emails."""
+        from django.core import mail
+
+        self._login_as(self.admin)
+        with override_settings(
+            EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend',
+            BREVO_API_KEY='',
+            RESEND_API_KEY='',
+            SENDGRID_API_KEY='',
+            EMAIL_WEBHOOK_URL='',
+        ):
+            # 1. Dropdown updates across all key lifecycle statuses
+            order_id = self.order_a.order_id
+            for st in ('Processing', 'Dispatched', 'Delivered', 'Confirmed'):
+                mail.outbox.clear()
+                resp = self.client.post(
+                    '/api/admin/update-order-status/',
+                    data=json.dumps({'order_id': order_id, 'status': st}),
+                    content_type='application/json',
+                )
+                self.assertEqual(resp.status_code, 200)
+                data = resp.json()
+                self.assertTrue(data['success'])
+                self.assertTrue(data['email_sent'], f'Expected email_sent=True for {st}')
+                self.assertEqual(len(mail.outbox), 1, f'Expected 1 email for {st}')
+                self.assertEqual(mail.outbox[0].to, [self.order_a.email])
+
+            # 2. Edit Order modal (button next to Invoice) cancels order & accepts +91 phone
+            mail.outbox.clear()
+            edit_resp = self.client.post(
+                '/api/admin/order/update/',
+                data=json.dumps({
+                    'order_id': order_id,
+                    'full_name': 'Buyer A',
+                    'email': self.order_a.email,
+                    'phone': '+91 91111 11111',
+                    'status': 'Cancelled',
+                }),
+                content_type='application/json',
+            )
+            self.assertEqual(edit_resp.status_code, 200)
+            edit_data = edit_resp.json()
+            self.assertTrue(edit_data['success'])
+            self.assertTrue(edit_data['email_sent'])
+            self.assertEqual(edit_data['new_status'], 'Cancelled')
+            self.assertEqual(len(mail.outbox), 1)
+            self.assertIn('Cancelled', mail.outbox[0].subject)
+
+            # 3. Create Order sends confirmation email
+            mail.outbox.clear()
+            create_resp = self.client.post(
+                '/api/admin/order/create/',
+                data=json.dumps({
+                    'full_name': 'New Buyer',
+                    'email': 'newbuyer@example.com',
+                    'phone': '+91 98765 43210',
+                    'address_line': '10 MG Road, Near Depot',
+                    'city': 'Porbandar',
+                    'state': 'Gujarat',
+                    'pincode': '360575',
+                    'shoe_id': str(self.shoe_a.id),
+                    'quantity': 1,
+                    'size': 'UK 9',
+                    'payment_method': 'COD',
+                    'status': 'Confirmed',
+                }),
+                content_type='application/json',
+            )
+            self.assertEqual(create_resp.status_code, 200)
+            create_data = create_resp.json()
+            self.assertTrue(create_data['success'])
+            self.assertTrue(create_data['email_sent'])
+            self.assertEqual(len(mail.outbox), 1)
+            self.assertEqual(mail.outbox[0].to, ['newbuyer@example.com'])
