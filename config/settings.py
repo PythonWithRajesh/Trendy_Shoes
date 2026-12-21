@@ -108,9 +108,42 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 
 # Database
-# Supports PostgreSQL in production via environment variables, falls back to SQLite3
+# Supports persistent PostgreSQL in production via DATABASE_URL (Render/Neon/Supabase)
+# or POSTGRES_* environment variables; falls back to SQLite3 for local development.
+DATABASE_URL = os.environ.get('DATABASE_URL', '').strip()
 DB_ENGINE = os.environ.get('DB_ENGINE', 'sqlite').lower()
-if DB_ENGINE == 'postgres' or os.environ.get('POSTGRES_DB'):
+
+if DATABASE_URL:
+    _is_local_pg = any(h in DATABASE_URL.lower() for h in ('localhost', '127.0.0.1', '@db:'))
+    try:
+        import dj_database_url
+        DATABASES = {
+            'default': dj_database_url.parse(
+                DATABASE_URL,
+                conn_max_age=600,
+                conn_health_checks=True,
+                ssl_require=not _is_local_pg,
+            )
+        }
+    except ImportError:
+        from urllib.parse import urlparse, parse_qs, unquote
+        _parsed_db = urlparse(DATABASE_URL)
+        _qs = parse_qs(_parsed_db.query)
+        _sslmode = _qs.get('sslmode', ['prefer' if _is_local_pg else 'require'])[0]
+        DATABASES = {
+            'default': {
+                'ENGINE': 'django.db.backends.postgresql',
+                'NAME': (_parsed_db.path or '').lstrip('/') or 'postgres',
+                'USER': unquote(_parsed_db.username or ''),
+                'PASSWORD': unquote(_parsed_db.password or ''),
+                'HOST': _parsed_db.hostname or 'localhost',
+                'PORT': str(_parsed_db.port or 5432),
+                'CONN_MAX_AGE': 600,
+                'CONN_HEALTH_CHECKS': True,
+                'OPTIONS': {'sslmode': _sslmode},
+            }
+        }
+elif DB_ENGINE == 'postgres' or os.environ.get('POSTGRES_DB'):
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.postgresql',
@@ -120,6 +153,7 @@ if DB_ENGINE == 'postgres' or os.environ.get('POSTGRES_DB'):
             'HOST': os.environ.get('POSTGRES_HOST', 'localhost'),
             'PORT': os.environ.get('POSTGRES_PORT', '5432'),
             'CONN_MAX_AGE': 600,
+            'CONN_HEALTH_CHECKS': True,
         }
     }
 else:

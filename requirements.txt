@@ -22,3 +22,7 @@ python-dotenv>=1.0.0
 
 whitenoise
 gunicorn
+
+# PostgreSQL Support (Persistent DB on Render / Neon / Supabase via DATABASE_URL)
+dj-database-url>=2.2.0
+psycopg[binary]>=3.2.0

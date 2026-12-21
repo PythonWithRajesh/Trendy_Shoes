@@ -632,25 +632,39 @@ def login_view(request):
             messages.error(request, 'Too many failed sign-in attempts. Please wait 60 seconds and try again.')
             return render(request, 'login.html', {'next': next_url})
 
-        # 1. Look up candidate custom User accounts (by email, 10-digit phone, or full name)
+        # 1. Look up candidate custom User accounts (by email, phone with/without +91/0, or full name)
         candidates = []
         seen_ids = set()
         if identifier:
-            for u in User.objects.filter(email__iexact=identifier)[:5]:
+            norm_identifier = re.sub(r'\s+', ' ', identifier).strip()
+            # (a) Registered email (case-insensitive)
+            for u in User.objects.filter(email__iexact=norm_identifier)[:5]:
                 if u.id not in seen_ids:
                     candidates.append(u)
                     seen_ids.add(u.id)
+            # (b) Registered phone number (supports 10-digit, +91..., 0..., spaces/hyphens)
             clean_phone = re.sub(r'[^0-9]', '', identifier)
+            phone_10 = ''
             if len(clean_phone) == 10:
-                for u in User.objects.filter(phone=clean_phone)[:5]:
+                phone_10 = clean_phone
+            elif len(clean_phone) == 12 and clean_phone.startswith('91'):
+                phone_10 = clean_phone[2:]
+            elif len(clean_phone) == 11 and clean_phone.startswith('0'):
+                phone_10 = clean_phone[1:]
+            if phone_10:
+                for u in User.objects.filter(phone=phone_10)[:5]:
                     if u.id not in seen_ids:
                         candidates.append(u)
                         seen_ids.add(u.id)
-            if not candidates:
-                for u in User.objects.filter(name__iexact=identifier)[:10]:
+                for u in User.objects.filter(phone__endswith=phone_10)[:5]:
                     if u.id not in seen_ids:
                         candidates.append(u)
                         seen_ids.add(u.id)
+            # (c) Registered full name (case-insensitive, collapsed spaces)
+            for u in User.objects.filter(name__iexact=norm_identifier)[:10]:
+                if u.id not in seen_ids:
+                    candidates.append(u)
+                    seen_ids.add(u.id)
 
         matched_user = None
         for cand in candidates:
@@ -855,13 +869,17 @@ def forgot_password_view(request):
 
         if action in ('send_otp', 'resend_otp'):
             if action == 'resend_otp':
-                email = (request.session.get('reset_email') or email or '').strip()
+                email = (request.session.get('reset_email') or email or '').strip().lower()
             else:
-                email = request.POST.get('email', '').strip()
+                email = request.POST.get('email', '').strip().lower()
 
             if not email:
                 messages.error(request, 'Please enter your registered email address.')
                 return render(request, 'forgot-password.html', {'step': 'email', 'email': ''})
+
+            if not re.match(r'^[^@\s]+@[^@\s]+\.[^@\s]+$', email):
+                messages.error(request, 'Please enter a valid registered email address (e.g. name@gmail.com).')
+                return render(request, 'forgot-password.html', {'step': 'email', 'email': email})
 
             user = User.objects.filter(email__iexact=email).first()
             auth_user = None
@@ -896,6 +914,7 @@ def forgot_password_view(request):
                 elif allow_dev_otp:
                     messages.info(request, f'Development OTP: {otp_code} (email delivery failed or unconfigured).')
                 else:
+                    _clear_reset_session(request.session)
                     logger.error(
                         f'Password reset OTP delivery failed for {email}. '
                         'Set BREVO_API_KEY, RESEND_API_KEY, SENDGRID_API_KEY, or EMAIL_WEBHOOK_URL in Render Environment.'
@@ -904,6 +923,10 @@ def forgot_password_view(request):
                         request,
                         'Could not send the password reset email right now. Please try again shortly.'
                     )
+                    return render(request, 'forgot-password.html', {
+                        'step': 'email',
+                        'email': email,
+                    })
 
                 return render(request, 'forgot-password.html', {
                     'step': 'verify',

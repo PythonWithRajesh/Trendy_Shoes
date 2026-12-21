@@ -545,4 +545,129 @@ class UserSecurityTests(TestCase):
         with patch('admin_site.emails.urllib.request.urlopen', return_value=_FakeBodyResp(b'{"ok": true}')):
             self.assertTrue(_post_json_https('https://script.google.com/macros/s/test/exec', {'to': ['a@b.com']}, {}, reject_html=True))
 
+    def test_register_logout_login_and_forgot_password_cycle(self):
+        """A registered user must be immediately findable on subsequent login and forgot password."""
+        with override_settings(
+            DEBUG=True,
+            IS_RENDER=False,
+            EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend',
+            BREVO_API_KEY='',
+            RESEND_API_KEY='',
+            SENDGRID_API_KEY='',
+            EMAIL_WEBHOOK_URL='',
+        ):
+            # 1. Register
+            reg1 = self.client.post('/en/register/', {
+                'name': 'Persist User',
+                'email': 'Persist.User@Example.com',
+                'phone': '9876543219',
+                'address': 'Porbandar, Gujarat',
+                'password': 'password123',
+                'confirm_password': 'password123',
+                'role': 'buyer',
+            })
+            self.assertEqual(reg1.status_code, 200)
+            otp = self.client.session.get('reg_otp')
+            self.assertIsNotNone(otp)
+
+            reg2 = self.client.post('/en/register/', {
+                'action': 'verify_otp',
+                'otp': otp,
+            })
+            self.assertEqual(reg2.status_code, 302)
+            self.assertTrue(User.objects.filter(email__iexact='persist.user@example.com').exists())
+
+            # 2. Logout
+            self.client.get('/en/logout/')
+
+            # 3. Login again (mixed case + whitespace)
+            login_resp = self.client.post('/en/login/', {
+                'email': '  PERSIST.USER@example.com  ',
+                'password': 'password123',
+            })
+            self.assertEqual(login_resp.status_code, 302)
+            self.assertIsNotNone(self.client.session.get('user_id'))
+
+            # 4. Logout & Forgot Password
+            self.client.get('/en/logout/')
+            fp_resp = self.client.post('/en/forgot-password/', {
+                'action': 'send_otp',
+                'email': '  Persist.User@Example.com ',
+            })
+            self.assertEqual(fp_resp.status_code, 200)
+            self.assertNotContains(fp_resp, 'No registered user found with this email address.')
+            self.assertContains(fp_resp, 'Verify OTP Code')
+
+    def test_login_with_email_phone_name_and_full_forgot_password_reset(self):
+        """Login accepts email, phone (+91/0/spaces), or full name; forgot password strictly uses email OTP then resets password."""
+        with override_settings(
+            DEBUG=True,
+            IS_RENDER=False,
+            EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend',
+            BREVO_API_KEY='',
+            RESEND_API_KEY='',
+            SENDGRID_API_KEY='',
+            EMAIL_WEBHOOK_URL='',
+        ):
+            User.objects.create(
+                name='Rajesh Test',
+                email='rajesh.test@example.com',
+                phone='7203928160',
+                password=make_password('OldPass123'),
+                role='buyer',
+            )
+
+            # 1. Login with all 3 identifiers + formatting variants
+            for ident in (
+                'rajesh.test@example.com',
+                '  RAJESH.TEST@EXAMPLE.COM ',
+                '7203928160',
+                '+91 72039 28160',
+                '072039-28160',
+                'Rajesh Test',
+                '  rajesh   test  ',
+            ):
+                self.client.get('/en/logout/')
+                r = self.client.post('/en/login/', {'email': ident, 'password': 'OldPass123'})
+                self.assertEqual(r.status_code, 302, f'Expected login success for {ident!r}')
+                self.assertIsNotNone(self.client.session.get('user_id'), f'No session for {ident!r}')
+
+            # 2. Wrong password must fail
+            self.client.get('/en/logout/')
+            bad = self.client.post('/en/login/', {'email': 'Rajesh Test', 'password': 'WrongPassword'})
+            self.assertEqual(bad.status_code, 200)
+            self.assertIsNone(self.client.session.get('user_id'))
+
+            # 3. Forgot password rejects phone/name (email only!)
+            for non_email in ('7203928160', 'Rajesh Test'):
+                fp_bad = self.client.post('/en/forgot-password/', {'action': 'send_otp', 'email': non_email})
+                self.assertEqual(fp_bad.status_code, 200)
+                self.assertContains(fp_bad, 'valid registered email address')
+
+            # 4. Forgot password accepts registered email -> OTP -> verify -> new password
+            fp1 = self.client.post('/en/forgot-password/', {'action': 'send_otp', 'email': 'RAJESH.TEST@example.com'})
+            self.assertEqual(fp1.status_code, 200)
+            self.assertContains(fp1, 'Verify OTP Code')
+            otp = self.client.session.get('reset_otp')
+            self.assertIsNotNone(otp)
+
+            fp2 = self.client.post('/en/forgot-password/', {'action': 'verify_otp', 'otp': otp})
+            self.assertEqual(fp2.status_code, 200)
+            self.assertContains(fp2, 'Create New Password')
+
+            fp3 = self.client.post('/en/forgot-password/', {
+                'action': 'save_password',
+                'new_password': 'NewStrongPass99',
+                'confirm_password': 'NewStrongPass99',
+            })
+            self.assertEqual(fp3.status_code, 302)
+
+            # 5. Old password fails, new password works with email, phone, and name
+            r_old = self.client.post('/en/login/', {'email': 'rajesh.test@example.com', 'password': 'OldPass123'})
+            self.assertEqual(r_old.status_code, 200)
+            for ident in ('rajesh.test@example.com', '+91 7203928160', 'Rajesh Test'):
+                self.client.get('/en/logout/')
+                r_new = self.client.post('/en/login/', {'email': ident, 'password': 'NewStrongPass99'})
+                self.assertEqual(r_new.status_code, 302, f'Expected new password login for {ident!r}')
+
 
