@@ -755,8 +755,8 @@ def login_view(request):
         from django.contrib.auth.models import User as AuthUser
 
         auth_user = authenticate(request, username=identifier, password=password)
-        if not auth_user and '@' in identifier:
-            matched_auth = AuthUser.objects.filter(email__iexact=identifier).first()
+        if not auth_user:
+            matched_auth = AuthUser.objects.filter(email__iexact=identifier).first() if '@' in identifier else AuthUser.objects.filter(username__iexact=identifier).first()
             if matched_auth:
                 auth_user = authenticate(request, username=matched_auth.username, password=password)
 

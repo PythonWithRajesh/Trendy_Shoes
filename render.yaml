@@ -16,6 +16,12 @@ services:
         value: "2"
       - key: DATABASE_URL
         sync: false
+      - key: ADMIN_USERNAME
+        value: "Admin"
+      - key: ADMIN_EMAIL
+        value: "admin@listedshoes.com"
+      - key: ADMIN_PASSWORD
+        sync: false
       - key: RAZORPAY_KEY_ID
         sync: false
       - key: RAZORPAY_KEY_SECRET

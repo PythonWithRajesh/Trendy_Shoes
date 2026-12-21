@@ -44,6 +44,11 @@ class EnsureDatabaseReadyMiddleware(MiddlewareMixin):
                 if not Shoe.objects.exists():
                     call_command('seed_catalog', verbosity=0)
                     call_command('seed_saas_data', verbosity=0)
+                if os.environ.get('ADMIN_PASSWORD'):
+                    from User.models import User as CustomUser
+                    admin_email = (os.environ.get('ADMIN_EMAIL', '') or 'admin@listedshoes.com').strip().lower()
+                    if not CustomUser.objects.filter(role__iexact='admin', email__iexact=admin_email).exists():
+                        call_command('ensure_admin', verbosity=0)
                 _DB_READY = True
             except Exception as exc:
                 logger.warning(f"Database auto-init warning: {exc}")

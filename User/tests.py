@@ -670,4 +670,27 @@ class UserSecurityTests(TestCase):
                 r_new = self.client.post('/en/login/', {'email': ident, 'password': 'NewStrongPass99'})
                 self.assertEqual(r_new.status_code, 302, f'Expected new password login for {ident!r}')
 
+    def test_ensure_admin_command_and_case_insensitive_admin_login(self):
+        """ensure_admin creates/syncs both custom admin and Django superuser from env vars idempotently."""
+        import os
+        from unittest.mock import patch
+        from django.core.management import call_command
+
+        env_vars = {
+            'ADMIN_USERNAME': 'Admin',
+            'ADMIN_EMAIL': 'admin@listedshoes.com',
+            'ADMIN_PASSWORD': 'TestAdminPass@99',
+        }
+        with patch.dict(os.environ, env_vars, clear=False):
+            call_command('ensure_admin', verbosity=0)
+            # Re-run to verify idempotency
+            call_command('ensure_admin', verbosity=0)
+
+        for ident in ('Admin', 'admin', 'admin@listedshoes.com'):
+            self.client.get('/en/logout/')
+            r = self.client.post('/en/login/', {'email': ident, 'password': 'TestAdminPass@99'})
+            self.assertEqual(r.status_code, 302, f'Expected admin login for {ident!r}')
+            self.assertIn('/custom-admin/', r.get('Location', ''))
+            self.assertEqual(self.client.session.get('role'), 'admin')
+
 
