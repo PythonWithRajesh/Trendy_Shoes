@@ -2999,3 +2999,451 @@ html:has(.app-sidebar.mobile-open) .app-canvas {
   }
 }
 
+/* ==========================================================================
+   11. ZERO-TO-HERO MOBILE MASTER ADMIN SUITE (<= 768px)
+   Fixes filter overflow, converts all 11 tables to luxury cards, polishes
+   KPIs, toolbars, pagination & native bottom-sheet modals.
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* Sticky Quick Tab Strip for Native Mobile App Feel */
+  .admin-mobile-tabs {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 40 !important;
+    background: rgba(246, 244, 239, 0.94) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    margin: -4px -12px 0 -12px !important;
+    padding: 8px 12px !important;
+    width: calc(100% + 24px) !important;
+    max-width: calc(100% + 24px) !important;
+    border-bottom: 1px solid rgba(228, 223, 212, 0.85) !important;
+    box-sizing: border-box !important;
+  }
+
+  .admin-mobile-tab-btn {
+    min-height: 36px !important;
+    padding: 6px 14px !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+  }
+
+  /* Prevent ANY card overflow */
+  .admin-card,
+  .clean-admin-card {
+    padding: 16px 14px 0 !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .admin-card:not(.clean-admin-card) {
+    padding: 16px 14px !important;
+  }
+
+  .clean-card-header {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .admin-card-title {
+    font-size: 19px !important;
+    line-height: 1.25 !important;
+    word-break: break-word !important;
+  }
+
+  .admin-card-desc {
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+  }
+
+  /* Header action button groups (+ Create Order / Export CSV / Refresh) */
+  .clean-card-header > div:last-child {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  .clean-card-header > div:last-child .btn-table-action {
+    flex: 1 1 auto !important;
+    min-height: 38px !important;
+    padding: 0 12px !important;
+    justify-content: center !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    border-radius: 10px !important;
+    white-space: nowrap !important;
+  }
+
+  /* Toolbar: Full-width search + contained horizontally scrollable filter pills */
+  .clean-toolbar,
+  .admin-orders-toolbar {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    padding: 12px 0 14px 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .clean-toolbar .clean-search,
+  .admin-table-search.clean-search {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .clean-toolbar .clean-search input {
+    width: 100% !important;
+    font-size: 14px !important;
+    min-height: 40px !important;
+  }
+
+  /* Fix filter pill bar bursting outside card on mobile */
+  .order-filter-group,
+  .analytics-filter-group,
+  .date-filter-bar {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    gap: 4px !important;
+    padding: 4px !important;
+    border-radius: 12px !important;
+  }
+
+  .order-filter-group::-webkit-scrollbar,
+  .analytics-filter-group::-webkit-scrollbar,
+  .date-filter-bar::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .order-filter-pill,
+  .date-filter-pill {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    min-height: 34px !important;
+    padding: 6px 12px !important;
+    border-radius: 8px !important;
+    font-size: 12px !important;
+  }
+
+  /* KPI Stats Strip balanced 2x2 luxury grid */
+  .modal-stats-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    margin-bottom: 14px !important;
+  }
+
+  .modal-stats-strip > .modal-stat-item {
+    padding: 12px !important;
+    border-radius: 12px !important;
+    min-width: 0 !important;
+  }
+
+  .modal-stat-val {
+    font-size: 18px !important;
+    word-break: break-word !important;
+  }
+
+  /* Dual Grids & Charts stack cleanly */
+  .overview-dual-grid,
+  .admin-charts-grid,
+  .admin-charts-secondary-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  /* ALL 11 Admin Tables -> Zero-Horizontal-Scroll Luxury Mobile Cards */
+  .clean-admin-card .admin-table-wrap,
+  .admin-table-wrap {
+    overflow: visible !important;
+    overflow-x: visible !important;
+    border: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    background: transparent !important;
+    padding: 0 0 12px 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .admin-table,
+  .clean-table,
+  .widget-table,
+  .admin-table thead,
+  .admin-table tbody {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .admin-table thead {
+    display: none !important;
+  }
+
+  .admin-table tbody {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+
+  .admin-table tbody tr {
+    display: block !important;
+    background: #fcfbf9 !important;
+    border: 1px solid #e5dfd3 !important;
+    border-radius: 14px !important;
+    padding: 12px 14px !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
+  .admin-table tbody tr:hover td {
+    background: transparent !important;
+  }
+
+  .admin-table tbody td {
+    display: grid !important;
+    grid-template-columns: 98px minmax(0, 1fr) !important;
+    align-items: start !important;
+    gap: 3px 10px !important;
+    padding: 8px 0 !important;
+    border-bottom: 1px dashed #e9e4da !important;
+    text-align: right !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+
+  .admin-table tbody td::before {
+    content: attr(data-label);
+    grid-column: 1 / 2;
+    grid-row: 1 / span 6;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #7c827d;
+    text-align: left;
+    padding-top: 2px;
+    line-height: 1.3;
+  }
+
+  .admin-table tbody td > * {
+    grid-column: 2 / 3 !important;
+    justify-self: end !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    white-space: normal !important;
+    text-align: right !important;
+  }
+
+  .admin-table tbody td .cell-ellipsis {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    max-width: 100% !important;
+  }
+
+  .admin-table tbody td .cell-media {
+    justify-content: flex-end !important;
+    text-align: right !important;
+    width: 100% !important;
+  }
+
+  .admin-table tbody td .order-items-snippet {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    gap: 4px !important;
+    width: 100% !important;
+  }
+
+  .admin-table tbody td .order-item-chip {
+    max-width: 100% !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-end !important;
+    text-align: right !important;
+  }
+
+  .admin-table tbody td .admin-order-status-select {
+    width: 100% !important;
+    max-width: 170px !important;
+    min-height: 36px !important;
+    font-size: 13px !important;
+    border-radius: 9px !important;
+    padding: 4px 10px !important;
+  }
+
+  /* Card header cell styling */
+  .admin-table tbody td.admin-td-first {
+    padding-top: 2px !important;
+    padding-bottom: 10px !important;
+    border-bottom: 1px solid #e4dfd4 !important;
+    margin-bottom: 2px !important;
+  }
+
+  /* Card footer actions row */
+  .admin-table tbody td.admin-td-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    width: 100% !important;
+    border-bottom: none !important;
+    padding: 10px 0 2px 0 !important;
+    margin-top: 2px !important;
+  }
+
+  .admin-table tbody td.admin-td-actions::before {
+    display: none !important;
+    content: none !important;
+  }
+
+  .admin-table tbody td.admin-td-actions .cell-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  .admin-table tbody td.admin-td-actions .btn-table-action {
+    min-height: 38px !important;
+    height: 38px !important;
+    border-radius: 10px !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    justify-content: center !important;
+  }
+
+  .admin-table tbody td.admin-td-actions .btn-table-action:not(.icon-only) {
+    flex: 1 1 auto !important;
+    padding: 0 14px !important;
+  }
+
+  .admin-table tbody td.admin-td-actions .btn-table-action.icon-only {
+    width: 38px !important;
+    flex: 0 0 38px !important;
+  }
+
+  /* Empty state cells stay clean full-width */
+  .admin-table tbody td.admin-td-empty {
+    display: block !important;
+    text-align: center !important;
+    padding: 36px 14px !important;
+    border-bottom: none !important;
+  }
+
+  .admin-table tbody td.admin-td-empty::before {
+    display: none !important;
+    content: none !important;
+  }
+
+  /* Clean pagination bar contained inside card */
+  .clean-admin-card .admin-pagination,
+  .admin-pagination {
+    margin: 0 -14px !important;
+    padding: 12px 14px !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 10px !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+  }
+
+  .admin-pagination .pagination-controls {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 6px !important;
+  }
+
+  /* Native Bottom-Sheet Admin Modals */
+  .admin-modal-backdrop {
+    padding: 0 !important;
+    align-items: flex-end !important;
+  }
+
+  .admin-modal-box,
+  .admin-modal-box.wide-modal {
+    border-radius: 22px 22px 0 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    max-height: 92dvh !important;
+    border: none !important;
+    border-top: 1px solid #e4dfd4 !important;
+    box-shadow: 0 -14px 40px rgba(15, 23, 42, 0.24) !important;
+  }
+
+  .admin-modal-box::before {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 4px;
+    border-radius: 999px;
+    background: #d8d2c6;
+    margin: 10px auto 0 auto;
+    flex-shrink: 0;
+  }
+
+  .admin-modal-header {
+    padding: 12px 16px !important;
+  }
+
+  .admin-modal-close {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 50% !important;
+    background: #f4f1ea !important;
+    border: 1px solid #e4dfd4 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+  }
+
+  .admin-modal-footer {
+    padding: 12px 16px calc(14px + env(safe-area-inset-bottom, 10px)) 16px !important;
+    gap: 8px !important;
+  }
+
+  .admin-modal-footer .btn-table-action {
+    min-height: 42px !important;
+    border-radius: 10px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+  }
+
+  /* Prevent iOS Safari zoom on modal inputs */
+  .admin-modal-box input[type="text"],
+  .admin-modal-box input[type="email"],
+  .admin-modal-box input[type="number"],
+  .admin-modal-box input[type="tel"],
+  .admin-modal-box input[type="password"],
+  .admin-modal-box select,
+  .admin-modal-box textarea {
+    font-size: 16px !important;
+  }
+}
+

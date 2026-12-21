@@ -18,7 +18,7 @@
 
   <!-- Master Admin Dedicated Stylesheets -->
   <link rel="stylesheet" href="{% static 'css/variables.css' %}?v=10.0" />
-  <link rel="stylesheet" href="{% static 'css/custom-admin.css' %}?v=13.0" />
+  <link rel="stylesheet" href="{% static 'css/custom-admin.css' %}?v=14.0" />
 
   <!-- Chart.js for High-End Dashboard Visual Analytics -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
@@ -3476,6 +3476,70 @@
 
   <!-- Dedicated Admin Controller JS -->
   <script src="{% static 'js/custom-admin.js' %}?v=4.7"></script>
+
+  <!-- Mobile Card Auto-Label Enhancer (Applies data-label to all 11 admin tables including dynamic rows) -->
+  <script>
+    (function () {
+      function enhanceAdminTable(table) {
+        if (!table) return;
+        var ths = table.querySelectorAll('thead th');
+        if (!ths.length) return;
+        var labels = Array.prototype.map.call(ths, function (th) {
+          return (th.textContent || '').replace(/\s+/g, ' ').trim();
+        });
+        var rows = table.querySelectorAll('tbody tr');
+        rows.forEach(function (tr) {
+          var tds = tr.children;
+          if (!tds.length) return;
+          if (tds.length === 1 && (tds[0].hasAttribute('colspan') || tds[0].classList.contains('clean-empty'))) {
+            tds[0].classList.add('admin-td-empty');
+            return;
+          }
+          for (var i = 0; i < tds.length; i++) {
+            var td = tds[i];
+            if (td.tagName !== 'TD') continue;
+            var lbl = labels[i] || '';
+            if (lbl && !td.hasAttribute('data-label')) {
+              td.setAttribute('data-label', lbl);
+            }
+            if (i === 0) td.classList.add('admin-td-first');
+            var lowerLbl = lbl.toLowerCase();
+            if (lowerLbl.indexOf('action') !== -1 || td.querySelector('.cell-actions')) {
+              td.classList.add('admin-td-actions');
+            }
+          }
+        });
+      }
+
+      function enhanceAllAdminTables() {
+        document.querySelectorAll('.admin-table').forEach(enhanceAdminTable);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', enhanceAllAdminTables);
+      } else {
+        enhanceAllAdminTables();
+      }
+
+      var observer = new MutationObserver(function (mutations) {
+        var seen = new Set();
+        mutations.forEach(function (m) {
+          if (m.target && m.target.closest) {
+            var tbl = m.target.closest('.admin-table');
+            if (tbl && !seen.has(tbl)) {
+              seen.add(tbl);
+              enhanceAdminTable(tbl);
+            }
+          }
+        });
+      });
+      document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('.admin-table tbody').forEach(function (tb) {
+          observer.observe(tb, { childList: true });
+        });
+      });
+    })();
+  </script>
 
 
 </body>
